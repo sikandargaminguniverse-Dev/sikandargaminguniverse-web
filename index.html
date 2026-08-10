@@ -1002,34 +1002,6 @@ window.SITE_CONFIG = {
     applyMilestoneVisuals();
   });
 
-  // Export / Import — no backend, just JSON file
-  if (els.exportBtn) els.exportBtn.addEventListener("click", () => {
-    const data = JSON.stringify(state, null, 2);
-    const blob = new Blob([data], {type: "application/json"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `sgu-save-${new Date().toISOString().slice(0,10)}-${state.kos}kills.json`;
-    a.click(); URL.revokeObjectURL(url);
-    toast("Save exported — keep it safe!");
-  });
-  if (els.importInput) els.importInput.addEventListener("change", (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const imported = JSON.parse(reader.result);
-        if (typeof imported.kos !== "number" || typeof imported.power !== "number") throw new Error("Invalid save");
-        state = imported;
-        if (!state.milestones) state.milestones = {};
-        if (typeof state.hp !== "number") state.hp = getMaxHp(state.kos);
-        save(); render(); renderGallery(); applyMilestoneVisuals();
-        toast("Save imported — welcome back!");
-      } catch(err) { toast("Import failed — invalid file"); }
-    };
-    reader.readAsText(file);
-    e.target.value = "";
-  });
-
   function checkMilestones() {
     const k = state.kos;
     if (k === 10 && !state.milestones[10]) {
