@@ -871,7 +871,8 @@ window.SITE_CONFIG = {
     { k: 250, name: "W Rizz", desc: "250 slays, unmatched", emoji: "👑" },
     { k: 500, name: "GOATED 500", desc: "500 Club — sheesh", emoji: "💎" },
     { k: 750, name: "Sigma Grindset", desc: "750, pure sigma", emoji: "🗿" },
-    { k: 1000, name: "LEGEND", desc: "Touch grass never ★", emoji: "🌈" }
+    { k: 1000, name: "LEGEND", desc: "Touch grass never ★", emoji: "🌈" },
+    { k: 1500, name: "Insane", desc: "Triple Crown — share in Discord 🎁", emoji: "🤯", triple: true }
   ];
 
   let state = load();
@@ -942,9 +943,18 @@ window.SITE_CONFIG = {
     if (state.totalDmg < cost) return;
     state.totalDmg -= cost;
     state.power += 1;
+    // check triple crown even on upgrade (power may hit 200)
+    if (!state.milestones["triple_insane"] && state.kos >= 1500 && state.totalDmg >= 100000 && state.power >= 200) {
+      state.milestones["triple_insane"] = true;
+      state.milestones[1500] = true;
+      toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+      try { localStorage.setItem("sgu_insane_triple", "true"); } catch(e){}
+    }
     toast(`Power level up! Now ${state.power} DMG — bet`);
     save();
     render();
+    renderTitles();
+    applyMilestoneVisuals();
   });
 
   function checkMilestones() {
@@ -991,6 +1001,14 @@ window.SITE_CONFIG = {
       applyMilestoneVisuals();
       try { localStorage.setItem("sgu_legend_1000", "true"); } catch(e){}
     }
+    // Triple Crown — 1500 kills + 1 lakh DMG + Power 200 — all at once, hidden, no reveal before
+    if (!state.milestones["triple_insane"] && state.kos >= 1500 && state.totalDmg >= 100000 && state.power >= 200) {
+      state.milestones["triple_insane"] = true;
+      state.milestones[1500] = true;
+      toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+      try { localStorage.setItem("sgu_insane_triple", "true"); } catch(e){}
+      applyMilestoneVisuals();
+    }
   }
 
   function applyMilestoneVisuals() {
@@ -1012,8 +1030,9 @@ window.SITE_CONFIG = {
     if (!els.titlesList) return;
     els.titlesList.innerHTML = "";
     TITLES.forEach(t => {
-      const unlocked = !!state.milestones[t.k] || state.kos >= t.k;
-      // also auto-unlock 1 on first kill
+      let unlocked;
+      if (t.triple) unlocked = !!state.milestones["triple_insane"];
+      else unlocked = !!state.milestones[t.k] || state.kos >= t.k;
       if (t.k === 1 && state.kos >= 1) state.milestones[1] = true;
       const div = document.createElement("div");
       div.className = "title-item" + (unlocked ? " unlocked" : "");
