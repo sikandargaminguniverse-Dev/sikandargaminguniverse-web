@@ -334,6 +334,43 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 .title-desc{ color: var(--muted); font-size: 10px; margin-top: 2px; display: block; }
 .title-kills{ color: var(--amber); font-size: 10px; float: right; }
 .boss-hud{ max-width: 360px; margin: 0 auto 24px; }
+.achievement-overlay{
+  position: fixed; inset: 0; z-index: 1000; background: rgba(9,12,16,0.92); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.achievement-overlay.show{ display: flex; animation: popIn 0.35s ease; }
+@keyframes popIn{ from{ opacity:0; transform: scale(0.9); } to{ opacity:1; transform: scale(1); } }
+.achievement-card{
+  background: var(--panel); border: 2px solid var(--amber); border-radius: 18px;
+  padding: 32px 24px; text-align: center; max-width: 440px; width: 100%; position: relative;
+  box-shadow: 0 0 0 6px rgba(255,177,0,0.08), 0 20px 40px rgba(0,0,0,0.5);
+}
+.achievement-card::before{
+  content: "🍪 • 🍪 • 🍪"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--panel); padding: 0 14px; font-size: 13px; letter-spacing: 3px;
+  border: 1px solid var(--amber); border-radius: 999px;
+}
+.achievement-card h3{ font-family: var(--font-display); font-size: 28px; color: var(--amber); margin: 10px 0 6px; text-shadow: 0 0 12px rgba(255,177,0,0.35); }
+.achievement-card .ach-emoji{ font-size: 48px; margin-bottom: 6px; filter: drop-shadow(0 6px 16px rgba(255,177,0,0.25)); }
+.achievement-card p{ color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+.ach-title-badge{
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255,177,0,0.1); border: 1px solid var(--amber); color: var(--amber);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; margin-bottom: 18px;
+}
+.achievement-gallery{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 20px;
+}
+.achievement-badge{
+  background: var(--panel); border: 2px dashed var(--line); border-radius: 14px; padding: 16px 12px;
+  text-align: center; position: relative; opacity: 0.38; filter: grayscale(1); transition: 0.2s;
+}
+.achievement-badge.unlocked{ opacity: 1; filter: none; border-style: solid; border-color: var(--amber); background: rgba(255,177,0,0.06); box-shadow: 0 4px 16px rgba(255,177,0,0.12); }
+.achievement-badge::after{
+  content: "🍪"; position: absolute; top: -9px; right: -9px; font-size: 13px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+}
+.achievement-badge.unlocked::after{ border-color: var(--amber); background: var(--amber); }
 .hud-row{ display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .hp-bar{ height: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .hp-fill{ height: 100%; width: 100%; background: linear-gradient(to right, var(--magenta), var(--amber)); transition: width 0.15s ease-out; }
@@ -529,6 +566,11 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
     <div id="titlesList"></div>
   </div>
   </div>
+
+  <div class="achievement-gallery-wrap" style="margin-top:20px;">
+    <h4 style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--amber); margin: 0 0 12px; text-transform: uppercase;">Achievement Showcase — Crazy Cookie Borders 🍪</h4>
+    <div class="achievement-gallery" id="achievementGallery"></div>
+  </div>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -536,6 +578,18 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   <p>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
   <p class="footer-sub">Built for the squad.</p>
 </footer>
+
+<!-- ============ ACHIEVEMENT POPUP (fullscreen) ============ -->
+<div id="achievementPopup" class="achievement-overlay" aria-hidden="true">
+  <div class="achievement-card">
+    <div class="ach-emoji" id="achEmoji">🎉</div>
+    <h3 id="achTitle">Marvelous!</h3>
+    <p id="achLine">Outstanding — you slayed!</p>
+    <div class="ach-title-badge" id="achBadge">Title Unlocked</div>
+    <br>
+    <button id="achClose" class="btn btn-primary">Bet — Continue</button>
+  </div>
+</div>
 
 <!-- ============ NOTIFY ME BUTTON ============ -->
 <button id="notifyBtn" class="notify-fab">🔔 Notify Me</button>
@@ -853,7 +907,14 @@ window.SITE_CONFIG = {
     powerText: document.getElementById("powerText"),
     upgradeBtn: document.getElementById("upgradeBtn"),
     toast: document.getElementById("bossToast"),
-    titlesList: document.getElementById("titlesList")
+    titlesList: document.getElementById("titlesList"),
+    gallery: document.getElementById("achievementGallery"),
+    popup: document.getElementById("achievementPopup"),
+    achTitle: document.getElementById("achTitle"),
+    achLine: document.getElementById("achLine"),
+    achBadge: document.getElementById("achBadge"),
+    achEmoji: document.getElementById("achEmoji"),
+    achClose: document.getElementById("achClose")
   };
 
   if (!els.target) return;
@@ -889,7 +950,10 @@ window.SITE_CONFIG = {
   if (typeof state.hp !== "number" || state.hp > getMaxHp(state.kos)) state.hp = getMaxHp(state.kos);
   render();
   renderTitles();
+  renderGallery();
   applyMilestoneVisuals();
+  if (els.achClose) els.achClose.addEventListener("click", () => els.popup.classList.remove("show"));
+  if (els.popup) els.popup.addEventListener("click", (e) => { if (e.target === els.popup) els.popup.classList.remove("show"); });
 
   els.target.addEventListener("click", () => {
     // overflow: if power > hp, excess hits next golem
@@ -948,6 +1012,7 @@ window.SITE_CONFIG = {
       state.milestones["triple_insane"] = true;
       state.milestones[1500] = true;
       toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+      showAchievementPopup("🤯", "Insane! Marvelous!", "Triple Crown — Share in Discord & wait for gift 🎁", "Title: Insane — Ultimate");
       try { localStorage.setItem("sgu_insane_triple", "true"); } catch(e){}
     }
     toast(`Power level up! Now ${state.power} DMG — bet`);
@@ -963,41 +1028,49 @@ window.SITE_CONFIG = {
       state.milestones[10] = true;
       if (state.power < 10) state.power = Math.min(state.power + 1, 10);
       toast("10 Golems! Slay — Power unlocked 🔥");
+      showAchievementPopup("🔥", "Marvelous!", "10 Golems slain — Slay unlocked", "Title: Slay");
     }
     if (k === 25 && !state.milestones[25]) {
       state.milestones[25] = true;
       toast("25 slain! Sheesh — grind mode ⚡");
+      showAchievementPopup("⚡", "Outstanding!", "25 slays — Sheesh unlocked", "Title: Sheesh");
     }
     if (k === 50 && !state.milestones[50]) {
       state.milestones[50] = true;
       toast("50 slain! Bussin — Gilded drip ✨");
+      showAchievementPopup("✨", "Marvelous!", "50 slain — Bussin Gilded Cookie", "Title: Bussin");
       applyMilestoneVisuals();
     }
     if (k === 100 && !state.milestones[100]) {
       state.milestones[100] = true;
       state.power += 2;
       toast("100 Golems! GOATed +2 Power 🐐");
+      showAchievementPopup("🐐", "Magnificent!", "100 Golems — GOATed +2 Power", "Title: GOATed");
     }
     if (k === 250 && !state.milestones[250]) {
       state.milestones[250] = true;
       state.power += 1;
       toast("250 slain! W Rizz 👑");
+      showAchievementPopup("👑", "Exquisite!", "250 slays — W Rizz", "Title: W Rizz");
     }
     if (k === 500 && !state.milestones[500]) {
       state.milestones[500] = true;
       state.power += 3;
       toast("500 Club! GOATED 💎 +3 Power");
+      showAchievementPopup("💎", "Phenomenal!", "500 Club — GOATED +3 Power", "Title: GOATED 500");
       applyMilestoneVisuals();
     }
     if (k === 750 && !state.milestones[750]) {
       state.milestones[750] = true;
       state.power += 2;
       toast("750! Sigma grindset 🗿 +2");
+      showAchievementPopup("🗿", "Sheesh!", "750 — Sigma Grindset", "Title: Sigma");
     }
     if (k === 1000 && !state.milestones[1000]) {
       state.milestones[1000] = true;
       state.power += 5;
       toast("1000 Golems! LEGEND — Touch grass never 🌈 ★");
+      showAchievementPopup("🌈", "Marvelous! Legendary!", "1000 Golems — LEGEND ★", "Title: LEGEND");
       applyMilestoneVisuals();
       try { localStorage.setItem("sgu_legend_1000", "true"); } catch(e){}
     }
@@ -1006,6 +1079,7 @@ window.SITE_CONFIG = {
       state.milestones["triple_insane"] = true;
       state.milestones[1500] = true;
       toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+      showAchievementPopup("🤯", "Insane! Marvelous!", "Triple Crown — Share in Discord & wait for gift 🎁", "Title: Insane — Ultimate");
       try { localStorage.setItem("sgu_insane_triple", "true"); } catch(e){}
       applyMilestoneVisuals();
     }
@@ -1038,6 +1112,34 @@ window.SITE_CONFIG = {
       div.className = "title-item" + (unlocked ? " unlocked" : "");
       div.innerHTML = `<span class="title-kills">${t.k} kills</span><span class="title-name">${t.emoji} ${t.name}</span><span class="title-desc">${unlocked ? t.desc : "??? — locked"}</span>`;
       els.titlesList.appendChild(div);
+    });
+    renderGallery();
+  }
+
+  function showAchievementPopup(emoji, title, line, badge) {
+    if (!els.popup) return;
+    els.achEmoji.textContent = emoji;
+    els.achTitle.textContent = title;
+    els.achLine.textContent = line;
+    els.achBadge.textContent = badge;
+    els.popup.classList.add("show");
+    els.popup.setAttribute("aria-hidden", "false");
+    // auto-hide after 4s, but keep until user closes
+    clearTimeout(showAchievementPopup._t);
+    showAchievementPopup._t = setTimeout(() => els.popup.classList.remove("show"), 5000);
+  }
+
+  function renderGallery() {
+    if (!els.gallery) return;
+    els.gallery.innerHTML = "";
+    TITLES.forEach(t => {
+      let unlocked;
+      if (t.triple) unlocked = !!state.milestones["triple_insane"];
+      else unlocked = !!state.milestones[t.k] || state.kos >= t.k;
+      const div = document.createElement("div");
+      div.className = "achievement-badge" + (unlocked ? " unlocked" : "");
+      div.innerHTML = `<div style="font-size:22px; margin-bottom:4px;">${unlocked ? t.emoji : "🍪"}</div><div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text);">${unlocked ? t.name : "???"}</div><div style="font-family:var(--font-mono); font-size:10px; color:var(--muted); margin-top:2px;">${unlocked ? t.desc : t.k + " kills"}</div><div style="font-family:var(--font-mono); font-size:9px; color:var(--amber); margin-top:4px; border:1px dashed var(--amber); border-radius:999px; padding:2px 6px; display:inline-block;">${unlocked ? "Unlocked" : "Locked"}</div>`;
+      els.gallery.appendChild(div);
     });
   }
 
