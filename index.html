@@ -807,12 +807,10 @@ window.SITE_CONFIG = {
 })();
 
 /* ===========================================================================
-   BOSS FIGHT — "The Cookie Golem"
-   A little arcade-style clicker so viewers have something fun to do.
-   Progress is saved in the visitor's own browser (localStorage).
+   BOSS FIGHT — "The Cookie Golem" — harder + hidden milestones
    =========================================================================== */
 (function () {
-  const STORAGE_KEY = "sgu_boss_fight_v1";
+  const STORAGE_KEY = "sgu_boss_fight_v2";
 
   const els = {
     target: document.getElementById("bossTarget"),
@@ -827,69 +825,124 @@ window.SITE_CONFIG = {
     toast: document.getElementById("bossToast")
   };
 
-  if (!els.target) return; // section not present
+  if (!els.target) return;
 
   const MAX_HP = 100;
-  const UPGRADE_COST = 20;
+  function getCost(power) { return 20 + (power - 1) * 10; } // 20,30,40,50...
 
-  let state = load() || { hp: MAX_HP, totalDmg: 0, kos: 0, power: 1 };
+  let state = load();
+  if (!state) {
+    // try migrate from v1
+    try {
+      const old = JSON.parse(localStorage.getItem("sgu_boss_fight_v1"));
+      if (old) state = { hp: old.hp, totalDmg: old.totalDmg, kos: old.kos, power: old.power, milestones: {} };
+    } catch(e){}
+  }
+  if (!state) state = { hp: MAX_HP, totalDmg: 0, kos: 0, power: 1, milestones: {} };
+  if (!state.milestones) state.milestones = {};
+  if (typeof state.hp !== "number") state.hp = MAX_HP;
   render();
+  applyMilestoneVisuals();
 
   els.target.addEventListener("click", () => {
     state.hp = Math.max(0, state.hp - state.power);
     state.totalDmg += state.power;
-
     flash();
-
     if (state.hp <= 0) {
       state.kos += 1;
       state.hp = MAX_HP;
-      toast(state.kos === 1
-        ? "Golem down! First kill of the day."
-        : `Golem #${state.kos} defeated!`);
+      // hidden milestones — no hint until achieved
+      checkMilestones();
+      // every 100 kills passive +1 (hundred of golem)
+      if (state.kos % 100 === 0 && state.kos !== 0) {
+        // avoid double counting 100/1000 milestones — they already give bonus, this is extra
+        if (state.kos !== 100 && state.kos !== 1000) {
+          state.power += 1;
+          toast("Hundred slain! +1 Power");
+        }
+      }
+      if (state.kos === 1) toast("Golem down! First kill of the day.");
+      else if (!state.milestones[state.kos]) toast(`Golem #${state.kos} defeated!`);
       bump(els.emoji);
     }
-
     save();
     render();
   });
 
   els.upgradeBtn.addEventListener("click", () => {
-    if (state.totalDmg < UPGRADE_COST) return;
-    state.totalDmg -= UPGRADE_COST;
+    const cost = getCost(state.power);
+    if (state.totalDmg < cost) return;
+    state.totalDmg -= cost;
     state.power += 1;
     toast(`Power level up! Now dealing ${state.power} DMG per hit.`);
     save();
     render();
   });
 
-  function flash() {
-    els.flash.classList.remove("show");
-    void els.flash.offsetWidth; // restart animation
-    els.flash.classList.add("show");
+  function checkMilestones() {
+    const k = state.kos;
+    // 10 kills: power can go till 10 — hidden bonus +1 (capped at 10 if below)
+    if (k === 10 && !state.milestones[10]) {
+      state.milestones[10] = true;
+      if (state.power < 10) state.power = Math.min(state.power + 1, 10);
+      toast("10 Golems! Power unlocked");
+    }
+    // 50 kills: not power — gold skin
+    if (k === 50 && !state.milestones[50]) {
+      state.milestones[50] = true;
+      toast("50 slain! Gilded Golem");
+      applyMilestoneVisuals();
+    }
+    // 100 kills: +2 power (hidden)
+    if (k === 100 && !state.milestones[100]) {
+      state.milestones[100] = true;
+      state.power += 2;
+      toast("100 Golems! +2 Power — Centurion");
+    }
+    // 1000 kills: ultimate — rainbow + badge, completely hidden
+    if (k === 1000 && !state.milestones[1000]) {
+      state.milestones[1000] = true;
+      state.power += 5;
+      toast("1000 Golems! LEGEND — Ultimate unlocked ★");
+      applyMilestoneVisuals();
+      try { localStorage.setItem("sgu_legend_1000", "true"); } catch(e){}
+    }
   }
 
+  function applyMilestoneVisuals() {
+    // gold skin at 50, rainbow at 1000
+    if (state.milestones[50] && !state.milestones[1000]) {
+      els.emoji.style.filter = "sepia(1) hue-rotate(10deg) saturate(2)";
+    } else if (state.milestones[1000]) {
+      els.emoji.style.filter = "hue-rotate(280deg) saturate(2) drop-shadow(0 0 12px gold)";
+      els.target.style.filter = "drop-shadow(0 0 20px gold)";
+    }
+  }
+
+  function flash() {
+    els.flash.classList.remove("show");
+    void els.flash.offsetWidth;
+    els.flash.classList.add("show");
+  }
   function bump(el) {
     el.style.transform = "scale(1.3)";
     setTimeout(() => { el.style.transform = "scale(1)"; }, 150);
   }
-
   function toast(msg) {
     els.toast.textContent = msg;
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { els.toast.textContent = ""; }, 2600);
   }
-
   function render() {
     els.hpFill.style.width = `${(state.hp / MAX_HP) * 100}%`;
     els.hpText.textContent = `${state.hp} / ${MAX_HP}`;
     els.dmgText.textContent = state.totalDmg;
     els.kosText.textContent = state.kos;
     els.powerText.textContent = state.power;
-    els.upgradeBtn.textContent = `Level Up Power — costs ${UPGRADE_COST} DMG`;
-    els.upgradeBtn.disabled = state.totalDmg < UPGRADE_COST;
+    const cost = getCost(state.power);
+    els.upgradeBtn.textContent = `Level Up Power — costs ${cost} DMG`;
+    els.upgradeBtn.disabled = state.totalDmg < cost;
   }
-
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
