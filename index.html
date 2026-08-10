@@ -306,34 +306,11 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 /* =========================================================================
    BOSS FIGHT
    ========================================================================= */
-.boss-layout{
-  display: grid; grid-template-columns: 1fr 220px; gap: 16px; align-items: start;
-}
-@media (max-width: 800px){ .boss-layout{ grid-template-columns: 1fr; } }
 .boss-arena{
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 32px 24px; text-align: center;
   background-image: radial-gradient(circle at 50% 0%, rgba(255,61,129,0.08), transparent 60%);
 }
-.boss-titles{
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px; position: sticky; top: 84px;
-}
-.boss-titles h4{
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--amber);
-  margin: 0 0 12px; text-transform: uppercase;
-}
-.boss-titles-sub{ font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin: -8px 0 12px; }
-.title-item{
-  font-family: var(--font-mono); font-size: 11px; padding: 8px 10px; border-radius: 8px;
-  background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 8px;
-  opacity: 0.35; filter: grayscale(1); transition: 0.2s;
-}
-.title-item.unlocked{ opacity: 1; filter: none; border-color: var(--amber); background: rgba(255,177,0,0.08); box-shadow: 0 0 8px rgba(255,177,0,0.15); }
-.title-name{ color: var(--text); font-weight: 700; display: block; }
-.title-desc{ color: var(--muted); font-size: 10px; margin-top: 2px; display: block; }
-.title-kills{ color: var(--amber); font-size: 10px; float: right; }
-.boss-hud{ max-width: 360px; margin: 0 auto 24px; }
 .achievement-overlay{
   position: fixed; inset: 0; z-index: 1000; background: rgba(9,12,16,0.92); backdrop-filter: blur(8px);
   display: none; align-items: center; justify-content: center; padding: 24px;
@@ -526,7 +503,6 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   <h2 class="section-title"><span class="section-index">04</span> Boss Fight: The Cookie Golem</h2>
   <p class="section-sub">Nothing else interesting today? Take it out on the golem.</p>
 
-  <div class="boss-layout">
   <div class="boss-arena">
     <div class="boss-hud">
       <div class="hud-row">
@@ -558,13 +534,6 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 
     <button class="btn btn-ghost" id="upgradeBtn">Level Up Power — costs 20 DMG</button>
     <p class="boss-toast" id="bossToast"></p>
-  </div>
-
-  <div class="boss-titles" id="bossTitles">
-    <h4>Gen Z Vault 🔥</h4>
-    <p class="boss-titles-sub">Unlock by slaying — no cap</p>
-    <div id="titlesList"></div>
-  </div>
   </div>
 
   <div class="achievement-gallery-wrap" style="margin-top:20px;">
@@ -907,7 +876,6 @@ window.SITE_CONFIG = {
     powerText: document.getElementById("powerText"),
     upgradeBtn: document.getElementById("upgradeBtn"),
     toast: document.getElementById("bossToast"),
-    titlesList: document.getElementById("titlesList"),
     gallery: document.getElementById("achievementGallery"),
     popup: document.getElementById("achievementPopup"),
     achTitle: document.getElementById("achTitle"),
@@ -949,7 +917,6 @@ window.SITE_CONFIG = {
   if (state.kos > 0 && state.hp === 100) state.hp = getMaxHp(state.kos);
   if (typeof state.hp !== "number" || state.hp > getMaxHp(state.kos)) state.hp = getMaxHp(state.kos);
   render();
-  renderTitles();
   renderGallery();
   applyMilestoneVisuals();
   if (els.achClose) els.achClose.addEventListener("click", () => els.popup.classList.remove("show"));
@@ -999,7 +966,7 @@ window.SITE_CONFIG = {
     bump(els.emoji);
     save();
     render();
-    renderTitles();
+    renderGallery();
   });
 
   els.upgradeBtn.addEventListener("click", () => {
@@ -1018,7 +985,7 @@ window.SITE_CONFIG = {
     toast(`Power level up! Now ${state.power} DMG — bet`);
     save();
     render();
-    renderTitles();
+    renderGallery();
     applyMilestoneVisuals();
   });
 
@@ -1098,22 +1065,6 @@ window.SITE_CONFIG = {
     if (state.milestones[1] && !state.milestones[50]) {
       els.target.style.filter = "drop-shadow(0 0 10px rgba(255,177,0,0.25))";
     }
-  }
-
-  function renderTitles() {
-    if (!els.titlesList) return;
-    els.titlesList.innerHTML = "";
-    TITLES.forEach(t => {
-      let unlocked;
-      if (t.triple) unlocked = !!state.milestones["triple_insane"];
-      else unlocked = !!state.milestones[t.k] || state.kos >= t.k;
-      if (t.k === 1 && state.kos >= 1) state.milestones[1] = true;
-      const div = document.createElement("div");
-      div.className = "title-item" + (unlocked ? " unlocked" : "");
-      div.innerHTML = `<span class="title-kills">${t.k} kills</span><span class="title-name">${t.emoji} ${t.name}</span><span class="title-desc">${unlocked ? t.desc : "??? — locked"}</span>`;
-      els.titlesList.appendChild(div);
-    });
-    renderGallery();
   }
 
   function showAchievementPopup(emoji, title, line, badge) {
