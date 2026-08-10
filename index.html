@@ -306,11 +306,33 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 /* =========================================================================
    BOSS FIGHT
    ========================================================================= */
+.boss-layout{
+  display: grid; grid-template-columns: 1fr 220px; gap: 16px; align-items: start;
+}
+@media (max-width: 800px){ .boss-layout{ grid-template-columns: 1fr; } }
 .boss-arena{
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 32px 24px; text-align: center;
   background-image: radial-gradient(circle at 50% 0%, rgba(255,61,129,0.08), transparent 60%);
 }
+.boss-titles{
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; position: sticky; top: 84px;
+}
+.boss-titles h4{
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--amber);
+  margin: 0 0 12px; text-transform: uppercase;
+}
+.boss-titles-sub{ font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin: -8px 0 12px; }
+.title-item{
+  font-family: var(--font-mono); font-size: 11px; padding: 8px 10px; border-radius: 8px;
+  background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 8px;
+  opacity: 0.35; filter: grayscale(1); transition: 0.2s;
+}
+.title-item.unlocked{ opacity: 1; filter: none; border-color: var(--amber); background: rgba(255,177,0,0.08); box-shadow: 0 0 8px rgba(255,177,0,0.15); }
+.title-name{ color: var(--text); font-weight: 700; display: block; }
+.title-desc{ color: var(--muted); font-size: 10px; margin-top: 2px; display: block; }
+.title-kills{ color: var(--amber); font-size: 10px; float: right; }
 .boss-hud{ max-width: 360px; margin: 0 auto 24px; }
 .hud-row{ display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .hp-bar{ height: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
@@ -467,6 +489,7 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   <h2 class="section-title"><span class="section-index">04</span> Boss Fight: The Cookie Golem</h2>
   <p class="section-sub">Nothing else interesting today? Take it out on the golem.</p>
 
+  <div class="boss-layout">
   <div class="boss-arena">
     <div class="boss-hud">
       <div class="hud-row">
@@ -498,6 +521,13 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 
     <button class="btn btn-ghost" id="upgradeBtn">Level Up Power — costs 20 DMG</button>
     <p class="boss-toast" id="bossToast"></p>
+  </div>
+
+  <div class="boss-titles" id="bossTitles">
+    <h4>Gen Z Vault 🔥</h4>
+    <p class="boss-titles-sub">Unlock by slaying — no cap</p>
+    <div id="titlesList"></div>
+  </div>
   </div>
 </section>
 
@@ -807,10 +837,10 @@ window.SITE_CONFIG = {
 })();
 
 /* ===========================================================================
-   BOSS FIGHT — "The Cookie Golem" — harder + hidden milestones
+   BOSS FIGHT — "The Cookie Golem" — scaling HP + overflow + Gen Z Vault
    =========================================================================== */
 (function () {
-  const STORAGE_KEY = "sgu_boss_fight_v2";
+  const STORAGE_KEY = "sgu_boss_fight_v3";
 
   const els = {
     target: document.getElementById("bossTarget"),
@@ -822,51 +852,89 @@ window.SITE_CONFIG = {
     kosText: document.getElementById("kosText"),
     powerText: document.getElementById("powerText"),
     upgradeBtn: document.getElementById("upgradeBtn"),
-    toast: document.getElementById("bossToast")
+    toast: document.getElementById("bossToast"),
+    titlesList: document.getElementById("titlesList")
   };
 
   if (!els.target) return;
 
-  const MAX_HP = 100;
-  function getCost(power) { return 20 + (power - 1) * 10; } // 20,30,40,50...
+  function getMaxHp(kos) { return 100 + kos * 10; } // +10 each kill
+  function getCost(power) { return 20 + (power - 1) * 10; } // 20,30,40...
+
+  // Gen Z titles — hidden until unlocked (no reveal before)
+  const TITLES = [
+    { k: 1, name: "First Blood", desc: "No cap, first dub", emoji: "💀" },
+    { k: 10, name: "Slay", desc: "Power unlocked till 10", emoji: "🔥" },
+    { k: 25, name: "Sheesh", desc: "Grind mode on", emoji: "⚡" },
+    { k: 50, name: "Bussin", desc: "Gilded cookie drip", emoji: "✨" },
+    { k: 100, name: "GOATed", desc: "Centurion +2 Power", emoji: "🐐" },
+    { k: 250, name: "W Rizz", desc: "250 slays, unmatched", emoji: "👑" },
+    { k: 500, name: "GOATED 500", desc: "500 Club — sheesh", emoji: "💎" },
+    { k: 750, name: "Sigma Grindset", desc: "750, pure sigma", emoji: "🗿" },
+    { k: 1000, name: "LEGEND", desc: "Touch grass never ★", emoji: "🌈" }
+  ];
 
   let state = load();
   if (!state) {
-    // try migrate from v1
     try {
-      const old = JSON.parse(localStorage.getItem("sgu_boss_fight_v1"));
-      if (old) state = { hp: old.hp, totalDmg: old.totalDmg, kos: old.kos, power: old.power, milestones: {} };
+      const old = JSON.parse(localStorage.getItem("sgu_boss_fight_v2")) || JSON.parse(localStorage.getItem("sgu_boss_fight_v1"));
+      if (old) state = { hp: old.hp, totalDmg: old.totalDmg, kos: old.kos, power: old.power, milestones: old.milestones || {} };
     } catch(e){}
   }
-  if (!state) state = { hp: MAX_HP, totalDmg: 0, kos: 0, power: 1, milestones: {} };
+  if (!state) state = { hp: getMaxHp(0), totalDmg: 0, kos: 0, power: 1, milestones: {} };
   if (!state.milestones) state.milestones = {};
-  if (typeof state.hp !== "number") state.hp = MAX_HP;
+  // ensure hp matches scaled max if migrated
+  if (state.kos > 0 && state.hp === 100) state.hp = getMaxHp(state.kos);
+  if (typeof state.hp !== "number" || state.hp > getMaxHp(state.kos)) state.hp = getMaxHp(state.kos);
   render();
+  renderTitles();
   applyMilestoneVisuals();
 
   els.target.addEventListener("click", () => {
-    state.hp = Math.max(0, state.hp - state.power);
-    state.totalDmg += state.power;
+    // overflow: if power > hp, excess hits next golem
+    let dmg = state.power;
+    let overflow = 0;
+    state.hp -= dmg;
+    state.totalDmg += dmg;
     flash();
-    if (state.hp <= 0) {
+    // handle multiple kills if overflow > next max (when power huge)
+    while (state.hp <= 0) {
+      overflow = -state.hp;
       state.kos += 1;
-      state.hp = MAX_HP;
-      // hidden milestones — no hint until achieved
+      const nextMax = getMaxHp(state.kos);
+      // check hidden milestones for this kill
       checkMilestones();
-      // every 100 kills passive +1 (hundred of golem)
+      // every 100 kills passive +1 (extra, hidden)
       if (state.kos % 100 === 0 && state.kos !== 0) {
-        // avoid double counting 100/1000 milestones — they already give bonus, this is extra
-        if (state.kos !== 100 && state.kos !== 1000) {
+        if (state.kos !== 100 && state.kos !== 1000 && state.kos !== 500) {
           state.power += 1;
           toast("Hundred slain! +1 Power");
         }
       }
-      if (state.kos === 1) toast("Golem down! First kill of the day.");
-      else if (!state.milestones[state.kos]) toast(`Golem #${state.kos} defeated!`);
-      bump(els.emoji);
+      if (state.kos === 1) toast("Golem down! First dub — no cap");
+      else if (!state.milestones[state.kos] || [10,25,50,100,250,500,750,1000].includes(state.kos)) {
+        // only toast generic if not a milestone (milestones already toasted)
+        if (![10,25,50,100,250,500,750,1000].includes(state.kos)) toast(`Golem #${state.kos} defeated!`);
+      }
+      // next golem hp with overflow carried
+      if (overflow > 0) {
+        state.hp = Math.max(0, nextMax - overflow);
+        // if overflow still > nextMax, loop will kill again
+        if (state.hp > 0) break;
+        else {
+          // overflow remains for next iteration
+          overflow = -state.hp;
+          continue;
+        }
+      } else {
+        state.hp = nextMax;
+        break;
+      }
     }
+    bump(els.emoji);
     save();
     render();
+    renderTitles();
   });
 
   els.upgradeBtn.addEventListener("click", () => {
@@ -874,68 +942,93 @@ window.SITE_CONFIG = {
     if (state.totalDmg < cost) return;
     state.totalDmg -= cost;
     state.power += 1;
-    toast(`Power level up! Now dealing ${state.power} DMG per hit.`);
+    toast(`Power level up! Now ${state.power} DMG — bet`);
     save();
     render();
   });
 
   function checkMilestones() {
     const k = state.kos;
-    // 10 kills: power can go till 10 — hidden bonus +1 (capped at 10 if below)
     if (k === 10 && !state.milestones[10]) {
       state.milestones[10] = true;
       if (state.power < 10) state.power = Math.min(state.power + 1, 10);
-      toast("10 Golems! Power unlocked");
+      toast("10 Golems! Slay — Power unlocked 🔥");
     }
-    // 50 kills: not power — gold skin
+    if (k === 25 && !state.milestones[25]) {
+      state.milestones[25] = true;
+      toast("25 slain! Sheesh — grind mode ⚡");
+    }
     if (k === 50 && !state.milestones[50]) {
       state.milestones[50] = true;
-      toast("50 slain! Gilded Golem");
+      toast("50 slain! Bussin — Gilded drip ✨");
       applyMilestoneVisuals();
     }
-    // 100 kills: +2 power (hidden)
     if (k === 100 && !state.milestones[100]) {
       state.milestones[100] = true;
       state.power += 2;
-      toast("100 Golems! +2 Power — Centurion");
+      toast("100 Golems! GOATed +2 Power 🐐");
     }
-    // 1000 kills: ultimate — rainbow + badge, completely hidden
+    if (k === 250 && !state.milestones[250]) {
+      state.milestones[250] = true;
+      state.power += 1;
+      toast("250 slain! W Rizz 👑");
+    }
+    if (k === 500 && !state.milestones[500]) {
+      state.milestones[500] = true;
+      state.power += 3;
+      toast("500 Club! GOATED 💎 +3 Power");
+      applyMilestoneVisuals();
+    }
+    if (k === 750 && !state.milestones[750]) {
+      state.milestones[750] = true;
+      state.power += 2;
+      toast("750! Sigma grindset 🗿 +2");
+    }
     if (k === 1000 && !state.milestones[1000]) {
       state.milestones[1000] = true;
       state.power += 5;
-      toast("1000 Golems! LEGEND — Ultimate unlocked ★");
+      toast("1000 Golems! LEGEND — Touch grass never 🌈 ★");
       applyMilestoneVisuals();
       try { localStorage.setItem("sgu_legend_1000", "true"); } catch(e){}
     }
   }
 
   function applyMilestoneVisuals() {
-    // gold skin at 50, rainbow at 1000
     if (state.milestones[50] && !state.milestones[1000]) {
       els.emoji.style.filter = "sepia(1) hue-rotate(10deg) saturate(2)";
+    } else if (state.milestones[500] && !state.milestones[1000]) {
+      els.emoji.style.filter = "sepia(1) hue-rotate(25deg) saturate(1.8) drop-shadow(0 0 8px #ff3d81)";
     } else if (state.milestones[1000]) {
       els.emoji.style.filter = "hue-rotate(280deg) saturate(2) drop-shadow(0 0 12px gold)";
       els.target.style.filter = "drop-shadow(0 0 20px gold)";
     }
+    // first blood subtle glow
+    if (state.milestones[1] && !state.milestones[50]) {
+      els.target.style.filter = "drop-shadow(0 0 10px rgba(255,177,0,0.25))";
+    }
   }
 
-  function flash() {
-    els.flash.classList.remove("show");
-    void els.flash.offsetWidth;
-    els.flash.classList.add("show");
+  function renderTitles() {
+    if (!els.titlesList) return;
+    els.titlesList.innerHTML = "";
+    TITLES.forEach(t => {
+      const unlocked = !!state.milestones[t.k] || state.kos >= t.k;
+      // also auto-unlock 1 on first kill
+      if (t.k === 1 && state.kos >= 1) state.milestones[1] = true;
+      const div = document.createElement("div");
+      div.className = "title-item" + (unlocked ? " unlocked" : "");
+      div.innerHTML = `<span class="title-kills">${t.k} kills</span><span class="title-name">${t.emoji} ${t.name}</span><span class="title-desc">${unlocked ? t.desc : "??? — locked"}</span>`;
+      els.titlesList.appendChild(div);
+    });
   }
-  function bump(el) {
-    el.style.transform = "scale(1.3)";
-    setTimeout(() => { el.style.transform = "scale(1)"; }, 150);
-  }
-  function toast(msg) {
-    els.toast.textContent = msg;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => { els.toast.textContent = ""; }, 2600);
-  }
+
+  function flash() { els.flash.classList.remove("show"); void els.flash.offsetWidth; els.flash.classList.add("show"); }
+  function bump(el) { el.style.transform = "scale(1.3)"; setTimeout(() => { el.style.transform = "scale(1)"; }, 150); }
+  function toast(msg) { els.toast.textContent = msg; clearTimeout(toast._t); toast._t = setTimeout(() => { els.toast.textContent = ""; }, 3200); }
   function render() {
-    els.hpFill.style.width = `${(state.hp / MAX_HP) * 100}%`;
-    els.hpText.textContent = `${state.hp} / ${MAX_HP}`;
+    const maxHp = getMaxHp(state.kos);
+    els.hpFill.style.width = `${(state.hp / maxHp) * 100}%`;
+    els.hpText.textContent = `${state.hp} / ${maxHp}`;
     els.dmgText.textContent = state.totalDmg;
     els.kosText.textContent = state.kos;
     els.powerText.textContent = state.power;
@@ -943,12 +1036,8 @@ window.SITE_CONFIG = {
     els.upgradeBtn.textContent = `Level Up Power — costs ${cost} DMG`;
     els.upgradeBtn.disabled = state.totalDmg < cost;
   }
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-  function load() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
-  }
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; } }
 })();
 
 </script>
