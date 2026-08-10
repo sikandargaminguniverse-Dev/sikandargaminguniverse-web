@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sikandar Gaming Universe</title>
+<meta name="description" content="Sikandar Gaming Universe — gameplay, gear, and the latest drops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   TOKENS
+   ========================================================================= */
+:root{
+  --bg:        #090c10;
+  --panel:     #12161d;
+  --panel-2:   #171c25;
+  --line:      #262d3a;
+  --text:      #e9edf2;
+  --muted:     #8a93a6;
+  --amber:     #ffb100;
+  --amber-dim: #7a5800;
+  --cyan:      #00e5ff;
+  --magenta:   #ff3d81;
+  --green:     #34d399;
+
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius: 10px;
+  --container: 1100px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width: 100%; display:block; }
+a{ color: inherit; }
+h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
+:focus-visible{ outline: 2px solid var(--amber); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+}
+
+/* subtle CRT scanline overlay */
+.crt-overlay{
+  position: fixed; inset: 0; pointer-events: none; z-index: 999;
+  background: repeating-linear-gradient(
+    to bottom, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px,
+    transparent 1px, transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* =========================================================================
+   NAV
+   ========================================================================= */
+.nav{
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(9,12,16,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner{
+  max-width: var(--container); margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo{
+  font-family: var(--font-display); font-weight: 700; font-size: 20px;
+  color: var(--text); text-decoration: none; letter-spacing: 0.04em;
+}
+.nav-logo .dot{ color: var(--amber); }
+.nav-links{ display: flex; gap: 28px; }
+.nav-links a{
+  text-decoration: none; color: var(--muted); font-size: 13px;
+  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;
+  transition: color 0.15s;
+}
+.nav-links a:hover{ color: var(--amber); }
+@media (max-width: 560px){ .nav-links{ gap: 16px; } .nav-links a{ font-size: 11px; } }
+
+/* =========================================================================
+   HERO
+   ========================================================================= */
+.hero{
+  position: relative;
+  padding: 80px 24px 64px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid{
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,177,0,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,177,0,0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black 40%, transparent 90%);
+}
+.hero-inner{ position: relative; max-width: 640px; margin: 0 auto; }
+
+.hero-frame{ display: inline-flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 22px; }
+.avatar-frame{
+  width: 128px; height: 128px; position: relative;
+  border: 2px solid var(--amber);
+  clip-path: polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%);
+  background: var(--panel);
+  box-shadow: 0 0 0 6px rgba(255,177,0,0.08), 0 0 24px rgba(255,177,0,0.15);
+}
+.avatar-frame img{ width: 100%; height: 100%; object-fit: cover; }
+.avatar-frame.img-fallback img{ display:none; }
+.avatar-frame.img-fallback::after{
+  content: "SGU"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-display); font-weight:700; color: var(--amber); font-size: 22px;
+}
+.live-chip{
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--green); border: 1px solid rgba(52,211,153,0.35);
+  background: rgba(52,211,153,0.08); padding: 4px 10px; border-radius: 999px;
+}
+.live-dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+@keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+.eyebrow{
+  font-family: var(--font-mono); color: var(--cyan); font-size: 13px;
+  letter-spacing: 0.08em; margin: 0 0 8px;
+}
+.hero-title{
+  font-size: clamp(28px, 5vw, 44px); font-weight: 700; margin-bottom: 14px;
+  text-shadow: 0 0 24px rgba(255,177,0,0.25);
+}
+.hero-tagline{ color: var(--muted); font-size: 16px; max-width: 460px; margin: 0 auto 28px; }
+
+.hero-cta{ display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* =========================================================================
+   BUTTONS
+   ========================================================================= */
+.btn{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase;
+  padding: 12px 20px; border-radius: 6px; border: 1px solid transparent;
+  cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-primary{
+  background: var(--amber); color: #17110a;
+  box-shadow: 0 0 0 1px rgba(255,177,0,0.4), 0 8px 20px -8px rgba(255,177,0,0.6);
+}
+.btn-primary:hover{ box-shadow: 0 0 0 1px var(--amber), 0 8px 24px -6px rgba(255,177,0,0.7); }
+.btn-ghost{
+  background: transparent; color: var(--text); border-color: var(--line);
+}
+.btn-ghost:hover{ border-color: var(--cyan); color: var(--cyan); }
+.btn-ghost:disabled{ opacity: 0.4; cursor: not-allowed; }
+
+.social-pill{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px 9px 9px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+  text-decoration: none; font-family: var(--font-mono); font-size: 13px; color: var(--text);
+  transition: border-color 0.15s, transform 0.12s;
+}
+.social-pill:hover{ transform: translateY(-1px); border-color: var(--amber); }
+.social-badge{
+  width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: #0a0d11; flex-shrink: 0;
+}
+
+/* =========================================================================
+   QUEST / OFFER TICKER
+   ========================================================================= */
+.quest-section{ padding: 48px 24px; max-width: var(--container); margin: 0 auto; }
+.quest-card{
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber);
+  border-radius: var(--radius); padding: 28px 28px 26px;
+  position: relative; overflow: hidden;
+}
+.quest-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(to right, var(--amber), transparent);
+}
+.quest-head{ display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.quest-label{
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--amber);
+}
+.quest-blink{ color: var(--magenta); font-size: 10px; animation: pulse 1s infinite; }
+.quest-title{ font-size: clamp(20px, 3vw, 26px); margin-bottom: 10px; }
+.quest-desc{ color: var(--muted); margin-bottom: 20px; max-width: 560px; }
+
+/* =========================================================================
+   SECTION SHARED
+   ========================================================================= */
+.section-title{
+  font-size: clamp(22px, 3vw, 28px); display: flex; align-items: baseline; gap: 12px;
+}
+.section-index{
+  font-family: var(--font-mono); color: var(--amber); font-size: 14px; letter-spacing: 0.08em;
+}
+.section-sub{ color: var(--muted); margin: 8px 0 28px; max-width: 520px; }
+
+.loadout-section, .socials-section, .boss-section, .games-section{
+  padding: 56px 24px; max-width: var(--container); margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+.inline-link{ color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+.btn-small{ padding: 8px 14px; font-size: 11px; margin-top: 14px; }
+
+/* =========================================================================
+   FREE GAMES & OFFERS
+   ========================================================================= */
+.games-columns{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+@media (max-width: 720px){ .games-columns{ grid-template-columns: 1fr; } }
+
+.games-col-title{
+  display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 14px;
+}
+.tag{
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+}
+.tag-free{ background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+.tag-offer{ background: rgba(255,61,129,0.12); color: var(--magenta); border: 1px solid rgba(255,61,129,0.3); }
+
+.games-list{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+.game-row{
+  display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; text-decoration: none; color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
+.game-row-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.game-title{ font-weight: 600; font-size: 14px; }
+.game-datetime{ font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.game-meta{ display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.game-platform{ font-family: var(--font-mono); font-size: 11px; color: var(--cyan); }
+.game-discount{ font-family: var(--font-mono); font-size: 11px; color: var(--magenta); }
+.game-note{ color: var(--muted); font-size: 12px; margin-top: 4px; }
+.games-empty{ color: var(--muted); font-size: 13px; font-style: italic; }
+
+.sort-toggle{
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+.sort-toggle button{
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: 0.15s;
+}
+.sort-toggle button.active{ border-color: var(--amber); color: var(--amber); }
+
+/* =========================================================================
+   LOADOUT
+   ========================================================================= */
+.loadout-group{ margin-bottom: 36px; }
+.loadout-group:last-child{ margin-bottom: 0; }
+.loadout-grid{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+}
+.loadout-card{
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.loadout-card:hover{ border-color: var(--amber); transform: translateY(-2px); }
+.loadout-thumb{
+  width: 100%; aspect-ratio: 4/3; background: var(--panel-2);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  color: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+}
+.loadout-thumb img{ width: 100%; height: 100%; object-fit: cover; }
+.loadout-body{ padding: 14px 16px 16px; }
+.loadout-name{ font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.loadout-note{ color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.loadout-link{ font-family: var(--font-mono); font-size: 12px; color: var(--amber); }
+
+/* =========================================================================
+   SOCIALS
+   ========================================================================= */
+.socials-grid{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+}
+.social-card{
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 12px; text-decoration: none; color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.social-card:hover{ border-color: var(--cyan); transform: translateY(-2px); }
+.social-icon{
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; color: #090c10;
+}
+.social-name{ font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em; }
+
+/* =========================================================================
+   BOSS FIGHT
+   ========================================================================= */
+.boss-arena{
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 32px 24px; text-align: center;
+  background-image: radial-gradient(circle at 50% 0%, rgba(255,61,129,0.08), transparent 60%);
+}
+.boss-hud{ max-width: 360px; margin: 0 auto 24px; }
+.hud-row{ display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.hp-bar{ height: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.hp-fill{ height: 100%; width: 100%; background: linear-gradient(to right, var(--magenta), var(--amber)); transition: width 0.15s ease-out; }
+
+.boss-target{
+  position: relative; background: none; border: none; cursor: pointer;
+  font-size: 96px; line-height: 1; padding: 20px; user-select: none;
+  filter: drop-shadow(0 10px 30px rgba(255,177,0,0.15));
+  transition: transform 0.06s;
+}
+.boss-target:active{ transform: scale(0.92); }
+.hit-flash{
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,177,0,0.4), transparent 70%);
+  opacity: 0; pointer-events: none;
+}
+.hit-flash.show{ animation: flash 0.25s ease-out; }
+@keyframes flash{ from{ opacity: 1; } to{ opacity: 0; } }
+
+.boss-stats{
+  display: flex; justify-content: center; gap: 32px; margin: 24px 0;
+  flex-wrap: wrap;
+}
+.stat{ display: flex; flex-direction: column; align-items: center; }
+.stat-num{ font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--amber); }
+.stat-label{ font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; }
+
+.boss-toast{
+  min-height: 18px; font-family: var(--font-mono); font-size: 12px; color: var(--green); margin-top: 14px;
+}
+
+/* =========================================================================
+   FOOTER
+   ========================================================================= */
+.footer{
+  text-align: center; padding: 32px 24px 40px; color: var(--muted);
+  font-size: 13px; border-top: 1px solid var(--line);
+}
+.footer-sub{ font-family: var(--font-mono); font-size: 11px; margin-top: 4px; color: #4a5266; }
+
+/* =========================================================================
+   NOTIFY ME (push notifications)
+   ========================================================================= */
+.notify-fab{
+  position: fixed; bottom: 20px; right: 20px; z-index: 500;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--amber); color: #17110a; border: none;
+  padding: 12px 18px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 24px -6px rgba(255,177,0,0.6), 0 0 0 1px rgba(255,177,0,0.4);
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+}
+.notify-fab:hover{ transform: translateY(-2px); }
+.notify-fab:active{ transform: translateY(0); }
+.notify-fab.is-subscribed{ background: var(--green); box-shadow: 0 8px 24px -6px rgba(52,211,153,0.5); cursor: default; }
+.notify-fab:disabled{ opacity: 0.85; }
+@media (max-width: 560px){ .notify-fab{ bottom: 14px; right: 14px; padding: 10px 14px; font-size: 11px; } }
+
+</style>
+
+<script src="games.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+
+<!-- scanline / grain overlay -->
+<div class="crt-overlay" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">SGU<span class="dot">_</span></a>
+    <nav class="nav-links">
+      <a href="#quest">Quest</a>
+      <a href="free-games.html">Free Games</a>
+      <a href="offers.html">Offers</a>
+      <a href="#loadout">Loadout</a>
+      <a href="#socials">Socials</a>
+      <a href="#boss">Boss Fight</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-frame">
+      <div class="avatar-frame">
+        <img id="avatarImg" src="assets/avatar.jpg" alt="Profile picture" onerror="this.parentElement.classList.add('img-fallback')">
+      </div>
+      <span class="live-chip"><span class="live-dot"></span>ONLINE</span>
+    </div>
+    <p class="eyebrow" id="handleText">@SikandarGamingUniverse</p>
+    <h1 class="hero-title" id="nameText">SIKANDAR GAMING UNIVERSE</h1>
+    <p class="hero-tagline" id="taglineText">Full send, every match.</p>
+    <div class="hero-cta" id="heroSocials"><!-- social icons injected --></div>
+  </div>
+</section>
+
+<!-- ============ QUEST / OFFER TICKER ============ -->
+<section id="quest" class="quest-section">
+  <div class="quest-card">
+    <div class="quest-head">
+      <span class="quest-label" id="questLabel">CURRENT QUEST</span>
+      <span class="quest-blink">●</span>
+    </div>
+    <h2 class="quest-title" id="questTitle">—</h2>
+    <p class="quest-desc" id="questDesc">—</p>
+    <a href="#" id="questBtn" class="btn btn-primary" target="_blank" rel="noopener">Claim It</a>
+  </div>
+</section>
+
+<!-- ============ FREE GAMES & OFFERS (preview) ============ -->
+<section id="games" class="games-section">
+  <h2 class="section-title"><span class="section-index">01</span> Free Games &amp; Offers</h2>
+  <p class="section-sub">Everything free or discounted, newest first. Full lists on their own pages.</p>
+
+  <div class="games-columns">
+    <div class="games-col">
+      <h3 class="games-col-title"><span class="tag tag-free">FREE</span> Free Games</h3>
+      <div class="games-list" id="freeGamesPreview"></div>
+      <a href="free-games.html" class="btn btn-ghost btn-small">See all free games →</a>
+    </div>
+    <div class="games-col">
+      <h3 class="games-col-title"><span class="tag tag-offer">OFFER</span> Games on Offer</h3>
+      <div class="games-list" id="offerGamesPreview"></div>
+      <a href="offers.html" class="btn btn-ghost btn-small">See all offers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOADOUT / AFFILIATE ============ -->
+<section id="loadout" class="loadout-section">
+  <h2 class="section-title"><span class="section-index">02</span> Pro Gaming Products</h2>
+  <p class="section-sub">Gear tested in-game, linked below. Buying through these helps the channel at no extra cost to you.</p>
+
+  <div class="loadout-group">
+    <div class="loadout-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SOCIALS ============ -->
+<section id="socials" class="socials-section">
+  <h2 class="section-title"><span class="section-index">03</span> Party Up</h2>
+  <p class="section-sub">Every platform, one squad.</p>
+  <div class="socials-grid" id="socialsGrid"></div>
+</section>
+
+<!-- ============ BOSS FIGHT / COOKIE GAME ============ -->
+<section id="boss" class="boss-section">
+  <h2 class="section-title"><span class="section-index">04</span> Boss Fight: The Cookie Golem</h2>
+  <p class="section-sub">Nothing else interesting today? Take it out on the golem.</p>
+
+  <div class="boss-arena">
+    <div class="boss-hud">
+      <div class="hud-row">
+        <span class="hud-label">GOLEM HP</span>
+        <span class="hud-value" id="hpText">100 / 100</span>
+      </div>
+      <div class="hp-bar"><div class="hp-fill" id="hpFill"></div></div>
+    </div>
+
+    <button class="boss-target" id="bossTarget" aria-label="Attack the cookie golem">
+      <span id="bossEmoji">🍪</span>
+      <span class="hit-flash" id="hitFlash"></span>
+    </button>
+
+    <div class="boss-stats">
+      <div class="stat">
+        <span class="stat-num" id="dmgText">0</span>
+        <span class="stat-label">DMG DEALT</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="kosText">0</span>
+        <span class="stat-label">GOLEMS SLAIN</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="powerText">1</span>
+        <span class="stat-label">POWER LVL</span>
+      </div>
+    </div>
+
+    <button class="btn btn-ghost" id="upgradeBtn">Level Up Power — costs 20 DMG</button>
+    <p class="boss-toast" id="bossToast"></p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
+  <p class="footer-sub">Built for the squad.</p>
+</footer>
+
+<!-- ============ NOTIFY ME BUTTON ============ -->
+<button id="notifyBtn" class="notify-fab">🔔 Notify Me</button>
+
+<script>
+/* =========================================================================
+   SIKANDAR GAMING UNIVERSE — SITE CONFIG
+   -------------------------------------------------------------------------
+   This block controls WHAT shows on the site (offer, links, socials).
+   Everything below "BOSS FIGHT" further down in this file controls the
+   game logic — you don't need to touch that part.
+
+   HOW TO EDIT ON GITHUB (no software needed):
+   1. Go to your repo on github.com
+   2. Click index.html
+   3. Click the pencil (✏️) icon top-right to edit, then find this block
+   4. Change the text between the quotes " "
+   5. Scroll down, click "Commit changes"
+   6. Wait ~30 seconds — your live site updates automatically
+
+   Rules:
+   - Keep the quotes " " around every piece of text.
+   - Keep the commas , at the end of each line.
+   - If a link doesn't exist yet, leave it as "" (empty quotes).
+   ========================================================================= */
+
+// ---- PUSH NOTIFICATIONS ---------------------------------------------------
+// Paste your OneSignal App ID here once you've created a free account at
+// onesignal.com. Until you do, the "Notify Me" button just shows a message
+// saying notifications aren't set up yet — nothing breaks.
+// IMPORTANT: this same line also exists in free-games.html and offers.html —
+// paste the same App ID into all three files.
+window.ONESIGNAL_APP_ID = "";
+
+window.SITE_CONFIG = {
+
+  // ---- PROFILE ----------------------------------------------------------
+  profile: {
+    name: "Sikandar Gaming Universe",
+    handle: "@SikandarGamingUniverse",
+    tagline: "Full send, every match. Gameplay, gear reviews & the loot drops worth grabbing.",
+    avatar: "assets/avatar.jpg",     // your profile picture — replace this file
+    banner: "assets/banner.jpg"      // background banner — replace this file
+  },
+
+  // ---- CURRENT OFFER / QUEST --------------------------------------------
+  // This is the box that says "this is an offer/game/app, get it here".
+  // Update this EVERY time you mention something in a video.
+  quest: {
+    active: true,                     // set to false to hide this section
+    label: "CURRENT QUEST",
+    title: "Update this with today's game/app/offer name",
+    description: "Say what it is and why viewers should grab it — 1-2 short lines.",
+    buttonText: "Claim It",
+    buttonUrl: ""                     // paste the game/app/offer link here
+  },
+
+  // ---- SOCIAL LINKS -------------------------------------------------------
+  // Leave url as "" for any platform you don't use yet — it'll just be hidden.
+  socials: [
+    { platform: "YouTube",   url: "" },
+    { platform: "Instagram", url: "" },
+    { platform: "Discord",   url: "" },
+    { platform: "X",         url: "" },
+    { platform: "Telegram",  url: "" },
+    { platform: "WhatsApp",  url: "" }
+  ],
+
+  // ---- PRO GAMING PRODUCTS (affiliate links) -----------------------------
+  // Add or remove items freely — copy a { ... } block to add more.
+  // "url" can be an Amazon link, a Flipkart link, or anything else —
+  // it doesn't matter which store, they all show up the same way.
+  products: [
+    {
+      name: "Gaming Headset",
+      note: "What you actually use — one line.",
+      url: "",
+      image: "assets/loadout/product-1.jpg"
+    },
+    {
+      name: "Mechanical Keyboard",
+      note: "What you actually use — one line.",
+      url: "",
+      image: "assets/loadout/product-2.jpg"
+    },
+    {
+      name: "Monitor",
+      note: "What you actually use — one line.",
+      url: "",
+      image: "assets/loadout/product-3.jpg"
+    }
+  ]
+};
+
+
+(function () {
+  const cfg = window.SITE_CONFIG || {};
+
+  /* ---------------------------------------------------------------------
+     PROFILE
+     --------------------------------------------------------------------- */
+  const profile = cfg.profile || {};
+  setText("nameText", profile.name);
+  setText("handleText", profile.handle);
+  setText("taglineText", profile.tagline);
+  setText("footerName", profile.name);
+  document.title = profile.name || document.title;
+
+  if (profile.avatar) document.getElementById("avatarImg").src = profile.avatar;
+  document.getElementById("yearText").textContent = new Date().getFullYear();
+
+  /* ---------------------------------------------------------------------
+     QUEST / OFFER
+     --------------------------------------------------------------------- */
+  const quest = cfg.quest || {};
+  const questSection = document.getElementById("quest");
+  if (quest.active === false) {
+    questSection.style.display = "none";
+  } else {
+    setText("questLabel", quest.label || "CURRENT QUEST");
+    setText("questTitle", quest.title || "Check back soon");
+    setText("questDesc", quest.description || "");
+    const btn = document.getElementById("questBtn");
+    btn.textContent = quest.buttonText || "Claim It";
+    if (quest.buttonUrl) {
+      btn.href = quest.buttonUrl;
+    } else {
+      btn.style.display = "none";
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     FREE GAMES & OFFERS (preview — top 4 of each, newest first)
+     --------------------------------------------------------------------- */
+  if (window.GamesUtils) {
+    const freeGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("free"), "newest").slice(0, 4);
+    const offerGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("offer"), "newest").slice(0, 4);
+    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games listed yet.");
+    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers listed yet.");
+  }
+
+  /* ---------------------------------------------------------------------
+     SOCIALS
+     --------------------------------------------------------------------- */
+  const SOCIAL_COLORS = {
+    youtube: "#ff3b3b",
+    instagram: "#e1306c",
+    discord: "#5865f2",
+    x: "#e8e8e8",
+    twitter: "#1d9bf0",
+    telegram: "#29a9ea",
+    whatsapp: "#25d366"
+  };
+
+  function socialInitial(platform) {
+    return (platform || "?").trim().charAt(0).toUpperCase();
+  }
+
+  const socials = (cfg.socials || []).filter(s => s.url);
+
+  const heroSocials = document.getElementById("heroSocials");
+  const socialsGrid = document.getElementById("socialsGrid");
+
+  if (!socials.length) {
+    document.getElementById("socials").style.display = "none";
+  }
+
+  socials.forEach(s => {
+    const color = SOCIAL_COLORS[(s.platform || "").toLowerCase()] || "#ffb100";
+
+    const pill = document.createElement("a");
+    pill.href = s.url;
+    pill.target = "_blank";
+    pill.rel = "noopener";
+    pill.className = "social-pill";
+    pill.innerHTML = `<span class="social-badge" style="background:${color}">${socialInitial(s.platform)}</span>${s.platform}`;
+    heroSocials.appendChild(pill);
+
+    const card = document.createElement("a");
+    card.href = s.url;
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.className = "social-card";
+    card.innerHTML = `<span class="social-icon" style="background:${color}">${socialInitial(s.platform)}</span><span class="social-name">${s.platform}</span>`;
+    socialsGrid.appendChild(card);
+  });
+
+  /* ---------------------------------------------------------------------
+     LOADOUT
+     --------------------------------------------------------------------- */
+  function renderLoadout(items, targetId, groupEl) {
+    const grid = document.getElementById(targetId);
+    const list = (items || []).filter(i => i.name);
+    if (!list.length) {
+      groupEl.style.display = "none";
+      return;
+    }
+    list.forEach(item => {
+      const card = document.createElement(item.url ? "a" : "div");
+      card.className = "loadout-card";
+      if (item.url) {
+        card.href = item.url;
+        card.target = "_blank";
+        card.rel = "noopener sponsored";
+      }
+      card.innerHTML = `
+        <div class="loadout-thumb">
+          ${item.image ? `<img src="${item.image}" alt="${item.name}" onerror="this.parentElement.textContent='${(item.name || "").replace(/'/g, "")}'">` : (item.name || "")}
+        </div>
+        <div class="loadout-body">
+          <div class="loadout-name">${item.name || ""}</div>
+          ${item.note ? `<div class="loadout-note">${item.note}</div>` : ""}
+          ${item.url ? `<div class="loadout-link">View →</div>` : ""}
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  const products = cfg.products || [];
+  const productsGroup = document.querySelector("#productsGrid").closest(".loadout-group");
+  renderLoadout(products, "productsGrid", productsGroup);
+
+  if (!products.some(i => i.name)) {
+    document.getElementById("loadout").style.display = "none";
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el && value) el.textContent = value;
+  }
+})();
+
+/* ===========================================================================
+   NOTIFY ME — push notification opt-in (OneSignal)
+   =========================================================================== */
+(function () {
+  const btn = document.getElementById("notifyBtn");
+  if (!btn) return;
+
+  const appId = window.ONESIGNAL_APP_ID || "";
+
+  if (!appId) {
+    // Not set up yet — button explains itself instead of silently doing nothing.
+    btn.addEventListener("click", function () {
+      const original = btn.textContent;
+      btn.textContent = "Not set up yet";
+      setTimeout(function () { btn.textContent = original; }, 1800);
+    });
+    return;
+  }
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function (OneSignal) {
+    try {
+      await OneSignal.init({ appId: appId, allowLocalhostAsSecureOrigin: true });
+
+      function reflectState() {
+        const optedIn = OneSignal.User.PushSubscription.optedIn;
+        if (optedIn) {
+          btn.textContent = "🔔 Subscribed ✓";
+          btn.classList.add("is-subscribed");
+          btn.disabled = true;
+        }
+      }
+      reflectState();
+      OneSignal.User.PushSubscription.addEventListener("change", reflectState);
+
+      btn.addEventListener("click", async function () {
+        await OneSignal.Notifications.requestPermission();
+      });
+    } catch (e) {
+      // Fails quietly (e.g. blocked by browser) — button just stays clickable.
+    }
+  });
+})();
+
+/* ===========================================================================
+   BOSS FIGHT — "The Cookie Golem"
+   A little arcade-style clicker so viewers have something fun to do.
+   Progress is saved in the visitor's own browser (localStorage).
+   =========================================================================== */
+(function () {
+  const STORAGE_KEY = "sgu_boss_fight_v1";
+
+  const els = {
+    target: document.getElementById("bossTarget"),
+    emoji: document.getElementById("bossEmoji"),
+    flash: document.getElementById("hitFlash"),
+    hpFill: document.getElementById("hpFill"),
+    hpText: document.getElementById("hpText"),
+    dmgText: document.getElementById("dmgText"),
+    kosText: document.getElementById("kosText"),
+    powerText: document.getElementById("powerText"),
+    upgradeBtn: document.getElementById("upgradeBtn"),
+    toast: document.getElementById("bossToast")
+  };
+
+  if (!els.target) return; // section not present
+
+  const MAX_HP = 100;
+  const UPGRADE_COST = 20;
+
+  let state = load() || { hp: MAX_HP, totalDmg: 0, kos: 0, power: 1 };
+  render();
+
+  els.target.addEventListener("click", () => {
+    state.hp = Math.max(0, state.hp - state.power);
+    state.totalDmg += state.power;
+
+    flash();
+
+    if (state.hp <= 0) {
+      state.kos += 1;
+      state.hp = MAX_HP;
+      toast(state.kos === 1
+        ? "Golem down! First kill of the day."
+        : `Golem #${state.kos} defeated!`);
+      bump(els.emoji);
+    }
+
+    save();
+    render();
+  });
+
+  els.upgradeBtn.addEventListener("click", () => {
+    if (state.totalDmg < UPGRADE_COST) return;
+    state.totalDmg -= UPGRADE_COST;
+    state.power += 1;
+    toast(`Power level up! Now dealing ${state.power} DMG per hit.`);
+    save();
+    render();
+  });
+
+  function flash() {
+    els.flash.classList.remove("show");
+    void els.flash.offsetWidth; // restart animation
+    els.flash.classList.add("show");
+  }
+
+  function bump(el) {
+    el.style.transform = "scale(1.3)";
+    setTimeout(() => { el.style.transform = "scale(1)"; }, 150);
+  }
+
+  function toast(msg) {
+    els.toast.textContent = msg;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { els.toast.textContent = ""; }, 2600);
+  }
+
+  function render() {
+    els.hpFill.style.width = `${(state.hp / MAX_HP) * 100}%`;
+    els.hpText.textContent = `${state.hp} / ${MAX_HP}`;
+    els.dmgText.textContent = state.totalDmg;
+    els.kosText.textContent = state.kos;
+    els.powerText.textContent = state.power;
+    els.upgradeBtn.textContent = `Level Up Power — costs ${UPGRADE_COST} DMG`;
+    els.upgradeBtn.disabled = state.totalDmg < UPGRADE_COST;
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
+})();
+
+</script>
+</body>
+</html>
