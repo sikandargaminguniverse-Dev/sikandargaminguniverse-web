@@ -77,7 +77,6 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   font-family: var(--font-display); font-weight: 700; font-size: 20px;
   color: var(--text); text-decoration: none; letter-spacing: 0.04em;
 }
-.nav-logo .dot{ color: var(--amber); }
 .nav-links{ display: flex; gap: 28px; }
 .nav-links a{
   text-decoration: none; color: var(--muted); font-size: 13px;
@@ -312,7 +311,43 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   padding: 32px 24px; text-align: center;
   background-image: radial-gradient(circle at 50% 0%, rgba(255,61,129,0.08), transparent 60%);
 }
-.boss-hud{ max-width: 360px; margin: 0 auto 24px; }
+.achievement-overlay{
+  position: fixed; inset: 0; z-index: 1000; background: rgba(9,12,16,0.92); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.achievement-overlay.show{ display: flex; animation: popIn 0.35s ease; }
+@keyframes popIn{ from{ opacity:0; transform: scale(0.9); } to{ opacity:1; transform: scale(1); } }
+.achievement-card{
+  background: var(--panel); border: 2px solid var(--amber); border-radius: 18px;
+  padding: 32px 24px; text-align: center; max-width: 440px; width: 100%; position: relative;
+  box-shadow: 0 0 0 6px rgba(255,177,0,0.08), 0 20px 40px rgba(0,0,0,0.5);
+}
+.achievement-card::before{
+  content: "🍪 • 🍪 • 🍪"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--panel); padding: 0 14px; font-size: 13px; letter-spacing: 3px;
+  border: 1px solid var(--amber); border-radius: 999px;
+}
+.achievement-card h3{ font-family: var(--font-display); font-size: 28px; color: var(--amber); margin: 10px 0 6px; text-shadow: 0 0 12px rgba(255,177,0,0.35); }
+.achievement-card .ach-emoji{ font-size: 48px; margin-bottom: 6px; filter: drop-shadow(0 6px 16px rgba(255,177,0,0.25)); }
+.achievement-card p{ color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+.ach-title-badge{
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255,177,0,0.1); border: 1px solid var(--amber); color: var(--amber);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; margin-bottom: 18px;
+}
+.achievement-gallery{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 20px;
+}
+.achievement-badge{
+  background: var(--panel); border: 2px dashed var(--line); border-radius: 14px; padding: 16px 12px;
+  text-align: center; position: relative; opacity: 0.38; filter: grayscale(1); transition: 0.2s;
+}
+.achievement-badge.unlocked{ opacity: 1; filter: none; border-style: solid; border-color: var(--amber); background: rgba(255,177,0,0.06); box-shadow: 0 4px 16px rgba(255,177,0,0.12); }
+.achievement-badge::after{
+  content: "🍪"; position: absolute; top: -9px; right: -9px; font-size: 13px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+}
+.achievement-badge.unlocked::after{ border-color: var(--amber); background: var(--amber); }
 .hud-row{ display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .hp-bar{ height: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .hp-fill{ height: 100%; width: 100%; background: linear-gradient(to right, var(--magenta), var(--amber)); transition: width 0.15s ease-out; }
@@ -385,7 +420,7 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="nav-inner">
-    <a href="#top" class="nav-logo">SGU<span class="dot">_</span></a>
+    <a href="#top" class="nav-logo">SGU</a>
     <nav class="nav-links">
       <a href="#quest">Quest</a>
       <a href="free-games.html">Free Games</a>
@@ -396,6 +431,11 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
     </nav>
   </div>
 </header>
+
+<div id="newGameBanner" style="display:none; position:sticky; top:52px; z-index:99; background:var(--amber); color:#17110a; padding:10px 16px; text-align:center; font-family:var(--font-mono); font-size:12px; font-weight:700; border-bottom:1px solid var(--amber-dim);">
+  🎮 New Free Game! <a href="#games" style="color:#17110a; text-decoration:underline; text-underline-offset:3px;">Check it →</a>
+  <button id="dismissBanner" style="margin-left:12px; background:transparent; border:1px solid #17110a; border-radius:999px; padding:2px 10px; cursor:pointer; font-size:11px; font-weight:700;">✕</button>
+</div>
 
 <!-- ============ HERO ============ -->
 <section id="top" class="hero">
@@ -499,6 +539,17 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 
     <button class="btn btn-ghost" id="upgradeBtn">Level Up Power — costs 20 DMG</button>
     <p class="boss-toast" id="bossToast"></p>
+    <div class="save-controls" style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button id="exportSaveBtn" class="btn btn-ghost" style="font-size:11px; padding:8px 12px;">⬇️ Export Save</button>
+      <label for="importSaveInput" class="btn btn-ghost" style="font-size:11px; padding:8px 12px; cursor:pointer;">⬆️ Import Save</label>
+      <input type="file" id="importSaveInput" accept=".json" style="display:none;">
+    </div>
+    <p style="font-family:var(--font-mono); font-size:10px; color:var(--muted); margin-top:8px;">Progress saves in browser — Export to keep forever, Import on new device. No backend.</p>
+  </div>
+
+  <div class="achievement-gallery-wrap" style="margin-top:20px;">
+    <h4 style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--amber); margin: 0 0 12px; text-transform: uppercase;">Achievement Showcase — Crazy Cookie Borders 🍪</h4>
+    <div class="achievement-gallery" id="achievementGallery"></div>
   </div>
 </section>
 
@@ -507,6 +558,18 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   <p>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
   <p class="footer-sub">Built for the squad.</p>
 </footer>
+
+<!-- ============ ACHIEVEMENT POPUP (fullscreen) ============ -->
+<div id="achievementPopup" class="achievement-overlay" aria-hidden="true">
+  <div class="achievement-card">
+    <div class="ach-emoji" id="achEmoji">🎉</div>
+    <h3 id="achTitle">Marvelous!</h3>
+    <p id="achLine">Outstanding — you slayed!</p>
+    <div class="ach-title-badge" id="achBadge">Title Unlocked</div>
+    <br>
+    <button id="achClose" class="btn btn-primary">Bet — Continue</button>
+  </div>
+</div>
 
 <!-- ============ NOTIFY ME BUTTON ============ -->
 <button id="notifyBtn" class="notify-fab">🔔 Notify Me</button>
@@ -567,9 +630,9 @@ window.SITE_CONFIG = {
   // ---- SOCIAL LINKS -------------------------------------------------------
   // Leave url as "" for any platform you don't use yet — it'll just be hidden.
   socials: [
-    { platform: "YouTube",   url: "" },
-    { platform: "Instagram", url: "" },
-    { platform: "Discord",   url: "" },
+    { platform: "YouTube",   url: "https://www.youtube.com/@SikandarGamingUniverse" },
+    { platform: "Instagram", url: "https://www.instagram.com/sikandargaminguniverse" },
+    { platform: "Discord",   url: "https://discord.gg/XQ7BvyUQr7" },
     { platform: "X",         url: "" },
     { platform: "Telegram",  url: "" },
     { platform: "WhatsApp",  url: "" }
@@ -581,22 +644,46 @@ window.SITE_CONFIG = {
   // it doesn't matter which store, they all show up the same way.
   products: [
     {
-      name: "Gaming Headset",
-      note: "What you actually use — one line.",
-      url: "",
+      name: "L-Shaped Gaming Table",
+      note: "Spacious L-shape for dual setup.",
+      url: "https://www.amazon.ae/dp/B086ZSLPN1?ref=ppx_yo2ov_dt_b_fed_asin_title",
       image: "assets/loadout/product-1.jpg"
     },
     {
-      name: "Mechanical Keyboard",
-      note: "What you actually use — one line.",
-      url: "",
+      name: "ASUS TUF Gaming F15 Laptop",
+      note: "TUF power for every match.",
+      url: "https://amzn.to/4ucHp5D",
       image: "assets/loadout/product-2.jpg"
     },
     {
-      name: "Monitor",
-      note: "What you actually use — one line.",
-      url: "",
+      name: "ASUS ROG Strix Monitor",
+      note: "Fast refresh, crisp visuals.",
+      url: "https://amzn.to/43iPbyY",
       image: "assets/loadout/product-3.jpg"
+    },
+    {
+      name: "DJI Osmo Pocket 3",
+      note: "Pocket 3-axis gimbal camera.",
+      url: "https://amzn.to/3PHZ6Lv",
+      image: "assets/loadout/product-4.jpg"
+    },
+    {
+      name: "DJI Mic Mini",
+      note: "Compact wireless mic.",
+      url: "https://amzn.to/3Re3Dps",
+      image: "assets/loadout/product-5.jpg"
+    },
+    {
+      name: "Cooling Pad",
+      note: "Keeps thermals low.",
+      url: "https://amzn.to/42F8SAY",
+      image: "assets/loadout/product-6.jpg"
+    },
+    {
+      name: "Portronics Wireless Keyboard & Mouse",
+      note: "Wireless combo for clean desk.",
+      url: "https://amzn.to/4tKnD0m",
+      image: "assets/loadout/product-7.jpg"
     }
   ]
 };
@@ -784,12 +871,10 @@ window.SITE_CONFIG = {
 })();
 
 /* ===========================================================================
-   BOSS FIGHT — "The Cookie Golem"
-   A little arcade-style clicker so viewers have something fun to do.
-   Progress is saved in the visitor's own browser (localStorage).
+   BOSS FIGHT — "The Cookie Golem" — scaling HP + overflow + Gen Z Vault
    =========================================================================== */
 (function () {
-  const STORAGE_KEY = "sgu_boss_fight_v1";
+  const STORAGE_KEY = "sgu_boss_fight_v3";
 
   const els = {
     target: document.getElementById("bossTarget"),
@@ -801,80 +886,309 @@ window.SITE_CONFIG = {
     kosText: document.getElementById("kosText"),
     powerText: document.getElementById("powerText"),
     upgradeBtn: document.getElementById("upgradeBtn"),
-    toast: document.getElementById("bossToast")
+    toast: document.getElementById("bossToast"),
+    gallery: document.getElementById("achievementGallery"),
+    popup: document.getElementById("achievementPopup"),
+    achTitle: document.getElementById("achTitle"),
+    achLine: document.getElementById("achLine"),
+    achBadge: document.getElementById("achBadge"),
+    achEmoji: document.getElementById("achEmoji"),
+    achClose: document.getElementById("achClose"),
+    exportBtn: document.getElementById("exportSaveBtn"),
+    importInput: document.getElementById("importSaveInput")
   };
 
-  if (!els.target) return; // section not present
+  if (!els.target) return;
 
-  const MAX_HP = 100;
-  const UPGRADE_COST = 20;
+  function getMaxHp(kos) { return 100 + kos * 10; } // +10 each kill
+  function getCost(power) { return 20 + (power - 1) * 10; } // 20,30,40...
 
-  let state = load() || { hp: MAX_HP, totalDmg: 0, kos: 0, power: 1 };
+  // Gen Z titles — hidden until unlocked (no reveal before)
+  const TITLES = [
+    { k: 1, name: "First Blood", desc: "No cap, first dub", emoji: "💀" },
+    { k: 10, name: "Slay", desc: "Power unlocked till 10", emoji: "🔥" },
+    { k: 25, name: "Sheesh", desc: "Grind mode on", emoji: "⚡" },
+    { k: 50, name: "Bussin", desc: "Gilded cookie drip", emoji: "✨" },
+    { k: 100, name: "GOATed", desc: "Centurion +2 Power", emoji: "🐐" },
+    { k: 250, name: "W Rizz", desc: "250 slays, unmatched", emoji: "👑" },
+    { k: 500, name: "GOATED 500", desc: "500 Club — sheesh", emoji: "💎" },
+    { k: 750, name: "Sigma Grindset", desc: "750, pure sigma", emoji: "🗿" },
+    { k: 1000, name: "LEGEND", desc: "Touch grass never ★", emoji: "🌈" },
+    { k: 1500, name: "Insane", desc: "Triple Crown — share in Discord 🎁", emoji: "🤯", triple: true }
+  ];
+
+  let state = load();
+  if (!state) {
+    try {
+      const old = JSON.parse(localStorage.getItem("sgu_boss_fight_v2")) || JSON.parse(localStorage.getItem("sgu_boss_fight_v1"));
+      if (old) state = { hp: old.hp, totalDmg: old.totalDmg, kos: old.kos, power: old.power, milestones: old.milestones || {} };
+    } catch(e){}
+  }
+  if (!state) state = { hp: getMaxHp(0), totalDmg: 0, kos: 0, power: 1, milestones: {} };
+  if (!state.milestones) state.milestones = {};
+  // ensure hp matches scaled max if migrated
+  if (state.kos > 0 && state.hp === 100) state.hp = getMaxHp(state.kos);
+  if (typeof state.hp !== "number" || state.hp > getMaxHp(state.kos)) state.hp = getMaxHp(state.kos);
   render();
+  renderGallery();
+  applyMilestoneVisuals();
+  if (els.achClose) els.achClose.addEventListener("click", () => els.popup.classList.remove("show"));
+  if (els.popup) els.popup.addEventListener("click", (e) => { if (e.target === els.popup) els.popup.classList.remove("show"); });
 
   els.target.addEventListener("click", () => {
-    state.hp = Math.max(0, state.hp - state.power);
-    state.totalDmg += state.power;
-
+    // overflow: if power > hp, excess hits next golem
+    let dmg = state.power;
+    let overflow = 0;
+    state.hp -= dmg;
+    state.totalDmg += dmg;
     flash();
-
-    if (state.hp <= 0) {
+    // handle multiple kills if overflow > next max (when power huge)
+    while (state.hp <= 0) {
+      overflow = -state.hp;
       state.kos += 1;
-      state.hp = MAX_HP;
-      toast(state.kos === 1
-        ? "Golem down! First kill of the day."
-        : `Golem #${state.kos} defeated!`);
-      bump(els.emoji);
+      const nextMax = getMaxHp(state.kos);
+      // check hidden milestones for this kill
+      checkMilestones();
+      // every 100 kills passive +1 (extra, hidden)
+      if (state.kos % 100 === 0 && state.kos !== 0) {
+        if (state.kos !== 100 && state.kos !== 1000 && state.kos !== 500) {
+          state.power += 1;
+          toast("Hundred slain! +1 Power");
+        }
+      }
+      if (state.kos === 1) toast("Golem down! First dub — no cap");
+      else if (!state.milestones[state.kos] || [10,25,50,100,250,500,750,1000].includes(state.kos)) {
+        // only toast generic if not a milestone (milestones already toasted)
+        if (![10,25,50,100,250,500,750,1000].includes(state.kos)) toast(`Golem #${state.kos} defeated!`);
+      }
+      // next golem hp with overflow carried
+      if (overflow > 0) {
+        state.hp = Math.max(0, nextMax - overflow);
+        // if overflow still > nextMax, loop will kill again
+        if (state.hp > 0) break;
+        else {
+          // overflow remains for next iteration
+          overflow = -state.hp;
+          continue;
+        }
+      } else {
+        state.hp = nextMax;
+        break;
+      }
     }
-
+    bump(els.emoji);
     save();
     render();
+    renderGallery();
   });
 
   els.upgradeBtn.addEventListener("click", () => {
-    if (state.totalDmg < UPGRADE_COST) return;
-    state.totalDmg -= UPGRADE_COST;
+    const cost = getCost(state.power);
+    if (state.totalDmg < cost) return;
+    state.totalDmg -= cost;
     state.power += 1;
-    toast(`Power level up! Now dealing ${state.power} DMG per hit.`);
+    // check triple crown even on upgrade (power may hit 200)
+    if (!state.milestones["triple_insane"] && state.kos >= 1500 && state.totalDmg >= 100000 && state.power >= 200) {
+      state.milestones["triple_insane"] = true;
+      state.milestones[1500] = true;
+      toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+      showAchievementPopup("🤯", "Insane! Marvelous!", "Triple Crown — Share in Discord & wait for gift 🎁", "Title: Insane — Ultimate");
+      try { localStorage.setItem("sgu_insane_triple", "true"); } catch(e){}
+    }
+    toast(`Power level up! Now ${state.power} DMG — bet`);
     save();
     render();
+    renderGallery();
+    applyMilestoneVisuals();
   });
 
-  function flash() {
-    els.flash.classList.remove("show");
-    void els.flash.offsetWidth; // restart animation
-    els.flash.classList.add("show");
+  // Export / Import — no backend, just JSON file
+  if (els.exportBtn) els.exportBtn.addEventListener("click", () => {
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `sgu-save-${new Date().toISOString().slice(0,10)}-${state.kos}kills.json`;
+    a.click(); URL.revokeObjectURL(url);
+    toast("Save exported — keep it safe!");
+  });
+  if (els.importInput) els.importInput.addEventListener("change", (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        if (typeof imported.kos !== "number" || typeof imported.power !== "number") throw new Error("Invalid save");
+        state = imported;
+        if (!state.milestones) state.milestones = {};
+        if (typeof state.hp !== "number") state.hp = getMaxHp(state.kos);
+        save(); render(); renderGallery(); applyMilestoneVisuals();
+        toast("Save imported — welcome back!");
+      } catch(err) { toast("Import failed — invalid file"); }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  function checkMilestones() {
+    const k = state.kos;
+    if (k === 10 && !state.milestones[10]) {
+      state.milestones[10] = true;
+      if (state.power < 10) state.power = Math.min(state.power + 1, 10);
+      toast("10 Golems! Slay — Power unlocked 🔥");
+      showAchievementPopup("🔥", "Marvelous!", "10 Golems slain — Slay unlocked", "Title: Slay");
+    }
+    if (k === 25 && !state.milestones[25]) {
+      state.milestones[25] = true;
+      toast("25 slain! Sheesh — grind mode ⚡");
+      showAchievementPopup("⚡", "Outstanding!", "25 slays — Sheesh unlocked", "Title: Sheesh");
+    }
+    if (k === 50 && !state.milestones[50]) {
+      state.milestones[50] = true;
+      toast("50 slain! Bussin — Gilded drip ✨");
+      showAchievementPopup("✨", "Marvelous!", "50 slain — Bussin Gilded Cookie", "Title: Bussin");
+      applyMilestoneVisuals();
+    }
+    if (k === 100 && !state.milestones[100]) {
+      state.milestones[100] = true;
+      state.power += 2;
+      toast("100 Golems! GOATed +2 Power 🐐");
+      showAchievementPopup("🐐", "Magnificent!", "100 Golems — GOATed +2 Power", "Title: GOATed");
+    }
+    if (k === 250 && !state.milestones[250]) {
+      state.milestones[250] = true;
+      state.power += 1;
+      toast("250 slain! W Rizz 👑");
+      showAchievementPopup("👑", "Exquisite!", "250 slays — W Rizz", "Title: W Rizz");
+    }
+    if (k === 500 && !state.milestones[500]) {
+      state.milestones[500] = true;
+      state.power += 3;
+      toast("500 Club! GOATED 💎 +3 Power");
+      showAchievementPopup("💎", "Phenomenal!", "500 Club — GOATED +3 Power", "Title: GOATED 500");
+      applyMilestoneVisuals();
+    }
+    if (k === 750 && !state.milestones[750]) {
+      state.milestones[750] = true;
+      state.power += 2;
+      toast("750! Sigma grindset 🗿 +2");
+      showAchievementPopup("🗿", "Sheesh!", "750 — Sigma Grindset", "Title: Sigma");
+    }
+    if (k === 1000 && !state.milestones[1000]) {
+      state.milestones[1000] = true;
+      state.power += 5;
+      toast("1000 Golems! LEGEND — Touch grass never 🌈 ★");
+      showAchievementPopup("🌈", "Marvelous! Legendary!", "1000 Golems — LEGEND ★", "Title: LEGEND");
+      applyMilestoneVisuals();
+      try { localStorage.setItem("sgu_legend_1000", "true"); } catch(e){}
+    }
+    // Triple Crown — 1500 kills + 1 lakh DMG + Power 200 — all at once, hidden, no reveal before
+    if (!state.milestones["triple_insane"] && state.kos >= 1500 && state.totalDmg >= 100000 && state.power >= 200) {
+      state.milestones["triple_insane"] = true;
+      state.milestones[1500] = true;
+      toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+      showAchievementPopup("🤯", "Insane! Marvelous!", "Triple Crown — Share in Discord & wait for gift 🎁", "Title: Insane — Ultimate");
+      try { localStorage.setItem("sgu_insane_triple", "true"); } catch(e){}
+      applyMilestoneVisuals();
+    }
   }
 
-  function bump(el) {
-    el.style.transform = "scale(1.3)";
-    setTimeout(() => { el.style.transform = "scale(1)"; }, 150);
+  function applyMilestoneVisuals() {
+    if (state.milestones[50] && !state.milestones[1000]) {
+      els.emoji.style.filter = "sepia(1) hue-rotate(10deg) saturate(2)";
+    } else if (state.milestones[500] && !state.milestones[1000]) {
+      els.emoji.style.filter = "sepia(1) hue-rotate(25deg) saturate(1.8) drop-shadow(0 0 8px #ff3d81)";
+    } else if (state.milestones[1000]) {
+      els.emoji.style.filter = "hue-rotate(280deg) saturate(2) drop-shadow(0 0 12px gold)";
+      els.target.style.filter = "drop-shadow(0 0 20px gold)";
+    }
+    // first blood subtle glow
+    if (state.milestones[1] && !state.milestones[50]) {
+      els.target.style.filter = "drop-shadow(0 0 10px rgba(255,177,0,0.25))";
+    }
   }
 
-  function toast(msg) {
-    els.toast.textContent = msg;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => { els.toast.textContent = ""; }, 2600);
+  function showAchievementPopup(emoji, title, line, badge) {
+    if (!els.popup) return;
+    els.achEmoji.textContent = emoji;
+    els.achTitle.textContent = title;
+    els.achLine.textContent = line;
+    els.achBadge.textContent = badge;
+    els.popup.classList.add("show");
+    els.popup.setAttribute("aria-hidden", "false");
+    // auto-hide after 4s, but keep until user closes
+    clearTimeout(showAchievementPopup._t);
+    showAchievementPopup._t = setTimeout(() => els.popup.classList.remove("show"), 5000);
   }
 
+  function renderGallery() {
+    if (!els.gallery) return;
+    els.gallery.innerHTML = "";
+    TITLES.forEach(t => {
+      let unlocked;
+      if (t.triple) unlocked = !!state.milestones["triple_insane"];
+      else unlocked = !!state.milestones[t.k] || state.kos >= t.k;
+      const div = document.createElement("div");
+      div.className = "achievement-badge" + (unlocked ? " unlocked" : "");
+      div.innerHTML = `<div style="font-size:22px; margin-bottom:4px;">${unlocked ? t.emoji : "🍪"}</div><div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text);">${unlocked ? t.name : "???"}</div><div style="font-family:var(--font-mono); font-size:10px; color:var(--muted); margin-top:2px;">${unlocked ? t.desc : t.k + " kills"}</div><div style="font-family:var(--font-mono); font-size:9px; color:var(--amber); margin-top:4px; border:1px dashed var(--amber); border-radius:999px; padding:2px 6px; display:inline-block;">${unlocked ? "Unlocked" : "Locked"}</div>`;
+      els.gallery.appendChild(div);
+    });
+  }
+
+  function flash() { els.flash.classList.remove("show"); void els.flash.offsetWidth; els.flash.classList.add("show"); }
+  function bump(el) { el.style.transform = "scale(1.3)"; setTimeout(() => { el.style.transform = "scale(1)"; }, 150); }
+  function toast(msg) { els.toast.textContent = msg; clearTimeout(toast._t); toast._t = setTimeout(() => { els.toast.textContent = ""; }, 3200); }
   function render() {
-    els.hpFill.style.width = `${(state.hp / MAX_HP) * 100}%`;
-    els.hpText.textContent = `${state.hp} / ${MAX_HP}`;
+    const maxHp = getMaxHp(state.kos);
+    els.hpFill.style.width = `${(state.hp / maxHp) * 100}%`;
+    els.hpText.textContent = `${state.hp} / ${maxHp}`;
     els.dmgText.textContent = state.totalDmg;
     els.kosText.textContent = state.kos;
     els.powerText.textContent = state.power;
-    els.upgradeBtn.textContent = `Level Up Power — costs ${UPGRADE_COST} DMG`;
-    els.upgradeBtn.disabled = state.totalDmg < UPGRADE_COST;
+    const cost = getCost(state.power);
+    els.upgradeBtn.textContent = `Level Up Power — costs ${cost} DMG`;
+    els.upgradeBtn.disabled = state.totalDmg < cost;
   }
-
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-  function load() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
-  }
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; } }
 })();
 
+</script>
+<script>
+// New Free Game banner — code only, no backend, no storage hell
+(function(){
+  const banner = document.getElementById("newGameBanner");
+  const dismiss = document.getElementById("dismissBanner");
+  if (!banner || !window.GAMES_DATA) return;
+  const KEY = "sgu_last_seen_games_v1";
+  // sort to get latest as GamesUtils does
+  let latestKey = "";
+  try {
+    const sorted = window.GamesUtils ? window.GamesUtils.sortByDateTime(window.GAMES_DATA.slice(), "newest") : window.GAMES_DATA;
+    if (sorted[0]) latestKey = sorted[0].date + "|" + sorted[0].title + "|" + sorted[0].type;
+  } catch(e) { latestKey = window.GAMES_DATA.length + "|" + (window.GAMES_DATA[0]?.title||""); }
+  const current = { count: window.GAMES_DATA.length, latest: latestKey };
+  const last = JSON.parse(localStorage.getItem(KEY) || "null");
+  // show banner only if we have seen before and something changed
+  if (last && (last.count !== current.count || last.latest !== current.latest)) {
+    banner.style.display = "block";
+  }
+  // if first visit, just save without showing
+  if (!last) localStorage.setItem(KEY, JSON.stringify(current));
+  else {
+    // save new seen after 3s (so banner had chance to show)
+    setTimeout(()=> localStorage.setItem(KEY, JSON.stringify(current)), 3000);
+  }
+  if (dismiss) dismiss.addEventListener("click", ()=>{
+    banner.style.display = "none";
+    localStorage.setItem(KEY, JSON.stringify(current));
+  });
+  const link = banner.querySelector("a");
+  if (link) link.addEventListener("click", ()=>{
+    banner.style.display = "none";
+    localStorage.setItem(KEY, JSON.stringify(current));
+  });
+})();
 </script>
 </body>
 </html>
