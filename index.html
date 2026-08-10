@@ -395,8 +395,8 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-logo" id="navLogo">
-      <img id="navLogoImg" src="assets/logo.png" alt="SGU Logo" onerror="this.style.display='none'" onload="this.parentElement.classList.add('has-img')">
-      <span id="navLogoText">SGU<span class="dot">_</span></span>
+      <img id="navLogoImg" src="assets/logo.png" alt="SGU logo" style="display:none" onload="this.style.display='block';this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+      <span id="navLogoText">SGU</span>
     </a>
     <nav class="nav-links">
       <a href="#quest">Quest</a>
