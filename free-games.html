@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <title>Free Games — Sikandar Gaming Universe</title>
 <meta name="description" content="Every free game shared so far, newest first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,10 +75,17 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   display: flex; align-items: center; justify-content: space-between;
 }
 .nav-logo{
+  display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-display); font-weight: 700; font-size: 20px;
   color: var(--text); text-decoration: none; letter-spacing: 0.04em;
 }
 .nav-logo .dot{ color: var(--amber); }
+.nav-logo img{
+  height: 32px; width: auto; display: block; object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255,177,0,0.25));
+}
+.nav-logo.has-img #navLogoText{ display: none; }
+@media (max-width: 560px){ .nav-logo img{ height: 26px; } }
 .nav-links{ display: flex; gap: 28px; }
 .nav-links a{
   text-decoration: none; color: var(--muted); font-size: 13px;
@@ -397,7 +405,10 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">SGU<span class="dot">_</span></a>
+    <a href="index.html" class="nav-logo" id="navLogo">
+      <img id="navLogoImg" src="assets/logo.png" alt="SGU Logo" onerror="this.style.display='none'" onload="this.parentElement.classList.add('has-img')">
+      <span id="navLogoText">SGU<span class="dot">_</span></span>
+    </a>
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="free-games.html">Free Games</a>
@@ -405,6 +416,7 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
     </nav>
   </div>
 </header>
+<script>/* logo cached fix */(function(){var i=document.getElementById('navLogoImg');if(i&&i.complete&&i.naturalWidth>0){i.parentElement.classList.add('has-img');}})();</script>
 
 <!-- ============ PAGE HEADER ============ -->
 <div class="offers-header">
