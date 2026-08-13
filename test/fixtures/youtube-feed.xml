@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+  <title>Sikandar Gaming Universe</title>
+  <entry>
+    <id>yt:video:AbCdEfGhI12</id>
+    <yt:videoId>AbCdEfGhI12</yt:videoId>
+    <yt:channelId>UCabcdefghijklmnopqrstuv</yt:channelId>
+    <title>Long Adventure &amp; Boss Fight</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=AbCdEfGhI12"/>
+    <published>2026-08-12T10:00:00+00:00</published>
+    <updated>2026-08-12T10:30:00+00:00</updated>
+    <media:group>
+      <media:thumbnail url="https://i.ytimg.com/vi/AbCdEfGhI12/hqdefault.jpg" width="480" height="360"/>
+    </media:group>
+  </entry>
+  <entry>
+    <yt:videoId>ZyXwVuTsR98</yt:videoId>
+    <title><![CDATA[Quick Short!]]></title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=ZyXwVuTsR98"/>
+    <published>2026-08-13T11:00:00Z</published>
+    <media:group><media:thumbnail url="https://i.ytimg.com/vi/ZyXwVuTsR98/hqdefault.jpg"/></media:group>
+  </entry>
+</feed>

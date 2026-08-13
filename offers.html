@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -388,6 +388,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
+<link rel="stylesheet" href="listings.css">
 
 <script src="games.js"></script>
 </head>
@@ -399,10 +400,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">SGU</a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html">Home</a>
+      <a href="videos.html">Videos</a>
       <a href="free-games.html">Free Games</a>
-      <a href="offers.html">Offers</a>
+      <a href="offers.html" aria-current="page">Offers</a>
     </nav>
   </div>
 </header>
@@ -421,9 +423,10 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <button class="sort-btn active" type="button" data-order="newest">Newest first</button>
     <button class="sort-btn" type="button" data-order="oldest">Oldest first</button>
     <button class="sort-btn" type="button" data-order="priority">Priority</button>
+    <button class="sort-btn" type="button" data-order="discount">Highest discount</button>
   </div>
   <div class="games-list" id="gamesFull"></div>
-  <p class="data-credit">Automated giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Admin edits and overrides are preserved.</p>
+  <p class="data-credit">Giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Paid-game deals use <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> links. Approx. ₹ amounts use a daily <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> USD/INR reference rate; they are not Indian regional store or checkout prices. Dates are shown in IST. Admin edits and overrides are preserved.</p>
 </section>
 
 <!-- ============ FOOTER ============ -->

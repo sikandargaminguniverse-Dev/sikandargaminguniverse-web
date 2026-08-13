@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -238,6 +238,8 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   margin-bottom: 22px; flex-wrap: wrap;
 }
+.video-preview-note{ color: var(--muted); font: 11px/1.5 var(--font-mono); }
+.video-preview-actions{ display: flex; gap: 10px; flex-wrap: wrap; }
 .video-filters{ display: flex; gap: 8px; flex-wrap: wrap; }
 .filter-btn{
   font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
@@ -245,7 +247,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer;
 }
 .filter-btn:hover, .filter-btn.active{ color: var(--amber); border-color: var(--amber); background: rgba(255,177,0,0.07); }
-.videos-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.videos-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .video-card{
   min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line);
   border-radius: var(--radius); display: flex; flex-direction: column;
@@ -263,8 +265,15 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .video-title{ font-size: 17px; line-height: 1.3; margin-bottom: 8px; }
 .video-footer{ display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; }
 .video-date{ color: var(--muted); font: 11px var(--font-mono); }
-.videos-empty{ grid-column: 1 / -1; color: var(--muted); margin: 0; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; }
-@media (max-width: 560px){ .videos-grid{ grid-template-columns: 1fr; } }
+.videos-empty{ display: grid; grid-column: 1 / -1; gap: 6px; place-content: center; color: var(--muted); margin: 0; min-height: 120px; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; }
+.videos-empty strong{ color: var(--text); }
+.videos-empty span{ max-width: 480px; font: 11px/1.55 var(--font-mono); }
+@media (max-width: 840px){ .videos-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px){
+  .videos-grid{ grid-template-columns: 1fr; }
+  .video-preview-actions{ width: 100%; }
+  .video-preview-actions .btn{ flex: 1 1 150px; justify-content: center; }
+}
 
 /* =========================================================================
    FREE GAMES & OFFERS
@@ -496,8 +505,10 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 </style>
 
+<link rel="stylesheet" href="listings.css">
 <script src="content.js"></script>
 <script src="games.js"></script>
+<script src="videos.js"></script>
 </head>
 <body>
 
@@ -545,14 +556,13 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <!-- ============ VIDEOS ============ -->
 <section id="videos" class="videos-section">
   <h2 class="section-title"><span class="section-index">01</span> Videos</h2>
-  <p class="section-sub">Long-form adventures and quick Shorts from the SGU channel.</p>
+  <p class="section-sub">Long-form adventures and quick Shorts from the SGU channel. Publish dates are shown in IST.</p>
   <div class="video-toolbar">
-    <div class="video-filters" id="videoFilters" role="group" aria-label="Filter videos">
-      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-btn" type="button" data-filter="long" aria-pressed="false">Long Form</button>
-      <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">Shorts</button>
+    <span class="video-preview-note">The 3 newest uploads, synced from the official channel.</span>
+    <div class="video-preview-actions">
+      <a class="btn btn-ghost" href="videos.html">View all videos →</a>
+      <a class="btn btn-primary" href="https://www.youtube.com/@SikandarGamingUniverse" target="_blank" rel="noopener">Visit YouTube ↗</a>
     </div>
-    <a class="btn btn-primary" href="https://www.youtube.com/@SikandarGamingUniverse" target="_blank" rel="noopener">Visit YouTube ↗</a>
   </div>
   <div class="videos-grid" id="videosGrid" aria-live="polite"></div>
 </section>
@@ -594,7 +604,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="offers.html" class="btn btn-ghost btn-small">See all offers →</a>
     </div>
   </div>
-  <p class="data-credit">Automated giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Listings can also be added or overridden manually.</p>
+  <p class="data-credit">Giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Paid-game deals use <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> links. Approx. ₹ amounts use a daily <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> USD/INR reference rate; they are not Indian regional store or checkout prices. Dates are shown in IST. Listings can also be added or overridden manually.</p>
 </section>
 
 <!-- ============ LOADOUT / AFFILIATE ============ -->
@@ -723,8 +733,8 @@ window.SITE_CONFIG = {
 
   if (window.GamesUtils) {
     await window.GamesUtils.ready;
-    const freeGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("free"), "newest").slice(0, 4);
-    const offerGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("offer"), "newest").slice(0, 4);
+    const freeGames = window.GamesUtils.trustedHomepage("free", 2);
+    const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
     window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "The next free claim will appear here after the daily update.");
     window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "The next special offer will appear here after the daily update.");
   }
@@ -764,111 +774,7 @@ window.SITE_CONFIG = {
   }
 
   function renderVideos(items) {
-    const validItems = items
-      .filter(function (item) { return item && item.title && item.url && item.hidden !== true; })
-      .map(function (item) {
-        return Object.assign({}, item, { type: String(item.type).toLowerCase() === "short" || String(item.type).toLowerCase() === "shorts" ? "short" : "long" });
-      })
-      .sort(function (a, b) {
-        return Number(b.order || 0) - Number(a.order || 0) || new Date(b.date || 0) - new Date(a.date || 0);
-      });
-    const grid = document.getElementById("videosGrid");
-    let filter = "all";
-
-    function draw() {
-      grid.textContent = "";
-      const visible = filter === "all" ? validItems : validItems.filter(function (item) { return item.type === filter; });
-      if (!visible.length) {
-        const empty = document.createElement("p");
-        empty.className = "videos-empty";
-        empty.textContent = validItems.length ? "No videos in this filter yet." : "Videos are loading soon. Visit the YouTube channel for the latest uploads.";
-        grid.appendChild(empty);
-        return;
-      }
-      visible.forEach(function (item) { grid.appendChild(createVideoCard(item)); });
-    }
-
-    document.querySelectorAll("#videoFilters .filter-btn").forEach(function (button) {
-      button.addEventListener("click", function () {
-        filter = button.dataset.filter;
-        document.querySelectorAll("#videoFilters .filter-btn").forEach(function (candidate) {
-          const active = candidate === button;
-          candidate.classList.toggle("active", active);
-          candidate.setAttribute("aria-pressed", String(active));
-        });
-        draw();
-      });
-    });
-    draw();
-  }
-
-  function createVideoCard(item) {
-    const card = document.createElement("article");
-    card.className = "video-card";
-    const media = document.createElement("div");
-    media.className = "video-thumb";
-    const badge = document.createElement("span");
-    badge.className = "video-type";
-    badge.textContent = item.type === "short" ? "SHORT" : "LONG FORM";
-    media.appendChild(badge);
-
-    const thumbnail = item.thumbnail || youtubeThumbnail(item.url);
-    if (thumbnail) {
-      const image = document.createElement("img");
-      image.src = thumbnail;
-      image.alt = `${item.title} thumbnail`;
-      image.loading = "lazy";
-      image.addEventListener("error", function () {
-        image.remove();
-        media.classList.add("video-thumb-fallback");
-        media.append("YOUTUBE");
-      });
-      media.appendChild(image);
-    } else {
-      media.classList.add("video-thumb-fallback");
-      media.append("YOUTUBE");
-    }
-
-    const body = document.createElement("div");
-    body.className = "video-body";
-    const title = document.createElement("h3");
-    title.className = "video-title";
-    title.textContent = item.title;
-    const footer = document.createElement("div");
-    footer.className = "video-footer";
-    const date = document.createElement("span");
-    date.className = "video-date";
-    date.textContent = formatDate(item.date);
-    const open = document.createElement("a");
-    open.className = "btn btn-primary game-open";
-    open.href = item.url;
-    open.target = "_blank";
-    open.rel = "noopener";
-    open.textContent = "Open ↗";
-    open.setAttribute("aria-label", `Open ${item.title} on YouTube`);
-    footer.append(date, open);
-    body.append(title, footer);
-    card.append(media, body);
-    return card;
-  }
-
-  function youtubeThumbnail(value) {
-    try {
-      const url = new URL(value);
-      const hostname = url.hostname.replace(/^www\./, "").replace(/^m\./, "");
-      let id = "";
-      if (hostname === "youtu.be") id = url.pathname.split("/").filter(Boolean)[0] || "";
-      if (hostname === "youtube.com" || hostname === "music.youtube.com") {
-        if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
-        if (!id) {
-          const parts = url.pathname.split("/").filter(Boolean);
-          if (["shorts", "embed", "live"].includes(parts[0])) id = parts[1] || "";
-        }
-      }
-      return /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
-    } catch (error) {
-      return "";
-    }
+    window.SGUVideos.render(document.getElementById("videosGrid"), items, { limit: 3 });
   }
 
   function renderSocials(items) {
@@ -959,12 +865,6 @@ window.SITE_CONFIG = {
       card.append(thumb, body);
       grid.appendChild(card);
     });
-  }
-
-  function formatDate(value) {
-    if (!value) return "";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   }
 
   function setText(id, value) {
@@ -1080,7 +980,7 @@ window.SITE_CONFIG = {
     if (KILL_MILESTONES.has(kills) && !state.milestones[kills]) {
       unlockKillMilestone(kills);
     } else if (kills > 1) {
-      toast(`Golem #${kills.toLocaleString()} defeated!`);
+      toast(`Golem #${kills.toLocaleString("en-IN")} defeated!`);
     }
   }
 
@@ -1124,7 +1024,7 @@ window.SITE_CONFIG = {
     state.totalDmg -= cost;
     state.power += 1;
     const wonTripleCrown = checkTripleCrown();
-    if (!wonTripleCrown) toast(`Power level up! Now ${state.power.toLocaleString()} DMG — bet`);
+    if (!wonTripleCrown) toast(`Power level up! Now ${state.power.toLocaleString("en-IN")} DMG — bet`);
 
     save();
     render();
@@ -1206,7 +1106,7 @@ window.SITE_CONFIG = {
       name.textContent = unlocked ? title.name : "???";
       const description = document.createElement("div");
       description.className = "achievement-description";
-      description.textContent = unlocked ? title.desc : `${title.k.toLocaleString()} kills`;
+      description.textContent = unlocked ? title.desc : `${title.k.toLocaleString("en-IN")} kills`;
       const status = document.createElement("div");
       status.className = "achievement-status";
       status.textContent = unlocked ? "Unlocked" : "Locked";
@@ -1329,12 +1229,12 @@ window.SITE_CONFIG = {
     const maxHp = getMaxHp(state.kos);
     const hpPercent = Math.max(0, Math.min(100, (state.hp / maxHp) * 100));
     els.hpFill.style.width = `${hpPercent}%`;
-    els.hpText.textContent = `${state.hp.toLocaleString()} / ${maxHp.toLocaleString()}`;
-    els.dmgText.textContent = state.totalDmg.toLocaleString();
-    els.kosText.textContent = state.kos.toLocaleString();
-    els.powerText.textContent = state.power.toLocaleString();
+    els.hpText.textContent = `${state.hp.toLocaleString("en-IN")} / ${maxHp.toLocaleString("en-IN")}`;
+    els.dmgText.textContent = state.totalDmg.toLocaleString("en-IN");
+    els.kosText.textContent = state.kos.toLocaleString("en-IN");
+    els.powerText.textContent = state.power.toLocaleString("en-IN");
     const cost = getCost(state.power);
-    els.upgradeBtn.textContent = `Level Up Power — costs ${cost.toLocaleString()} DMG`;
+    els.upgradeBtn.textContent = `Level Up Power — costs ${cost.toLocaleString("en-IN")} DMG`;
     els.upgradeBtn.disabled = state.totalDmg < cost;
   }
 })();

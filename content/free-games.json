@@ -1,5 +1,13 @@
 {
   "lastUpdated": "2026-08-13T16:54:25.467Z",
+  "currencyConversion": {
+    "base": "USD",
+    "quote": "INR",
+    "rate": 95.35,
+    "date": "2026-08-13",
+    "source": "Frankfurter",
+    "sourceUrl": "https://frankfurter.dev/"
+  },
   "items": [
     {
       "id": "gamerpower-3744",

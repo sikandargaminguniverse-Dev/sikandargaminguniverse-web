@@ -1,4 +1,4 @@
-name: Update GamerPower listings
+name: Update game listings
 
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Fetch active GamerPower giveaways
+      - name: Fetch GamerPower giveaways and bounded CheapShark deals
         run: node scripts/update-gamerpower.mjs
 
       - name: Commit updated managed content
@@ -41,5 +41,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/free-games.json content/offers.json
-          git commit -m "chore: refresh GamerPower listings"
+          git commit -m "chore: refresh game listings"
           git push origin "HEAD:${{ github.event.repository.default_branch }}"

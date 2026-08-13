@@ -1,0 +1,47 @@
+name: Update YouTube videos
+
+on:
+  schedule:
+    # Every two hours.
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-youtube-videos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import the official YouTube Atom feed
+        env:
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: node scripts/update-youtube-videos.mjs
+
+      - name: Commit updated managed content
+        shell: bash
+        run: |
+          if git diff --quiet -- content/videos.json; then
+            echo "No video changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/videos.json
+          git commit -m "chore: refresh YouTube videos"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"

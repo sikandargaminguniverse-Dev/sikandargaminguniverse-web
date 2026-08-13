@@ -1,0 +1,127 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  buildCollectionOutput,
+  generatedGamerPowerItem,
+  mergeSource,
+  normalizeCheapSharkDeals,
+  normalizeCurrencyConversion,
+  sortCollection
+} from "../scripts/update-gamerpower.mjs";
+
+test("GamerPower entries use the normalized listing schema", () => {
+  const item = generatedGamerPowerItem({
+    id: 42,
+    type: "Game",
+    title: "Verified Giveaway",
+    description: "A real feed record.",
+    image: "https://example.test/image.jpg",
+    open_giveaway_url: "https://www.gamerpower.com/open/verified",
+    platforms: "PC, Epic Games Store",
+    published_date: "2026-08-12 10:00:00",
+    end_date: "2026-08-20 23:59:00",
+    worth: "$24.99"
+  });
+
+  assert.equal(item.source, "gamerpower");
+  assert.equal(item.sourceId, "42");
+  assert.equal(item.store, "Epic Games Store");
+  assert.equal(item.sourceStore, "Epic Games Store");
+  assert.equal(item.discount, "Worth $24.99");
+  assert.equal(item.originalPrice, "24.99");
+  assert.equal(item.salePrice, "0.00");
+  assert.equal(item.active, true);
+  assert.equal(item.priceCurrency, "USD");
+  assert.equal(generatedGamerPowerItem({ id: 43, worth: "24.99" }).originalPrice, "");
+});
+
+test("Frankfurter metadata accepts only a valid USD to INR reference rate", () => {
+  assert.deepEqual(normalizeCurrencyConversion([
+    { date: "2026-08-13", base: "USD", quote: "INR", rate: 95.35 }
+  ]), {
+    base: "USD",
+    quote: "INR",
+    rate: 95.35,
+    date: "2026-08-13",
+    source: "Frankfurter",
+    sourceUrl: "https://frankfurter.dev/"
+  });
+  assert.equal(normalizeCurrencyConversion({ date: "2026-08-13", base: "EUR", quote: "INR", rate: 110 }), null);
+  assert.equal(normalizeCurrencyConversion({ date: "2026-99-99", base: "USD", quote: "INR", rate: 95 }), null);
+  assert.equal(normalizeCurrencyConversion({ date: "2026-08-13", base: "USD", quote: "INR", rate: 0 }), null);
+});
+
+test("collection output preserves CMS-safe metadata and writes the verified conversion", () => {
+  const conversion = normalizeCurrencyConversion({ date: "2026-08-13", base: "USD", quote: "INR", rate: 95.35 });
+  const output = buildCollectionOutput(
+    { lastUpdated: "old", currencyConversion: { rate: 1 }, editorialNote: "keep me", items: [{ title: "Old" }] },
+    [{ title: "New" }],
+    "2026-08-14T00:00:00.000Z",
+    conversion
+  );
+  assert.equal(output.lastUpdated, "2026-08-14T00:00:00.000Z");
+  assert.equal(output.editorialNote, "keep me");
+  assert.equal(output.currencyConversion.rate, 95.35);
+  assert.deepEqual(output.items, [{ title: "New" }]);
+});
+
+test("CheapShark imports only real paid discounts of at least 50 percent", () => {
+  const stores = [
+    { storeID: "1", storeName: "Steam", isActive: 1 },
+    { storeID: "25", storeName: "Epic Games Store", isActive: 1 },
+    { storeID: "99", storeName: "Inactive", isActive: "0" }
+  ];
+  const deals = [
+    { dealID: "best", gameID: "10", storeID: "1", title: "Deep Discount", normalPrice: "59.99", salePrice: "11.99", savings: "80.01", dealRating: "9", lastChange: "1786500000", thumb: "https://example.test/deep.jpg" },
+    { dealID: "duplicate-worse", gameID: "10", storeID: "1", title: "Deep Discount", normalPrice: "59.99", salePrice: "17.99", savings: "70", dealRating: "8", lastChange: "1786500000" },
+    { dealID: "too-small", gameID: "11", storeID: "25", title: "Small Discount", normalPrice: "20", salePrice: "12", savings: "40" },
+    { dealID: "rounds-up", gameID: "14", storeID: "25", title: "Not Quite Half", normalPrice: "20", salePrice: "10.08", savings: "49.6" },
+    { dealID: "bad-math", gameID: "15", storeID: "25", title: "Inconsistent Price", normalPrice: "20", salePrice: "15", savings: "80" },
+    { dealID: "already-free", gameID: "12", storeID: "25", title: "Free Item", normalPrice: "20", salePrice: "0", savings: "100" },
+    { dealID: "inactive-store", gameID: "13", storeID: "99", title: "Unknown", normalPrice: "20", salePrice: "5", savings: "75" }
+  ];
+  const result = normalizeCheapSharkDeals(deals, stores, { minDiscount: 50, limit: 10 });
+
+  assert.equal(result.length, 1);
+  assert.equal(result[0].title, "Deep Discount");
+  assert.equal(result[0].discountPercent, 80);
+  assert.equal(result[0].store, "Steam");
+  assert.equal(result[0].originalPrice, "59.99");
+  assert.equal(result[0].salePrice, "11.99");
+  assert.equal(result[0].url, "https://www.cheapshark.com/redirect?dealID=best");
+});
+
+test("automation preserves manual records, priority, visibility, custom images, and overrides", () => {
+  const existing = [
+    { id: "manual", source: "manual", title: "Manual Listing", url: "https://example.test/manual" },
+    { id: "auto-1", source: "gamerpower", sourceId: "1", title: "Old title", image: "/assets/uploads/custom.jpg", order: 20, hidden: true, active: false, manualOverride: false },
+    { id: "auto-2", source: "gamerpower", sourceId: "2", title: "Editor title", url: "https://example.test/editor", manualOverride: true },
+    { id: "auto-old", source: "gamerpower", sourceId: "old", title: "Retained override", manualOverride: true },
+    { id: "cheap", source: "cheapshark", sourceId: "game:1", title: "Other automation source" }
+  ];
+  const incoming = [
+    { id: "new-1", source: "gamerpower", sourceId: "1", title: "Fresh title", image: "https://example.test/upstream.jpg", active: true, manualOverride: false },
+    { id: "new-2", source: "gamerpower", sourceId: "2", title: "Should not overwrite", manualOverride: false }
+  ];
+  const merged = mergeSource(existing, incoming, "gamerpower");
+
+  assert.ok(merged.some((item) => item.id === "manual"));
+  assert.ok(merged.some((item) => item.id === "cheap"));
+  const refreshed = merged.find((item) => item.sourceId === "1");
+  assert.equal(refreshed.title, "Fresh title");
+  assert.equal(refreshed.image, "/assets/uploads/custom.jpg");
+  assert.equal(refreshed.order, 20);
+  assert.equal(refreshed.hidden, true);
+  assert.equal(refreshed.active, false);
+  assert.equal(merged.find((item) => item.sourceId === "2").title, "Editor title");
+  assert.ok(merged.some((item) => item.sourceId === "old"));
+});
+
+test("collection sorting uses priority and then newest date", () => {
+  const result = sortCollection([
+    { title: "A", order: 0, date: "2026-08-13" },
+    { title: "B", order: 5, date: "2020-01-01" },
+    { title: "C", order: 0, date: "2026-08-14" }
+  ]);
+  assert.deepEqual(result.map((item) => item.title), ["B", "C", "A"]);
+});

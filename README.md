@@ -1,56 +1,114 @@
 # Sikandar Gaming Universe — website
 
-A phone-friendly static HTML/CSS/JavaScript site hosted on Cloudflare Workers.
+A phone-friendly static HTML/CSS/JavaScript site hosted with Cloudflare Workers static assets. There is no application backend or database.
 
-- `index.html` — homepage, videos, current quest, game previews, products, socials, and Cookie Golem
-- `free-games.html` / `offers.html` — responsive, sortable managed listings
-- `content/` — JSON content edited by Sveltia CMS and read directly by the site
-- `admin/` — the Sveltia CMS panel available at `/admin/`
-- `games.js` — shared listing loader, sorting, and card renderer
-- `scripts/update-gamerpower.mjs` — GamerPower import with manual-override protection
-- `.github/workflows/update-gamerpower.yml` — once-daily automatic refresh
-- `assets/` — the unchanged original profile PNG, product photos, and CMS uploads
+## Site map and important files
+
+- `index.html` — homepage: three-video preview, Current Quest below it, trusted game previews, products, socials, and Cookie Golem
+- `videos.html` — newest-first All / Long Form / Shorts listing and channel link
+- `free-games.html` / `offers.html` — responsive full listings with date/priority sorting; Offers also supports highest discount
+- `content/` — JSON edited by Sveltia CMS and read directly by the site
+- `admin/` — Sveltia CMS panel at `/admin/`
+- `games.js` / `listings.css` — shared active-listing rules, store normalization, sorting, and compact cards
+- `videos.js` — shared YouTube card and empty-state renderer
+- `scripts/update-gamerpower.mjs` — daily GamerPower/CheapShark import and USD→INR reference-rate refresh
+- `scripts/update-youtube-videos.mjs` — official YouTube Atom-feed import
+- `.github/workflows/` — scheduled listing and video refreshes, each with manual dispatch
+- `assets/` — the original profile PNG, approved product photos, and CMS uploads
 - `wrangler.jsonc` — Cloudflare static-assets deployment configuration
+
+The established identity and features remain intentionally stable: the header is text `SGU`; the original profile/hero PNG is not generated or replaced; products, affiliate URLs, social links, and Cookie Golem browser saves remain intact.
 
 ## Edit content from `/admin`
 
-After deployment, open:
+Live admin:
 
 <https://sikandargaminguniverse-web.universesikandargaming.workers.dev/admin/>
 
-The panel provides separate areas for:
+Live site:
 
-- **Current Quest** — show/hide, photo, label, title, description, link, and button text
-- **Free Games** — add, edit, sort, hide, or override automated entries
-- **Offers** — add, edit, sort, hide, or override automated entries
-- **Products** — photo, name, note, affiliate link, and sort priority
-- **Videos** — YouTube link, title, Long Form/Short type, date, priority, and optional thumbnail override
-- **Socials** — platform and URL
+<https://sikandargaminguniverse-web.universesikandargaming.workers.dev/>
 
-Choose an uploaded image in an image field or upload a new one. New images are committed to `assets/uploads/`. Sveltia commits saved changes to `main`, and the production Cloudflare deployment then publishes them.
+The panel has a clear left-navigation area for:
 
-The panel works immediately with Sveltia’s **Sign In with Token** quick start. One-click **Sign in with GitHub** needs a small OAuth authenticator Worker because GitHub does not yet support Sveltia’s client-side PKCE flow. Follow [`ADMIN_SETUP.md`](ADMIN_SETUP.md) for both options and the complete GitHub OAuth/Cloudflare setup.
+- **Current Quest** — show/hide, image, label, title, description, current button URL, and button text
+- **Free Games** — complete free-game claims, including source/store/date/price/visibility/override and approximate-INR metadata controls
+- **Offers** — free DLC/loot/betas/promotions plus verified paid-game deals of 50% or more and the same conversion metadata
+- **Products** — image, name, note, affiliate URL, and sort priority
+- **Videos** — current YouTube URL, title, Long Form/Short correction, date, thumbnail, visibility, and override fields
+- **Social Links** — platform and current public URL
 
-## Free games and offers automation
+Image widgets support choosing an existing upload and drag/drop upload. New media is committed to `assets/uploads/`. The hints in the panel explain suitable image shapes and when an automated image should be left alone. Saving through Sveltia commits managed files to `main`; Cloudflare then publishes the production update.
 
-The `Update GamerPower listings` GitHub Action runs once per day at **02:17 UTC / 07:47 IST** and can also be run manually from the Actions tab. It uses GamerPower’s public API and GitHub’s built-in `GITHUB_TOKEN`; no GamerPower API key, personal token, backend, or database is required.
+The panel works with Sveltia’s **Sign In with Token** quick start. One-click **Sign in with GitHub** requires the separate official Sveltia OAuth authenticator Worker. See [`ADMIN_SETUP.md`](ADMIN_SETUP.md) for token safety, OAuth setup, collection behavior, workflow permissions, and troubleshooting.
 
-The importer places API entries with type `Game` in **Free Games** and other giveaway types (loot, DLC, beta/early access, and similar promotions) in **Offers**. GamerPower attribution is displayed on every listing surface.
+## Free Games and Offers automation
 
-### Preserve a manual edit to an automated entry
+The **Update game listings** Action runs once daily at **02:17 UTC / 07:47 IST** and supports **Run workflow** from GitHub’s Actions tab.
 
-1. Open the Free Games or Offers area in `/admin/`.
-2. Edit the automated entry.
-3. Turn on **Keep my edits during automation**.
-4. Save.
+### GamerPower
 
-The daily importer will keep that entry under manual control. The importer also always preserves entries created manually. Use **Hide from website** instead of deleting an automated item so it stays hidden after future syncs. Sort priority is preserved even without a full manual override.
+GamerPower’s public API requires no key. Complete entries whose upstream type is `Game` go to **Free Games**. DLC, loot, beta/early access, and other legitimate giveaway types go to **Offers**. Expired public entries are filtered out. The site displays linked GamerPower attribution wherever this data appears, as required by the source.
 
-If the workflow cannot push, open **GitHub repository → Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save.
+### CheapShark paid-game deals
 
-## Videos
+The same daily run makes only two small CheapShark requests: the active store list and one savings-sorted deals page. It imports at most 24 genuine paid deals where:
 
-Video thumbnails are derived in the browser from standard YouTube watch, `youtu.be`, Shorts, Live, and embed URLs. Use **Thumbnail override** in `/admin/` only when a custom image is needed. No placeholder public videos are committed; add real channel links in the CMS.
+- original and sale prices are positive;
+- sale price is below original price; and
+- both CheapShark’s reported savings and the price-derived discount are at least 50%.
+
+The importer deduplicates a game/store pair and uses the required CheapShark redirect URL. It does not scrape stores, fabricate pricing, or cache a large catalog. CheapShark provides no end date, so these records rotate out when they leave the bounded daily result. Linked CheapShark attribution appears on the Offers surfaces.
+
+### English (India), IST, and approximate INR
+
+Public pages declare English (India) (`en-IN`). Listing and video dates are formatted with `Asia/Kolkata`, so source timestamps near midnight are shown on the correct IST calendar date. Public Cookie Golem counters also use Indian digit grouping. This is a locale change only; the established SGU visual theme is unchanged.
+
+Verified source prices remain in their original currency. CheapShark prices therefore remain USD. The daily listing Action also requests the no-key Frankfurter v2 endpoint `https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR` and writes the validated rate, rate date, base/quote currencies, provider, and provider URL to the top-level `currencyConversion` object in both listing files. Approximate INR is calculated in the browser from that metadata and shown as **Approx. sale price** or **Approx. value**.
+
+These ₹ amounts are daily reference conversions, **not** Indian regional store prices, tax-inclusive quotes, or checkout guarantees. The source attribution and caveat remain visible on listing surfaces. If no valid rate exists, the site omits approximate INR instead of inventing a conversion. If Frankfurter is temporarily unavailable, automation keeps the last validated metadata and logs a warning. The metadata is explicitly represented in Sveltia so a CMS save does not discard it; editors should normally leave it under automation control.
+
+### Trusted homepage storefront rules
+
+The homepage shows at most **2 Free Games and 2 Offers** and only accepts these normalized storefronts:
+
+1. Epic Games Store
+2. Steam
+3. Ubisoft Connect (including upstream Uplay metadata)
+4. GOG
+
+Trust is determined only from explicit `store`, `sourceStore`, platform metadata, or the destination hostname. Titles are never searched for store names. If no active trusted entry qualifies, the section stays visible with an honest empty state; unknown sources are never substituted. The full Free Games and Offers pages show every valid active listing, including other legal sources.
+
+### Preserving CMS edits and manual entries
+
+Manual entries are never removed by automation. For imported records:
+
+- priority, hidden state, inactive state, and custom images are always preserved;
+- turn on **Preserve every manual edit** after changing an imported title, description, URL, store, dates, or prices;
+- overridden imported records remain even after they leave the upstream feed;
+- turning the override off returns the record to automation control on a later run.
+
+Use **Hide from website** or **Listing is active** when a record should stay in the CMS but not be public. Public cards never expose raw URL text; they use explicit **Open** buttons.
+
+## YouTube automation and video classification
+
+The **Update YouTube videos** Action runs every two hours and can be run manually. It:
+
+1. uses the optional `YOUTUBE_CHANNEL_ID` repository secret when configured;
+2. otherwise resolves the channel ID at runtime from the official `@SikandarGamingUniverse` channel HTML;
+3. reads YouTube’s official Atom feed;
+4. normalizes and deduplicates entries into `content/videos.json`; and
+5. retains imported archive records as newer entries move out of the short feed window.
+
+Only newly discovered uploads are checked for a Shorts redirect. If that check fails, the safe default is Long Form. Correct **Video type** in Sveltia when needed—the correction is preserved on later syncs. Visibility, priority, and custom thumbnails are also preserved; **Preserve every manual edit** protects the imported title, URL, and publish date. Fully manual videos are never deleted or duplicated by the importer.
+
+The homepage displays only the 3 newest visible videos and links to `videos.html`, which provides All / Long Form / Shorts filters. If nothing has imported yet, both surfaces show an honest empty state and a link to the real channel; the repository contains no fake public video cards.
+
+## Workflow setup and permissions
+
+Both automations use GitHub’s built-in `GITHUB_TOKEN`; GamerPower, CheapShark, and Frankfurter need no API key. `YOUTUBE_CHANNEL_ID` is optional and is not a credential.
+
+If an Action cannot commit, open **GitHub repository → Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save. Review failed runs before manually editing generated source IDs. Scheduled workflows run from the default branch, so new workflow files become active after the pull request reaches `main`.
 
 ## Cookie Golem saves
 
@@ -58,24 +116,38 @@ Progress remains in the visitor’s browser under the stable `sgu_boss_fight_v3`
 
 ## Deploying to Cloudflare
 
-Cloudflare must deploy `main` as the production branch. Changes on an `arena/...` branch do not appear on the live site until its pull request is merged.
+Cloudflare must deploy `main` as the production branch. Changes on an `arena/...` branch are preview/review work and do not appear on production until their pull request is merged.
 
-Set the Cloudflare deploy command to:
+Use this deploy command:
 
 ```sh
 npx wrangler deploy
 ```
 
-Do not use `npx wrangler versions upload` for the live build: that uploads a version without promoting it. `wrangler.jsonc` supplies the static assets directory.
+Do not use `npx wrangler versions upload` for production: that uploads without promoting. `wrangler.jsonc` points Wrangler at the repository as the static-assets directory.
 
-If the private repository cannot be cloned, re-authorize Cloudflare’s GitHub integration for this repository. After deployment, hard-refresh the live page (`Ctrl+Shift+R`) if a cached copy is still visible.
+Cloudflare troubleshooting:
 
-## Local preview
+- If a private repository cannot be cloned, re-authorize Cloudflare’s GitHub integration for this repository.
+- If a successful content commit is not live, confirm the deployment watched `main` and inspect the newest build log.
+- Hard-refresh (`Ctrl+Shift+R`) after deployment if an older static asset is cached.
+- If `/admin/` authentication fails but the site works, troubleshoot the separate OAuth Worker rather than adding secrets to this repository.
 
-Serve the repository over HTTP so browser `fetch()` can read the JSON content files:
+## Local checks and preview
+
+No package installation is required for tests:
+
+```sh
+npm test
+npm run check
+```
+
+Tests use saved GamerPower/CheapShark-style data and YouTube HTML/Atom fixtures; they do not depend on sandbox network access.
+
+Serve the repository over HTTP so browser `fetch()` can read JSON:
 
 ```sh
 python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-Then open `http://localhost:8000/`. Opening `index.html` directly with a `file://` URL will not load managed JSON in most browsers.
+Then open `http://localhost:8000/`. A direct `file://` URL usually blocks managed JSON loading.
