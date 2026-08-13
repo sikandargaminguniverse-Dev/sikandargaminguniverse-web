@@ -668,8 +668,8 @@ window.SITE_CONFIG = {
   if (window.GamesUtils) {
     const freeGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("free"), "newest").slice(0, 4);
     const offerGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("offer"), "newest").slice(0, 4);
-    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games listed yet.");
-    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers listed yet.");
+    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "Coming soon — next free claim drops here.");
+    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "Coming soon — next sale lands here.");
   }
 
   /* ---------------------------------------------------------------------
