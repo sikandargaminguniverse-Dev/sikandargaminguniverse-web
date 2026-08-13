@@ -1,58 +1,62 @@
 # Sikandar Gaming Universe — website
 
-Three pages, kept deliberately simple:
+A static HTML/CSS/JavaScript site hosted on Cloudflare Workers.
 
-- `index.html` — the homepage: profile, current spotlight quest/offer,
-  a preview of free games & deals, gear, socials, and the boss-fight game
-- `free-games.html` — every free game ever listed, newest first, with a Newest/Oldest toggle
-- `offers.html` — every paid-game discount ever listed, newest first, with a Newest/Oldest toggle
-- `games.js` — the shared list of free games & offers. Edit this ONE file
-  and both the Free Games page and the Offers page update.
-- `assets/` — your photos go here
+- `index.html` — homepage, quest, products, socials, and Cookie Golem game
+- `free-games.html` — all free games, newest or oldest first
+- `offers.html` — all game offers, newest or oldest first
+- `games.js` — the one list used by all three pages
+- `assets/` — the original profile PNG and seven product photos
+- `wrangler.jsonc` — tells Cloudflare to deploy this repository as static assets
 
-## Editing the site
+## Add a free game or offer
 
-### Add a new free game or offer (do this often)
-1. Open `games.js`
-2. Copy one `{ ... }` block inside `window.GAMES_DATA` and fill in your
-   own title, date, link, etc. — field-by-field notes are in the comments
-   at the top of the file
-3. Save (or "Commit changes" on GitHub)
-4. Live everywhere within about a minute — no need to sort it yourself,
-   newest date+time always shows first automatically everywhere
+1. Open `games.js`.
+2. Copy the example object inside `window.GAMES_DATA`.
+3. Remove the leading `//` comment marks from the copied lines.
+4. Fill in its title, type (`"free"` or `"offer"`), platform, date, link, and optional details.
+5. Commit the change to `main`.
 
-### Update the spotlight quest/offer (the box under the hero)
-1. Open `index.html`
-2. Scroll to the block near the top of the `<script>` section labeled
-   `SIKANDAR GAMING UNIVERSE — SITE CONFIG`
-3. Edit the `quest` part — title, description, link
-4. Save
+The lists sort themselves. The homepage's code-only alert appears to returning
+visitors when the free-game list changes. It uses browser `localStorage`; it is
+not a phone push notification and needs no backend, account, or paid service.
 
-Same block also holds `products` (Amazon/Flipkart-style gear links) and
-`socials`. Everything below "BOSS FIGHT" further down `index.html` is the
-cookie-golem game logic — no need to touch that.
+## Edit the site content
 
-### Adding your photos
-Put images in the `assets/` folder using the names in `assets/README.txt`,
-then update the matching `avatar`, `image`, etc. paths in the config block
-inside `index.html`.
+Open `index.html` and find `window.SITE_CONFIG`:
 
-## Keeping the files together
-`index.html`, `free-games.html`, `offers.html`, `games.js`, and the `assets/` folder must all
-stay in the same folder — they reference each other by relative path. If
-you upload to GitHub, upload all of them into the same repository.
+- `profile` controls the name, handle, tagline, and hero picture.
+- `quest` controls the current quest box.
+- `socials` shows only entries with a non-empty URL.
+- `products` controls the seven product cards and affiliate links.
 
-## Hosting (Cloudflare)
-This repo is a **static site** (HTML/CSS/JS). Cloudflare must upload the
-files as **assets**, not as a Worker script.
+The header intentionally displays `SGU` as text. The hero uses the exact
+original `assets/logo.png` file.
 
-`wrangler.jsonc` already does that. In the Cloudflare dashboard, the
-deploy command can stay:
+## Cookie Golem saves
 
+Progress automatically stays in the visitor's browser under the stable
+`sgu_boss_fight_v3` localStorage key. The **Export Save** button downloads a
+JSON backup; **Import Save** restores it in another browser or device. No save
+data is sent to a server.
+
+## Deploying to Cloudflare
+
+Cloudflare must deploy `main` if that is your production branch. Changes on an
+`arena/...` branch do not appear on the live site until its pull request is
+merged into `main`.
+
+Set the Cloudflare **deploy command** to:
+
+```sh
+npx wrangler deploy
 ```
-npx wrangler versions upload
-```
 
-If the project name in Cloudflare is different from
-`sikandargaminguniverse-web`, change the `"name"` field in `wrangler.jsonc`
-to match it exactly, then redeploy.
+Do not use `npx wrangler versions upload` for the live build: that command
+uploads a version without promoting it to live traffic. `wrangler.jsonc`
+supplies the static assets directory, which prevents the "Missing entry-point
+to Worker script or to assets directory" error.
+
+If the private repository cannot be cloned, re-authorize Cloudflare's GitHub
+integration for this repository. After a successful deployment, hard-refresh
+the live page (`Ctrl+Shift+R`) if a cached version is still visible.
