@@ -95,6 +95,12 @@ Use only for a complete game that is genuinely free to claim. The daily GamerPow
 
 Use for legitimate free DLC, loot, beta/early access, limited promotions, or verified paid-game discounts. CheapShark automation adds bounded paid-game deals only when both its reported savings and the original/sale-price calculation are at least 50%, with positive paid prices.
 
+### Approximate INR metadata in Free Games and Offers
+
+Both listing collections expose a collapsed **Approximate INR conversion metadata** object so Sveltia preserves it on every save. It records the USD/INR base and quote, validated daily rate, rate date, Frankfurter provider name, and provider URL. Normally, leave these automation-managed fields unchanged.
+
+Public cards preserve verified source prices—CheapShark remains USD—and calculate a clearly labelled **Approx. sale price** or **Approx. value** in ₹. This is a reference conversion only, not an Indian regional store price, tax quote, or checkout guarantee. If metadata is absent or invalid, no approximate ₹ amount is shown. Public dates use English (India) and the `Asia/Kolkata` timezone; this does not change the SGU visual theme.
+
 ### Products
 
 Controls the existing affiliate loadout. Verify the current affiliate URL before saving. Do not remove disclosures or replace approved product imagery unless that content change is intended.
@@ -124,7 +130,7 @@ Expired, hidden, inactive, title-less, or URL-less records are not public. Publi
 
 ### Free Games and Offers
 
-The **Update game listings** Action runs daily at 02:17 UTC and can be manually dispatched. It imports GamerPower giveaways and makes one small CheapShark stores request plus one small deals request. GamerPower and CheapShark require no API keys for these endpoints.
+The **Update game listings** Action runs daily at 02:17 UTC / 07:47 IST and can be manually dispatched. It imports GamerPower giveaways, makes one small CheapShark stores request plus one small deals request, and requests Frankfurter’s daily USD/INR reference rate. GamerPower, CheapShark, and Frankfurter require no API keys for these endpoints. If the rate request fails, the run preserves the last validated conversion metadata and logs a warning rather than inventing a rate.
 
 Automation always preserves:
 
@@ -137,7 +143,7 @@ Automation always preserves:
 
 Turn on **Preserve every manual edit** after changing an imported title, description, URL, store, dates, or pricing. An overridden record stays editor-controlled even if it leaves the source feed. Turn the override off to return it to automation on a future run. Prefer **Hide from website** or **Listing is active** over deleting a record you may need later.
 
-GamerPower attribution must remain visible and linked on listing surfaces. CheapShark paid deals must keep their CheapShark redirect URLs and linked attribution.
+GamerPower attribution must remain visible and linked on listing surfaces. CheapShark paid deals must keep their CheapShark redirect URLs and linked attribution. Frankfurter attribution and the public warning that approximate ₹ values are not Indian regional checkout prices must also remain visible.
 
 ### Videos
 
@@ -168,4 +174,7 @@ Scheduled workflow files only run after they exist on the default branch. Use **
 - **YouTube update cannot resolve the channel:** verify the handle URL, or add a verified `YOUTUBE_CHANNEL_ID` secret and rerun.
 - **No trusted homepage game appears:** check exact store/source-store/platform metadata. Do not alter a title to force trust.
 - **Daily deals are empty:** CheapShark may have no qualifying paid deals in the bounded result, or a source request may have failed. Never create replacement pricing by hand unless independently verified.
+- **Approx. ₹ is missing:** confirm each record has a numeric USD source price and that the top-level `currencyConversion` object contains a positive USD→INR rate and valid rate date. Do not guess a replacement rate.
+- **Approx. ₹ differs from checkout:** expected—this is a daily reference conversion, not an Indian regional storefront price, tax quote, or guarantee. Trust the store’s checkout.
+- **Frankfurter refresh failed:** inspect the Action warning and endpoint availability. The importer retains the last validated rate; it never fabricates one.
 - **Cloudflare deployment succeeded but old CSS/JS remains:** hard-refresh and verify the deployment used `npx wrangler deploy`, not only `wrangler versions upload`.

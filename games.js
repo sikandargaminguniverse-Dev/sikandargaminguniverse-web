@@ -9,6 +9,10 @@
 window.GAMES_DATA = [];
 
 window.GamesUtils = (function () {
+  const PUBLIC_LOCALE = "en-IN";
+  const PUBLIC_TIME_ZONE = "Asia/Kolkata";
+  let currencyConversion = null;
+
   const TRUSTED_STORES = new Set([
     "Epic Games Store",
     "Steam",
@@ -106,24 +110,112 @@ window.GamesUtils = (function () {
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return String(value);
-    return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    return date.toLocaleDateString(PUBLIC_LOCALE, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: PUBLIC_TIME_ZONE
+    });
   }
 
-  function formatMoney(value, currency) {
+  function moneyAmount(value) {
+    if (value === undefined || value === null || value === "") return NaN;
+    if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
+    const match = String(value).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+    const amount = Number(match?.[0]);
+    return Number.isFinite(amount) ? amount : NaN;
+  }
+
+  function formatMoney(value, currency, options) {
     if (value === undefined || value === null || value === "") return "";
-    if (typeof value === "string" && /[^\d.,\s-]/.test(value)) return value;
-    const amount = Number(value);
+    if (!currency && typeof value === "string" && /[^\d.,\s-]/.test(value)) return value;
+    const amount = moneyAmount(value);
     if (!Number.isFinite(amount)) return String(value);
+    const settings = options || {};
     try {
-      return new Intl.NumberFormat(undefined, {
+      if (!currency) {
+        return new Intl.NumberFormat(PUBLIC_LOCALE, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }).format(amount);
+      }
+      return new Intl.NumberFormat(PUBLIC_LOCALE, {
         style: "currency",
-        currency: currency || "USD",
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        currency: currency,
+        currencyDisplay: "symbol",
+        minimumFractionDigits: settings.approximate ? 0 : 2,
+        maximumFractionDigits: settings.approximate ? 0 : 2
       }).format(amount);
     } catch (error) {
-      return `$${amount.toFixed(2)}`;
+      if (!currency) return amount.toFixed(2);
+      return currency === "INR" ? `₹${Math.round(amount)}` : `${currency} ${amount.toFixed(2)}`;
     }
+  }
+
+  function normalizeCurrencyConversion(value) {
+    const rate = Number(value && value.rate);
+    const date = String(value && value.date || "");
+    const parsedDate = new Date(`${date}T00:00:00Z`);
+    const dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(date)
+      && !Number.isNaN(parsedDate.getTime())
+      && parsedDate.toISOString().slice(0, 10) === date;
+    if (String(value && value.base || "").toUpperCase() !== "USD"
+      || String(value && value.quote || "").toUpperCase() !== "INR"
+      || !Number.isFinite(rate)
+      || rate <= 0
+      || !dateIsValid) return null;
+    return Object.assign({}, value, { base: "USD", quote: "INR", rate: rate, date: date });
+  }
+
+  function setCurrencyConversion(value) {
+    currencyConversion = normalizeCurrencyConversion(value);
+    return currencyConversion;
+  }
+
+  function itemCurrency(item) {
+    const explicit = String(item && item.priceCurrency || "").toUpperCase();
+    if (/^[A-Z]{3}$/.test(explicit)) return explicit;
+    if (["gamerpower", "cheapshark"].includes(String(item && item.source || "").toLowerCase())) return "USD";
+    if (/^Worth\s+(?:USD\s*)?\$/i.test(String(item && item.discount || ""))) return "USD";
+    return "";
+  }
+
+  function priceDetails(item) {
+    let originalValue = item && item.originalPrice;
+    let saleValue = item && item.salePrice;
+    let valueFromBadge = false;
+    if ((originalValue === undefined || originalValue === null || originalValue === "")
+      && (saleValue === undefined || saleValue === null || saleValue === "")
+      && itemCurrency(item) === "USD") {
+      const worth = String(item && item.discount || "").replace(/,/g, "").match(/^Worth\s+(?:USD\s*)?\$?\s*(\d+(?:\.\d+)?)/i);
+      if (worth) {
+        originalValue = worth[1];
+        valueFromBadge = true;
+      }
+    }
+    return {
+      originalValue,
+      saleValue,
+      originalAmount: moneyAmount(originalValue),
+      saleAmount: moneyAmount(saleValue),
+      valueFromBadge
+    };
+  }
+
+  function approximateInr(item, details) {
+    const conversion = currencyConversion;
+    if (!conversion || itemCurrency(item) !== conversion.base) return null;
+    const prices = details || priceDetails(item);
+    const saleIsPaid = Number.isFinite(prices.saleAmount) && prices.saleAmount > 0;
+    const sourceAmount = saleIsPaid ? prices.saleAmount : prices.originalAmount;
+    if (!Number.isFinite(sourceAmount) || sourceAmount <= 0) return null;
+    const converted = sourceAmount * conversion.rate;
+    return {
+      amount: converted,
+      text: `${saleIsPaid ? "Approx. sale price" : "Approx. value"} ${formatMoney(converted, "INR", { approximate: true })}`,
+      date: conversion.date,
+      rate: conversion.rate
+    };
   }
 
   function textElement(tag, className, text) {
@@ -176,14 +268,29 @@ window.GamesUtils = (function () {
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
     body.appendChild(metadata);
 
-    const original = formatMoney(item.originalPrice, item.priceCurrency);
-    const sale = formatMoney(item.salePrice, item.priceCurrency);
+    const details = priceDetails(item);
+    const sourceCurrency = itemCurrency(item);
+    const original = formatMoney(details.originalValue, sourceCurrency);
+    const isFreeValue = details.valueFromBadge
+      || (Number.isFinite(details.originalAmount) && details.originalAmount > 0 && details.saleAmount === 0);
+    const sale = isFreeValue ? "Free" : formatMoney(details.saleValue, sourceCurrency);
     if (original || sale) {
       const prices = document.createElement("div");
       prices.className = "game-prices";
-      if (original) prices.appendChild(textElement("span", "game-price-original", original));
+      if (original) {
+        const originalLabel = isFreeValue ? `Value ${original}` : original;
+        const originalClass = isFreeValue ? "game-price-value" : "game-price-original";
+        prices.appendChild(textElement("span", originalClass, originalLabel));
+      }
       if (sale) prices.appendChild(textElement("span", "game-price-sale", sale));
       body.appendChild(prices);
+    }
+
+    const approximate = approximateInr(item, details);
+    if (approximate) {
+      const inr = textElement("div", "game-price-inr", approximate.text);
+      inr.title = `Reference conversion using Frankfurter's USD/INR rate dated ${formatDate(`${approximate.date}T00:00:00Z`)}. This is not an Indian regional store or checkout price.`;
+      body.appendChild(inr);
     }
 
     if (item.description || item.note) {
@@ -246,12 +353,15 @@ window.GamesUtils = (function () {
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return response.json();
           });
-      return (Array.isArray(data.items) ? data.items : []).map(function (item) {
-        return Object.assign({}, item, { type: type });
-      });
+      return {
+        currencyConversion: normalizeCurrencyConversion(data.currencyConversion),
+        items: (Array.isArray(data.items) ? data.items : []).map(function (item) {
+          return Object.assign({}, item, { type: type });
+        })
+      };
     } catch (error) {
       console.warn(`Could not load content/${file}`, error);
-      return [];
+      return { currencyConversion: null, items: [] };
     }
   }
 
@@ -259,7 +369,11 @@ window.GamesUtils = (function () {
     loadFile("free-games.json", "free"),
     loadFile("offers.json", "offer")
   ]).then(function (lists) {
-    window.GAMES_DATA = lists[0].concat(lists[1]);
+    const conversions = lists.map(function (list) { return list.currencyConversion; }).filter(Boolean).sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date));
+    });
+    setCurrencyConversion(conversions[0] || null);
+    window.GAMES_DATA = lists[0].items.concat(lists[1].items);
     window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: window.GAMES_DATA }));
     return window.GAMES_DATA;
   });
@@ -275,6 +389,13 @@ window.GamesUtils = (function () {
     normalizeStore,
     isTrustedStore,
     isExpired,
+    formatDate,
+    formatMoney,
+    normalizeCurrencyConversion,
+    setCurrencyConversion,
+    itemCurrency,
+    priceDetails,
+    approximateInr,
     renderCard,
     renderList,
     byType,

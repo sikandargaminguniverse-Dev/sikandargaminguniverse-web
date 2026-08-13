@@ -3,6 +3,14 @@ import assert from "node:assert/strict";
 
 const files = {
   "free-games.json": {
+    currencyConversion: {
+      base: "USD",
+      quote: "INR",
+      rate: 95.35,
+      date: "2026-08-13",
+      source: "Frankfurter",
+      sourceUrl: "https://frankfurter.dev/"
+    },
     items: [
       { title: "Newest trusted", url: "https://www.gamerpower.com/open/a", platform: "PC, Epic Games Store", date: "2099-08-13", endDate: "2099-09-01" },
       { title: "Older trusted", url: "https://store.steampowered.com/app/1", platform: "PC", date: "2099-08-12" },
@@ -57,4 +65,28 @@ test("homepage selection is newest-first, trusted-only, and limited", () => {
 test("highest-discount sorting falls back to the display label", () => {
   const sorted = window.GamesUtils.sortItems(window.GamesUtils.byType("offer"), "discount");
   assert.deepEqual(sorted.map((item) => item.title), ["String discount", "Numeric discount"]);
+});
+
+test("public dates use English (India) and Asia/Kolkata", () => {
+  assert.equal(window.GamesUtils.formatDate("2026-08-13T20:00:00Z"), "14 Aug 2026");
+});
+
+test("verified USD source prices receive a clearly labelled approximate INR value", () => {
+  const item = { priceCurrency: "USD", originalPrice: "59.99", salePrice: "11.99" };
+  const approximate = window.GamesUtils.approximateInr(item);
+  assert.equal(window.GamesUtils.formatMoney(item.salePrice, item.priceCurrency), "$11.99");
+  assert.equal(approximate.text, "Approx. sale price ₹1,143");
+  assert.equal(approximate.date, "2026-08-13");
+
+  const freeValue = window.GamesUtils.approximateInr({ priceCurrency: "USD", discount: "Worth $24.99" });
+  assert.equal(freeValue.text, "Approx. value ₹2,383");
+});
+
+test("INR conversion is omitted for unsupported or invalid source currencies", () => {
+  assert.equal(window.GamesUtils.formatMoney("€10.00", ""), "€10.00");
+  assert.equal(window.GamesUtils.formatMoney("10.00", ""), "10.00");
+  assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "EUR", salePrice: "10.00" }), null);
+  assert.equal(window.GamesUtils.approximateInr({ salePrice: "10.00" }), null);
+  window.GamesUtils.setCurrencyConversion({ base: "USD", quote: "INR", rate: 0, date: "2026-08-13" });
+  assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "USD", salePrice: "10.00" }), null);
 });

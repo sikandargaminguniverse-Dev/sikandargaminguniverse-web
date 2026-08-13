@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildCollectionOutput,
   generatedGamerPowerItem,
   mergeSource,
   normalizeCheapSharkDeals,
+  normalizeCurrencyConversion,
   sortCollection
 } from "../scripts/update-gamerpower.mjs";
 
@@ -26,8 +28,41 @@ test("GamerPower entries use the normalized listing schema", () => {
   assert.equal(item.store, "Epic Games Store");
   assert.equal(item.sourceStore, "Epic Games Store");
   assert.equal(item.discount, "Worth $24.99");
+  assert.equal(item.originalPrice, "24.99");
+  assert.equal(item.salePrice, "0.00");
   assert.equal(item.active, true);
   assert.equal(item.priceCurrency, "USD");
+  assert.equal(generatedGamerPowerItem({ id: 43, worth: "24.99" }).originalPrice, "");
+});
+
+test("Frankfurter metadata accepts only a valid USD to INR reference rate", () => {
+  assert.deepEqual(normalizeCurrencyConversion([
+    { date: "2026-08-13", base: "USD", quote: "INR", rate: 95.35 }
+  ]), {
+    base: "USD",
+    quote: "INR",
+    rate: 95.35,
+    date: "2026-08-13",
+    source: "Frankfurter",
+    sourceUrl: "https://frankfurter.dev/"
+  });
+  assert.equal(normalizeCurrencyConversion({ date: "2026-08-13", base: "EUR", quote: "INR", rate: 110 }), null);
+  assert.equal(normalizeCurrencyConversion({ date: "2026-99-99", base: "USD", quote: "INR", rate: 95 }), null);
+  assert.equal(normalizeCurrencyConversion({ date: "2026-08-13", base: "USD", quote: "INR", rate: 0 }), null);
+});
+
+test("collection output preserves CMS-safe metadata and writes the verified conversion", () => {
+  const conversion = normalizeCurrencyConversion({ date: "2026-08-13", base: "USD", quote: "INR", rate: 95.35 });
+  const output = buildCollectionOutput(
+    { lastUpdated: "old", currencyConversion: { rate: 1 }, editorialNote: "keep me", items: [{ title: "Old" }] },
+    [{ title: "New" }],
+    "2026-08-14T00:00:00.000Z",
+    conversion
+  );
+  assert.equal(output.lastUpdated, "2026-08-14T00:00:00.000Z");
+  assert.equal(output.editorialNote, "keep me");
+  assert.equal(output.currencyConversion.rate, 95.35);
+  assert.deepEqual(output.items, [{ title: "New" }]);
 });
 
 test("CheapShark imports only real paid discounts of at least 50 percent", () => {

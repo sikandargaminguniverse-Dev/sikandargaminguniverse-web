@@ -49,6 +49,20 @@ collections:
         format: json
         fields:
           - { label: Last automated update, name: lastUpdated, widget: string, required: false, hint: "Written by automation. Do not change unless troubleshooting." }
+          - &currency_conversion
+            label: Approximate INR conversion metadata
+            name: currencyConversion
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Automation preserves and refreshes this verified daily reference rate. Do not treat it as an Indian store or checkout price."
+            fields:
+              - { label: Source currency, name: base, widget: string, default: USD, hint: "Automation currently converts verified USD source prices." }
+              - { label: Display currency, name: quote, widget: string, default: INR }
+              - { label: Reference rate, name: rate, widget: number, value_type: float, min: 0, hint: "INR equivalent of USD 1. Written by automation." }
+              - { label: Rate date, name: date, widget: string, hint: "Official reference-rate date in YYYY-MM-DD form." }
+              - { label: Rate provider, name: source, widget: string, default: Frankfurter }
+              - { label: Provider URL, name: sourceUrl, widget: string, default: "https://frankfurter.dev/" }
           - label: Free game listings
             name: items
             widget: list
@@ -90,6 +104,7 @@ collections:
         format: json
         fields:
           - { label: Last automated update, name: lastUpdated, widget: string, required: false, hint: "Written by automation. Do not change unless troubleshooting." }
+          - *currency_conversion
           - label: Offer listings
             name: items
             widget: list

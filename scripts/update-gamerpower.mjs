@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
 export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
 export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=35";
+export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
 const USER_AGENT = process.env.SGU_SYNC_USER_AGENT || "SikandarGamingUniverse-website/2.0 (https://github.com/sikandargaminguniverse-Dev/sikandargaminguniverse-web)";
 const FREE_GAMES_FILE = resolve("content/free-games.json");
 const OFFERS_FILE = resolve("content/offers.json");
@@ -17,6 +18,7 @@ export async function readCollection(path) {
   try {
     const parsed = JSON.parse(await readFile(path, "utf8"));
     return {
+      ...parsed,
       lastUpdated: parsed.lastUpdated || "",
       items: Array.isArray(parsed.items) ? parsed.items : []
     };
@@ -24,6 +26,34 @@ export async function readCollection(path) {
     if (error.code === "ENOENT") return { lastUpdated: "", items: [] };
     throw error;
   }
+}
+
+export function normalizeCurrencyConversion(payload) {
+  const record = Array.isArray(payload) ? payload[0] : payload;
+  const base = String(record?.base || "").toUpperCase();
+  const quote = String(record?.quote || "").toUpperCase();
+  const rate = Number(record?.rate);
+  const date = String(record?.date || "");
+  const parsedDate = new Date(`${date}T00:00:00Z`);
+  const dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(date)
+    && !Number.isNaN(parsedDate.getTime())
+    && parsedDate.toISOString().slice(0, 10) === date;
+  if (base !== "USD" || quote !== "INR" || !Number.isFinite(rate) || rate <= 0 || !dateIsValid) return null;
+  return {
+    base,
+    quote,
+    rate,
+    date,
+    source: "Frankfurter",
+    sourceUrl: "https://frankfurter.dev/"
+  };
+}
+
+function gamerPowerWorth(value) {
+  if (!value || value === "N/A") return "";
+  const match = String(value).replace(/,/g, "").match(/(?:(?:USD\s*)?\$\s*|USD\s+)(\d+(?:\.\d+)?)/i);
+  const amount = Number(match?.[1]);
+  return Number.isFinite(amount) && amount > 0 ? amount.toFixed(2) : "";
 }
 
 export function isoDate(value) {
@@ -45,6 +75,7 @@ function knownStoreFromPlatform(platform) {
 
 export function generatedGamerPowerItem(entry, previous) {
   const worth = entry.worth && entry.worth !== "N/A" ? `Worth ${entry.worth}` : entry.type || "Giveaway";
+  const worthAmount = gamerPowerWorth(entry.worth);
   const platform = entry.platforms || "";
   return {
     id: previous?.id || `gamerpower-${entry.id}`,
@@ -60,8 +91,8 @@ export function generatedGamerPowerItem(entry, previous) {
     sourceStore: knownStoreFromPlatform(platform),
     date: isoDate(entry.published_date),
     endDate: isoDate(entry.end_date),
-    originalPrice: "",
-    salePrice: "",
+    originalPrice: worthAmount,
+    salePrice: worthAmount ? "0.00" : "",
     priceCurrency: "USD",
     discountPercent: "",
     discount: worth,
@@ -194,6 +225,18 @@ export function sortCollection(items) {
     });
 }
 
+export function buildCollectionOutput(existing, items, lastUpdated, currencyConversion) {
+  const metadata = Object.fromEntries(
+    Object.entries(existing || {}).filter(([key]) => !["lastUpdated", "currencyConversion", "items"].includes(key))
+  );
+  return {
+    lastUpdated,
+    ...(currencyConversion ? { currencyConversion } : {}),
+    ...metadata,
+    items: Array.isArray(items) ? items : []
+  };
+}
+
 export async function fetchJson(url, label, fetchImpl = fetch) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
@@ -210,10 +253,14 @@ export async function fetchJson(url, label, fetchImpl = fetch) {
 }
 
 export async function main() {
-  const [entries, stores, deals, freeGames, offers] = await Promise.all([
+  const [entries, stores, deals, ratePayload, freeGames, offers] = await Promise.all([
     fetchJson(GAMERPOWER_API_URL, "GamerPower"),
     fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores"),
     fetchJson(CHEAPSHARK_DEALS_URL, "CheapShark deals"),
+    fetchJson(USD_INR_RATE_URL, "Frankfurter USD/INR reference rate").catch((error) => {
+      console.warn(`Could not refresh the USD/INR reference rate; preserving the previous verified rate. ${error.message}`);
+      return null;
+    }),
     readCollection(FREE_GAMES_FILE),
     readCollection(OFFERS_FILE)
   ]);
@@ -238,13 +285,21 @@ export async function main() {
   const withGamerPower = mergeSource(offers.items, offerIncoming, "gamerpower");
   const mergedOffers = sortCollection(mergeSource(withGamerPower, cheapSharkIncoming, "cheapshark"));
   const lastUpdated = new Date().toISOString();
+  const currencyConversion = [
+    normalizeCurrencyConversion(ratePayload),
+    normalizeCurrencyConversion(freeGames.currencyConversion),
+    normalizeCurrencyConversion(offers.currencyConversion)
+  ].filter(Boolean).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
 
   await Promise.all([
-    writeFile(FREE_GAMES_FILE, `${JSON.stringify({ lastUpdated, items: mergedFree }, null, 2)}\n`),
-    writeFile(OFFERS_FILE, `${JSON.stringify({ lastUpdated, items: mergedOffers }, null, 2)}\n`)
+    writeFile(FREE_GAMES_FILE, `${JSON.stringify(buildCollectionOutput(freeGames, mergedFree, lastUpdated, currencyConversion), null, 2)}\n`),
+    writeFile(OFFERS_FILE, `${JSON.stringify(buildCollectionOutput(offers, mergedOffers, lastUpdated, currencyConversion), null, 2)}\n`)
   ]);
 
-  console.log(`Listing sync complete: ${freeIncoming.length} free games, ${offerIncoming.length} GamerPower offers, ${cheapSharkIncoming.length} CheapShark deals.`);
+  const rateSummary = currencyConversion
+    ? ` USD 1 ≈ INR ${currencyConversion.rate} (${currencyConversion.date}, Frankfurter reference rate).`
+    : " No verified USD/INR reference rate is available, so approximate INR values will remain hidden.";
+  console.log(`Listing sync complete: ${freeIncoming.length} free games, ${offerIncoming.length} GamerPower offers, ${cheapSharkIncoming.length} CheapShark deals.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

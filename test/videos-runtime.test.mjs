@@ -30,3 +30,7 @@ test("video runtime derives official YouTube thumbnails", () => {
     "https://i.ytimg.com/vi/AbCdEfGhI12/hqdefault.jpg"
   );
 });
+
+test("video publish dates use English (India) and Asia/Kolkata", () => {
+  assert.equal(window.SGUVideos.formatDate("2026-08-13T20:00:00Z"), "14 Aug 2026");
+});

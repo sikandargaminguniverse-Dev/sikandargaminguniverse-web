@@ -11,7 +11,7 @@ A phone-friendly static HTML/CSS/JavaScript site hosted with Cloudflare Workers 
 - `admin/` — Sveltia CMS panel at `/admin/`
 - `games.js` / `listings.css` — shared active-listing rules, store normalization, sorting, and compact cards
 - `videos.js` — shared YouTube card and empty-state renderer
-- `scripts/update-gamerpower.mjs` — daily GamerPower and bounded CheapShark import
+- `scripts/update-gamerpower.mjs` — daily GamerPower/CheapShark import and USD→INR reference-rate refresh
 - `scripts/update-youtube-videos.mjs` — official YouTube Atom-feed import
 - `.github/workflows/` — scheduled listing and video refreshes, each with manual dispatch
 - `assets/` — the original profile PNG, approved product photos, and CMS uploads
@@ -32,8 +32,8 @@ Live site:
 The panel has a clear left-navigation area for:
 
 - **Current Quest** — show/hide, image, label, title, description, current button URL, and button text
-- **Free Games** — complete free-game claims, including source/store/date/price/visibility/override controls
-- **Offers** — free DLC/loot/betas/promotions plus verified paid-game deals of 50% or more
+- **Free Games** — complete free-game claims, including source/store/date/price/visibility/override and approximate-INR metadata controls
+- **Offers** — free DLC/loot/betas/promotions plus verified paid-game deals of 50% or more and the same conversion metadata
 - **Products** — image, name, note, affiliate URL, and sort priority
 - **Videos** — current YouTube URL, title, Long Form/Short correction, date, thumbnail, visibility, and override fields
 - **Social Links** — platform and current public URL
@@ -59,6 +59,14 @@ The same daily run makes only two small CheapShark requests: the active store li
 - both CheapShark’s reported savings and the price-derived discount are at least 50%.
 
 The importer deduplicates a game/store pair and uses the required CheapShark redirect URL. It does not scrape stores, fabricate pricing, or cache a large catalog. CheapShark provides no end date, so these records rotate out when they leave the bounded daily result. Linked CheapShark attribution appears on the Offers surfaces.
+
+### English (India), IST, and approximate INR
+
+Public pages declare English (India) (`en-IN`). Listing and video dates are formatted with `Asia/Kolkata`, so source timestamps near midnight are shown on the correct IST calendar date. Public Cookie Golem counters also use Indian digit grouping. This is a locale change only; the established SGU visual theme is unchanged.
+
+Verified source prices remain in their original currency. CheapShark prices therefore remain USD. The daily listing Action also requests the no-key Frankfurter v2 endpoint `https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR` and writes the validated rate, rate date, base/quote currencies, provider, and provider URL to the top-level `currencyConversion` object in both listing files. Approximate INR is calculated in the browser from that metadata and shown as **Approx. sale price** or **Approx. value**.
+
+These ₹ amounts are daily reference conversions, **not** Indian regional store prices, tax-inclusive quotes, or checkout guarantees. The source attribution and caveat remain visible on listing surfaces. If no valid rate exists, the site omits approximate INR instead of inventing a conversion. If Frankfurter is temporarily unavailable, automation keeps the last validated metadata and logs a warning. The metadata is explicitly represented in Sveltia so a CMS save does not discard it; editors should normally leave it under automation control.
 
 ### Trusted homepage storefront rules
 
@@ -98,7 +106,7 @@ The homepage displays only the 3 newest visible videos and links to `videos.html
 
 ## Workflow setup and permissions
 
-Both automations use GitHub’s built-in `GITHUB_TOKEN`; GamerPower and CheapShark need no API key. `YOUTUBE_CHANNEL_ID` is optional and is not a credential.
+Both automations use GitHub’s built-in `GITHUB_TOKEN`; GamerPower, CheapShark, and Frankfurter need no API key. `YOUTUBE_CHANNEL_ID` is optional and is not a credential.
 
 If an Action cannot commit, open **GitHub repository → Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save. Review failed runs before manually editing generated source IDs. Scheduled workflows run from the default branch, so new workflow files become active after the pull request reaches `main`.
 

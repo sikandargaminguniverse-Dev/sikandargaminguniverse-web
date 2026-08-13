@@ -46,7 +46,12 @@ window.SGUVideos = (function () {
     const date = new Date(value);
     return Number.isNaN(date.getTime())
       ? String(value)
-      : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      : date.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "Asia/Kolkata"
+        });
   }
 
   function createCard(item) {
@@ -162,5 +167,5 @@ window.SGUVideos = (function () {
     }
   }
 
-  return { normalizeType, visibleItems, videoId, youtubeThumbnail, createCard, render, load };
+  return { normalizeType, visibleItems, videoId, youtubeThumbnail, formatDate, createCard, render, load };
 })();

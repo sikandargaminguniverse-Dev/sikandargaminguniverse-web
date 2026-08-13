@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -556,7 +556,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <!-- ============ VIDEOS ============ -->
 <section id="videos" class="videos-section">
   <h2 class="section-title"><span class="section-index">01</span> Videos</h2>
-  <p class="section-sub">Long-form adventures and quick Shorts from the SGU channel.</p>
+  <p class="section-sub">Long-form adventures and quick Shorts from the SGU channel. Publish dates are shown in IST.</p>
   <div class="video-toolbar">
     <span class="video-preview-note">The 3 newest uploads, synced from the official channel.</span>
     <div class="video-preview-actions">
@@ -604,7 +604,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="offers.html" class="btn btn-ghost btn-small">See all offers →</a>
     </div>
   </div>
-  <p class="data-credit">Giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Paid-game deals use <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> links. Listings can also be added or overridden manually.</p>
+  <p class="data-credit">Giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Paid-game deals use <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> links. Approx. ₹ amounts use a daily <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> USD/INR reference rate; they are not Indian regional store or checkout prices. Dates are shown in IST. Listings can also be added or overridden manually.</p>
 </section>
 
 <!-- ============ LOADOUT / AFFILIATE ============ -->
@@ -980,7 +980,7 @@ window.SITE_CONFIG = {
     if (KILL_MILESTONES.has(kills) && !state.milestones[kills]) {
       unlockKillMilestone(kills);
     } else if (kills > 1) {
-      toast(`Golem #${kills.toLocaleString()} defeated!`);
+      toast(`Golem #${kills.toLocaleString("en-IN")} defeated!`);
     }
   }
 
@@ -1024,7 +1024,7 @@ window.SITE_CONFIG = {
     state.totalDmg -= cost;
     state.power += 1;
     const wonTripleCrown = checkTripleCrown();
-    if (!wonTripleCrown) toast(`Power level up! Now ${state.power.toLocaleString()} DMG — bet`);
+    if (!wonTripleCrown) toast(`Power level up! Now ${state.power.toLocaleString("en-IN")} DMG — bet`);
 
     save();
     render();
@@ -1106,7 +1106,7 @@ window.SITE_CONFIG = {
       name.textContent = unlocked ? title.name : "???";
       const description = document.createElement("div");
       description.className = "achievement-description";
-      description.textContent = unlocked ? title.desc : `${title.k.toLocaleString()} kills`;
+      description.textContent = unlocked ? title.desc : `${title.k.toLocaleString("en-IN")} kills`;
       const status = document.createElement("div");
       status.className = "achievement-status";
       status.textContent = unlocked ? "Unlocked" : "Locked";
@@ -1229,12 +1229,12 @@ window.SITE_CONFIG = {
     const maxHp = getMaxHp(state.kos);
     const hpPercent = Math.max(0, Math.min(100, (state.hp / maxHp) * 100));
     els.hpFill.style.width = `${hpPercent}%`;
-    els.hpText.textContent = `${state.hp.toLocaleString()} / ${maxHp.toLocaleString()}`;
-    els.dmgText.textContent = state.totalDmg.toLocaleString();
-    els.kosText.textContent = state.kos.toLocaleString();
-    els.powerText.textContent = state.power.toLocaleString();
+    els.hpText.textContent = `${state.hp.toLocaleString("en-IN")} / ${maxHp.toLocaleString("en-IN")}`;
+    els.dmgText.textContent = state.totalDmg.toLocaleString("en-IN");
+    els.kosText.textContent = state.kos.toLocaleString("en-IN");
+    els.powerText.textContent = state.power.toLocaleString("en-IN");
     const cost = getCost(state.power);
-    els.upgradeBtn.textContent = `Level Up Power — costs ${cost.toLocaleString()} DMG`;
+    els.upgradeBtn.textContent = `Level Up Power — costs ${cost.toLocaleString("en-IN")} DMG`;
     els.upgradeBtn.disabled = state.totalDmg < cost;
   }
 })();
