@@ -1,0 +1,45 @@
+name: Update GamerPower listings
+
+on:
+  schedule:
+    # Once daily at 02:17 UTC (07:47 IST).
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gamerpower-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-listings:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch active GamerPower giveaways
+        run: node scripts/update-gamerpower.mjs
+
+      - name: Commit updated managed content
+        shell: bash
+        run: |
+          if git diff --quiet -- content/free-games.json content/offers.json; then
+            echo "No listing changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/free-games.json content/offers.json
+          git commit -m "chore: refresh GamerPower listings"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
