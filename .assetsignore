@@ -1,7 +1,12 @@
 .git
 .github
 .gitignore
+.wrangler
+.dev.vars
 .assetsignore
 wrangler.jsonc
 README.md
+ADMIN_SETUP.md
+scripts
+node_modules
 *.log

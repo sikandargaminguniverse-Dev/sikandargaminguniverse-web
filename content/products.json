@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "name": "L-Shaped Gaming Table",
+      "note": "Spacious L-shape for dual setup.",
+      "url": "https://www.amazon.ae/dp/B086ZSLPN1?ref=ppx_yo2ov_dt_b_fed_asin_title",
+      "image": "assets/loadout/product-1.jpg",
+      "order": 70
+    },
+    {
+      "name": "ASUS TUF Gaming F15 Laptop",
+      "note": "TUF power for every match.",
+      "url": "https://amzn.to/4ucHp5D",
+      "image": "assets/loadout/product-2.jpg",
+      "order": 60
+    },
+    {
+      "name": "ASUS ROG Strix Monitor",
+      "note": "Fast refresh, crisp visuals.",
+      "url": "https://amzn.to/43iPbyY",
+      "image": "assets/loadout/product-3.jpg",
+      "order": 50
+    },
+    {
+      "name": "DJI Osmo Pocket 3",
+      "note": "Pocket 3-axis gimbal camera.",
+      "url": "https://amzn.to/3PHZ6Lv",
+      "image": "assets/loadout/product-4.jpg",
+      "order": 40
+    },
+    {
+      "name": "DJI Mic Mini",
+      "note": "Compact wireless mic.",
+      "url": "https://amzn.to/3Re3Dps",
+      "image": "assets/loadout/product-5.jpg",
+      "order": 30
+    },
+    {
+      "name": "Cooling Pad",
+      "note": "Keeps thermals low.",
+      "url": "https://amzn.to/42F8SAY",
+      "image": "assets/loadout/product-6.jpg",
+      "order": 20
+    },
+    {
+      "name": "Portronics Wireless Keyboard & Mouse",
+      "note": "Wireless combo for clean desk.",
+      "url": "https://amzn.to/4tKnD0m",
+      "image": "assets/loadout/product-7.jpg",
+      "order": 10
+    }
+  ]
+}
