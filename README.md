@@ -42,8 +42,17 @@ inside `index.html`.
 stay in the same folder — they reference each other by relative path. If
 you upload to GitHub, upload all of them into the same repository.
 
-## Hosting for free
-See the step-by-step guide from the chat where this was built — covers
-free hosting (GitHub Pages / Cloudflare Pages / Netlify) and a free
-first-year domain option. Once hosted, `yoursite.com/`,
-`yoursite.com/free-games.html`, and `yoursite.com/offers.html` will all work.
+## Hosting (Cloudflare)
+This repo is a **static site** (HTML/CSS/JS). Cloudflare must upload the
+files as **assets**, not as a Worker script.
+
+`wrangler.jsonc` already does that. In the Cloudflare dashboard, the
+deploy command can stay:
+
+```
+npx wrangler versions upload
+```
+
+If the project name in Cloudflare is different from
+`sikandargaminguniverse-web`, change the `"name"` field in `wrangler.jsonc`
+to match it exactly, then redeploy.

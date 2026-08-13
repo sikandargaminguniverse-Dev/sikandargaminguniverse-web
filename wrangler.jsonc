@@ -1,0 +1,11 @@
+{
+  // Static site for Cloudflare Workers (no Worker script).
+  // Fixes: "Missing entry-point to Worker script or to assets directory"
+  "name": "sikandargaminguniverse-web",
+  "compatibility_date": "2026-08-13",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

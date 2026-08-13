@@ -403,7 +403,7 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   <div class="hero-inner">
     <div class="hero-frame">
       <div class="avatar-frame">
-        <img id="avatarImg" src="assets/avatar.jpg" alt="Profile picture" onerror="this.parentElement.classList.add('img-fallback')">
+        <img id="avatarImg" src="assets/logo.png" alt="Sikandar Gaming Universe logo" onerror="this.parentElement.classList.add('img-fallback')">
       </div>
       <span class="live-chip"><span class="live-dot"></span>ONLINE</span>
     </div>
@@ -548,7 +548,7 @@ window.SITE_CONFIG = {
     name: "Sikandar Gaming Universe",
     handle: "@SikandarGamingUniverse",
     tagline: "Full send, every match. Gameplay, gear reviews & the loot drops worth grabbing.",
-    avatar: "assets/avatar.jpg",     // your profile picture — replace this file
+    avatar: "assets/logo.png",       // channel logo / profile picture
     banner: "assets/banner.jpg"      // background banner — replace this file
   },
 
@@ -556,12 +556,12 @@ window.SITE_CONFIG = {
   // This is the box that says "this is an offer/game/app, get it here".
   // Update this EVERY time you mention something in a video.
   quest: {
-    active: true,                     // set to false to hide this section
+    active: true,
     label: "CURRENT QUEST",
-    title: "Update this with today's game/app/offer name",
-    description: "Say what it is and why viewers should grab it — 1-2 short lines.",
-    buttonText: "Claim It",
-    buttonUrl: ""                     // paste the game/app/offer link here
+    title: "New drops incoming",
+    description: "Free games and store deals land here first. Check back — the next claim is loading.",
+    buttonText: "See free games",
+    buttonUrl: "free-games.html"
   },
 
   // ---- SOCIAL LINKS -------------------------------------------------------
@@ -569,7 +569,7 @@ window.SITE_CONFIG = {
   socials: [
     { platform: "YouTube",   url: "https://www.youtube.com/@SikandarGamingUniverse" },
     { platform: "Instagram", url: "https://www.instagram.com/sikandargaminguniverse" },
-    { platform: "Discord",   url: "discord.gg/XQ7BvyUQr7" },
+    { platform: "Discord",   url: "https://discord.gg/XQ7BvyUQr7" },
     { platform: "X",         url: "" },
     { platform: "Telegram",  url: "" },
     { platform: "WhatsApp",  url: "" }
@@ -585,45 +585,46 @@ window.SITE_CONFIG = {
       name: "L-Shaped Gaming Table",
       note: "Spacious L-shape for dual setup.",
       url: "https://link.amazon/B01C79cPN",
-      image: "assets/loadout/product-1.jpg"
+      image: "assets/logo.png"
     },
     {
       name: "ASUS TUF Gaming F15 Laptop",
       note: "TUF power for every match.",
       url: "https://amzn.to/4ucHp5D",
-      image: "assets/loadout/product-2.jpg"
+      image: "assets/logo.png"
     },
     {
       name: "ASUS ROG Strix Monitor",
       note: "Fast refresh, crisp visuals.",
       url: "https://amzn.to/43iPbyY",
-      image: "assets/loadout/product-3.jpg"
+      image: "assets/logo.png"
     },
     {
       name: "DJI Osmo Pocket 3",
       note: "Pocket 3-axis gimbal camera.",
       url: "https://amzn.to/3PHZ6Lv",
-      image: "assets/loadout/product-4.jpg"
+      image: "assets/logo.png"
     },
     {
       name: "DJI Mic Mini",
       note: "Compact wireless mic.",
       url: "https://amzn.to/3Re3Dps",
-      image: "assets/loadout/product-5.jpg"
+      image: "assets/logo.png"
     },
     {
       name: "Cooling Pad",
       note: "Keeps thermals low.",
       url: "https://amzn.to/42F8SAY",
-      image: "assets/loadout/product-6.jpg"
+      image: "assets/logo.png"
     },
     {
       name: "Portronics Wireless Keyboard & Mouse",
       note: "Wireless combo for clean desk.",
       url: "https://amzn.to/4tKnD0m",
-      image: "assets/loadout/product-7.jpg"
+      image: "assets/logo.png"
     }
-  ]\n};
+  ]
+};
 
 (function () {
   const cfg = window.SITE_CONFIG || {};
@@ -667,8 +668,8 @@ window.SITE_CONFIG = {
   if (window.GamesUtils) {
     const freeGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("free"), "newest").slice(0, 4);
     const offerGames = window.GamesUtils.sortByDateTime(window.GamesUtils.byType("offer"), "newest").slice(0, 4);
-    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games listed yet.");
-    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers listed yet.");
+    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "Coming soon — next free claim drops here.");
+    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "Coming soon — next sale lands here.");
   }
 
   /* ---------------------------------------------------------------------
@@ -895,6 +896,27 @@ window.SITE_CONFIG = {
   }
   function load() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
+})();
+
+</script>
+</body>
+</html>
+turn null; }
+  }
+})();
+
+</script>
+</body>
+</html>
+return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
+})();
+
+</script>
+</body>
+</html>
+turn null; }
   }
 })();
 
