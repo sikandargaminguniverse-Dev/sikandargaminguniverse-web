@@ -1,97 +1,134 @@
 /* =========================================================================
-   SIKANDAR GAMING UNIVERSE — FREE GAMES & OFFERS
+   SIKANDAR GAMING UNIVERSE — MANAGED FREE GAMES & OFFERS
    -------------------------------------------------------------------------
-   Add a new { ... } block anytime a real free game or deal drops.
-   Newest date+time always shows first automatically.
+   The lists are stored in content/free-games.json and content/offers.json.
+   They can be edited from /admin and are refreshed daily from GamerPower.
    ========================================================================= */
 
-window.GAMES_DATA = [
-  // Add real free games and offers here. Example:
-  // {
-  //   title: "Game Name",
-  //   type: "free",          // or "offer"
-  //   platform: "Epic Games",
-  //   date: "2026-08-13",
-  //   time: "18:00",
-  //   url: "https://store.epicgames.com/",
-  //   discount: "",
-  //   note: "Claim before it rotates out."
-  // }
-];
+window.GAMES_DATA = [];
 
-/* =========================================================================
-   Shared helpers — used by index.html, free-games.html, and offers.html.
-   No need to edit anything below this line.
-   ========================================================================= */
 window.GamesUtils = (function () {
-
   function toTimestamp(item) {
-    const t = item.time && /^\d{1,2}:\d{2}$/.test(item.time) ? item.time : "00:00";
-    const ts = new Date(`${item.date}T${t}:00`).getTime();
-    return isNaN(ts) ? 0 : ts;
+    const raw = item && (item.date || item.publishedDate);
+    if (!raw) return 0;
+    const timestamp = new Date(raw).getTime();
+    return Number.isFinite(timestamp) ? timestamp : 0;
+  }
+
+  function toPriority(item) {
+    const value = Number(item && (item.order ?? item.sortOrder));
+    return Number.isFinite(value) ? value : 0;
   }
 
   function sortByDateTime(list, order) {
-    const sorted = [...list].sort((a, b) => toTimestamp(a) - toTimestamp(b));
-    return order === "oldest" ? sorted : sorted.reverse(); // default newest first
+    const sorted = [...list].sort(function (a, b) {
+      const difference = toTimestamp(a) - toTimestamp(b);
+      if (difference) return difference;
+      return String(a.title || "").localeCompare(String(b.title || ""));
+    });
+    return order === "oldest" ? sorted : sorted.reverse();
+  }
+
+  function sortByPriority(list) {
+    return [...list].sort(function (a, b) {
+      return toPriority(b) - toPriority(a) || toTimestamp(b) - toTimestamp(a);
+    });
+  }
+
+  function sortItems(list, order) {
+    return order === "priority" ? sortByPriority(list) : sortByDateTime(list, order);
+  }
+
+  function formatDate(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   }
 
   function formatDateTime(item) {
-    if (!item.date) return "";
-    const d = new Date(`${item.date}T${item.time || "00:00"}:00`);
-    if (isNaN(d.getTime())) return item.date;
-    const datePart = d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-    const timePart = item.time ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "";
-    return timePart ? `${datePart} · ${timePart}` : datePart;
+    if (!item) return "";
+    const raw = item.date || item.publishedDate;
+    if (!raw) return "";
+    const date = new Date(raw);
+    if (Number.isNaN(date.getTime())) return String(raw);
+    const hasTime = /T\d{2}:\d{2}/.test(String(raw));
+    const options = { day: "numeric", month: "short", year: "numeric" };
+    if (hasTime) {
+      options.hour = "2-digit";
+      options.minute = "2-digit";
+    }
+    return date.toLocaleString(undefined, options);
   }
 
-  function renderRow(item) {
-    const el = document.createElement(item.url ? "a" : "div");
-    el.className = "game-row";
+  function textElement(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
+  }
+
+  function renderCard(item) {
+    const card = document.createElement("article");
+    card.className = "game-card";
+
+    const media = document.createElement("div");
+    media.className = "game-card-media";
+    if (item.image) {
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = item.title ? `${item.title} artwork` : "Game artwork";
+      image.loading = "lazy";
+      image.addEventListener("error", function () {
+        image.remove();
+        media.classList.add("game-card-media-fallback");
+        media.textContent = "SGU DROP";
+      });
+      media.appendChild(image);
+    } else {
+      media.classList.add("game-card-media-fallback");
+      media.textContent = "SGU DROP";
+    }
+
+    const body = document.createElement("div");
+    body.className = "game-card-body";
+    body.appendChild(textElement("h3", "game-card-title", item.title || "Untitled drop"));
+
+    const metadata = document.createElement("div");
+    metadata.className = "game-card-meta";
+    if (item.platform) metadata.appendChild(textElement("span", "game-platform", item.platform));
+    if (item.discount) metadata.appendChild(textElement("span", "game-discount", item.discount));
+    body.appendChild(metadata);
+
+    if (item.description || item.note) {
+      body.appendChild(textElement("p", "game-card-description", item.description || item.note));
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "game-card-footer";
+    const dateBits = [];
+    if (item.date) dateBits.push(formatDateTime(item));
+    if (item.endDate) dateBits.push(`Ends ${formatDate(item.endDate)}`);
+    footer.appendChild(textElement("span", "game-datetime", dateBits.join(" · ")));
+
     if (item.url) {
-      el.href = item.url;
-      el.target = "_blank";
-      el.rel = "noopener";
+      const open = document.createElement("a");
+      open.className = "btn btn-primary game-open";
+      open.href = item.url;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.textContent = "Open ↗";
+      open.setAttribute("aria-label", `Open ${item.title || "game"}`);
+      footer.appendChild(open);
     }
-
-    const top = document.createElement("div");
-    top.className = "game-row-top";
-    const title = document.createElement("span");
-    title.className = "game-title";
-    title.textContent = item.title || "";
-    const dateTime = document.createElement("span");
-    dateTime.className = "game-datetime";
-    dateTime.textContent = formatDateTime(item);
-    top.append(title, dateTime);
-    el.appendChild(top);
-
-    const meta = document.createElement("div");
-    meta.className = "game-meta";
-    if (item.platform) {
-      const platform = document.createElement("span");
-      platform.className = "game-platform";
-      platform.textContent = item.platform;
-      meta.appendChild(platform);
-    }
-    if (item.discount) {
-      const discount = document.createElement("span");
-      discount.className = "game-discount";
-      discount.textContent = item.discount;
-      meta.appendChild(discount);
-    }
-    el.appendChild(meta);
-
-    if (item.note) {
-      const note = document.createElement("div");
-      note.className = "game-note";
-      note.textContent = item.note;
-      el.appendChild(note);
-    }
-    return el;
+    body.appendChild(footer);
+    card.append(media, body);
+    return card;
   }
 
   function renderList(containerEl, items, emptyText) {
-    containerEl.innerHTML = "";
+    if (!containerEl) return;
+    containerEl.textContent = "";
     if (!items.length) {
       const empty = document.createElement("p");
       empty.className = "games-empty";
@@ -99,12 +136,51 @@ window.GamesUtils = (function () {
       containerEl.appendChild(empty);
       return;
     }
-    items.forEach(item => containerEl.appendChild(renderRow(item)));
+    items.forEach(function (item) { containerEl.appendChild(renderCard(item)); });
   }
 
   function byType(type) {
-    return (window.GAMES_DATA || []).filter(g => g.title && g.type === type);
+    return (window.GAMES_DATA || []).filter(function (game) {
+      return game && game.title && game.type === type && game.hidden !== true && game.active !== false;
+    });
   }
 
-  return { toTimestamp, sortByDateTime, formatDateTime, renderRow, renderList, byType };
+  async function loadFile(file, type) {
+    try {
+      const loader = window.SGUContent && window.SGUContent.get;
+      const data = loader
+        ? await loader(file, { items: [] })
+        : await fetch(`content/${file}`, { cache: "no-cache" }).then(function (response) {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+          });
+      return (Array.isArray(data.items) ? data.items : []).map(function (item) {
+        return Object.assign({}, item, { type: type });
+      });
+    } catch (error) {
+      console.warn(`Could not load content/${file}`, error);
+      return [];
+    }
+  }
+
+  const ready = Promise.all([
+    loadFile("free-games.json", "free"),
+    loadFile("offers.json", "offer")
+  ]).then(function (lists) {
+    window.GAMES_DATA = lists[0].concat(lists[1]);
+    window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: window.GAMES_DATA }));
+    return window.GAMES_DATA;
+  });
+
+  return {
+    ready,
+    toTimestamp,
+    sortByDateTime,
+    sortByPriority,
+    sortItems,
+    formatDateTime,
+    renderCard,
+    renderList,
+    byType
+  };
 })();

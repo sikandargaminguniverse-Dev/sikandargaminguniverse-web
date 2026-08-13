@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: sikandargaminguniverse-Dev/sikandargaminguniverse-web
+  branch: main
+  # For one-click GitHub OAuth, deploy sveltia-cms-auth and add:
+  # base_url: https://YOUR-AUTH-WORKER.workers.dev
+
+site_url: https://sikandargaminguniverse-web.universesikandargaming.workers.dev
+display_url: https://sikandargaminguniverse-web.universesikandargaming.workers.dev
+logo_url: /assets/logo.png
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
+editor:
+  preview: false
+
+collections:
+  - name: current_quest
+    label: Current Quest
+    files:
+      - name: current_quest
+        label: Edit Current Quest
+        file: content/current-quest.json
+        format: json
+        fields:
+          - { label: Show this section, name: active, widget: boolean, default: true }
+          - { label: Small label, name: label, widget: string, default: CURRENT QUEST }
+          - { label: Photo, name: photo, widget: image, required: false, hint: "Optional. Upload a photo or leave blank for a text-only quest." }
+          - { label: Name / title, name: title, widget: string }
+          - { label: Description, name: description, widget: text, required: false }
+          - { label: Button text, name: buttonText, widget: string, default: Open }
+          - { label: Button link, name: buttonUrl, widget: string, required: false, hint: "Use a full https:// link or a site page such as free-games.html." }
+
+  - name: free_games
+    label: Free Games
+    files:
+      - name: free_games
+        label: Manage Free Games
+        file: content/free-games.json
+        format: json
+        fields:
+          - { label: Last automated update, name: lastUpdated, widget: hidden, required: false }
+          - label: Free games
+            name: items
+            widget: list
+            label_singular: Free game
+            summary: "{{fields.title}} — {{fields.platform}}"
+            minimize_collapsed: true
+            fields: &game_fields
+              - { label: Internal ID, name: id, widget: hidden, required: false }
+              - { label: Automation source, name: source, widget: hidden, default: manual, required: false }
+              - { label: GamerPower ID, name: sourceId, widget: hidden, required: false }
+              - { label: GamerPower type, name: sourceType, widget: hidden, required: false }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Name, name: title, widget: string }
+              - { label: Description, name: description, widget: text, required: false }
+              - { label: Open link, name: url, widget: string, required: false }
+              - { label: Platform, name: platform, widget: string, required: false }
+              - { label: Date added, name: date, widget: datetime, required: false, picker_utc: true, default: "{{now}}" }
+              - { label: End date, name: endDate, widget: datetime, required: false, picker_utc: true }
+              - { label: Deal label / value, name: discount, widget: string, required: false, hint: "For example: Worth $19.99 or 100% OFF." }
+              - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers appear first when Priority sorting is selected." }
+              - { label: Hide from website, name: hidden, widget: boolean, default: false }
+              - { label: Keep my edits during automation, name: manualOverride, widget: boolean, default: false, hint: "Turn this on after editing an automated GamerPower entry so the daily bot does not overwrite it." }
+
+  - name: offers
+    label: Offers
+    files:
+      - name: offers
+        label: Manage Offers
+        file: content/offers.json
+        format: json
+        fields:
+          - { label: Last automated update, name: lastUpdated, widget: hidden, required: false }
+          - label: Offers
+            name: items
+            widget: list
+            label_singular: Offer
+            summary: "{{fields.title}} — {{fields.platform}}"
+            minimize_collapsed: true
+            fields: *game_fields
+
+  - name: products
+    label: Products
+    files:
+      - name: products
+        label: Manage Products
+        file: content/products.json
+        format: json
+        fields:
+          - label: Products
+            name: items
+            widget: list
+            label_singular: Product
+            summary: "{{fields.name}}"
+            minimize_collapsed: true
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Name, name: name, widget: string }
+              - { label: Note / description, name: note, widget: text, required: false }
+              - { label: Affiliate link, name: url, widget: string, required: false }
+              - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers appear first." }
+
+  - name: videos
+    label: Videos
+    files:
+      - name: videos
+        label: Manage Videos
+        file: content/videos.json
+        format: json
+        fields:
+          - label: Videos
+            name: items
+            widget: list
+            label_singular: Video
+            summary: "{{fields.title}} — {{fields.type}}"
+            minimize_collapsed: true
+            fields:
+              - { label: YouTube link, name: url, widget: string }
+              - { label: Title, name: title, widget: string }
+              - label: Type
+                name: type
+                widget: select
+                default: long
+                options:
+                  - { label: Long Form, value: long }
+                  - { label: Short, value: short }
+              - { label: Publish date, name: date, widget: datetime, required: false, picker_utc: true, default: "{{now}}" }
+              - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers appear first; date breaks ties." }
+              - { label: Thumbnail override, name: thumbnail, widget: image, required: false, hint: "Normally leave blank—the site derives the YouTube thumbnail automatically." }
+              - { label: Hide from website, name: hidden, widget: boolean, default: false }
+
+  - name: socials
+    label: Socials
+    files:
+      - name: socials
+        label: Manage Social Links
+        file: content/socials.json
+        format: json
+        fields:
+          - label: Social links
+            name: items
+            widget: list
+            label_singular: Social link
+            summary: "{{fields.platform}}"
+            minimize_collapsed: true
+            fields:
+              - { label: Platform, name: platform, widget: string }
+              - { label: URL, name: url, widget: string }
