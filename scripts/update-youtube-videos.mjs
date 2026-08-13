@@ -34,8 +34,57 @@ function attributeValue(xml, tag, attribute) {
   return match ? decodeXml(match[1]) : "";
 }
 
+const EXPECTED_CHANNEL_TITLE = "Sikandar Gaming Universe";
+
+function decodeHtmlEntities(value) {
+  return String(value || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .trim();
+}
+
+function linkAttributes(tag) {
+  const rel = (String(tag).match(/\brel=["']([^"']+)["']/i) || [])[1] || "";
+  const type = (String(tag).match(/\btype=["']([^"']+)["']/i) || [])[1] || "";
+  const href = (String(tag).match(/\bhref=["']([^"']+)["']/i) || [])[1] || "";
+  return { rel, type, href };
+}
+
+function channelIdFromUrl(value) {
+  const match = decodeURIComponent(String(value || "")).match(/channel_id=(UC[A-Za-z0-9_-]{22})/);
+  return match && CHANNEL_ID_PATTERN.test(match[1]) ? match[1] : "";
+}
+
 export function extractChannelId(html) {
   const source = String(html || "").replace(/\\u0026/g, "&").replace(/\\\//g, "/");
+  const linkTags = source.match(/<link\b[^>]*>/gi) || [];
+
+  // 1) The official RSS alternate link is only ever emitted for the page's own
+  //    channel, so it is the most trustworthy signal. An earlier version of
+  //    this resolver read embedded JSON first and once imported a different
+  //    channel's videos.
+  for (const tag of linkTags) {
+    const { rel, type, href } = linkAttributes(tag);
+    if (rel.split(/\s+/).includes("alternate") && type === "application/rss+xml") {
+      const id = channelIdFromUrl(href);
+      if (id) return id;
+    }
+  }
+
+  // 2) Canonical channel link.
+  for (const tag of linkTags) {
+    const { rel, href } = linkAttributes(tag);
+    if (rel.split(/\s+/).includes("canonical")) {
+      const match = String(href).match(/\/channel\/(UC[A-Za-z0-9_-]{22})(?:[/?"'&<]|$)/);
+      if (match && CHANNEL_ID_PATTERN.test(match[1])) return match[1];
+    }
+  }
+
+  // 3) Embedded JSON — last resort only.
   const patterns = [
     /["']channelId["']\s*:\s*["'](UC[A-Za-z0-9_-]{22})["']/,
     /["']externalId["']\s*:\s*["'](UC[A-Za-z0-9_-]{22})["']/,
@@ -46,6 +95,25 @@ export function extractChannelId(html) {
     if (match && CHANNEL_ID_PATTERN.test(match[1])) return match[1];
   }
   return "";
+}
+
+export function extractChannelTitle(html) {
+  const source = String(html || "");
+  const ogTitle = source.match(/<meta[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["'][^>]*>/i) ||
+                  source.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:title["'][^>]*>/i);
+  if (ogTitle) return decodeHtmlEntities(ogTitle[1]).replace(/\s*[-–—|]\s*YouTube\s*$/i, "").trim();
+  const titleTag = source.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  return titleTag ? decodeHtmlEntities(titleTag[1]).replace(/\s*[-–—|]\s*YouTube\s*$/i, "").trim() : "";
+}
+
+export function expectedChannelTitle() {
+  return String(process.env.YOUTUBE_CHANNEL_TITLE || EXPECTED_CHANNEL_TITLE).trim();
+}
+
+export function channelTitleMatches(title) {
+  const expected = expectedChannelTitle();
+  if (!expected) return true;
+  return String(title || "").toLowerCase().includes(expected.toLowerCase());
 }
 
 export function parseAtomFeed(xml) {
@@ -81,6 +149,8 @@ export function videoIdFromUrl(value) {
 
 export function mergeVideos(existingData, feedEntries, classifications = new Map(), channelId = "") {
   const existing = Array.isArray(existingData?.items) ? existingData.items : [];
+  const previousChannelId = typeof existingData?.channelId === "string" ? existingData.channelId.trim() : "";
+  const channelChanged = previousChannelId !== "" && channelId !== "" && previousChannelId !== channelId;
   const existingByVideoId = new Map();
   for (const item of existing) {
     const id = item?.sourceId || videoIdFromUrl(item?.url);
@@ -124,6 +194,9 @@ export function mergeVideos(existingData, feedEntries, classifications = new Map
     if (!item) return false;
     const id = item.sourceId || videoIdFromUrl(item.url);
     if (item.source !== "youtube") return true;
+    // If the synced channel changed, imported leftovers from the previous
+    // (wrong) channel must be dropped instead of accumulating forever.
+    if (channelChanged && !incomingIds.has(id)) return false;
     return !incomingIds.has(id);
   });
   const items = retained.concat(imported).filter((item) => item?.title && item?.url);
@@ -162,6 +235,13 @@ export async function resolveChannelId(fetchImpl = fetch) {
   const { text } = await fetchText(CHANNEL_HANDLE_URL, "YouTube channel page", fetchImpl);
   const channelId = extractChannelId(text);
   if (!channelId) throw new Error(`Could not resolve a channel ID from ${CHANNEL_HANDLE_URL}`);
+  const title = extractChannelTitle(text);
+  if (!channelTitleMatches(title)) {
+    throw new Error(
+      `Channel identity guard failed: page title "${title || "(empty)"}" does not match the expected channel "${expectedChannelTitle()}". ` +
+      "Refusing to import videos from the wrong channel."
+    );
+  }
   return channelId;
 }
 
@@ -193,10 +273,22 @@ export async function main() {
   const channelId = await resolveChannelId();
   const feedUrl = process.env.YOUTUBE_FEED_URL || `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
   const { text: xml } = await fetchText(feedUrl, "YouTube Atom feed", fetch, { accept: "application/atom+xml,application/xml,text/xml" });
+
+  // Second identity guard: the feed itself declares the channel it belongs to.
+  const feedTitle = elementText(xml, "title");
+  if (!channelTitleMatches(feedTitle)) {
+    throw new Error(
+      `Channel identity guard failed: feed title "${feedTitle || "(empty)"}" does not match the expected channel "${expectedChannelTitle()}". ` +
+      "Refusing to import videos from the wrong channel."
+    );
+  }
+  const feedChannelId = elementText(xml, "yt:channelId");
+  const canonicalChannelId = CHANNEL_ID_PATTERN.test(feedChannelId) ? feedChannelId : channelId;
+
   const entries = parseAtomFeed(xml);
   if (!entries.length) throw new Error("YouTube Atom feed did not contain any valid video entries");
   const classifications = await classifyNewVideos(entries, existingData);
-  const merged = mergeVideos(existingData, entries, classifications, channelId);
+  const merged = mergeVideos(existingData, entries, classifications, canonicalChannelId);
   await writeFile(VIDEOS_FILE, `${JSON.stringify(merged, null, 2)}\n`);
   console.log(`YouTube sync complete: ${entries.length} feed entries, ${merged.items.length} managed videos.`);
 }

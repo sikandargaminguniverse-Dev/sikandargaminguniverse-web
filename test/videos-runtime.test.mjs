@@ -34,3 +34,8 @@ test("video runtime derives official YouTube thumbnails", () => {
 test("video publish dates use English (India) and Asia/Kolkata", () => {
   assert.equal(window.SGUVideos.formatDate("2026-08-13T20:00:00Z"), "14 Aug 2026");
 });
+
+test("video runtime exposes the homepage Shorts scroller helpers", () => {
+  assert.equal(typeof window.SGUVideos.renderScroller, "function");
+  assert.equal(typeof window.SGUVideos.createScrollerCard, "function");
+});
