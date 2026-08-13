@@ -1,74 +1,22 @@
 /* =========================================================================
    SIKANDAR GAMING UNIVERSE — FREE GAMES & OFFERS
    -------------------------------------------------------------------------
-   This is the file you edit every time a new free game or a new deal
-   shows up. It's used by BOTH the homepage (index.html) and the
-   All Offers page (offers.html) — edit it once, both pages update.
-
-   HOW TO EDIT ON GITHUB (no software needed):
-   1. Go to your repo on github.com
-   2. Click games.js
-   3. Click the pencil (✏️) icon top-right to edit
-   4. Copy one { ... } block below and fill in your own game/offer
-   5. Scroll down, click "Commit changes"
-   6. Wait ~30 seconds — both pages update automatically
-
-   FIELD GUIDE:
-   title      -> name of the game/app
-   type       -> "free"  = fully free right now
-                  "offer" = discounted / on sale
-   platform   -> where to get it, e.g. "Steam", "Epic Games", "Play Store"
-   date       -> "YYYY-MM-DD"  (used to sort newest-first, keep this format)
-   time       -> "HH:MM" 24-hour, optional — leave "" if you don't know it
-   url        -> the link viewers should click
-   discount   -> only for "offer" type, e.g. "60% OFF" — leave "" for free games
-   note       -> one short line about it (optional)
-
-   Newest date+time always shows first automatically — you don't need to
-   reorder this list yourself, just add new entries anywhere.
+   Add a new { ... } block anytime a real free game or deal drops.
+   Newest date+time always shows first automatically.
    ========================================================================= */
 
 window.GAMES_DATA = [
-  {
-    title: "Sample Free Game 1",
-    type: "free",
-    platform: "Epic Games",
-    date: "2026-08-09",
-    time: "18:00",
-    url: "https://store.epicgames.com/",
-    discount: "",
-    note: "Sample entry — replace with your real free game and link."
-  },
-  {
-    title: "Sample Free Game 2",
-    type: "free",
-    platform: "Steam",
-    date: "2026-08-05",
-    time: "12:00",
-    url: "https://store.steampowered.com/",
-    discount: "",
-    note: "Sample entry — replace with your real free game and link."
-  },
-  {
-    title: "Sample Game Offer 1",
-    type: "offer",
-    platform: "Steam",
-    date: "2026-08-08",
-    time: "20:00",
-    url: "https://store.steampowered.com/",
-    discount: "60% OFF",
-    note: "Sample entry — replace with your real offer and link."
-  },
-  {
-    title: "Sample Game Offer 2",
-    type: "offer",
-    platform: "PlayStation Store",
-    date: "2026-08-02",
-    time: "10:00",
-    url: "https://store.playstation.com/",
-    discount: "40% OFF",
-    note: "Sample entry — replace with your real offer and link."
-  }
+  // Add real free games and offers here. Example:
+  // {
+  //   title: "Game Name",
+  //   type: "free",          // or "offer"
+  //   platform: "Epic Games",
+  //   date: "2026-08-13",
+  //   time: "18:00",
+  //   url: "https://store.epicgames.com/",
+  //   discount: "",
+  //   note: "Claim before it rotates out."
+  // }
 ];
 
 /* =========================================================================
