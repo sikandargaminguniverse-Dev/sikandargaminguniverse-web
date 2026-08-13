@@ -1,0 +1,9 @@
+{
+  "name": "sikandar-gaming-universe-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check games.js && node --check videos.js && node --check scripts/update-gamerpower.mjs && node --check scripts/update-youtube-videos.mjs"
+  }
+}

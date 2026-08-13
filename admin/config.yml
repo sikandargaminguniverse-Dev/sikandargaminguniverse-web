@@ -24,71 +24,83 @@ editor:
 collections:
   - name: current_quest
     label: Current Quest
+    description: Edit the quest card shown directly below Videos on the homepage.
     files:
       - name: current_quest
         label: Edit Current Quest
         file: content/current-quest.json
         format: json
         fields:
-          - { label: Show this section, name: active, widget: boolean, default: true }
-          - { label: Small label, name: label, widget: string, default: CURRENT QUEST }
-          - { label: Photo, name: photo, widget: image, required: false, hint: "Optional. Upload a photo or leave blank for a text-only quest." }
-          - { label: Name / title, name: title, widget: string }
-          - { label: Description, name: description, widget: text, required: false }
+          - { label: Show Current Quest, name: active, widget: boolean, default: true, hint: "Turn off to hide the whole section without deleting it." }
+          - { label: Small section label, name: label, widget: string, default: CURRENT QUEST }
+          - { label: Quest image, name: photo, widget: image, required: false, hint: "Optional. Drag and drop an image here, choose one from the media library, or leave blank for a text-only card. Wide images work best." }
+          - { label: Quest title, name: title, widget: string }
+          - { label: Quest description, name: description, widget: text, required: false }
           - { label: Button text, name: buttonText, widget: string, default: Open }
-          - { label: Button link, name: buttonUrl, widget: string, required: false, hint: "Use a full https:// link or a site page such as free-games.html." }
+          - { label: Current button URL, name: buttonUrl, widget: string, required: false, hint: "Visible destination for the button. Use a full https:// URL or a site page such as free-games.html." }
 
   - name: free_games
     label: Free Games
+    description: Complete games that visitors can claim for free. GamerPower entries refresh daily; manual entries stay under your control.
     files:
       - name: free_games
         label: Manage Free Games
         file: content/free-games.json
         format: json
         fields:
-          - { label: Last automated update, name: lastUpdated, widget: hidden, required: false }
-          - label: Free games
+          - { label: Last automated update, name: lastUpdated, widget: string, required: false, hint: "Written by automation. Do not change unless troubleshooting." }
+          - label: Free game listings
             name: items
             widget: list
             label_singular: Free game
-            summary: "{{fields.title}} — {{fields.platform}}"
+            summary: "{{fields.title}} — {{fields.store}}"
             minimize_collapsed: true
             fields: &game_fields
-              - { label: Internal ID, name: id, widget: hidden, required: false }
-              - { label: Automation source, name: source, widget: hidden, default: manual, required: false }
-              - { label: GamerPower ID, name: sourceId, widget: hidden, required: false }
-              - { label: GamerPower type, name: sourceType, widget: hidden, required: false }
-              - { label: Photo, name: image, widget: image, required: false }
-              - { label: Name, name: title, widget: string }
+              - { label: Listing image, name: image, widget: image, required: false, hint: "Drag and drop a clear landscape image, choose an upload, or keep the automated image. Custom images are preserved by automation." }
+              - { label: Title, name: title, widget: string }
               - { label: Description, name: description, widget: text, required: false }
-              - { label: Open link, name: url, widget: string, required: false }
-              - { label: Platform, name: platform, widget: string, required: false }
+              - { label: Current Open button URL, name: url, widget: string, required: false, hint: "The public card shows an Open button, not this raw URL. Use a legal claim or deal destination." }
+              - { label: Store shown on card, name: store, widget: string, required: false, hint: "For trusted homepage placement use exactly: Epic Games Store, Steam, Ubisoft Connect, or GOG." }
+              - { label: Source store, name: sourceStore, widget: string, required: false, hint: "Store name supplied by automation or the original source. Used as storefront evidence." }
+              - { label: Platform metadata, name: platform, widget: string, required: false, hint: "Examples: PC, Steam or PC, Epic Games Store. Trusted-store detection never reads the title." }
               - { label: Date added, name: date, widget: datetime, required: false, picker_utc: true, default: "{{now}}" }
-              - { label: End date, name: endDate, widget: datetime, required: false, picker_utc: true }
-              - { label: Deal label / value, name: discount, widget: string, required: false, hint: "For example: Worth $19.99 or 100% OFF." }
+              - { label: End / expiry date, name: endDate, widget: datetime, required: false, picker_utc: true, hint: "Expired listings disappear from public pages automatically." }
+              - { label: Original price, name: originalPrice, widget: string, required: false, hint: "Number or formatted price. Example: 59.99" }
+              - { label: Sale price, name: salePrice, widget: string, required: false, hint: "Number or formatted price. Use 0.00 only when the listing is genuinely free." }
+              - { label: Currency code, name: priceCurrency, widget: string, required: false, default: USD, hint: "Three-letter code such as USD, GBP, or EUR." }
+              - { label: Discount percent, name: discountPercent, widget: number, required: false, value_type: int, min: 0, max: 100 }
+              - { label: Deal badge / value, name: discount, widget: string, required: false, hint: "Examples: Worth $19.99, 65% OFF, DLC, or Early Access." }
               - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers appear first when Priority sorting is selected." }
-              - { label: Hide from website, name: hidden, widget: boolean, default: false }
-              - { label: Keep my edits during automation, name: manualOverride, widget: boolean, default: false, hint: "Turn this on after editing an automated GamerPower entry so the daily bot does not overwrite it." }
+              - { label: Listing is active, name: active, widget: boolean, default: true, hint: "Turn off to keep the record but remove it from public pages." }
+              - { label: Hide from website, name: hidden, widget: boolean, default: false, hint: "Hidden records stay in the CMS and are not public." }
+              - { label: Preserve every manual edit, name: manualOverride, widget: boolean, default: false, hint: "Turn on after changing an automated entry's title, URL, description, store, dates, or pricing. Priority, hidden state, inactive state, and custom images are preserved even when this is off." }
+              - { label: Automation source, name: source, widget: string, default: manual, required: false, hint: "manual, gamerpower, or cheapshark. Changing this can affect future automation." }
+              - { label: Source ID, name: sourceId, widget: string, required: false, hint: "Upstream deduplication ID. Leave blank for a manual listing." }
+              - { label: Source deal ID, name: sourceDealId, widget: string, required: false, hint: "CheapShark deal identifier, when applicable." }
+              - { label: Source listing type, name: sourceType, widget: string, required: false, hint: "Examples: Game, DLC, Early Access, or Paid game discount." }
+              - { label: Internal ID, name: id, widget: string, required: false, hint: "Stable site ID. Automation fills this for imported records." }
 
   - name: offers
     label: Offers
+    description: Free DLC, loot, beta access, limited promotions, and verified paid-game discounts of 50% or more.
     files:
       - name: offers
         label: Manage Offers
         file: content/offers.json
         format: json
         fields:
-          - { label: Last automated update, name: lastUpdated, widget: hidden, required: false }
-          - label: Offers
+          - { label: Last automated update, name: lastUpdated, widget: string, required: false, hint: "Written by automation. Do not change unless troubleshooting." }
+          - label: Offer listings
             name: items
             widget: list
             label_singular: Offer
-            summary: "{{fields.title}} — {{fields.platform}}"
+            summary: "{{fields.title}} — {{fields.store}}"
             minimize_collapsed: true
             fields: *game_fields
 
   - name: products
     label: Products
+    description: Affiliate gear shown in the homepage loadout. Existing links and approved images remain editable here.
     files:
       - name: products
         label: Manage Products
@@ -102,20 +114,23 @@ collections:
             summary: "{{fields.name}}"
             minimize_collapsed: true
             fields:
-              - { label: Photo, name: image, widget: image }
-              - { label: Name, name: name, widget: string }
+              - { label: Product image, name: image, widget: image, hint: "Drag and drop a clear square or landscape product photo. Keep the product centered and avoid tiny text." }
+              - { label: Product name, name: name, widget: string }
               - { label: Note / description, name: note, widget: text, required: false }
-              - { label: Affiliate link, name: url, widget: string, required: false }
+              - { label: Current affiliate URL, name: url, widget: string, required: false, hint: "Check that this is the intended affiliate destination before saving." }
               - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers appear first." }
 
   - name: videos
     label: Videos
+    description: YouTube uploads sync every two hours. You can correct titles, thumbnails, visibility, and Long Form / Short classification.
     files:
       - name: videos
         label: Manage Videos
         file: content/videos.json
         format: json
         fields:
+          - { label: YouTube channel ID, name: channelId, widget: string, required: false, hint: "Resolved by automation. Usually leave unchanged." }
+          - { label: Last automated update, name: lastUpdated, widget: string, required: false, hint: "Written by automation." }
           - label: Videos
             name: items
             widget: list
@@ -123,22 +138,28 @@ collections:
             summary: "{{fields.title}} — {{fields.type}}"
             minimize_collapsed: true
             fields:
-              - { label: YouTube link, name: url, widget: string }
               - { label: Title, name: title, widget: string }
-              - label: Type
+              - { label: Current YouTube URL, name: url, widget: string, hint: "Visible destination for the public Open button." }
+              - label: Video type
                 name: type
                 widget: select
                 default: long
+                hint: "Correct this whenever an automatic Long Form / Short guess is wrong. Your correction is preserved."
                 options:
                   - { label: Long Form, value: long }
                   - { label: Short, value: short }
               - { label: Publish date, name: date, widget: datetime, required: false, picker_utc: true, default: "{{now}}" }
-              - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers appear first; date breaks ties." }
-              - { label: Thumbnail override, name: thumbnail, widget: image, required: false, hint: "Normally leave blank—the site derives the YouTube thumbnail automatically." }
+              - { label: Thumbnail override, name: thumbnail, widget: image, required: false, hint: "The YouTube thumbnail is automatic. Drag and drop an image here only to replace it; custom thumbnails are preserved." }
+              - { label: Sort priority, name: order, widget: number, value_type: int, default: 0, hint: "Higher numbers break same-date ties." }
               - { label: Hide from website, name: hidden, widget: boolean, default: false }
+              - { label: Preserve every manual edit, name: manualOverride, widget: boolean, default: false, hint: "Use this after editing an imported title, URL, or publish date. Classification, visibility, priority, and custom thumbnails are preserved even when off." }
+              - { label: Automation source, name: source, widget: string, default: manual, required: false, hint: "youtube for feed imports; manual for entries you create." }
+              - { label: YouTube video ID, name: sourceId, widget: string, required: false, hint: "Used to deduplicate feed imports." }
+              - { label: Internal ID, name: id, widget: string, required: false }
 
   - name: socials
-    label: Socials
+    label: Social Links
+    description: Links shown in the homepage hero and Socials section.
     files:
       - name: socials
         label: Manage Social Links
@@ -149,8 +170,8 @@ collections:
             name: items
             widget: list
             label_singular: Social link
-            summary: "{{fields.platform}}"
+            summary: "{{fields.platform}} — {{fields.url}}"
             minimize_collapsed: true
             fields:
-              - { label: Platform, name: platform, widget: string }
-              - { label: URL, name: url, widget: string }
+              - { label: Platform name, name: platform, widget: string, hint: "Examples: YouTube, Instagram, Discord, X, Twitch." }
+              - { label: Current profile URL, name: url, widget: string, hint: "Use the full public https:// profile or invite URL." }

@@ -1,0 +1,166 @@
+/* Shared renderer for CMS-managed and automatically imported YouTube videos. */
+window.SGUVideos = (function () {
+  function normalizeType(value) {
+    return ["short", "shorts"].includes(String(value || "").toLowerCase()) ? "short" : "long";
+  }
+
+  function timestamp(item) {
+    const value = new Date(item && item.date || 0).getTime();
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  function visibleItems(items) {
+    return (Array.isArray(items) ? items : [])
+      .filter(function (item) {
+        return item && item.title && /^[A-Za-z0-9_-]{11}$/.test(videoId(item.url)) && item.hidden !== true;
+      })
+      .map(function (item) { return Object.assign({}, item, { type: normalizeType(item.type) }); })
+      .sort(function (a, b) {
+        return timestamp(b) - timestamp(a) || Number(b.order || 0) - Number(a.order || 0);
+      });
+  }
+
+  function videoId(value) {
+    try {
+      const url = new URL(value);
+      const host = url.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+      if (host === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
+      if (["youtube.com", "music.youtube.com"].includes(host)) {
+        if (url.pathname === "/watch") return url.searchParams.get("v") || "";
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (["shorts", "embed", "live"].includes(parts[0])) return parts[1] || "";
+      }
+    } catch (error) {
+      return "";
+    }
+    return "";
+  }
+
+  function youtubeThumbnail(value) {
+    const id = videoId(value);
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
+  }
+
+  function formatDate(value) {
+    if (!value) return "Date unavailable";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? String(value)
+      : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function createCard(item) {
+    const card = document.createElement("article");
+    card.className = "video-card";
+
+    const media = document.createElement("div");
+    media.className = "video-thumb";
+    const badge = document.createElement("span");
+    badge.className = "video-type";
+    badge.textContent = item.type === "short" ? "SHORT" : "LONG FORM";
+    media.appendChild(badge);
+
+    const thumbnail = item.thumbnail || youtubeThumbnail(item.url);
+    if (thumbnail) {
+      const image = document.createElement("img");
+      image.src = thumbnail;
+      image.alt = `${item.title} thumbnail`;
+      image.loading = "lazy";
+      image.addEventListener("error", function () {
+        image.remove();
+        media.classList.add("video-thumb-fallback");
+        media.append("YOUTUBE");
+      });
+      media.appendChild(image);
+    } else {
+      media.classList.add("video-thumb-fallback");
+      media.append("YOUTUBE");
+    }
+
+    const body = document.createElement("div");
+    body.className = "video-body";
+    const title = document.createElement("h3");
+    title.className = "video-title";
+    title.textContent = item.title;
+
+    const footer = document.createElement("div");
+    footer.className = "video-footer";
+    const date = document.createElement("time");
+    date.className = "video-date";
+    date.dateTime = item.date || "";
+    date.textContent = formatDate(item.date);
+    const open = document.createElement("a");
+    open.className = "btn btn-primary game-open";
+    open.href = item.url;
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.textContent = "Open ↗";
+    open.setAttribute("aria-label", `Open ${item.title} on YouTube`);
+    footer.append(date, open);
+    body.append(title, footer);
+    card.append(media, body);
+    return card;
+  }
+
+  function emptyState(hasVideos, filter) {
+    const empty = document.createElement("div");
+    empty.className = "videos-empty";
+    const title = document.createElement("strong");
+    title.textContent = hasVideos ? `No ${filter === "short" ? "Shorts" : "long-form videos"} in this view yet` : "No imported videos yet";
+    const copy = document.createElement("span");
+    copy.textContent = hasVideos
+      ? "Try All, or check the channel for the latest upload."
+      : "The official YouTube feed syncs automatically. You can still visit the channel now.";
+    empty.append(title, copy);
+    return empty;
+  }
+
+  function render(container, items, options) {
+    if (!container) return;
+    const settings = options || {};
+    const all = visibleItems(items);
+    let filter = settings.filter || "all";
+
+    function draw() {
+      container.textContent = "";
+      const filtered = filter === "all" ? all : all.filter(function (item) { return item.type === filter; });
+      const shown = settings.limit ? filtered.slice(0, settings.limit) : filtered;
+      if (!shown.length) {
+        container.appendChild(emptyState(all.length > 0, filter));
+        return;
+      }
+      shown.forEach(function (item) { container.appendChild(createCard(item)); });
+    }
+
+    const controls = settings.controls ? document.querySelectorAll(settings.controls) : [];
+    controls.forEach(function (button) {
+      button.addEventListener("click", function () {
+        filter = button.dataset.filter || "all";
+        controls.forEach(function (candidate) {
+          const active = candidate === button;
+          candidate.classList.toggle("active", active);
+          candidate.setAttribute("aria-pressed", String(active));
+        });
+        draw();
+      });
+    });
+
+    draw();
+    return { items: all, redraw: draw };
+  }
+
+  async function load() {
+    const loader = window.SGUContent && window.SGUContent.get;
+    if (loader) return loader("videos.json", { items: [] });
+    try {
+      const response = await fetch("content/videos.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    } catch (error) {
+      console.warn("Could not load content/videos.json", error);
+      return { items: [] };
+    }
+  }
+
+  return { normalizeType, visibleItems, videoId, youtubeThumbnail, createCard, render, load };
+})();

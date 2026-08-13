@@ -1,31 +1,35 @@
-# SGU admin setup
+# SGU admin setup and editor guide
 
-The site’s editor lives at:
+The editor is at:
 
 <https://sikandargaminguniverse-web.universesikandargaming.workers.dev/admin/>
 
-Sveltia CMS edits the JSON files under `content/` and commits changes directly to the repository’s `main` branch. Only give repository write access to people who should be allowed to publish site content.
+The live site is at:
 
-## Option A — use the panel now with a GitHub token
+<https://sikandargaminguniverse-web.universesikandargaming.workers.dev/>
 
-This is the quickest option and requires no Cloudflare changes.
+Sveltia CMS edits JSON under `content/` and commits to the repository’s `main` branch. Only give repository write access to people allowed to publish site content. The admin screen includes an **Open live site** link for checking the result after Cloudflare deploys it.
+
+## Option A — use a GitHub token
+
+This is the quickest setup and needs no Cloudflare configuration.
 
 1. Open `/admin/`.
 2. Select **Sign In with Token**.
 3. Follow Sveltia’s GitHub link to create a token with access to `sikandargaminguniverse-Dev/sikandargaminguniverse-web`.
-4. Paste the token into the Sveltia prompt.
+4. Paste the token only into Sveltia’s prompt.
 
-The token is kept in that browser’s local storage. Do not commit it, put it in a site file, or send it in chat. Revoke it in GitHub settings if that device is lost.
+The token is held in that browser’s local storage. Never commit it, place it in `admin/config.yml`, add it to browser-facing JavaScript, or send it in chat. Revoke it in GitHub settings if the device is lost or no longer trusted.
 
-## Option B — enable one-click “Sign in with GitHub”
+## Option B — one-click “Sign in with GitHub”
 
-GitHub’s client-side PKCE login is not available yet. A separate OAuth client is therefore required. Sveltia provides an official authenticator designed for Cloudflare Workers.
+GitHub’s client-side PKCE login is not currently available for this setup, so one-click login requires a separate OAuth client. Sveltia provides an official authenticator for Cloudflare Workers.
 
 ### 1. Deploy the official authenticator
 
-Open <https://github.com/sveltia/sveltia-cms-auth> and use its **Deploy to Cloudflare Workers** button. Deploy it as a separate Worker, not inside this website Worker.
+Open <https://github.com/sveltia/sveltia-cms-auth> and use **Deploy to Cloudflare Workers**. Deploy it as a separate Worker—not inside the SGU website Worker.
 
-Copy its URL, for example:
+Copy its public URL, for example:
 
 ```text
 https://sveltia-cms-auth.YOUR-CLOUDFLARE-SUBDOMAIN.workers.dev
@@ -39,21 +43,21 @@ Open <https://github.com/settings/applications/new> and enter:
 - **Homepage URL:** `https://sikandargaminguniverse-web.universesikandargaming.workers.dev/admin/`
 - **Authorization callback URL:** `<AUTH_WORKER_URL>/callback`
 
-Create the app, then generate a client secret. Keep the Client ID and Client Secret private.
+Create the app and generate a client secret. Keep the Client ID and Client Secret private.
 
 ### 3. Configure encrypted Cloudflare variables
 
 In **Cloudflare Dashboard → Workers & Pages → sveltia-cms-auth → Settings → Variables**, add:
 
-- `GITHUB_CLIENT_ID` — the GitHub OAuth App Client ID
-- `GITHUB_CLIENT_SECRET` — the GitHub OAuth App Client Secret; mark it **encrypted/secret**
+- `GITHUB_CLIENT_ID` — OAuth App Client ID
+- `GITHUB_CLIENT_SECRET` — OAuth App Client Secret; mark it encrypted/secret
 - `ALLOWED_DOMAINS` — `sikandargaminguniverse-web.universesikandargaming.workers.dev`
 
-Save and deploy the authenticator Worker. Never place the client secret in this repository, `admin/config.yml`, browser code, or chat.
+Save and deploy the authenticator. Never place the client secret in this repository, CMS config, site JavaScript, or chat.
 
 ### 4. Connect Sveltia to the authenticator
 
-In `admin/config.yml`, uncomment and replace the example line under `backend`:
+In `admin/config.yml`, uncomment and replace the example `base_url`:
 
 ```yaml
 backend:
@@ -63,26 +67,105 @@ backend:
   base_url: https://sveltia-cms-auth.YOUR-CLOUDFLARE-SUBDOMAIN.workers.dev
 ```
 
-Commit that single public Worker URL and let Cloudflare redeploy the website. `/admin/` will then show the GitHub OAuth sign-in flow. The Worker URL is safe to commit; the Client Secret is not.
+Commit the public Worker URL and let Cloudflare redeploy. The Worker URL is safe to commit; its secret is not.
 
 ## Using the editor
 
-1. Pick a content area in the left navigation.
-2. Open its **Manage** or **Edit** entry.
-3. Use **Add** to create another list item, or expand an existing item to edit it.
-4. Upload/select images from image fields.
-5. Save and enter a clear commit message.
-6. Wait for the production Cloudflare deployment, then refresh the website.
+1. Choose **Current Quest**, **Free Games**, **Offers**, **Products**, **Videos**, or **Social Links** in the left navigation.
+2. Open that collection’s Edit/Manage entry.
+3. Expand an existing item or use **Add** for a new manual item.
+4. Review the clearly labeled current URL, source, dates, prices, priority, visibility, and override controls.
+5. Drag an image onto an image field, choose an existing upload, or retain the automated image.
+6. Save with a clear commit message.
+7. Wait for the production Cloudflare deployment and use **Open live site** to verify it.
 
-### Automated Free Games and Offers
+Uploaded images are committed to `assets/uploads/`. Use clear, reasonably compressed images: landscape art works best for game/video cards, while square or landscape product photos should keep the product centered. Do not upload a replacement for the existing profile/hero PNG.
 
-The once-daily GitHub Action updates GamerPower-managed items. For any automated item you change by hand, enable **Keep my edits during automation** before saving. To suppress an automated item, enable **Hide from website** rather than deleting it. Fully manual items are always preserved.
+## What each collection changes
+
+### Current Quest
+
+Controls the card immediately below the homepage Videos section. **Show Current Quest** hides/shows the whole section. Its image is optional. The **Current button URL** accepts a full `https://` destination or a local page such as `free-games.html`.
+
+### Free Games
+
+Use only for a complete game that is genuinely free to claim. The daily GamerPower importer also places upstream records of type `Game` here. Full-page cards show all active valid sources; the homepage applies the trusted-store rules below.
+
+### Offers
+
+Use for legitimate free DLC, loot, beta/early access, limited promotions, or verified paid-game discounts. CheapShark automation adds bounded paid-game deals only when both its reported savings and the original/sale-price calculation are at least 50%, with positive paid prices.
+
+### Products
+
+Controls the existing affiliate loadout. Verify the current affiliate URL before saving. Do not remove disclosures or replace approved product imagery unless that content change is intended.
+
+### Videos
+
+YouTube’s official Atom feed imports new channel uploads every two hours. **Video type** can always be corrected to Long Form or Short, and that correction survives later syncs. A thumbnail is automatic; add an override only when needed.
+
+### Social Links
+
+Controls the homepage hero buttons and Socials section. Use a recognizable platform name and the full current public profile/invite URL.
+
+## Trusted storefront and public-listing rules
+
+Homepage Free Games/Offers show no more than two entries in each column. Only these explicit normalized stores qualify:
+
+- Epic Games Store
+- Steam
+- Ubisoft Connect (Uplay metadata normalizes to this)
+- GOG
+
+The site uses `store`, `sourceStore`, platform metadata, or destination hostname. It never decides trust by words in a title. An empty trusted result produces an honest empty state; an unknown source is not substituted. Full listing pages still show every active, valid source.
+
+Expired, hidden, inactive, title-less, or URL-less records are not public. Public cards display an **Open** button and never raw URL text.
+
+## Automation and manual overrides
+
+### Free Games and Offers
+
+The **Update game listings** Action runs daily at 02:17 UTC and can be manually dispatched. It imports GamerPower giveaways and makes one small CheapShark stores request plus one small deals request. GamerPower and CheapShark require no API keys for these endpoints.
+
+Automation always preserves:
+
+- records created manually;
+- custom images;
+- sort priority;
+- hidden state;
+- inactive state; and
+- automated records with **Preserve every manual edit** enabled.
+
+Turn on **Preserve every manual edit** after changing an imported title, description, URL, store, dates, or pricing. An overridden record stays editor-controlled even if it leaves the source feed. Turn the override off to return it to automation on a future run. Prefer **Hide from website** or **Listing is active** over deleting a record you may need later.
+
+GamerPower attribution must remain visible and linked on listing surfaces. CheapShark paid deals must keep their CheapShark redirect URLs and linked attribution.
+
+### Videos
+
+The **Update YouTube videos** Action runs every two hours and supports manual dispatch. It resolves the official channel ID from channel HTML unless an optional `YOUTUBE_CHANNEL_ID` repository secret is configured, then reads the official Atom feed. It deduplicates uploads and accumulates older imported records as they leave the feed window.
+
+Visibility, priority, type corrections, and custom thumbnails are preserved automatically. Enable **Preserve every manual edit** after changing an imported title, URL, or date. Manual video entries are retained and are not duplicated when their YouTube URL later appears in the feed.
+
+## Workflow permissions and optional channel ID
+
+In **GitHub repository → Settings → Actions → General → Workflow permissions**, select **Read and write permissions** so scheduled jobs can commit managed JSON.
+
+`YOUTUBE_CHANNEL_ID` is optional. To avoid runtime channel-page resolution, add it under **Settings → Secrets and variables → Actions → New repository secret**. A channel ID starts with `UC`; it is configuration rather than an OAuth token. Do not guess an ID—leave the secret unset if the verified value is unavailable.
+
+Scheduled workflow files only run after they exist on the default branch. Use **Actions → workflow name → Run workflow** for a controlled manual refresh.
 
 ## Troubleshooting
 
-- **Panel says it cannot access the repository:** confirm the signed-in GitHub account has write access.
-- **OAuth returns to the wrong place:** verify the OAuth callback is exactly `<AUTH_WORKER_URL>/callback`.
-- **OAuth says the domain is not allowed:** verify `ALLOWED_DOMAINS` contains only the website hostname, without `https://` or a path.
-- **Saved content is not live:** confirm Cloudflare deploys `main`, inspect the latest Cloudflare deployment, then hard-refresh.
-- **Daily update cannot push:** enable repository **Settings → Actions → General → Workflow permissions → Read and write permissions**.
-- **An automated edit was replaced:** edit it again, turn on **Keep my edits during automation**, and save.
+- **Panel cannot access the repository:** confirm the GitHub account/token has write access to this repository.
+- **OAuth returns to the wrong page:** callback must be exactly `<AUTH_WORKER_URL>/callback`.
+- **OAuth says domain not allowed:** `ALLOWED_DOMAINS` must be the hostname only, with no `https://` or path.
+- **A token stopped working:** check expiry/repository scope, or revoke and create a correctly scoped replacement.
+- **Saved content is not live:** confirm the commit reached `main`, inspect the latest Cloudflare deployment, and hard-refresh.
+- **Cloudflare cannot clone the repository:** re-authorize its GitHub integration for this private repository.
+- **Workflow cannot push:** enable read/write workflow permissions and inspect branch protection rules.
+- **Imported edit was replaced:** edit it again and enable **Preserve every manual edit** before saving.
+- **Custom image disappeared:** confirm the saved JSON points to an existing file under `assets/uploads/`; reselect it and save.
+- **Wrong Long Form/Short type:** correct **Video type** in Videos; this field is preserved without needing a full override.
+- **YouTube update cannot resolve the channel:** verify the handle URL, or add a verified `YOUTUBE_CHANNEL_ID` secret and rerun.
+- **No trusted homepage game appears:** check exact store/source-store/platform metadata. Do not alter a title to force trust.
+- **Daily deals are empty:** CheapShark may have no qualifying paid deals in the bounded result, or a source request may have failed. Never create replacement pricing by hand unless independently verified.
+- **Cloudflare deployment succeeded but old CSS/JS remains:** hard-refresh and verify the deployment used `npx wrangler deploy`, not only `wrangler versions upload`.
