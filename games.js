@@ -20,7 +20,7 @@ window.GAMES_DATA = [
 ];
 
 /* =========================================================================
-   Shared helpers — used by index.html and offers.html.
+   Shared helpers — used by index.html, free-games.html, and offers.html.
    No need to edit anything below this line.
    ========================================================================= */
 window.GamesUtils = (function () {
@@ -48,18 +48,45 @@ window.GamesUtils = (function () {
   function renderRow(item) {
     const el = document.createElement(item.url ? "a" : "div");
     el.className = "game-row";
-    if (item.url) { el.href = item.url; el.target = "_blank"; el.rel = "noopener"; }
-    el.innerHTML = `
-      <div class="game-row-top">
-        <span class="game-title">${item.title || ""}</span>
-        <span class="game-datetime">${formatDateTime(item)}</span>
-      </div>
-      <div class="game-meta">
-        ${item.platform ? `<span class="game-platform">${item.platform}</span>` : ""}
-        ${item.discount ? `<span class="game-discount">${item.discount}</span>` : ""}
-      </div>
-      ${item.note ? `<div class="game-note">${item.note}</div>` : ""}
-    `;
+    if (item.url) {
+      el.href = item.url;
+      el.target = "_blank";
+      el.rel = "noopener";
+    }
+
+    const top = document.createElement("div");
+    top.className = "game-row-top";
+    const title = document.createElement("span");
+    title.className = "game-title";
+    title.textContent = item.title || "";
+    const dateTime = document.createElement("span");
+    dateTime.className = "game-datetime";
+    dateTime.textContent = formatDateTime(item);
+    top.append(title, dateTime);
+    el.appendChild(top);
+
+    const meta = document.createElement("div");
+    meta.className = "game-meta";
+    if (item.platform) {
+      const platform = document.createElement("span");
+      platform.className = "game-platform";
+      platform.textContent = item.platform;
+      meta.appendChild(platform);
+    }
+    if (item.discount) {
+      const discount = document.createElement("span");
+      discount.className = "game-discount";
+      discount.textContent = item.discount;
+      meta.appendChild(discount);
+    }
+    el.appendChild(meta);
+
+    if (item.note) {
+      const note = document.createElement("div");
+      note.className = "game-note";
+      note.textContent = item.note;
+      el.appendChild(note);
+    }
     return el;
   }
 
