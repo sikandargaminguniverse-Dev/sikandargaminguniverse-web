@@ -403,7 +403,7 @@ a.game-row:hover{ border-color: var(--amber); transform: translateX(2px); }
   <div class="hero-inner">
     <div class="hero-frame">
       <div class="avatar-frame">
-        <img id="avatarImg" src="assets/avatar.jpg" alt="Profile picture" onerror="this.parentElement.classList.add('img-fallback')">
+        <img id="avatarImg" src="assets/logo.png" alt="Sikandar Gaming Universe logo" onerror="this.parentElement.classList.add('img-fallback')">
       </div>
       <span class="live-chip"><span class="live-dot"></span>ONLINE</span>
     </div>
@@ -548,7 +548,7 @@ window.SITE_CONFIG = {
     name: "Sikandar Gaming Universe",
     handle: "@SikandarGamingUniverse",
     tagline: "Full send, every match. Gameplay, gear reviews & the loot drops worth grabbing.",
-    avatar: "assets/avatar.jpg",     // your profile picture — replace this file
+    avatar: "assets/logo.png",       // channel logo / profile picture
     banner: "assets/banner.jpg"      // background banner — replace this file
   },
 
@@ -569,7 +569,7 @@ window.SITE_CONFIG = {
   socials: [
     { platform: "YouTube",   url: "https://www.youtube.com/@SikandarGamingUniverse" },
     { platform: "Instagram", url: "https://www.instagram.com/sikandargaminguniverse" },
-    { platform: "Discord",   url: "discord.gg/XQ7BvyUQr7" },
+    { platform: "Discord",   url: "https://discord.gg/XQ7BvyUQr7" },
     { platform: "X",         url: "" },
     { platform: "Telegram",  url: "" },
     { platform: "WhatsApp",  url: "" }
@@ -623,7 +623,8 @@ window.SITE_CONFIG = {
       url: "https://amzn.to/4tKnD0m",
       image: "assets/loadout/product-7.jpg"
     }
-  ]\n};
+  ]
+};
 
 (function () {
   const cfg = window.SITE_CONFIG || {};
@@ -895,6 +896,13 @@ window.SITE_CONFIG = {
   }
   function load() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+  }
+})();
+
+</script>
+</body>
+</html>
+turn null; }
   }
 })();
 
