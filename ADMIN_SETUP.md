@@ -71,7 +71,7 @@ Commit the public Worker URL and let Cloudflare redeploy. The Worker URL is safe
 
 ## Using the editor
 
-1. Choose **Current Quest**, **Free Games**, **Offers**, **Products**, **Videos**, **Social Links**, or **Game** in the left navigation.
+1. Choose **Current Quest**, **Free Games**, **Offers**, **Products**, **Videos**, **Social Links**, **Achievements**, or **Game** in the left navigation.
 2. Open that collection’s Edit/Manage entry.
 3. Expand an existing item or use **Add** for a new manual item.
 4. Review the clearly labeled current URL, source, dates, prices, priority, visibility, and override controls.
@@ -113,9 +113,17 @@ YouTube’s official Atom feed imports new channel uploads every two hours. **Vi
 
 Controls the homepage hero buttons and Socials section. Use a recognizable platform name and the full current public profile/invite URL.
 
+### Achievements
+
+This is the full Cookie Golem achievement list. Use **Add** to create one, the item menu/trash control to delete one, and drag/reorder or edit the **Sort order** value to change its position. Every item controls its title, emoji, unlocked description, kills/DMG/Power goals, one-time bonus Power reward, popup copy, cookie visual effect, visibility and order.
+
+The **Stable ID** is the browser-save key. Give every new item a unique lowercase ID such as `boss-hunter`, and do not rename it after players have unlocked it. Turning **Show this achievement** off is safer than deleting something you may want later. Deleting or hiding one item never damages other achievements or game progress.
+
+Old saves are migrated from the earlier numeric kill keys and `triple_insane` key. The default final Insane goal remains 10,000,000 DMG + 2,500 kills + 100,000 Power unless changed here.
+
 ### Game
 
-A single **Achievements** switch for the Cookie Golem game. On: fullscreen title popups and the achievement cards under the game work as usual. Off: the game still plays (health, power, kills, saves) but no achievement popups or showcase appear. The switch takes effect on the next homepage load and can be flipped back anytime.
+A single master **Achievements** switch for the Cookie Golem game. On: fullscreen title popups and the achievement cards under the game work as usual. Off: the game still plays (health, power, kills, saves) but no achievement popups or showcase appear. The switch takes effect on the next homepage load and can be flipped back anytime.
 
 ## Trusted storefront and public-listing rules
 

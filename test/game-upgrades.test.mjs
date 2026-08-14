@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const achievementData = JSON.parse(await readFile(new URL("../content/achievements.json", import.meta.url), "utf8"));
+const adminConfig = await readFile(new URL("../admin/config.yml", import.meta.url), "utf8");
 
 function readSingleReturnFunction(name) {
   const pattern = new RegExp(`function\\s+${name}\\(([^)]*)\\)\\s*\\{\\s*return\\s+([^;]+);\\s*\\}`);
@@ -37,15 +39,33 @@ test("game saves and button rendering use the purchased-upgrade counter", () => 
   assert.match(html, /Power Up \+\$\{gain\.toLocaleString\("en-IN"\)\}/);
 });
 
-test("the final Triple Crown requires every new extreme goal together", () => {
-  const goal = html.match(
-    /const FINAL_GOAL = Object\.freeze\(\{ kos: (\d+), totalDmg: (\d+), power: (\d+) \}\)/
-  );
-  assert.ok(goal, "FINAL_GOAL is defined once");
+test("achievements are loaded from managed JSON and use stable IDs", () => {
+  assert.ok(Array.isArray(achievementData.items));
+  assert.ok(achievementData.items.length >= 10);
+  const ids = achievementData.items.map((item) => item.id);
+  assert.equal(new Set(ids).size, ids.length, "achievement IDs are unique");
+  assert.ok(ids.every((id) => /^[a-z0-9-]+$/.test(id)), "IDs are save-safe");
+  assert.match(html, /get\("achievements\.json"/);
+  assert.match(html, /source\[achievement\.id\]/);
+  assert.match(html, /source\[achievement\.kills\]/);
+  assert.match(html, /source\.triple_insane/);
+});
+
+test("Sveltia supports adding, deleting and fully editing achievements", () => {
+  assert.match(adminConfig, /name: achievements/);
+  assert.match(adminConfig, /file: content\/achievements\.json/);
+  for (const field of ["id", "name", "emoji", "kills", "damage", "power", "bonusPower", "popupTitle", "popupLine", "popupBadge", "visualEffect", "active", "order"]) {
+    assert.match(adminConfig, new RegExp(`name: ${field}(?:[,\\n])`), `${field} is editable`);
+  }
+});
+
+test("the managed final Triple Crown requires every extreme goal together", () => {
+  const finalAchievement = achievementData.items.find((item) => item.id === "insane");
+  assert.ok(finalAchievement);
   const requirements = {
-    kos: Number(goal[1]),
-    totalDmg: Number(goal[2]),
-    power: Number(goal[3])
+    kos: finalAchievement.kills,
+    totalDmg: finalAchievement.damage,
+    power: finalAchievement.power
   };
   assert.deepEqual(requirements, { kos: 2500, totalDmg: 10000000, power: 100000 });
 
@@ -58,5 +78,4 @@ test("the final Triple Crown requires every new extreme goal together", () => {
   assert.equal(eligible({ kos: 2499, totalDmg: 10000000, power: 100000 }), false);
   assert.equal(eligible({ kos: 2500, totalDmg: 9999999, power: 100000 }), false);
   assert.equal(eligible({ kos: 2500, totalDmg: 10000000, power: 99999 }), false);
-  assert.match(html, /10M DMG • 2\.5K kills • 100K Power/);
 });

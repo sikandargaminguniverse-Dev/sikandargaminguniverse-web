@@ -52,6 +52,7 @@ The panel has a clear left-navigation area for:
 - **Products** — image, name, note, affiliate URL, and sort priority
 - **Videos** — current YouTube URL, title, Long Form/Short correction, date, thumbnail, visibility, and override fields
 - **Social Links** — platform and current public URL
+- **Achievements** — add, delete, reorder and edit Cookie Golem goals, rewards, popup copy, visual effects and visibility
 - **Game** — a single Achievements switch: on shows the title popups and achievement cards under the Cookie Golem game; off keeps the game playable but hides all achievement extras
 
 Image widgets support choosing an existing upload and drag/drop upload. New media is committed to `assets/uploads/`. The hints in the panel explain suitable image shapes and when an automated image should be left alone. Saving through Sveltia commits managed files to `main`; Cloudflare then publishes the production update.
@@ -133,7 +134,9 @@ Progress remains in the visitor’s browser under the stable `sgu_boss_fight_v3`
 
 Purchased Power upgrades use an endless five-buy ladder: upgrades 1–5 give `+1`, 6–10 give `+2`, 11–15 give `+3`, and every later block of five adds one more Power per purchase. Cost still increases by exactly 10 DMG per purchase (`20`, `30`, `40`, ...). Milestone/kill bonuses remain separate. Existing v3 saves without `upgradesBought` are migrated by subtracting known milestone and hundred-kill bonuses from their current Power; their current Power is never reduced.
 
-The final **Insane / Triple Crown** achievement unlocks only when all three conditions are true together: **10,000,000 DMG**, **2,500 Golems slain**, and **100,000 Power**. Previously unlocked saves keep their earned title.
+Achievements are managed from `content/achievements.json` and the Sveltia **Achievements** collection. Each item has a stable ID, title, emoji, kills/DMG/Power requirements, one-time bonus Power, popup copy, visual effect, visibility and order. The list widget supplies Add and Delete controls. Keep a published ID unchanged because browser saves use it as the unlock key; deleting an item removes it from the public game without corrupting other unlocks. Old numeric milestone keys and `triple_insane` are migrated to the current IDs.
+
+The default final **Insane / Triple Crown** achievement unlocks only when all three conditions are true together: **10,000,000 DMG**, **2,500 Golems slain**, and **100,000 Power**. Previously unlocked saves keep their earned title.
 
 ## Deploying to Cloudflare
 
