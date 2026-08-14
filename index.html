@@ -965,7 +965,9 @@ window.SITE_CONFIG = {
   function getCost(upgradesBought) { return 20 + upgradesBought * 10; }
   function getUpgradeGain(upgradesBought) { return Math.floor(upgradesBought / 5) + 1; }
 
-  // Locked cards expose only their kill requirement. Rewards stay secret until earned.
+  const FINAL_GOAL = Object.freeze({ kos: 2500, totalDmg: 10000000, power: 100000 });
+
+  // Locked cards expose only their requirements. Rewards stay secret until earned.
   const TITLES = [
     { k: 1, name: "First Blood", desc: "No cap, first dub", emoji: "💀" },
     { k: 10, name: "Slay", desc: "+1 Power unlocked", emoji: "🔥" },
@@ -976,7 +978,14 @@ window.SITE_CONFIG = {
     { k: 500, name: "GOATED 500", desc: "500 Club +3 Power", emoji: "💎" },
     { k: 750, name: "Sigma Grindset", desc: "Pure sigma +2 Power", emoji: "🗿" },
     { k: 1000, name: "LEGEND", desc: "Ultimate +5 Power ★", emoji: "🌈" },
-    { k: 1500, name: "Insane", desc: "Triple Crown — share in Discord 🎁", emoji: "🤯", triple: true }
+    {
+      k: FINAL_GOAL.kos,
+      name: "Insane",
+      desc: "Triple Crown — share in Discord 🎁",
+      goal: "10M DMG • 2.5K kills • 100K Power",
+      emoji: "🤯",
+      triple: true
+    }
   ];
   const KILL_MILESTONES = new Set(TITLES.filter(t => !t.triple).map(t => t.k));
 
@@ -1095,14 +1104,18 @@ window.SITE_CONFIG = {
 
   function checkTripleCrown() {
     if (state.milestones.triple_insane) return false;
-    if (state.kos < 1500 || state.totalDmg < 100000 || state.power < 200) return false;
+    if (
+      state.kos < FINAL_GOAL.kos ||
+      state.totalDmg < FINAL_GOAL.totalDmg ||
+      state.power < FINAL_GOAL.power
+    ) return false;
 
     state.milestones.triple_insane = true;
-    toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
+    toast("Insane! 10M DMG + 2.5K kills + 100K Power — share it in Discord 🎁");
     queueAchievement(
       "🤯",
       "Insane! Marvelous!",
-      "Triple Crown — share this achievement in Discord and wait for your gift 🎁",
+      "10,000,000 DMG • 2,500 Golems • 100,000 Power — share it in Discord 🎁",
       "Title: Insane — Ultimate"
     );
     try { localStorage.setItem("sgu_insane_triple", "true"); } catch (error) {}
@@ -1168,7 +1181,9 @@ window.SITE_CONFIG = {
       name.textContent = unlocked ? title.name : "???";
       const description = document.createElement("div");
       description.className = "achievement-description";
-      description.textContent = unlocked ? title.desc : `${title.k.toLocaleString("en-IN")} kills`;
+      description.textContent = unlocked
+        ? title.desc
+        : (title.triple ? title.goal : `${title.k.toLocaleString("en-IN")} kills`);
       const status = document.createElement("div");
       status.className = "achievement-status";
       status.textContent = unlocked ? "Unlocked" : "Locked";

@@ -36,3 +36,27 @@ test("game saves and button rendering use the purchased-upgrade counter", () => 
   assert.match(html, /return \{ hp, totalDmg, kos, power, upgradesBought, milestones \}/);
   assert.match(html, /Power Up \+\$\{gain\.toLocaleString\("en-IN"\)\}/);
 });
+
+test("the final Triple Crown requires every new extreme goal together", () => {
+  const goal = html.match(
+    /const FINAL_GOAL = Object\.freeze\(\{ kos: (\d+), totalDmg: (\d+), power: (\d+) \}\)/
+  );
+  assert.ok(goal, "FINAL_GOAL is defined once");
+  const requirements = {
+    kos: Number(goal[1]),
+    totalDmg: Number(goal[2]),
+    power: Number(goal[3])
+  };
+  assert.deepEqual(requirements, { kos: 2500, totalDmg: 10000000, power: 100000 });
+
+  const eligible = (state) =>
+    state.kos >= requirements.kos &&
+    state.totalDmg >= requirements.totalDmg &&
+    state.power >= requirements.power;
+
+  assert.equal(eligible({ kos: 2500, totalDmg: 10000000, power: 100000 }), true);
+  assert.equal(eligible({ kos: 2499, totalDmg: 10000000, power: 100000 }), false);
+  assert.equal(eligible({ kos: 2500, totalDmg: 9999999, power: 100000 }), false);
+  assert.equal(eligible({ kos: 2500, totalDmg: 10000000, power: 99999 }), false);
+  assert.match(html, /10M DMG • 2\.5K kills • 100K Power/);
+});

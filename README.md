@@ -133,6 +133,8 @@ Progress remains in the visitor’s browser under the stable `sgu_boss_fight_v3`
 
 Purchased Power upgrades use an endless five-buy ladder: upgrades 1–5 give `+1`, 6–10 give `+2`, 11–15 give `+3`, and every later block of five adds one more Power per purchase. Cost still increases by exactly 10 DMG per purchase (`20`, `30`, `40`, ...). Milestone/kill bonuses remain separate. Existing v3 saves without `upgradesBought` are migrated by subtracting known milestone and hundred-kill bonuses from their current Power; their current Power is never reduced.
 
+The final **Insane / Triple Crown** achievement unlocks only when all three conditions are true together: **10,000,000 DMG**, **2,500 Golems slain**, and **100,000 Power**. Previously unlocked saves keep their earned title.
+
 ## Deploying to Cloudflare
 
 Cloudflare must deploy `main` as the production branch. Changes on an `arena/...` branch are preview/review work and do not appear on production until their pull request is merged.
