@@ -127,9 +127,11 @@ Both automations use GitHub’s built-in `GITHUB_TOKEN`; GamerPower, CheapShark,
 
 If an Action cannot commit, open **GitHub repository → Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save. Review failed runs before manually editing generated source IDs. Scheduled workflows run from the default branch, so new workflow files become active after the pull request reaches `main`.
 
-## Cookie Golem saves
+## Cookie Golem saves and Power upgrades
 
 Progress remains in the visitor’s browser under the stable `sgu_boss_fight_v3` localStorage key. **Export Save** downloads a JSON backup, and **Import Save** restores it in another browser or device. No save data is sent to a server.
+
+Purchased Power upgrades use an endless five-buy ladder: upgrades 1–5 give `+1`, 6–10 give `+2`, 11–15 give `+3`, and every later block of five adds one more Power per purchase. Cost still increases by exactly 10 DMG per purchase (`20`, `30`, `40`, ...). Milestone/kill bonuses remain separate. Existing v3 saves without `upgradesBought` are migrated by subtracting known milestone and hundred-kill bonuses from their current Power; their current Power is never reduced.
 
 ## Deploying to Cloudflare
 

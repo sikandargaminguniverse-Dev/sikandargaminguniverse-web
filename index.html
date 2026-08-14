@@ -702,7 +702,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       </div>
     </div>
 
-    <button class="btn btn-ghost" id="upgradeBtn" type="button">Level Up Power — costs 20 DMG</button>
+    <button class="btn btn-ghost" id="upgradeBtn" type="button">Power Up +1 — costs 20 DMG</button>
     <p class="boss-toast" id="bossToast"></p>
     <div class="save-controls">
       <button id="exportSaveBtn" class="btn btn-ghost" type="button">⬇️ Export Save</button>
@@ -962,7 +962,8 @@ window.SITE_CONFIG = {
   if (!els.target) return;
 
   function getMaxHp(kos) { return 100 + kos * 10; }
-  function getCost(power) { return 20 + (power - 1) * 10; }
+  function getCost(upgradesBought) { return 20 + upgradesBought * 10; }
+  function getUpgradeGain(upgradesBought) { return Math.floor(upgradesBought / 5) + 1; }
 
   // Locked cards expose only their kill requirement. Rewards stay secret until earned.
   const TITLES = [
@@ -1074,13 +1075,17 @@ window.SITE_CONFIG = {
   }
 
   function upgradePower() {
-    const cost = getCost(state.power);
+    const cost = getCost(state.upgradesBought);
+    const gain = getUpgradeGain(state.upgradesBought);
     if (state.totalDmg < cost) return;
 
     state.totalDmg -= cost;
-    state.power += 1;
+    state.power += gain;
+    state.upgradesBought += 1;
     const wonTripleCrown = checkTripleCrown();
-    if (!wonTripleCrown) toast(`Power level up! Now ${state.power.toLocaleString("en-IN")} DMG — bet`);
+    if (!wonTripleCrown) {
+      toast(`Power boost +${gain.toLocaleString("en-IN")}! Now ${state.power.toLocaleString("en-IN")} DMG`);
+    }
 
     save();
     render();
@@ -1231,7 +1236,21 @@ window.SITE_CONFIG = {
   }
 
   function freshState() {
-    return { hp: getMaxHp(0), totalDmg: 0, kos: 0, power: 1, milestones: {} };
+    return { hp: getMaxHp(0), totalDmg: 0, kos: 0, power: 1, upgradesBought: 0, milestones: {} };
+  }
+
+  // Old v3 saves predate the purchased-upgrade counter. Their upgrades all
+  // gave +1, so subtract known kill/milestone bonuses to recover the count
+  // without changing the player's existing Power.
+  function inferLegacyUpgrades(kos, power) {
+    let bonusPower = Math.floor(kos / 100); // passive +1 at every hundred kills
+    if (kos >= 10) bonusPower += 1;
+    if (kos >= 100) bonusPower += 2;
+    if (kos >= 250) bonusPower += 1;
+    if (kos >= 500) bonusPower += 3;
+    if (kos >= 750) bonusPower += 2;
+    if (kos >= 1000) bonusPower += 5;
+    return Math.max(0, power - 1 - bonusPower);
   }
 
   function normalizeState(value) {
@@ -1242,6 +1261,10 @@ window.SITE_CONFIG = {
     const kos = safeInteger(value.kos, 0, 10000000);
     const power = safeInteger(value.power, 1, 1000000000) || 1;
     const totalDmg = safeInteger(value.totalDmg, 0, Number.MAX_SAFE_INTEGER);
+    const hasUpgradeCount = Number.isFinite(Number(value.upgradesBought)) && Number(value.upgradesBought) >= 0;
+    const upgradesBought = hasUpgradeCount
+      ? safeInteger(value.upgradesBought, 0, 100000000)
+      : inferLegacyUpgrades(kos, power);
     const maxHp = getMaxHp(kos);
     const hp = Math.min(maxHp, Math.max(1, safeInteger(value.hp, maxHp, maxHp)));
     const milestones = {};
@@ -1252,7 +1275,7 @@ window.SITE_CONFIG = {
     });
     if (source.triple_insane) milestones.triple_insane = true;
 
-    return { hp, totalDmg, kos, power, milestones };
+    return { hp, totalDmg, kos, power, upgradesBought, milestones };
   }
 
   function safeInteger(value, fallback, max) {
@@ -1290,8 +1313,9 @@ window.SITE_CONFIG = {
     els.dmgText.textContent = state.totalDmg.toLocaleString("en-IN");
     els.kosText.textContent = state.kos.toLocaleString("en-IN");
     els.powerText.textContent = state.power.toLocaleString("en-IN");
-    const cost = getCost(state.power);
-    els.upgradeBtn.textContent = `Level Up Power — costs ${cost.toLocaleString("en-IN")} DMG`;
+    const cost = getCost(state.upgradesBought);
+    const gain = getUpgradeGain(state.upgradesBought);
+    els.upgradeBtn.textContent = `Power Up +${gain.toLocaleString("en-IN")} — costs ${cost.toLocaleString("en-IN")} DMG`;
     els.upgradeBtn.disabled = state.totalDmg < cost;
   }
 })();
