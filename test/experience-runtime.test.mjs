@@ -48,6 +48,9 @@ test("the sound system is original and does not load an external audio player", 
   assert.match(script, /AudioContext|webkitAudioContext/);
   assert.match(script, /playChord/);
   assert.match(script, /pointermove/);
+  assert.match(script, /sgu_sound_enabled_v1/);
+  assert.match(script, /soundStartedAt/);
+  assert.match(script, /resumeWantedSound/);
 });
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {

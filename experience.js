@@ -9,6 +9,31 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var SOUND_PREF_KEY = "sgu_sound_enabled_v1";
+  var SOUND_STARTED_KEY = "sgu_sound_started_at_v1";
+
+  function soundWanted() {
+    try { return localStorage.getItem(SOUND_PREF_KEY) === "1"; } catch (error) { return false; }
+  }
+
+  function setSoundWanted(enabled) {
+    try {
+      localStorage.setItem(SOUND_PREF_KEY, enabled ? "1" : "0");
+      if (enabled && !localStorage.getItem(SOUND_STARTED_KEY)) {
+        localStorage.setItem(SOUND_STARTED_KEY, String(Date.now()));
+      }
+      if (!enabled) localStorage.removeItem(SOUND_STARTED_KEY);
+    } catch (error) {}
+  }
+
+  function soundStartedAt() {
+    try {
+      var value = Number(localStorage.getItem(SOUND_STARTED_KEY));
+      return Number.isFinite(value) && value > 0 ? value : Date.now();
+    } catch (error) {
+      return Date.now();
+    }
+  }
 
   var controls = document.createElement("aside");
   controls.className = "sgu-experience-controls";
@@ -155,6 +180,7 @@
     this.chordIndex = 0;
     this.beatIndex = 0;
     this.enabled = false;
+    this.startPromise = null;
     this.lastHoverAt = 0;
   }
 
@@ -297,17 +323,31 @@
     this.beatIndex = (this.beatIndex + 1) % 4;
   };
 
-  SGUSound.prototype.start = async function () {
-    await this.ensureContext();
-    if (this.enabled) return;
-    this.enabled = true;
-    this.startAmbience();
-    this.playChord();
-    this.playBeat();
+  SGUSound.prototype.start = function (startedAt) {
+    if (this.enabled) return Promise.resolve();
+    if (this.startPromise) return this.startPromise;
+
     var self = this;
-    this.chordTimer = window.setInterval(function () { self.playChord(); }, 4200);
-    this.beatTimer = window.setInterval(function () { self.playBeat(); }, 810);
-    this.toggleTone();
+    this.startPromise = (async function () {
+      await self.ensureContext();
+      if (self.enabled) return;
+
+      // Continue at approximately the same chord/beat position after moving
+      // between pages. A full navigation replaces the AudioContext, but the
+      // shared start timestamp makes the lofi feel continuous when resumed.
+      var elapsedSeconds = Math.max(0, (Date.now() - Number(startedAt || Date.now())) / 1000);
+      self.chordIndex = Math.floor(elapsedSeconds / 4.2) % 4;
+      self.beatIndex = Math.floor(elapsedSeconds / .81) % 4;
+      self.enabled = true;
+      self.startAmbience();
+      self.playChord();
+      self.playBeat();
+      self.chordTimer = window.setInterval(function () { self.playChord(); }, 4200);
+      self.beatTimer = window.setInterval(function () { self.playBeat(); }, 810);
+      self.toggleTone();
+    })();
+
+    return this.startPromise.finally(function () { self.startPromise = null; });
   };
 
   SGUSound.prototype.stop = function () {
@@ -363,29 +403,74 @@
 
   var sound = new SGUSound();
 
-  soundButton.addEventListener("click", async function () {
-    if (sound.enabled) {
-      sound.stop();
-      soundButton.classList.remove("is-active");
+  function updateSoundButton() {
+    var wanted = soundWanted();
+    soundButton.classList.toggle("is-active", wanted);
+    soundButton.setAttribute("aria-pressed", String(wanted));
+
+    if (!wanted) {
       soundButton.textContent = "♫";
       soundButton.dataset.label = "Start lofi + sounds";
       soundButton.title = "Start original lofi background and UI sounds";
-      soundButton.setAttribute("aria-label", soundButton.title);
-      soundButton.setAttribute("aria-pressed", "false");
-      showToast("Vibe sounds off");
+    } else if (sound.enabled) {
+      soundButton.textContent = "♬";
+      soundButton.dataset.label = "Stop lofi + sounds";
+      soundButton.title = "Stop lofi background and UI sounds on every page";
+    } else {
+      soundButton.textContent = "▶";
+      soundButton.dataset.label = "Resume lofi + sounds";
+      soundButton.title = "Sound is on — tap to resume after page navigation";
+    }
+    soundButton.setAttribute("aria-label", soundButton.title);
+  }
+
+  async function resumeWantedSound(showMessage) {
+    if (!soundWanted() || sound.enabled) return;
+    try {
+      await sound.start(soundStartedAt());
+      updateSoundButton();
+      if (showMessage) showToast("SGU lofi resumed across pages ♬");
+    } catch (error) {
+      updateSoundButton();
+      if (showMessage) showToast("Tap the ▶ sound button to resume");
+    }
+  }
+
+  updateSoundButton();
+
+  // A user gesture is required on many phones after a full page navigation.
+  // Keeping this listener on every page makes the single On/Off preference
+  // global while respecting browser autoplay rules.
+  if (soundWanted()) {
+    document.addEventListener("pointerdown", function resumeOnPointer(event) {
+      if (event.target.closest && event.target.closest(".sgu-experience-controls")) return;
+      resumeWantedSound(false);
+    }, { capture: true, passive: true });
+    document.addEventListener("keydown", function resumeOnKeyboard() {
+      resumeWantedSound(false);
+    }, { capture: true });
+
+    if (navigator.userActivation && navigator.userActivation.hasBeenActive) {
+      resumeWantedSound(false);
+    }
+  }
+
+  soundButton.addEventListener("click", async function () {
+    if (sound.enabled) {
+      sound.stop();
+      setSoundWanted(false);
+      updateSoundButton();
+      showToast("Vibe sounds off on every page");
       return;
     }
 
     try {
-      await sound.start();
-      soundButton.classList.add("is-active");
-      soundButton.textContent = "♬";
-      soundButton.dataset.label = "Stop lofi + sounds";
-      soundButton.title = "Stop lofi background and UI sounds";
-      soundButton.setAttribute("aria-label", soundButton.title);
-      soundButton.setAttribute("aria-pressed", "true");
-      showToast("Original SGU lofi + UI sounds on ♬");
+      if (!soundWanted()) setSoundWanted(true);
+      await sound.start(soundStartedAt());
+      updateSoundButton();
+      showToast("SGU lofi + UI sounds on for every page ♬");
     } catch (error) {
+      updateSoundButton();
       showToast("Sound is not supported on this browser");
     }
   });

@@ -28,7 +28,8 @@ Every public page loads the shared `experience.css`, `theme-init.js`, and `exper
 - desktop mouse movement creates a short-lived pixel trail and subtle background parallax;
 - touch devices receive the lightweight static version, and reduced-motion preferences disable the trail/parallax;
 - the **♫** control starts an original procedural lofi loop plus quiet hover, click, and Cookie Golem hit sounds;
-- sound is opt-in on every page because browsers block and visitors may not want autoplay audio;
+- one saved On/Off preference follows the visitor across every public page, and the loop resumes at approximately the same chord/beat position after navigation;
+- sound never starts on a first visit without a tap; after full page navigation some browsers require the visitor's next tap to resume Web Audio, which the shared control handles automatically;
 - no external music, ads, audio tracking, copyrighted recordings, or third-party player is loaded.
 
 The background art is original and avoids copied game characters, UI, and logos. The exact profile image remains untouched.
