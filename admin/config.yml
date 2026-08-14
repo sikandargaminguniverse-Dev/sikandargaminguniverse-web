@@ -196,6 +196,46 @@ collections:
               - { label: Platform, name: platform, widget: string, hint: "Examples: YouTube, Instagram, Discord, X, Twitch." }
               - { label: Profile link (this is what the button opens), name: url, widget: string, hint: "Paste your full profile link." }
 
+  - name: achievements
+    label: Achievements
+    icon: 🏆
+    description: Add, delete, reorder and edit every Cookie Golem achievement. The game reads this list directly.
+    files:
+      - name: achievements
+        label: Manage Achievements
+        file: content/achievements.json
+        format: json
+        fields:
+          - label: Achievement list
+            name: items
+            widget: list
+            label_singular: Achievement
+            summary: "{{fields.emoji}} {{fields.name}} — {{fields.kills}} kills"
+            minimize_collapsed: true
+            fields:
+              - { label: Show this achievement, name: active, widget: boolean, default: true, hint: "Off keeps it saved but removes it from the game." }
+              - { label: Stable ID, name: id, widget: string, hint: "Use lowercase words with hyphens, like boss-hunter. Keep it unique and do not change it after players unlock it." }
+              - { label: Title, name: name, widget: string }
+              - { label: Emoji, name: emoji, widget: string, default: "🏆" }
+              - { label: Unlocked description, name: description, widget: string, required: false }
+              - { label: Golems required, name: kills, widget: number, value_type: int, min: 0, default: 0 }
+              - { label: DMG required, name: damage, widget: number, value_type: int, min: 0, default: 0 }
+              - { label: Power required, name: power, widget: number, value_type: int, min: 0, default: 0 }
+              - { label: Bonus Power reward, name: bonusPower, widget: number, value_type: int, min: 0, default: 0, hint: "Power added once when this unlocks." }
+              - { label: Popup heading, name: popupTitle, widget: string, default: "Achievement unlocked!" }
+              - { label: Popup message, name: popupLine, widget: text, required: false }
+              - { label: Popup badge text, name: popupBadge, widget: string, required: false, hint: "Example: Title: Boss Hunter" }
+              - label: Cookie visual effect
+                name: visualEffect
+                widget: select
+                default: none
+                options:
+                  - { label: No special look, value: none }
+                  - { label: First-blood glow, value: first-blood }
+                  - { label: Gold cookie, value: gilded }
+                  - { label: Rainbow legend glow, value: legendary }
+              - { label: Sort order, name: order, widget: number, value_type: int, default: 0, hint: "Smaller numbers appear first." }
+
   - name: game
     label: Game
     icon: 🍪

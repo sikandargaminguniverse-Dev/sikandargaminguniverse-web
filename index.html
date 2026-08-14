@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sikandar Gaming Universe</title>
+<script src="theme-init.js"></script>
 <link rel="icon" href="assets/logo.png" type="image/png">
 <meta name="description" content="Sikandar Gaming Universe — gameplay, gear, and the latest drops.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -538,6 +539,8 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 </style>
 
 <link rel="stylesheet" href="listings.css">
+<link rel="stylesheet" href="experience.css">
+<script src="experience.js" defer></script>
 <script src="content.js"></script>
 <script src="games.js"></script>
 <script src="videos.js"></script>
@@ -699,7 +702,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       </div>
     </div>
 
-    <button class="btn btn-ghost" id="upgradeBtn" type="button">Level Up Power — costs 20 DMG</button>
+    <button class="btn btn-ghost" id="upgradeBtn" type="button">Power Up +1 — costs 20 DMG</button>
     <p class="boss-toast" id="bossToast"></p>
     <div class="save-controls">
       <button id="exportSaveBtn" class="btn btn-ghost" type="button">⬇️ Export Save</button>
@@ -930,9 +933,29 @@ window.SITE_CONFIG = {
    BOSS FIGHT — "The Cookie Golem"
    Progress stays in this browser and can be exported/imported as JSON.
    =========================================================================== */
-(function () {
+(async function () {
   const STORAGE_KEY = "sgu_boss_fight_v3"; // Keep this key stable so updates do not wipe saves.
   const LEGACY_KEYS = ["sgu_boss_fight_v2", "sgu_boss_fight_v1"];
+  const VISUAL_EFFECTS = new Set(["none", "first-blood", "gilded", "legendary"]);
+  const DEFAULT_ACHIEVEMENTS = [
+    { id:"first-blood",name:"First Blood",emoji:"💀",description:"No cap, first dub",kills:1,damage:0,power:0,bonusPower:0,popupTitle:"First dub!",popupLine:"The first Cookie Golem is history.",popupBadge:"Title: First Blood",visualEffect:"first-blood",active:true,order:10 },
+    { id:"slay",name:"Slay",emoji:"🔥",description:"+1 Power unlocked",kills:10,damage:0,power:0,bonusPower:1,popupTitle:"Marvelous!",popupLine:"10 Golems slain — Slay unlocked",popupBadge:"Title: Slay",visualEffect:"none",active:true,order:20 },
+    { id:"sheesh",name:"Sheesh",emoji:"⚡",description:"Grind mode on",kills:25,damage:0,power:0,bonusPower:0,popupTitle:"Outstanding!",popupLine:"25 slays — Sheesh unlocked",popupBadge:"Title: Sheesh",visualEffect:"none",active:true,order:30 },
+    { id:"bussin",name:"Bussin",emoji:"✨",description:"Gilded cookie drip",kills:50,damage:0,power:0,bonusPower:0,popupTitle:"Marvelous!",popupLine:"50 slain — Bussin Gilded Cookie",popupBadge:"Title: Bussin",visualEffect:"gilded",active:true,order:40 },
+    { id:"goated",name:"GOATed",emoji:"🐐",description:"Centurion +2 Power",kills:100,damage:0,power:0,bonusPower:2,popupTitle:"Magnificent!",popupLine:"100 Golems — GOATed +2 Power",popupBadge:"Title: GOATed",visualEffect:"none",active:true,order:50 },
+    { id:"w-rizz",name:"W Rizz",emoji:"👑",description:"250 slays, unmatched",kills:250,damage:0,power:0,bonusPower:1,popupTitle:"Exquisite!",popupLine:"250 slays — W Rizz",popupBadge:"Title: W Rizz",visualEffect:"none",active:true,order:60 },
+    { id:"goated-500",name:"GOATED 500",emoji:"💎",description:"500 Club +3 Power",kills:500,damage:0,power:0,bonusPower:3,popupTitle:"Phenomenal!",popupLine:"500 Club — GOATED +3 Power",popupBadge:"Title: GOATED 500",visualEffect:"none",active:true,order:70 },
+    { id:"sigma",name:"Sigma Grindset",emoji:"🗿",description:"Pure sigma +2 Power",kills:750,damage:0,power:0,bonusPower:2,popupTitle:"Sheesh!",popupLine:"750 — Sigma Grindset +2 Power",popupBadge:"Title: Sigma",visualEffect:"none",active:true,order:80 },
+    { id:"legend",name:"LEGEND",emoji:"🌈",description:"Ultimate +5 Power ★",kills:1000,damage:0,power:0,bonusPower:5,popupTitle:"Marvelous! Legendary!",popupLine:"1000 Golems — LEGEND +5 Power ★",popupBadge:"Title: LEGEND",visualEffect:"legendary",active:true,order:90 },
+    { id:"insane",name:"Insane",emoji:"🤯",description:"Triple Crown — share in Discord 🎁",kills:2500,damage:10000000,power:100000,bonusPower:0,popupTitle:"Insane! Marvelous!",popupLine:"10,000,000 DMG • 2,500 Golems • 100,000 Power — share it in Discord 🎁",popupBadge:"Title: Insane — Ultimate",visualEffect:"none",active:true,order:100 }
+  ];
+
+  const achievementData = window.SGUContent
+    ? await window.SGUContent.get("achievements.json", { items: DEFAULT_ACHIEVEMENTS })
+    : { items: DEFAULT_ACHIEVEMENTS };
+  const ACHIEVEMENTS = normalizeAchievementConfig(
+    Array.isArray(achievementData.items) ? achievementData.items : DEFAULT_ACHIEVEMENTS
+  );
 
   const els = {
     target: document.getElementById("bossTarget"),
@@ -959,31 +982,19 @@ window.SITE_CONFIG = {
   if (!els.target) return;
 
   function getMaxHp(kos) { return 100 + kos * 10; }
-  function getCost(power) { return 20 + (power - 1) * 10; }
-
-  // Locked cards expose only their kill requirement. Rewards stay secret until earned.
-  const TITLES = [
-    { k: 1, name: "First Blood", desc: "No cap, first dub", emoji: "💀" },
-    { k: 10, name: "Slay", desc: "+1 Power unlocked", emoji: "🔥" },
-    { k: 25, name: "Sheesh", desc: "Grind mode on", emoji: "⚡" },
-    { k: 50, name: "Bussin", desc: "Gilded cookie drip", emoji: "✨" },
-    { k: 100, name: "GOATed", desc: "Centurion +2 Power", emoji: "🐐" },
-    { k: 250, name: "W Rizz", desc: "250 slays, unmatched", emoji: "👑" },
-    { k: 500, name: "GOATED 500", desc: "500 Club +3 Power", emoji: "💎" },
-    { k: 750, name: "Sigma Grindset", desc: "Pure sigma +2 Power", emoji: "🗿" },
-    { k: 1000, name: "LEGEND", desc: "Ultimate +5 Power ★", emoji: "🌈" },
-    { k: 1500, name: "Insane", desc: "Triple Crown — share in Discord 🎁", emoji: "🤯", triple: true }
-  ];
-  const KILL_MILESTONES = new Set(TITLES.filter(t => !t.triple).map(t => t.k));
+  function getCost(upgradesBought) { return 20 + upgradesBought * 10; }
+  function getUpgradeGain(upgradesBought) { return Math.floor(upgradesBought / 5) + 1; }
 
   let state = loadState();
   let achievementQueue = [];
   let popupTimer = 0;
   let lastFocusedElement = null;
 
+  const unlockedOnLoad = checkAchievements(false);
+  if (unlockedOnLoad) save();
   render();
   renderGallery();
-  applyMilestoneVisuals();
+  applyAchievementVisuals();
 
   els.target.addEventListener("click", attack);
   els.upgradeBtn.addEventListener("click", upgradePower);
@@ -1002,6 +1013,49 @@ window.SITE_CONFIG = {
   });
   window.addEventListener("pagehide", save);
 
+  function normalizeAchievementConfig(items) {
+    const seen = new Set();
+    return items
+      .filter(function (item) { return item && item.active !== false; })
+      .map(function (item, index) {
+        let id = String(item.id || slugify(item.name) || `achievement-${index + 1}`)
+          .trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+        if (!id) id = `achievement-${index + 1}`;
+        const baseId = id;
+        let suffix = 2;
+        while (seen.has(id)) id = `${baseId}-${suffix++}`;
+        seen.add(id);
+        const visualEffect = VISUAL_EFFECTS.has(item.visualEffect) ? item.visualEffect : "none";
+        return {
+          id,
+          name: String(item.name || "Untitled Achievement"),
+          emoji: String(item.emoji || "🏆"),
+          description: String(item.description || "Achievement unlocked"),
+          kills: configInteger(item.kills),
+          damage: configInteger(item.damage),
+          power: configInteger(item.power),
+          bonusPower: configInteger(item.bonusPower),
+          popupTitle: String(item.popupTitle || "Achievement unlocked!"),
+          popupLine: String(item.popupLine || item.description || item.name || "Achievement unlocked"),
+          popupBadge: String(item.popupBadge || `Title: ${item.name || "Achievement"}`),
+          visualEffect,
+          order: configInteger(item.order)
+        };
+      })
+      .sort(function (a, b) {
+        return a.order - b.order || a.kills - b.kills || a.damage - b.damage || a.power - b.power;
+      });
+  }
+
+  function configInteger(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number > 0 ? Math.floor(number) : 0;
+  }
+
+  function slugify(value) {
+    return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   function attack() {
     let remainingDamage = state.power;
     state.totalDmg += state.power;
@@ -1016,89 +1070,75 @@ window.SITE_CONFIG = {
     }
     state.hp -= remainingDamage;
 
-    checkTripleCrown();
+    checkAchievements(true);
     bump(els.emoji);
     save();
     render();
     renderGallery();
+    applyAchievementVisuals();
   }
 
   function onGolemSlain(kills) {
-    // Every complete hundred grants its own passive +1, including milestone hundreds.
+    // Every complete hundred grants its own passive +1.
     if (kills % 100 === 0) {
       state.power += 1;
       toast("Hundred slain! +1 Power");
-    }
-
-    if (KILL_MILESTONES.has(kills) && !state.milestones[kills]) {
-      unlockKillMilestone(kills);
     } else if (kills > 1) {
       toast(`Golem #${kills.toLocaleString("en-IN")} defeated!`);
     }
   }
 
-  function unlockKillMilestone(kills) {
-    state.milestones[kills] = true;
-
-    const unlocks = {
-      1: ["💀", "First dub!", "The first Cookie Golem is history.", "Title: First Blood"],
-      10: ["🔥", "Marvelous!", "10 Golems slain — Slay unlocked", "Title: Slay"],
-      25: ["⚡", "Outstanding!", "25 slays — Sheesh unlocked", "Title: Sheesh"],
-      50: ["✨", "Marvelous!", "50 slain — Bussin Gilded Cookie", "Title: Bussin"],
-      100: ["🐐", "Magnificent!", "100 Golems — GOATed +2 Power", "Title: GOATed"],
-      250: ["👑", "Exquisite!", "250 slays — W Rizz", "Title: W Rizz"],
-      500: ["💎", "Phenomenal!", "500 Club — GOATED +3 Power", "Title: GOATED 500"],
-      750: ["🗿", "Sheesh!", "750 — Sigma Grindset +2 Power", "Title: Sigma"],
-      1000: ["🌈", "Marvelous! Legendary!", "1000 Golems — LEGEND +5 Power ★", "Title: LEGEND"]
-    };
-
-    if (kills === 10) state.power += 1;
-    if (kills === 100) state.power += 2;
-    if (kills === 250) state.power += 1;
-    if (kills === 500) state.power += 3;
-    if (kills === 750) state.power += 2;
-    if (kills === 1000) {
-      state.power += 5;
-      try { localStorage.setItem("sgu_legend_1000", "true"); } catch (error) {}
-    }
-
-    const details = unlocks[kills];
-    if (details) {
-      toast(details[2]);
-      queueAchievement(details[0], details[1], details[2], details[3]);
-    }
-    applyMilestoneVisuals();
-  }
-
   function upgradePower() {
-    const cost = getCost(state.power);
+    const cost = getCost(state.upgradesBought);
+    const gain = getUpgradeGain(state.upgradesBought);
     if (state.totalDmg < cost) return;
 
     state.totalDmg -= cost;
-    state.power += 1;
-    const wonTripleCrown = checkTripleCrown();
-    if (!wonTripleCrown) toast(`Power level up! Now ${state.power.toLocaleString("en-IN")} DMG — bet`);
+    state.power += gain;
+    state.upgradesBought += 1;
+    const unlocked = checkAchievements(true);
+    if (!unlocked) {
+      toast(`Power boost +${gain.toLocaleString("en-IN")}! Now ${state.power.toLocaleString("en-IN")} DMG`);
+    }
 
     save();
     render();
     renderGallery();
-    applyMilestoneVisuals();
+    applyAchievementVisuals();
   }
 
-  function checkTripleCrown() {
-    if (state.milestones.triple_insane) return false;
-    if (state.kos < 1500 || state.totalDmg < 100000 || state.power < 200) return false;
+  function checkAchievements(announce) {
+    let unlockedCount = 0;
+    ACHIEVEMENTS.forEach(function (achievement) {
+      if (state.milestones[achievement.id] || !meetsRequirements(achievement)) return;
+      state.milestones[achievement.id] = true;
+      if (achievement.bonusPower > 0) state.power += achievement.bonusPower;
+      unlockedCount += 1;
 
-    state.milestones.triple_insane = true;
-    toast("Insane! Share this achievement in Discord and wait for your gift 🎁");
-    queueAchievement(
-      "🤯",
-      "Insane! Marvelous!",
-      "Triple Crown — share this achievement in Discord and wait for your gift 🎁",
-      "Title: Insane — Ultimate"
-    );
-    try { localStorage.setItem("sgu_insane_triple", "true"); } catch (error) {}
-    return true;
+      if (achievement.id === "legend") {
+        try { localStorage.setItem("sgu_legend_1000", "true"); } catch (error) {}
+      }
+      if (achievement.id === "insane") {
+        try { localStorage.setItem("sgu_insane_triple", "true"); } catch (error) {}
+      }
+
+      if (announce) {
+        toast(achievement.popupLine);
+        queueAchievement(
+          achievement.emoji,
+          achievement.popupTitle,
+          achievement.popupLine,
+          achievement.popupBadge
+        );
+      }
+    });
+    return unlockedCount;
+  }
+
+  function meetsRequirements(achievement) {
+    return state.kos >= achievement.kills &&
+      state.totalDmg >= achievement.damage &&
+      state.power >= achievement.power;
   }
 
   function queueAchievement(emoji, title, line, badge) {
@@ -1136,31 +1176,46 @@ window.SITE_CONFIG = {
     }
   }
 
-  function applyMilestoneVisuals() {
-    els.target.classList.toggle("gilded", !!state.milestones[50] && !state.milestones[1000]);
-    els.target.classList.toggle("legendary", !!state.milestones[1000]);
-    els.target.classList.toggle("first-blood", !!state.milestones[1] && !state.milestones[50]);
+  function applyAchievementVisuals() {
+    const firstBlood = hasUnlockedVisual("first-blood");
+    const gilded = hasUnlockedVisual("gilded");
+    const legendary = hasUnlockedVisual("legendary");
+    els.target.classList.toggle("gilded", gilded && !legendary);
+    els.target.classList.toggle("legendary", legendary);
+    els.target.classList.toggle("first-blood", firstBlood && !gilded && !legendary);
+  }
+
+  function hasUnlockedVisual(effect) {
+    return ACHIEVEMENTS.some(function (achievement) {
+      return achievement.visualEffect === effect && !!state.milestones[achievement.id];
+    });
+  }
+
+  function requirementText(achievement) {
+    const requirements = [];
+    if (achievement.damage > 0) requirements.push(`${achievement.damage.toLocaleString("en-IN")} DMG`);
+    if (achievement.kills > 0) requirements.push(`${achievement.kills.toLocaleString("en-IN")} kills`);
+    if (achievement.power > 0) requirements.push(`${achievement.power.toLocaleString("en-IN")} Power`);
+    return requirements.length ? requirements.join(" • ") : "Open achievement";
   }
 
   function renderGallery() {
     if (!els.gallery) return;
     els.gallery.textContent = "";
-    TITLES.forEach(function (title) {
-      const unlocked = title.triple
-        ? !!state.milestones.triple_insane
-        : !!state.milestones[title.k] || state.kos >= title.k;
+    ACHIEVEMENTS.forEach(function (achievement) {
+      const unlocked = !!state.milestones[achievement.id];
       const badge = document.createElement("div");
       badge.className = "achievement-badge" + (unlocked ? " unlocked" : "");
 
       const icon = document.createElement("div");
       icon.className = "achievement-icon";
-      icon.textContent = unlocked ? title.emoji : "🍪";
+      icon.textContent = unlocked ? achievement.emoji : "🍪";
       const name = document.createElement("div");
       name.className = "achievement-name";
-      name.textContent = unlocked ? title.name : "???";
+      name.textContent = unlocked ? achievement.name : "???";
       const description = document.createElement("div");
       description.className = "achievement-description";
-      description.textContent = unlocked ? title.desc : `${title.k.toLocaleString("en-IN")} kills`;
+      description.textContent = unlocked ? achievement.description : requirementText(achievement);
       const status = document.createElement("div");
       status.className = "achievement-status";
       status.textContent = unlocked ? "Unlocked" : "Locked";
@@ -1197,10 +1252,11 @@ window.SITE_CONFIG = {
       const parsed = JSON.parse(await file.text());
       const imported = parsed && parsed.state ? parsed.state : parsed;
       state = normalizeState(imported);
+      checkAchievements(false);
       save();
       render();
       renderGallery();
-      applyMilestoneVisuals();
+      applyAchievementVisuals();
       toast("Save imported — welcome back!");
     } catch (error) {
       toast("That save file is invalid. Nothing was changed.");
@@ -1228,7 +1284,21 @@ window.SITE_CONFIG = {
   }
 
   function freshState() {
-    return { hp: getMaxHp(0), totalDmg: 0, kos: 0, power: 1, milestones: {} };
+    return { hp: getMaxHp(0), totalDmg: 0, kos: 0, power: 1, upgradesBought: 0, milestones: {} };
+  }
+
+  // Old v3 saves predate the purchased-upgrade counter. Their upgrades all
+  // gave +1, so subtract known kill/milestone bonuses to recover the count
+  // without changing the player's existing Power.
+  function inferLegacyUpgrades(kos, power) {
+    let bonusPower = Math.floor(kos / 100);
+    if (kos >= 10) bonusPower += 1;
+    if (kos >= 100) bonusPower += 2;
+    if (kos >= 250) bonusPower += 1;
+    if (kos >= 500) bonusPower += 3;
+    if (kos >= 750) bonusPower += 2;
+    if (kos >= 1000) bonusPower += 5;
+    return Math.max(0, power - 1 - bonusPower);
   }
 
   function normalizeState(value) {
@@ -1239,17 +1309,24 @@ window.SITE_CONFIG = {
     const kos = safeInteger(value.kos, 0, 10000000);
     const power = safeInteger(value.power, 1, 1000000000) || 1;
     const totalDmg = safeInteger(value.totalDmg, 0, Number.MAX_SAFE_INTEGER);
+    const hasUpgradeCount = Number.isFinite(Number(value.upgradesBought)) && Number(value.upgradesBought) >= 0;
+    const upgradesBought = hasUpgradeCount
+      ? safeInteger(value.upgradesBought, 0, 100000000)
+      : inferLegacyUpgrades(kos, power);
     const maxHp = getMaxHp(kos);
     const hp = Math.min(maxHp, Math.max(1, safeInteger(value.hp, maxHp, maxHp)));
     const milestones = {};
     const source = value.milestones && typeof value.milestones === "object" ? value.milestones : {};
 
-    TITLES.forEach(function (title) {
-      if (!title.triple && (source[title.k] || kos >= title.k)) milestones[title.k] = true;
+    ACHIEVEMENTS.forEach(function (achievement) {
+      const legacyKillKey = achievement.damage === 0 && achievement.power === 0 && achievement.kills > 0;
+      const unlocked = source[achievement.id] ||
+        (legacyKillKey && source[achievement.kills]) ||
+        (achievement.id === "insane" && source.triple_insane);
+      if (unlocked) milestones[achievement.id] = true;
     });
-    if (source.triple_insane) milestones.triple_insane = true;
 
-    return { hp, totalDmg, kos, power, milestones };
+    return { hp, totalDmg, kos, power, upgradesBought, milestones };
   }
 
   function safeInteger(value, fallback, max) {
@@ -1287,8 +1364,9 @@ window.SITE_CONFIG = {
     els.dmgText.textContent = state.totalDmg.toLocaleString("en-IN");
     els.kosText.textContent = state.kos.toLocaleString("en-IN");
     els.powerText.textContent = state.power.toLocaleString("en-IN");
-    const cost = getCost(state.power);
-    els.upgradeBtn.textContent = `Level Up Power — costs ${cost.toLocaleString("en-IN")} DMG`;
+    const cost = getCost(state.upgradesBought);
+    const gain = getUpgradeGain(state.upgradesBought);
+    els.upgradeBtn.textContent = `Power Up +${gain.toLocaleString("en-IN")} — costs ${cost.toLocaleString("en-IN")} DMG`;
     els.upgradeBtn.disabled = state.totalDmg < cost;
   }
 })();

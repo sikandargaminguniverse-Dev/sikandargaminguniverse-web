@@ -19,6 +19,21 @@ A phone-friendly static HTML/CSS/JavaScript site hosted with Cloudflare Workers 
 
 The established identity and features remain intentionally stable: the header is text `SGU`; the original profile/hero PNG is not generated or replaced; products, affiliate URLs, social links, and Cookie Golem browser saves remain intact.
 
+## SGU open-world experience
+
+Every public page loads the shared `experience.css`, `theme-init.js`, and `experience.js` layer:
+
+- an original SGU channel-inspired nature/open-world background is served as a 251 KB desktop image and a 104 KB mobile crop;
+- dark mode is the default, with a visitor-controlled light mode saved in localStorage;
+- desktop mouse movement creates a short-lived pixel trail and subtle background parallax;
+- touch devices receive the lightweight static version, and reduced-motion preferences disable the trail/parallax;
+- the **♫** control starts an original procedural lofi loop plus quiet hover, click, and Cookie Golem hit sounds;
+- one saved On/Off preference follows the visitor across every public page, and the loop resumes at approximately the same chord/beat position after navigation;
+- sound never starts on a first visit without a tap; after full page navigation some browsers require the visitor's next tap to resume Web Audio, which the shared control handles automatically;
+- no external music, ads, audio tracking, copyrighted recordings, or third-party player is loaded.
+
+The background art uses original game-hero, superhero, pirate and ninja homage archetypes, while avoiding copied faces, costumes, game characters, UI and logos. The exact profile image remains untouched.
+
 ## Edit content from `/admin`
 
 Live admin:
@@ -37,6 +52,7 @@ The panel has a clear left-navigation area for:
 - **Products** — image, name, note, affiliate URL, and sort priority
 - **Videos** — current YouTube URL, title, Long Form/Short correction, date, thumbnail, visibility, and override fields
 - **Social Links** — platform and current public URL
+- **Achievements** — add, delete, reorder and edit Cookie Golem goals, rewards, popup copy, visual effects and visibility
 - **Game** — a single Achievements switch: on shows the title popups and achievement cards under the Cookie Golem game; off keeps the game playable but hides all achievement extras
 
 Image widgets support choosing an existing upload and drag/drop upload. New media is committed to `assets/uploads/`. The hints in the panel explain suitable image shapes and when an automated image should be left alone. Saving through Sveltia commits managed files to `main`; Cloudflare then publishes the production update.
@@ -112,9 +128,15 @@ Both automations use GitHub’s built-in `GITHUB_TOKEN`; GamerPower, CheapShark,
 
 If an Action cannot commit, open **GitHub repository → Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save. Review failed runs before manually editing generated source IDs. Scheduled workflows run from the default branch, so new workflow files become active after the pull request reaches `main`.
 
-## Cookie Golem saves
+## Cookie Golem saves and Power upgrades
 
 Progress remains in the visitor’s browser under the stable `sgu_boss_fight_v3` localStorage key. **Export Save** downloads a JSON backup, and **Import Save** restores it in another browser or device. No save data is sent to a server.
+
+Purchased Power upgrades use an endless five-buy ladder: upgrades 1–5 give `+1`, 6–10 give `+2`, 11–15 give `+3`, and every later block of five adds one more Power per purchase. Cost still increases by exactly 10 DMG per purchase (`20`, `30`, `40`, ...). Milestone/kill bonuses remain separate. Existing v3 saves without `upgradesBought` are migrated by subtracting known milestone and hundred-kill bonuses from their current Power; their current Power is never reduced.
+
+Achievements are managed from `content/achievements.json` and the Sveltia **Achievements** collection. Each item has a stable ID, title, emoji, kills/DMG/Power requirements, one-time bonus Power, popup copy, visual effect, visibility and order. The list widget supplies Add and Delete controls. Keep a published ID unchanged because browser saves use it as the unlock key; deleting an item removes it from the public game without corrupting other unlocks. Old numeric milestone keys and `triple_insane` are migrated to the current IDs.
+
+The default final **Insane / Triple Crown** achievement unlocks only when all three conditions are true together: **10,000,000 DMG**, **2,500 Golems slain**, and **100,000 Power**. Previously unlocked saves keep their earned title.
 
 ## Deploying to Cloudflare
 
