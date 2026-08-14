@@ -19,11 +19,11 @@ A phone-friendly static HTML/CSS/JavaScript site hosted with Cloudflare Workers 
 
 The established identity and features remain intentionally stable: the header is text `SGU`; the original profile/hero PNG is not generated or replaced; products, affiliate URLs, social links, and Cookie Golem browser saves remain intact.
 
-## SGU arcade experience
+## SGU open-world experience
 
 Every public page loads the shared `experience.css`, `theme-init.js`, and `experience.js` layer:
 
-- an original SGU channel-inspired pixel/arcade background is served as a 176 KB desktop image and a 56 KB mobile crop;
+- an original SGU channel-inspired nature/open-world background is served as a 251 KB desktop image and a 104 KB mobile crop;
 - dark mode is the default, with a visitor-controlled light mode saved in localStorage;
 - desktop mouse movement creates a short-lived pixel trail and subtle background parallax;
 - touch devices receive the lightweight static version, and reduced-motion preferences disable the trail/parallax;
@@ -32,7 +32,7 @@ Every public page loads the shared `experience.css`, `theme-init.js`, and `exper
 - sound never starts on a first visit without a tap; after full page navigation some browsers require the visitor's next tap to resume Web Audio, which the shared control handles automatically;
 - no external music, ads, audio tracking, copyrighted recordings, or third-party player is loaded.
 
-The background art is original and avoids copied game characters, UI, and logos. The exact profile image remains untouched.
+The background art uses original game-hero, superhero, pirate and ninja homage archetypes, while avoiding copied faces, costumes, game characters, UI and logos. The exact profile image remains untouched.
 
 ## Edit content from `/admin`
 

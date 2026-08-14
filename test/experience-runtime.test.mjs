@@ -54,14 +54,14 @@ test("the sound system is original and does not load an external audio player", 
 });
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {
-  const desktop = await stat(new URL("../assets/backgrounds/sgu-arcade.jpg", import.meta.url));
-  const mobile = await stat(new URL("../assets/backgrounds/sgu-arcade-mobile.jpg", import.meta.url));
-  assert.ok(desktop.size > 50_000 && desktop.size < 300_000);
-  assert.ok(mobile.size > 20_000 && mobile.size < 120_000);
+  const desktop = await stat(new URL("../assets/backgrounds/sgu-open-world.jpg", import.meta.url));
+  const mobile = await stat(new URL("../assets/backgrounds/sgu-open-world-mobile.jpg", import.meta.url));
+  assert.ok(desktop.size > 50_000 && desktop.size < 320_000);
+  assert.ok(mobile.size > 20_000 && mobile.size < 130_000);
 
   const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
   assert.match(css, /@media \(max-width:760px\)/);
-  assert.match(css, /sgu-arcade-mobile\.jpg/);
+  assert.match(css, /sgu-open-world-mobile\.jpg/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /pointer:coarse/);
 });

@@ -111,7 +111,7 @@
   pixelLayer.setAttribute("aria-hidden", "true");
   document.body.appendChild(pixelLayer);
 
-  var pixelColors = ["#ffb400", "#40e7ff", "#ff4d91", "#f5f7fb"];
+  var pixelColors = ["#8df5b7", "#62dfff", "#ff73bc", "#ffd36a"];
   var lastX = -100;
   var lastY = -100;
   var lastPixelTime = 0;
