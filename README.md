@@ -37,6 +37,7 @@ The panel has a clear left-navigation area for:
 - **Products** — image, name, note, affiliate URL, and sort priority
 - **Videos** — current YouTube URL, title, Long Form/Short correction, date, thumbnail, visibility, and override fields
 - **Social Links** — platform and current public URL
+- **Game** — a single Achievements switch: on shows the title popups and achievement cards under the Cookie Golem game; off keeps the game playable but hides all achievement extras
 
 Image widgets support choosing an existing upload and drag/drop upload. New media is committed to `assets/uploads/`. The hints in the panel explain suitable image shapes and when an automated image should be left alone. Saving through Sveltia commits managed files to `main`; Cloudflare then publishes the production update.
 

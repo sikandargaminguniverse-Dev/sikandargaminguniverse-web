@@ -71,7 +71,7 @@ Commit the public Worker URL and let Cloudflare redeploy. The Worker URL is safe
 
 ## Using the editor
 
-1. Choose **Current Quest**, **Free Games**, **Offers**, **Products**, **Videos**, or **Social Links** in the left navigation.
+1. Choose **Current Quest**, **Free Games**, **Offers**, **Products**, **Videos**, **Social Links**, or **Game** in the left navigation.
 2. Open that collection’s Edit/Manage entry.
 3. Expand an existing item or use **Add** for a new manual item.
 4. Review the clearly labeled current URL, source, dates, prices, priority, visibility, and override controls.
@@ -112,6 +112,10 @@ YouTube’s official Atom feed imports new channel uploads every two hours. **Vi
 ### Social Links
 
 Controls the homepage hero buttons and Socials section. Use a recognizable platform name and the full current public profile/invite URL.
+
+### Game
+
+A single **Achievements** switch for the Cookie Golem game. On: fullscreen title popups and the achievement cards under the game work as usual. Off: the game still plays (health, power, kills, saves) but no achievement popups or showcase appear. The switch takes effect on the next homepage load and can be flipped back anytime.
 
 ## Trusted storefront and public-listing rules
 

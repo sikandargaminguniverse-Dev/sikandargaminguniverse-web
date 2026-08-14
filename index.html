@@ -588,9 +588,9 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <!-- ============ VIDEOS ============ -->
 <section id="videos" class="videos-section">
   <h2 class="section-title"><span class="section-index">01</span> Videos</h2>
-  <p class="section-sub">Long-form adventures and quick Shorts from the SGU channel. Publish dates are shown in IST.</p>
+  <p class="section-sub">Long videos and quick Shorts from my channel — newest first.</p>
   <div class="video-toolbar">
-    <span class="video-preview-note">The 2 newest long videos and the latest 5 Shorts, synced from the official channel.</span>
+    <span class="video-preview-note">My 2 newest long videos + 5 latest Shorts, straight from YouTube.</span>
     <div class="video-preview-actions">
       <a class="btn btn-ghost" href="videos.html">View all videos →</a>
       <a class="btn btn-primary" href="https://www.youtube.com/@SikandarGamingUniverse" target="_blank" rel="noopener">Visit YouTube ↗</a>
@@ -631,7 +631,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <!-- ============ FREE GAMES & OFFERS (preview) ============ -->
 <section id="games" class="games-section">
   <h2 class="section-title"><span class="section-index">02</span> Free Games &amp; Offers</h2>
-  <p class="section-sub">Free games and special giveaway offers, updated daily. Full lists are on their own pages.</p>
+  <p class="section-sub">Free games and hot deals, refreshed every day.</p>
 
   <div class="games-columns">
     <div class="games-col">
@@ -645,7 +645,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="offers.html" class="btn btn-ghost btn-small">See all offers →</a>
     </div>
   </div>
-  <p class="data-credit">Giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Paid-game deal data via <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> — Open buttons go straight to the store. Approx. ₹ amounts use a daily <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> USD/INR reference rate; they are not Indian regional store or checkout prices. Dates are shown in IST. Listings can also be added or overridden manually.</p>
+  <p class="data-credit">Free games &amp; deals info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>. ₹ prices are estimates.</p>
 </section>
 
 <!-- ============ LOADOUT / AFFILIATE ============ -->
@@ -706,7 +706,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <label for="importSaveInput" class="btn btn-ghost">⬆️ Import Save</label>
       <input type="file" id="importSaveInput" accept="application/json,.json" hidden>
     </div>
-    <p class="save-note">Progress saves in this browser. Export it to move or back it up—no account or backend.</p>
+    <p class="save-note">Your progress saves in this browser — no account needed.</p>
   </div>
 
   <div class="achievement-gallery-wrap">
@@ -760,12 +760,20 @@ window.SITE_CONFIG = {
   document.getElementById("yearText").textContent = new Date().getFullYear();
 
   const loader = window.SGUContent;
-  const [quest, videosData, productsData, socialsData] = await Promise.all([
+  const [quest, videosData, productsData, socialsData, gameSettingsData] = await Promise.all([
     loader.get("current-quest.json", {}),
     loader.get("videos.json", { items: [] }),
     loader.get("products.json", { items: [] }),
-    loader.get("socials.json", { items: [] })
+    loader.get("socials.json", { items: [] }),
+    loader.get("game-settings.json", {})
   ]);
+
+  // Achievements on/off switch (managed from the admin panel). The game
+  // itself always works; the toggle only controls the achievement showcase
+  // and the fullscreen title popups.
+  window.SGU_ACHIEVEMENTS_ON = (gameSettingsData && gameSettingsData.showAchievements) !== false;
+  const galleryWrap = document.querySelector(".achievement-gallery-wrap");
+  if (galleryWrap) galleryWrap.hidden = !window.SGU_ACHIEVEMENTS_ON;
 
   renderQuest(quest || {});
   renderVideos(Array.isArray(videosData.items) ? videosData.items : []);
@@ -776,8 +784,8 @@ window.SITE_CONFIG = {
     await window.GamesUtils.ready;
     const freeGames = window.GamesUtils.trustedHomepage("free", 2);
     const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
-    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "The next free claim will appear here after the daily update.");
-    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "The next special offer will appear here after the daily update.");
+    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games right now — new drops show up here automatically.");
+    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers right now — fresh deals show up here automatically.");
   }
 
   function renderQuest(item) {
@@ -1094,6 +1102,7 @@ window.SITE_CONFIG = {
   }
 
   function queueAchievement(emoji, title, line, badge) {
+    if (window.SGU_ACHIEVEMENTS_ON === false) return;
     achievementQueue.push({ emoji, title, line, badge });
     if (!els.popup.classList.contains("show")) showNextAchievement();
   }

@@ -413,7 +413,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Special Offers</h1>
-  <p class="offers-page-sub">Active gaming loot, DLC, beta access, and other special giveaways, refreshed daily.</p>
+  <p class="offers-page-sub">Big discounts, free loot, DLC and more — fresh deals added daily.</p>
 </div>
 
 <!-- ============ LIST ============ -->
@@ -426,7 +426,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <button class="sort-btn" type="button" data-order="discount">Highest discount</button>
   </div>
   <div class="games-list" id="gamesFull"></div>
-  <p class="data-credit">Giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Paid-game deal data via <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> — Open buttons go straight to the store. Approx. ₹ amounts use a daily <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> USD/INR reference rate; they are not Indian regional store or checkout prices. Dates are shown in IST. Admin edits and overrides are preserved.</p>
+  <p class="data-credit">Deal info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>. ₹ prices are estimates.</p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -444,7 +444,7 @@ async function renderSection(order) {
   window.GamesUtils.renderList(
     document.getElementById("gamesFull"),
     items,
-    "offer" === "free" ? "No free games listed yet." : "No offers listed yet."
+    "offer" === "free" ? "No free games right now — check back soon!" : "No offers right now — check back soon!"
   );
 }
 

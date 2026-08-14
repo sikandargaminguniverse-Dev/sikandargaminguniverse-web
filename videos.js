@@ -170,11 +170,11 @@ window.SGUVideos = (function () {
     const empty = document.createElement("div");
     empty.className = "videos-empty";
     const title = document.createElement("strong");
-    title.textContent = hasVideos ? `No ${filter === "short" ? "Shorts" : "long-form videos"} in this view yet` : "No imported videos yet";
+    title.textContent = hasVideos ? `No ${filter === "short" ? "Shorts" : "long videos"} here yet` : "No videos yet";
     const copy = document.createElement("span");
     copy.textContent = hasVideos
-      ? "Try All, or check the channel for the latest upload."
-      : "The official YouTube feed syncs automatically. You can still visit the channel now.";
+      ? "Try the All tab, or check the channel for the latest upload."
+      : "New uploads will show up here automatically — meanwhile, check the channel!";
     empty.append(title, copy);
     return empty;
   }
