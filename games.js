@@ -310,7 +310,7 @@ window.GamesUtils = (function () {
       open.className = "btn btn-primary game-open";
       open.href = item.url;
       open.target = "_blank";
-      open.rel = item.source === "cheapshark" ? "noopener sponsored" : "noopener";
+      open.rel = "noopener";
       open.textContent = "Open ↗";
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
       footer.appendChild(open);

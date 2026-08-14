@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildCollectionOutput,
+  directStoreUrl,
   generatedGamerPowerItem,
   mergeSource,
   normalizeCheapSharkDeals,
@@ -88,7 +89,28 @@ test("CheapShark imports only real paid discounts of at least 50 percent", () =>
   assert.equal(result[0].store, "Steam");
   assert.equal(result[0].originalPrice, "59.99");
   assert.equal(result[0].salePrice, "11.99");
-  assert.equal(result[0].url, "https://www.cheapshark.com/redirect?dealID=best");
+  assert.equal(result[0].url, "https://store.steampowered.com/search/?term=Deep%20Discount");
+});
+
+test("deal Open buttons link directly to the store, not a CheapShark redirect", () => {
+  assert.equal(
+    directStoreUrl("1", "Steam", "Deep Discount"),
+    "https://store.steampowered.com/search/?term=Deep%20Discount"
+  );
+  assert.equal(
+    directStoreUrl("25", "Epic Games Store", "Hades II"),
+    "https://store.epicgames.com/en-US/browse?q=Hades%20II"
+  );
+  assert.equal(
+    directStoreUrl("7", "GOG", "Curved Space: Soundtrack"),
+    "https://www.gog.com/en/games?query=Curved%20Space%3A%20Soundtrack"
+  );
+  // Unknown stores fall back to a neutral web search, never a redirect.
+  assert.equal(
+    directStoreUrl("99", "Some Store", "Mystery Game"),
+    "https://duckduckgo.com/?q=Mystery%20Game%20Some%20Store"
+  );
+  assert.equal(directStoreUrl("1", "Steam", ""), "");
 });
 
 test("automation preserves manual records, priority, visibility, custom images, and overrides", () => {

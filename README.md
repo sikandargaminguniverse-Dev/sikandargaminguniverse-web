@@ -58,7 +58,7 @@ The same daily run makes only two small CheapShark requests: the active store li
 - sale price is below original price; and
 - both CheapShark’s reported savings and the price-derived discount are at least 50%.
 
-The importer deduplicates a game/store pair and uses the required CheapShark redirect URL. It does not scrape stores, fabricate pricing, or cache a large catalog. CheapShark provides no end date, so these records rotate out when they leave the bounded daily result. Linked CheapShark attribution appears on the Offers surfaces.
+The importer deduplicates a game/store pair. Each deal's **Open button goes directly to the store's own search for that game** (Steam, Epic, GOG, Ubisoft, Humble, GreenManGaming, Amazon, GameStop, EA, and more); stores without a known search URL fall back to a neutral web search. CheapShark is used only as the deal-data source, and linked CheapShark attribution remains on the Offers surfaces. The importer does not scrape stores, fabricate pricing, or cache a large catalog. CheapShark provides no end date, so these records rotate out when they leave the bounded daily result.
 
 ### English (India), IST, and approximate INR
 
