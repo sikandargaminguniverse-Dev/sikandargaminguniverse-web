@@ -4,7 +4,7 @@ A phone-friendly static HTML/CSS/JavaScript site hosted with Cloudflare Workers 
 
 ## Site map and important files
 
-- `index.html` — homepage: three-video preview, Current Quest below it, trusted game previews, products, socials, and Cookie Golem
+- `index.html` — homepage: two newest long videos plus an auto-scrolling Shorts strip, Current Quest below it, trusted game previews, products, socials, and Cookie Golem
 - `videos.html` — newest-first All / Long Form / Shorts listing and channel link
 - `free-games.html` / `offers.html` — responsive full listings with date/priority sorting; Offers also supports highest discount
 - `content/` — JSON edited by Sveltia CMS and read directly by the site
@@ -37,6 +37,7 @@ The panel has a clear left-navigation area for:
 - **Products** — image, name, note, affiliate URL, and sort priority
 - **Videos** — current YouTube URL, title, Long Form/Short correction, date, thumbnail, visibility, and override fields
 - **Social Links** — platform and current public URL
+- **Game** — a single Achievements switch: on shows the title popups and achievement cards under the Cookie Golem game; off keeps the game playable but hides all achievement extras
 
 Image widgets support choosing an existing upload and drag/drop upload. New media is committed to `assets/uploads/`. The hints in the panel explain suitable image shapes and when an automated image should be left alone. Saving through Sveltia commits managed files to `main`; Cloudflare then publishes the production update.
 
@@ -58,7 +59,7 @@ The same daily run makes only two small CheapShark requests: the active store li
 - sale price is below original price; and
 - both CheapShark’s reported savings and the price-derived discount are at least 50%.
 
-The importer deduplicates a game/store pair and uses the required CheapShark redirect URL. It does not scrape stores, fabricate pricing, or cache a large catalog. CheapShark provides no end date, so these records rotate out when they leave the bounded daily result. Linked CheapShark attribution appears on the Offers surfaces.
+The importer deduplicates a game/store pair. Each deal's **Open button goes directly to the store's own search for that game** (Steam, Epic, GOG, Ubisoft, Humble, GreenManGaming, Amazon, GameStop, EA, and more); stores without a known search URL fall back to a neutral web search. CheapShark is used only as the deal-data source, and linked CheapShark attribution remains on the Offers surfaces. The importer does not scrape stores, fabricate pricing, or cache a large catalog. CheapShark provides no end date, so these records rotate out when they leave the bounded daily result.
 
 ### English (India), IST, and approximate INR
 
@@ -95,14 +96,15 @@ Use **Hide from website** or **Listing is active** when a record should stay in 
 The **Update YouTube videos** Action runs every two hours and can be run manually. It:
 
 1. uses the optional `YOUTUBE_CHANNEL_ID` repository secret when configured;
-2. otherwise resolves the channel ID at runtime from the official `@SikandarGamingUniverse` channel HTML;
-3. reads YouTube’s official Atom feed;
-4. normalizes and deduplicates entries into `content/videos.json`; and
-5. retains imported archive records as newer entries move out of the short feed window.
+2. otherwise resolves the channel ID at runtime from the official `@SikandarGamingUniverse` channel HTML, preferring the channel page's own RSS link;
+3. verifies the channel identity twice — the channel page title and the Atom feed title must both contain "Sikandar Gaming Universe" — and refuses to import anything if either check fails (this guard was added after an earlier run imported a similarly named channel's videos);
+4. reads YouTube’s official Atom feed;
+5. normalizes and deduplicates entries into `content/videos.json`; and
+6. retains imported archive records as newer entries move out of the short feed window.
 
-Only newly discovered uploads are checked for a Shorts redirect. If that check fails, the safe default is Long Form. Correct **Video type** in Sveltia when needed—the correction is preserved on later syncs. Visibility, priority, and custom thumbnails are also preserved; **Preserve every manual edit** protects the imported title, URL, and publish date. Fully manual videos are never deleted or duplicated by the importer.
+Only newly discovered uploads are checked for a Shorts redirect. If that check fails, the safe default is Long Form. Correct **Video type** in Sveltia when needed—the correction is preserved on later syncs. Visibility, priority, and custom thumbnails are also preserved; **Preserve every manual edit** protects the imported title, URL, and publish date. Fully manual videos are never deleted or duplicated by the importer. If the synced channel ever changes, leftovers imported from the previous channel are dropped automatically.
 
-The homepage displays only the 3 newest visible videos and links to `videos.html`, which provides All / Long Form / Shorts filters. If nothing has imported yet, both surfaces show an honest empty state and a link to the real channel; the repository contains no fake public video cards.
+The homepage shows the 2 newest long videos in a grid and the 5 newest Shorts in an auto-scrolling, hover-to-pause strip (all cards are landscape/16:9, including Shorts), and links to `videos.html`, which provides All / Long Form / Shorts filters for every video. If nothing has imported yet, both surfaces show an honest empty state and a link to the real channel; the repository contains no fake public video cards.
 
 ## Workflow setup and permissions
 

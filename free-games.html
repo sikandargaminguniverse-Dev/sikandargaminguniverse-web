@@ -413,7 +413,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Free Games</h1>
-  <p class="offers-page-sub">Active free game giveaways, refreshed daily and sortable by date or priority.</p>
+  <p class="offers-page-sub">Free games you can grab right now — new drops added daily.</p>
 </div>
 
 <!-- ============ LIST ============ -->
@@ -425,7 +425,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <button class="sort-btn" type="button" data-order="priority">Priority</button>
   </div>
   <div class="games-list" id="gamesFull"></div>
-  <p class="data-credit">Automated giveaway data powered by <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Approx. ₹ values use a daily <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> USD/INR reference rate; they are not Indian regional store or checkout prices. Dates are shown in IST. Admin edits and overrides are preserved.</p>
+  <p class="data-credit">Free-game info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. ₹ prices are estimates.</p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -443,7 +443,7 @@ async function renderSection(order) {
   window.GamesUtils.renderList(
     document.getElementById("gamesFull"),
     items,
-    "free" === "free" ? "No free games listed yet." : "No offers listed yet."
+    "free" === "free" ? "No free games right now — check back soon!" : "No offers right now — check back soon!"
   );
 }
 

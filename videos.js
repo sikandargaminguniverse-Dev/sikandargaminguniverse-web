@@ -107,15 +107,74 @@ window.SGUVideos = (function () {
     return card;
   }
 
+  // Horizontal (landscape) card used inside the homepage Shorts scroller.
+  function createScrollerCard(item) {
+    const card = createCard(item);
+    card.classList.add("short-card");
+    return card;
+  }
+
+  // Auto-advancing horizontal Shorts scroller. Pauses while the visitor is
+  // hovering or touching it, respects prefers-reduced-motion, and stays
+  // swipeable on phones.
+  function renderScroller(container, items, limit) {
+    if (!container) return;
+    if (container.__shortsTimer) clearInterval(container.__shortsTimer);
+    container.__shortsTimer = null;
+
+    const shorts = visibleItems(items).filter(function (item) { return item.type === "short"; });
+    const shown = Number.isFinite(Number(limit)) ? shorts.slice(0, Number(limit)) : shorts;
+    const track = document.createElement("div");
+    track.className = "shorts-track";
+    shown.forEach(function (item) { track.appendChild(createScrollerCard(item)); });
+    container.textContent = "";
+    container.appendChild(track);
+
+    if (!shown.length) {
+      container.appendChild(emptyState(false, "short"));
+      return;
+    }
+
+    const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || shown.length < 2) return;
+
+    let index = 0;
+    let timer = null;
+    const step = function () {
+      index = (index + 1) % shown.length;
+      const card = track.children[index];
+      container.scrollTo({ left: index === 0 ? 0 : card.offsetLeft, behavior: "smooth" });
+    };
+    const start = function () {
+      if (timer === null) {
+        timer = setInterval(step, 3200);
+        container.__shortsTimer = timer;
+      }
+    };
+    const stop = function () {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+        container.__shortsTimer = null;
+      }
+    };
+    container.addEventListener("pointerenter", stop);
+    container.addEventListener("pointerleave", start);
+    container.addEventListener("touchstart", stop, { passive: true });
+    container.addEventListener("touchend", function () { window.setTimeout(start, 2200); }, { passive: true });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    start();
+  }
+
   function emptyState(hasVideos, filter) {
     const empty = document.createElement("div");
     empty.className = "videos-empty";
     const title = document.createElement("strong");
-    title.textContent = hasVideos ? `No ${filter === "short" ? "Shorts" : "long-form videos"} in this view yet` : "No imported videos yet";
+    title.textContent = hasVideos ? `No ${filter === "short" ? "Shorts" : "long videos"} here yet` : "No videos yet";
     const copy = document.createElement("span");
     copy.textContent = hasVideos
-      ? "Try All, or check the channel for the latest upload."
-      : "The official YouTube feed syncs automatically. You can still visit the channel now.";
+      ? "Try the All tab, or check the channel for the latest upload."
+      : "New uploads will show up here automatically — meanwhile, check the channel!";
     empty.append(title, copy);
     return empty;
   }
@@ -167,5 +226,5 @@ window.SGUVideos = (function () {
     }
   }
 
-  return { normalizeType, visibleItems, videoId, youtubeThumbnail, formatDate, createCard, render, load };
+  return { normalizeType, visibleItems, videoId, youtubeThumbnail, formatDate, createCard, createScrollerCard, render, renderScroller, load };
 })();

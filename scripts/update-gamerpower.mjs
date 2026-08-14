@@ -109,6 +109,31 @@ function unixDate(value) {
   return new Date(seconds * 1000).toISOString();
 }
 
+export const CHEAPSHARK_STORE_SEARCH_URLS = {
+  "1": "https://store.steampowered.com/search/?term={q}",         // Steam
+  "2": "https://www.gamersgate.com/games?q={q}",                 // GamersGate
+  "3": "https://www.greenmangaming.com/search/?query={q}",       // GreenManGaming
+  "4": "https://www.amazon.com/s?k={q}",                         // Amazon
+  "5": "https://www.gamestop.com/search/?q={q}",                 // GameStop
+  "7": "https://www.gog.com/en/games?query={q}",                 // GOG
+  "8": "https://www.ea.com/search?q={q}",                        // Origin / EA
+  "11": "https://www.humblebundle.com/store/search?search={q}",  // Humble Store
+  "13": "https://store.ubisoft.com/us/search/?q={q}",            // Ubisoft Connect (Uplay)
+  "25": "https://store.epicgames.com/en-US/browse?q={q}"         // Epic Games Store
+};
+
+// Open buttons land directly on the store's own search for the game instead
+// of a CheapShark redirect. Stores without a known search URL fall back to a
+// neutral web search so the visitor still gets a useful destination.
+export function directStoreUrl(storeID, storeName, title) {
+  const template = CHEAPSHARK_STORE_SEARCH_URLS[String(storeID)];
+  const query = String(title || "").trim();
+  if (!query) return "";
+  if (template) return template.replace("{q}", encodeURIComponent(query));
+  const searchQuery = `${query} ${storeName || ""}`.trim();
+  return `https://duckduckgo.com/?q=${encodeURIComponent(searchQuery)}`;
+}
+
 export function normalizeCheapSharkDeals(deals, stores, options = {}) {
   const minDiscount = Math.max(50, Number(options.minDiscount || CHEAPSHARK_MIN_DISCOUNT));
   const limit = Math.min(50, Math.max(1, Number(options.limit || CHEAPSHARK_LIMIT)));
@@ -152,7 +177,7 @@ export function normalizeCheapSharkDeals(deals, stores, options = {}) {
         image: deal.thumb || "",
         title,
         description: `${title} is currently ${discountPercent}% off at ${store}. Deal availability and pricing can change.`,
-        url: `https://www.cheapshark.com/redirect?dealID=${encodeURIComponent(deal.dealID)}`,
+        url: directStoreUrl(storeID, store, title),
         platform: "PC",
         store,
         sourceStore: store,
