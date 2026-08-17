@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-08-17T14:02:27.514Z",
+  "lastUpdated": "2026-08-17T15:12:48.733Z",
   "items": [
+    {
+      "id": "youtube-sXj_YWWvso0",
+      "source": "youtube",
+      "sourceId": "sXj_YWWvso0",
+      "title": "I Played Blox Fruits for the FIRST TIME… and This Happened! 😳",
+      "url": "https://www.youtube.com/watch?v=sXj_YWWvso0",
+      "type": "long",
+      "date": "2026-08-17T15:10:32+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/sXj_YWWvso0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-4JZz6bVhpzg",
       "source": "youtube",
