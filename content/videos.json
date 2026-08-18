@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-08-18T11:12:35.844Z",
+  "lastUpdated": "2026-08-18T14:09:44.515Z",
   "items": [
+    {
+      "id": "youtube-nxAztRzfxdY",
+      "source": "youtube",
+      "sourceId": "nxAztRzfxdY",
+      "title": "BGMI LITE Is FINALLY Coming!?🔥",
+      "url": "https://www.youtube.com/shorts/nxAztRzfxdY",
+      "type": "short",
+      "date": "2026-08-18T13:32:09+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/nxAztRzfxdY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-xpraXcB0ftg",
       "source": "youtube",
