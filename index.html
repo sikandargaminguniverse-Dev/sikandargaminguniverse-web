@@ -536,6 +536,52 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   color: var(--amber); margin: 0 0 12px; text-transform: uppercase;
 }
 
+/* =========================================================================
+   AMAZON SEARCH
+   ========================================================================= */
+.amazon-search{
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 28px; position: relative; overflow: hidden;
+}
+.amazon-search::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(to right, var(--amber), transparent);
+}
+.amazon-search-head{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;
+}
+.amazon-search-title{
+  font-family: var(--font-display); font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px;
+}
+.amazon-search-market{ display:flex; gap:8px; flex-wrap:wrap; }
+.market-pill{
+  font-family: var(--font-mono); font-size:11px; padding:6px 12px; border-radius:999px;
+  border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer; transition:0.15s;
+}
+.market-pill.active{ background:var(--amber); color:#17110a; border-color:var(--amber); }
+.market-pill:disabled{ opacity:0.35; cursor:not-allowed; }
+.amazon-search-form{ display:flex; gap:10px; margin-bottom:12px; }
+.amazon-search-input{
+  flex:1; min-width:0; background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+  font-size:14px; padding:12px 14px; border-radius:8px; font-family:var(--font-body);
+}
+.amazon-search-input:focus{ border-color:var(--amber); outline:none; }
+.amazon-search-input::placeholder{ color:var(--muted); }
+.amazon-search-btn{ flex:0 0 auto; }
+.amazon-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.amazon-chip{
+  font-family:var(--font-mono); font-size:11px; padding:5px 10px; border-radius:999px;
+  background:var(--panel-2); border:1px solid var(--line); color:var(--muted); cursor:pointer; transition:0.15s;
+}
+.amazon-chip:hover{ border-color:var(--amber); color:var(--amber); }
+.amazon-error{ color:var(--magenta); font:11px var(--font-mono); min-height:16px; margin-bottom:8px; }
+.amazon-disclosure{ color:var(--muted); font:10px var(--font-mono); line-height:1.5; margin:6px 0 0; }
+.amazon-disclosure a{ color:var(--cyan); }
+@media(max-width:600px){
+  .amazon-search-form{ flex-direction:column; }
+  .amazon-search-btn{ width:100%; justify-content:center; }
+}
+
 </style>
 
 <link rel="stylesheet" href="listings.css">
@@ -656,6 +702,22 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   <h2 class="section-title"><span class="section-index">03</span> My Gaming Setup Gear</h2>
   <p class="section-sub">Gear tested in-game, linked below. Buying through these helps the channel at no extra cost to you.</p>
 
+  <!-- AMAZON SEARCH — auto affiliate link -->
+  <div id="amazonSearch" class="amazon-search" hidden>
+    <div class="amazon-search-head">
+      <div class="amazon-search-title">🔍 Search <span>Amazon</span></div>
+      <div class="amazon-search-market" id="amazonMarketPills" role="group" aria-label="Marketplace"></div>
+    </div>
+    <form id="amazonSearchForm" class="amazon-search-form" novalidate>
+      <label for="amazonSearchInput" class="sr-only" style="position:absolute;left:-9999px">Search Amazon</label>
+      <input id="amazonSearchInput" class="amazon-search-input" type="search" autocomplete="off" placeholder="Search for gaming gear, keyboards, headsets..." aria-label="Search Amazon">
+      <button class="btn btn-primary amazon-search-btn" type="submit">Search Amazon ↗</button>
+    </form>
+    <div id="amazonSearchError" class="amazon-error" role="status" aria-live="polite"></div>
+    <div id="amazonSearchChips" class="amazon-chips"></div>
+    <p id="amazonDisclosure" class="amazon-disclosure"></p>
+  </div>
+
   <div class="loadout-group">
     <div class="loadout-grid" id="productsGrid"></div>
   </div>
@@ -763,12 +825,13 @@ window.SITE_CONFIG = {
   document.getElementById("yearText").textContent = new Date().getFullYear();
 
   const loader = window.SGUContent;
-  const [quest, videosData, productsData, socialsData, gameSettingsData] = await Promise.all([
+  const [quest, videosData, productsData, socialsData, gameSettingsData, amazonSearchData] = await Promise.all([
     loader.get("current-quest.json", {}),
     loader.get("videos.json", { items: [] }),
     loader.get("products.json", { items: [] }),
     loader.get("socials.json", { items: [] }),
-    loader.get("game-settings.json", {})
+    loader.get("game-settings.json", {}),
+    loader.get("amazon-search.json", { enabled: false })
   ]);
 
   // Achievements on/off switch (managed from the admin panel). The game
@@ -782,6 +845,7 @@ window.SITE_CONFIG = {
   renderVideos(Array.isArray(videosData.items) ? videosData.items : []);
   renderSocials(Array.isArray(socialsData.items) ? socialsData.items : []);
   renderLoadout(Array.isArray(productsData.items) ? productsData.items : []);
+  initAmazonSearch(amazonSearchData || {});
 
   if (window.GamesUtils) {
     await window.GamesUtils.ready;
@@ -920,6 +984,170 @@ window.SITE_CONFIG = {
       }
       card.append(thumb, body);
       grid.appendChild(card);
+    });
+  }
+
+  function initAmazonSearch(cfg){
+    const wrap = document.getElementById("amazonSearch");
+    const form = document.getElementById("amazonSearchForm");
+    const input = document.getElementById("amazonSearchInput");
+    const pillsWrap = document.getElementById("amazonMarketPills");
+    const chipsWrap = document.getElementById("amazonSearchChips");
+    const disclosure = document.getElementById("amazonDisclosure");
+    const errorEl = document.getElementById("amazonSearchError");
+    if (!wrap || !form || !input || !pillsWrap) return;
+    if (cfg.enabled === false) { wrap.hidden = true; return; }
+    // normalize config with safe defaults
+    const indiaEnabled = cfg.indiaEnabled !== false && !!(cfg.indiaTag && String(cfg.indiaTag).trim());
+    const uaeEnabled = !!cfg.uaeEnabled && !!(cfg.uaeTag && String(cfg.uaeTag).trim());
+    const indiaDomain = (cfg.indiaDomain || "amazon.in").trim() || "amazon.in";
+    const uaeDomain = (cfg.uaeDomain || "amazon.ae").trim() || "amazon.ae";
+    const indiaTag = String(cfg.indiaTag || "").trim();
+    const uaeTag = String(cfg.uaeTag || "").trim();
+    const placeholder = cfg.placeholder || "Search for gaming gear, keyboards, headsets...";
+    const disclosureText = cfg.disclosure || "As an Amazon Associate, SGU may earn from qualifying purchases at no extra cost to you.";
+    let suggested = [];
+    if (Array.isArray(cfg.suggestedSearches)){
+      suggested = cfg.suggestedSearches.map(function(v){
+        if (typeof v === "string") return v;
+        if (v && typeof v.text === "string") return v.text;
+        if (v && typeof v.chip === "string") return v.chip;
+        return "";
+      }).filter(Boolean);
+    }
+    input.placeholder = placeholder;
+    if (disclosure) disclosure.textContent = disclosureText;
+    // chips
+    chipsWrap.textContent = "";
+    suggested.forEach(function(term){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "amazon-chip";
+      b.textContent = term;
+      b.addEventListener("click", function(){
+        input.value = term;
+        input.focus();
+        doSearch(term);
+      });
+      chipsWrap.appendChild(b);
+    });
+    // marketplace pills
+    const STORAGE_KEY = "sgu_amazon_marketplace";
+    function getAutoMarketplace(){
+      if (cfg.autoDetection === false) return cfg.defaultMarketplace === "ae" ? "ae" : "in";
+      try{
+        const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+        if (tz.includes("dubai") || tz.includes("asia/dubai")) return uaeEnabled ? "ae" : "in";
+        if (tz.includes("kolkata") || tz.includes("calcutta") || tz.includes("asia/kolkata")) return indiaEnabled ? "in" : "ae";
+        const lang = (navigator.language || "").toLowerCase();
+        if (lang === "ar-ae" || lang.endsWith("-ae")) return uaeEnabled ? "ae" : "in";
+        if (lang === "en-in" || lang === "hi-in" || lang.endsWith("-in") || lang.startsWith("hi")) return indiaEnabled ? "in" : "ae";
+      }catch(e){}
+      // fallback to default
+      const def = cfg.defaultMarketplace;
+      if (def === "in" && indiaEnabled) return "in";
+      if (def === "ae" && uaeEnabled) return "ae";
+      if (def === "auto"){
+        // if only one enabled, pick it
+        if (indiaEnabled && !uaeEnabled) return "in";
+        if (!indiaEnabled && uaeEnabled) return "ae";
+        return indiaEnabled ? "in" : "ae";
+      }
+      return indiaEnabled ? "in" : "ae";
+    }
+    function currentMarketplace(){
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "in" && indiaEnabled) return "in";
+      if (saved === "ae" && uaeEnabled) return "ae";
+      if (saved === "auto"){
+        return getAutoMarketplace();
+      }
+      return getAutoMarketplace();
+    }
+    let activeMarket = currentMarketplace();
+    function renderPills(){
+      pillsWrap.textContent = "";
+      const markets = [];
+      // Auto pill always if autoDetection not false and at least one marketplace enabled
+      if (cfg.autoDetection !== false && (indiaEnabled || uaeEnabled)){
+        markets.push({key:"auto", label:"🌍 Auto", enabled:true});
+      }
+      if (indiaEnabled) markets.push({key:"in", label:"🇮🇳 India", enabled:true});
+      else if (cfg.indiaEnabled !== false) markets.push({key:"in", label:"🇮🇳 India", enabled:false});
+      if (uaeEnabled) markets.push({key:"ae", label:"🇦🇪 UAE", enabled:true});
+      else if (cfg.uaeEnabled) markets.push({key:"ae", label:"🇦🇪 UAE", enabled:false});
+      // if config has uaeEnabled false but we still want to show disabled for preview, skip
+      // filter to only show enabled + auto
+      const visible = markets.filter(function(m){ return m.key==="auto" || (m.key==="in" && indiaEnabled) || (m.key==="ae" && uaeEnabled); });
+      // if only one market enabled and auto exists, keep auto + that one (already)
+      visible.forEach(function(m){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "market-pill" + ((activeMarket===m.key || (m.key!=="auto" && activeMarket===m.key)) ? " active" : "");
+        // Auto active state: when saved is auto or activeMarket derived from auto
+        const isActive = (localStorage.getItem(STORAGE_KEY) === m.key) || (m.key!=="auto" && activeMarket===m.key && !localStorage.getItem(STORAGE_KEY)) || (m.key==="auto" && (localStorage.getItem(STORAGE_KEY)==="auto" || !localStorage.getItem(STORAGE_KEY) && cfg.defaultMarketplace==="auto"));
+        // simpler: compare to active save
+        const saved = localStorage.getItem(STORAGE_KEY);
+        let active = false;
+        if (saved) active = saved===m.key;
+        else {
+          if (m.key==="auto" && cfg.defaultMarketplace==="auto") active = true;
+          else if (m.key===activeMarket) active = true;
+        }
+        btn.classList.toggle("active", active);
+        btn.textContent = m.label;
+        btn.disabled = !m.enabled;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.addEventListener("click", function(){
+          localStorage.setItem(STORAGE_KEY, m.key);
+          if (m.key==="auto") activeMarket = getAutoMarketplace();
+          else activeMarket = m.key;
+          renderPills();
+        });
+        pillsWrap.appendChild(btn);
+      });
+      // if no pills visible (should not happen), hide wrap
+    }
+    renderPills();
+    wrap.hidden = false;
+    function resolveMarket(){
+      let m = activeMarket;
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "auto" || (!saved && cfg.defaultMarketplace==="auto" && cfg.autoDetection!==false)){
+        m = getAutoMarketplace();
+      } else if (saved) {
+        m = saved;
+      }
+      // ensure marketplace has tag
+      if (m==="in" && !indiaEnabled) m = uaeEnabled ? "ae" : "in";
+      if (m==="ae" && !uaeEnabled) m = indiaEnabled ? "in" : "ae";
+      if (m==="auto") m = getAutoMarketplace();
+      return m;
+    }
+    function doSearch(rawQuery){
+      const q = String(rawQuery||"").trim();
+      if (!q){
+        if (errorEl){ errorEl.textContent = "Type something to search — e.g. Gaming keyboard"; }
+        input.focus();
+        return;
+      }
+      if (errorEl) errorEl.textContent = "";
+      const market = resolveMarket();
+      let domain, tag;
+      if (market==="ae"){ domain = uaeDomain; tag = uaeTag; }
+      else { domain = indiaDomain; tag = indiaTag; }
+      if (!tag){
+        if (errorEl) errorEl.textContent = "Affiliate tag missing for this marketplace. Please check Amazon Search settings in /admin/.";
+        return;
+      }
+      // safe encode, no HTML injection (using URL construction)
+      const url = "https://" + domain.replace(/^https?:\/\//,"").replace(/\/$/,"") + "/s?k=" + encodeURIComponent(q) + "&tag=" + encodeURIComponent(tag);
+      // open in new tab with sponsored noopener for affiliate
+      window.open(url, "_blank", "noopener");
+    }
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      doSearch(input.value);
     });
   }
 

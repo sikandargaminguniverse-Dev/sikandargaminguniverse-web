@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "defaultMarketplace": "auto",
+  "autoDetection": true,
+  "indiaEnabled": true,
+  "indiaDomain": "amazon.in",
+  "indiaTag": "sikandar03f-21",
+  "uaeEnabled": false,
+  "uaeDomain": "amazon.ae",
+  "uaeTag": "",
+  "placeholder": "Search for gaming gear, keyboards, headsets...",
+  "suggestedSearches": [
+    "Gaming keyboard",
+    "Gaming mouse",
+    "Headset",
+    "Laptop",
+    "Monitor",
+    "Microphone",
+    "Controller",
+    "Gaming chair"
+  ],
+  "disclosure": "As an Amazon Associate, SGU may earn from qualifying purchases at no extra cost to you."
+}
