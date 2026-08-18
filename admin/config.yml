@@ -236,6 +236,43 @@ collections:
                   - { label: Rainbow legend glow, value: legendary }
               - { label: Sort order, name: order, widget: number, value_type: int, default: 0, hint: "Smaller numbers appear first." }
 
+  - name: amazon_search
+    label: Amazon Search
+    icon: 🔍
+    description: The search bar above My Gaming Setup Gear — make any Amazon.in search open with your affiliate tag.
+    files:
+      - name: amazon_search
+        label: Amazon Search Settings
+        file: content/amazon-search.json
+        format: json
+        fields:
+          - { label: Show search bar, name: enabled, widget: boolean, default: true, hint: "Off = hides the whole search card." }
+          - label: Default marketplace
+            name: defaultMarketplace
+            widget: select
+            default: auto
+            hint: "Auto uses the visitor's browser to pick India or UAE."
+            options:
+              - { label: Auto (recommended), value: auto }
+              - { label: India — amazon.in, value: in }
+              - { label: UAE — amazon.ae, value: ae }
+          - { label: Use Auto detection, name: autoDetection, widget: boolean, default: true, hint: "When on, Auto picks India for Indian visitors and UAE for UAE visitors. Visitor can still change it." }
+          - { label: India marketplace, name: indiaEnabled, widget: boolean, default: true, hint: "Turn off if you do not have an India tag yet." }
+          - { label: India domain, name: indiaDomain, widget: string, default: amazon.in, hint: "Usually amazon.in — no need to change." }
+          - { label: India public Tracking ID, name: indiaTag, widget: string, required: false, hint: "Your public Amazon.in tag, e.g. sikandar03f-21. This is the tag= part of your SiteStripe link. Never put a password here." }
+          - { label: UAE marketplace, name: uaeEnabled, widget: boolean, default: false, hint: "Turn on after you get a UAE tag." }
+          - { label: UAE domain, name: uaeDomain, widget: string, default: amazon.ae }
+          - { label: UAE public Tracking ID, name: uaeTag, widget: string, required: false, hint: "Your public Amazon.ae tag. Leave empty if you don't have one." }
+          - { label: Search placeholder, name: placeholder, widget: string, default: "Search for gaming gear, keyboards, headsets..." }
+          - label: Suggested searches
+            name: suggestedSearches
+            widget: list
+            label_singular: Suggestion chip
+            hint: "These appear as quick-tap buttons under the search box."
+            minimize_collapsed: true
+            field: { label: Search text, widget: string }
+          - { label: Affiliate disclosure, name: disclosure, widget: text, required: false, hint: "Shown under the search bar, e.g. As an Amazon Associate..." }
+
   - name: game
     label: Game
     icon: 🍪
