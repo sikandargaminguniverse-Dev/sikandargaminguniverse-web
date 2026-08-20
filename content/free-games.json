@@ -1,14 +1,38 @@
 {
-  "lastUpdated": "2026-08-19T04:21:41.672Z",
+  "lastUpdated": "2026-08-20T04:21:48.750Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.61,
-    "date": "2026-08-19",
+    "rate": 95.67,
+    "date": "2026-08-20",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "items": [
+    {
+      "id": "gamerpower-3750",
+      "source": "gamerpower",
+      "sourceId": "3750",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6a863f21649e6.jpg",
+      "title": "Grow And Go: Cozy Deliveries (Epic Games) Giveaway",
+      "description": "Check out this cozy giveaway! Download Grow And Go: Cozy Deliveries for free via Epic Games Store! Grow And Go: Cozy Deliveries is a 3d cozy delivery and farming game.",
+      "url": "https://www.gamerpower.com/open/grow-and-go-cozy-deliveries-epic-games-giveaway",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-08-19T19:41:21.000Z",
+      "endDate": "2026-08-22T23:59:00.000Z",
+      "originalPrice": "4.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $4.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false
+    },
     {
       "id": "gamerpower-3313",
       "source": "gamerpower",
