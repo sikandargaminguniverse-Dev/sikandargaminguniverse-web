@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-08-23T13:49:23.433Z",
+  "lastUpdated": "2026-08-23T15:00:55.269Z",
   "items": [
+    {
+      "id": "youtube-YrRGkH2NRI8",
+      "source": "youtube",
+      "sourceId": "YrRGkH2NRI8",
+      "title": "Is This The End Of Privacy? Razer’s AI Tech! 😳",
+      "url": "https://www.youtube.com/shorts/YrRGkH2NRI8",
+      "type": "short",
+      "date": "2026-08-23T14:13:20+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/YrRGkH2NRI8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-dbYlMuSt0rs",
       "source": "youtube",
