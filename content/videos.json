@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-08-23T11:00:05.333Z",
+  "lastUpdated": "2026-08-23T13:49:23.433Z",
   "items": [
+    {
+      "id": "youtube-dbYlMuSt0rs",
+      "source": "youtube",
+      "sourceId": "dbYlMuSt0rs",
+      "title": "I Played Roblox RIVALS for the FIRST TIME… and I Was NOT Ready! 😳",
+      "url": "https://www.youtube.com/watch?v=dbYlMuSt0rs",
+      "type": "long",
+      "date": "2026-08-23T13:30:03+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/dbYlMuSt0rs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-mVok96vKE18",
       "source": "youtube",
