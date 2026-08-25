@@ -1,14 +1,38 @@
 {
-  "lastUpdated": "2026-08-24T04:32:02.675Z",
+  "lastUpdated": "2026-08-25T04:24:36.981Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.67,
-    "date": "2026-08-24",
+    "rate": 95.69,
+    "date": "2026-08-25",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "items": [
+    {
+      "id": "gamerpower-3756",
+      "source": "gamerpower",
+      "sourceId": "3756",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6a8c7f81e1f39.jpg",
+      "title": "Dokimon Quest (Steam) Giveaway",
+      "description": "If you’re a Pokémon fan, you can’t miss this giveaway! Score Dokimon Quest for free via Steam until August 26 and keep it forever in your Steam library! Dokimon Quest is a monster-taming RPG with 140+ Dokimons to capture!\r\n\r\nNote: You must scroll down to the third green button, not the first one.",
+      "url": "https://www.gamerpower.com/open/dokimon-quest-steam-giveaway",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-08-24T13:29:37.000Z",
+      "endDate": "2026-08-26T23:59:00.000Z",
+      "originalPrice": "14.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $14.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false
+    },
     {
       "id": "gamerpower-3754",
       "source": "gamerpower",
