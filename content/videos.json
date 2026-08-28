@@ -1,7 +1,46 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-08-26T14:30:39.407Z",
+  "lastUpdated": "2026-08-28T01:10:48.881Z",
   "items": [
+    {
+      "id": "youtube-f5japKqjrso",
+      "source": "youtube",
+      "sourceId": "f5japKqjrso",
+      "title": "GTA 6 GAMEPLAY IS FINALLY HERE!! 🤯 | Extended Look Reaction",
+      "url": "https://www.youtube.com/watch?v=f5japKqjrso",
+      "type": "long",
+      "date": "2026-08-27T22:14:25+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/f5japKqjrso/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-2j_g5CnQsrs",
+      "source": "youtube",
+      "sourceId": "2j_g5CnQsrs",
+      "title": "BRO TURNED BLOX FRUITS INTO DEMON SLAYER 💀🔥",
+      "url": "https://www.youtube.com/shorts/2j_g5CnQsrs",
+      "type": "short",
+      "date": "2026-08-27T18:05:27+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/2j_g5CnQsrs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-nDkNYvxlySg",
+      "source": "youtube",
+      "sourceId": "nDkNYvxlySg",
+      "title": "The Witcher 3 REMASTERED Is Actually INSANE… | Trailer Reaction",
+      "url": "https://www.youtube.com/shorts/nDkNYvxlySg",
+      "type": "short",
+      "date": "2026-08-27T05:32:46+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/nDkNYvxlySg/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-A6K5kf9H0mw",
       "source": "youtube",
