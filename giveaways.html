@@ -217,12 +217,12 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Giveaways</h1>
-  <p class="offers-page-sub">Every active giveaway in one place — full games, in-game loot, songs and themes, clearly labelled.</p>
+  <p class="offers-page-sub">Everything you can claim free right now — clearly labelled, so you always know what you are getting. 🎁</p>
 </div>
 
 <!-- ============ LIST ============ -->
 <section id="giveaway" class="offer-page-section">
-  <h2 class="section-title" id="listTitle"><span class="tag tag-giveaway">GIVEAWAY</span> All Giveaways</h2>
+  <h2 class="section-title" id="listTitle"><span class="tag tag-giveaway">GIVEAWAY</span> All Giveaways <span class="live-count" id="liveCount"></span></h2>
 
   <div class="listing-toolbar">
     <nav class="listing-tabs" aria-label="Listing pages" id="listingTabs">
@@ -328,6 +328,8 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
   }
 
   window.GamesUtils.ready.then(function () {
+    var liveCount = document.getElementById("liveCount");
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("giveaway").length + " live right now";
     // Build store chips from whatever stores are actually present.
     var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("giveaway"));
     var allButton = document.createElement("button");

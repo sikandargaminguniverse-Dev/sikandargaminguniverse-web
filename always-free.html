@@ -199,12 +199,12 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Always Free Games</h1>
-  <p class="offers-page-sub">Free-to-play games you can jump into any time — kept on their own page, away from the limited-time drops.</p>
+  <p class="offers-page-sub">Free forever — no expiry, no rush. Jump in whenever you want. ♾️</p>
 </div>
 
 <!-- ============ LIST ============ -->
 <section id="f2p" class="offer-page-section">
-  <h2 class="section-title" id="listTitle"><span class="tag tag-f2p">ALWAYS FREE</span> Free-to-Play Games</h2>
+  <h2 class="section-title" id="listTitle"><span class="tag tag-f2p">ALWAYS FREE</span> Free-to-Play Games <span class="live-count" id="liveCount"></span></h2>
 
   <div class="listing-toolbar">
     <nav class="listing-tabs" aria-label="Listing pages" id="listingTabs">
@@ -291,6 +291,8 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
   }
 
   window.GamesUtils.ready.then(function () {
+    var liveCount = document.getElementById("liveCount");
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("f2p").length + " live right now";
     var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("f2p"));
     var allButton = document.createElement("button");
     allButton.className = "filter-chip active";

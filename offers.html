@@ -418,12 +418,12 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Special Offers</h1>
-  <p class="offers-page-sub">Big discounts, free loot, DLC and more — fresh deals added daily.</p>
+  <p class="offers-page-sub">Huge discounts (50%+ off), verified daily — deal like a pro. 💰</p>
 </div>
 
 <!-- ============ LIST ============ -->
 <section id="offer" class="offer-page-section">
-  <h2 class="section-title" id="listTitle"><span class="tag tag-offer">OFFER</span> Gaming Offers</h2>
+  <h2 class="section-title" id="listTitle"><span class="tag tag-offer">OFFER</span> Gaming Offers <span class="live-count" id="liveCount"></span></h2>
 
   <div class="listing-toolbar">
     <nav class="listing-tabs" aria-label="Listing pages" id="listingTabs">
@@ -500,6 +500,8 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
   }
 
   window.GamesUtils.ready.then(function () {
+    var liveCount = document.getElementById("liveCount");
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("offer").length + " live right now";
     var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("offer"));
     var allButton = document.createElement("button");
     allButton.className = "filter-chip active";

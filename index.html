@@ -638,8 +638,8 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ VIDEOS ============ -->
 <section id="videos" class="videos-section">
-  <h2 class="section-title"><span class="section-index">01</span> Videos</h2>
-  <p class="section-sub">Long videos and quick Shorts from my channel — newest first.</p>
+  <h2 class="section-title"><span class="section-index">01</span> Latest Videos &amp; Shorts</h2>
+  <p class="section-sub">Fresh from my channel — the newest stuff first. Come watch! 📺</p>
   <div class="video-toolbar">
     <span class="video-preview-note">My 2 newest long videos + 5 latest Shorts, straight from YouTube.</span>
     <div class="video-preview-actions">
@@ -681,17 +681,17 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ FREE GAMES & OFFERS (preview) ============ -->
 <section id="games" class="games-section">
-  <h2 class="section-title"><span class="section-index">02</span> Free Games &amp; Offers</h2>
-  <p class="section-sub">Free games and hot deals, refreshed every day.</p>
+  <h2 class="section-title"><span class="section-index">02</span> Free Games &amp; Hot Deals</h2>
+  <p class="section-sub">Real free games and big discounts — checked fresh every single day. Grab them before they are gone! 🔥</p>
 
   <div class="games-columns">
     <div class="games-col">
-      <h3 class="games-col-title"><span class="tag tag-free">FREE</span> Free Games</h3>
+      <h3 class="games-col-title"><span class="tag tag-free">FREE</span> Free Games <span class="live-count" id="freeLiveCount"></span></h3>
       <div class="games-list" id="freeGamesPreview"></div>
       <a href="free-games.html" class="btn btn-ghost btn-small">See all free games →</a>
     </div>
     <div class="games-col">
-      <h3 class="games-col-title"><span class="tag tag-offer">OFFER</span> Special Offers</h3>
+      <h3 class="games-col-title"><span class="tag tag-offer">OFFER</span> Special Offers <span class="live-count" id="offerLiveCount"></span></h3>
       <div class="games-list" id="offerGamesPreview"></div>
       <a href="offers.html" class="btn btn-ghost btn-small">See all offers →</a>
     </div>
@@ -703,8 +703,8 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ LOADOUT / AFFILIATE ============ -->
 <section id="loadout" class="loadout-section">
-  <h2 class="section-title"><span class="section-index">03</span> My Gaming Setup Gear</h2>
-  <p class="section-sub">Gear tested in-game, linked below. Buying through these helps the channel at no extra cost to you.</p>
+  <h2 class="section-title"><span class="section-index">03</span> The Gear I Actually Use</h2>
+  <p class="section-sub">Tested in real matches. Buying through these links supports the channel — costs you nothing extra. 💪</p>
 
   <!-- AMAZON SEARCH — auto affiliate link -->
   <div id="amazonSearch" class="amazon-search" hidden>
@@ -729,15 +729,15 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ SOCIALS ============ -->
 <section id="socials" class="socials-section">
-  <h2 class="section-title"><span class="section-index">04</span> Party Up</h2>
-  <p class="section-sub">Every platform, one squad.</p>
+  <h2 class="section-title"><span class="section-index">04</span> Party Up With Me</h2>
+  <p class="section-sub">Every platform, one squad — come say hi! 👋</p>
   <div class="socials-grid" id="socialsGrid"></div>
 </section>
 
 <!-- ============ BOSS FIGHT / COOKIE GAME ============ -->
 <section id="boss" class="boss-section">
   <h2 class="section-title"><span class="section-index">05</span> Boss Fight: The Cookie Golem</h2>
-  <p class="section-sub">Nothing else interesting today? Take it out on the golem.</p>
+  <p class="section-sub">Nothing free to claim today? Take it out on the golem. 🍪</p>
 
   <div class="boss-arena">
     <div class="boss-hud">
@@ -855,6 +855,10 @@ window.SITE_CONFIG = {
     await window.GamesUtils.ready;
     const freeGames = window.GamesUtils.trustedHomepage("free", 2);
     const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
+    const freeCount = document.getElementById("freeLiveCount");
+    const offerCount = document.getElementById("offerLiveCount");
+    if (freeCount) freeCount.textContent = `${window.GamesUtils.byType("free").length} live now`;
+    if (offerCount) offerCount.textContent = `${window.GamesUtils.byType("offer").length} live now`;
     window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games right now — new drops show up here automatically.");
     window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers right now — fresh deals show up here automatically.");
   }
