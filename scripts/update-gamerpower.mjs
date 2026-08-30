@@ -3,15 +3,18 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { extractChannelId, parseAtomFeed } from "./update-youtube-videos.mjs";
 
 export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
 export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
 export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=35";
+export const EPIC_PROMOTIONS_URL = process.env.EPIC_PROMOTIONS_URL || "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=IN&allowCountries=IN";
 export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
 const USER_AGENT = process.env.SGU_SYNC_USER_AGENT || "SikandarGamingUniverse-website/2.0 (https://github.com/sikandargaminguniverse-Dev/sikandargaminguniverse-web)";
 const FREE_GAMES_FILE = resolve("content/free-games.json");
 const OFFERS_FILE = resolve("content/offers.json");
 const GIVEAWAYS_FILE = resolve("content/giveaways.json");
+const CHANNELS_FILE = resolve("content/giveaway-channels.json");
 const CHEAPSHARK_MIN_DISCOUNT = Math.max(50, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 50));
 const CHEAPSHARK_LIMIT = Math.min(50, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 24)));
 
@@ -100,6 +103,133 @@ export function classifyGiveaway(entry) {
 export function normalizeGiveawayType(value) {
   const type = String(value || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
   return GAME_TYPE_VALUES.has(type) ? type : "";
+}
+
+/* -------------------------------------------------------------------------
+   Direct Epic Games Store source. GamerPower already aggregates Epic,
+   Steam, GOG, Ubisoft, itch.io, Prime, PlayStation, Xbox, Android and iOS
+   giveaways, but checking Epic itself catches drops the aggregator misses.
+   Only 100%-off promotions that are live right now are accepted.
+   ---------------------------------------------------------------------- */
+export function normalizeEpicFreeGames(payload, options = {}) {
+  const now = options.now || Date.now();
+  const elements = payload?.data?.Catalog?.searchStore?.elements;
+  if (!Array.isArray(elements)) return [];
+  const items = [];
+
+  for (const element of elements) {
+    const wrappers = Array.isArray(element?.promotions?.promotionalOffers)
+      ? element.promotions.promotionalOffers
+      : [];
+    for (const wrapper of wrappers) {
+      const offer = Array.isArray(wrapper?.promotionalOffers) ? wrapper.promotionalOffers[0] : null;
+      if (!offer) continue;
+      const start = Date.parse(offer.startDate || "");
+      const end = Date.parse(offer.endDate || "");
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start > now || end < now) continue;
+      const percentOff = Number(offer?.discountSetting?.discountPercentage);
+      if (Number.isFinite(percentOff) && percentOff > 0) continue;
+
+      const slug = String(element?.productSlug
+        || element?.catalogNs?.slug
+        || (element?.offerMappings || []).find((mapping) => mapping?.pageType === "productHome")?.pageSlug
+        || "");
+      if (!element?.title || !slug) continue;
+
+      const total = element?.price?.totalPrice || {};
+      const fiat = total.fiatPrice || {};
+      const decimals = Number(fiat?.currencyInfo?.decimals);
+      let currency = String(fiat?.currency || total?.currencyCode || "USD").toUpperCase();
+      let originalPrice = "";
+      if (Array.isArray(fiat.integerAmounts) && fiat.integerAmounts[0]?.amount !== undefined && Number.isFinite(decimals)) {
+        originalPrice = (Number(fiat.integerAmounts[0].amount) / Math.pow(10, decimals)).toFixed(2);
+      } else if (Number.isFinite(Number(total.basePrice))) {
+        originalPrice = (Number(total.basePrice) / 100).toFixed(2);
+        currency = "USD";
+      }
+
+      items.push({
+        id: `epic-${String(element.id || slug).replace(/[^A-Za-z0-9_-]+/g, "-")}`,
+        source: "epic",
+        sourceId: String(element.id || slug),
+        sourceType: "Free game promotion",
+        giveawayType: normalizeGiveawayType(classifyGiveaway({ type: "Game", title: element.title, description: element.description })),
+        image: ((element.keyImages || []).find((image) => image?.type === "OfferImageWide") || {}).url || "",
+        title: String(element.title).trim(),
+        description: String(element.description || "").trim(),
+        url: `https://store.epicgames.com/en-US/p/${slug}`,
+        platform: "PC, Epic Games Store",
+        store: "Epic Games Store",
+        sourceStore: "Epic Games Store",
+        date: new Date(start).toISOString(),
+        endDate: new Date(end).toISOString(),
+        originalPrice,
+        salePrice: originalPrice ? "0.00" : "",
+        priceCurrency: originalPrice ? currency : "",
+        discountPercent: "",
+        discount: "Free on Epic",
+        order: 0,
+        hidden: false,
+        active: true,
+        manualOverride: false
+      });
+      break;
+    }
+  }
+  return items;
+}
+
+/* -------------------------------------------------------------------------
+   YouTube research hook. The channels watchlist (content/giveaway-channels.json,
+   editable in /admin) is checked every run: each YouTube channel's RSS feed is
+   scanned for fresh free-game/giveaway videos. The newest few are saved into
+   the same file so the Giveaways page can show "Fresh research from YouTube".
+   ---------------------------------------------------------------------- */
+const RESEARCH_TITLE_PATTERN = /\b(free|giveaway|100\s*%\s*off|claim)\b/i;
+const RESEARCH_VIDEO_LIMIT = 6;
+
+export async function collectChannelVideos(channelItems, fetchImpl = fetch, options = {}) {
+  const collected = [];
+  for (const channel of Array.isArray(channelItems) ? channelItems : []) {
+    const url = String(channel?.url || "");
+    if (!url || !/youtube\.com|youtu\.be/i.test(url) || !channel?.name) continue;
+    try {
+      let channelId = "";
+      const direct = url.match(/channel\/(UC[A-Za-z0-9_-]{22})/);
+      if (direct) {
+        channelId = direct[1];
+      } else {
+        const response = await fetchImpl(url, { headers: { "user-agent": USER_AGENT } });
+        if (response.ok) channelId = extractChannelId(await response.text());
+      }
+      if (!channelId) continue;
+      const feed = await fetchImpl(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
+        headers: { "user-agent": USER_AGENT, accept: "application/xml" }
+      });
+      if (!feed.ok) continue;
+      const entries = parseAtomFeed(await feed.text());
+      for (const entry of entries) {
+        if (!RESEARCH_TITLE_PATTERN.test(entry.title)) continue;
+        if (collected.some((video) => video.sourceId === entry.sourceId)) continue;
+        collected.push({
+          sourceId: entry.sourceId,
+          title: entry.title,
+          url: entry.url,
+          channel: String(channel.name),
+          published: entry.date || ""
+        });
+      }
+    } catch (error) {
+      // One broken channel never blocks the daily update.
+    }
+  }
+  return collected
+    .sort((a, b) => String(b.published).localeCompare(String(a.published)))
+    .slice(0, RESEARCH_VIDEO_LIMIT)
+    .map(function (video) {
+      const { sourceId, ...rest } = video;
+      return rest;
+    });
 }
 
 export function generatedGamerPowerItem(entry, previous) {
@@ -317,7 +447,7 @@ export async function fetchJson(url, label, fetchImpl = fetch) {
 }
 
 export async function main() {
-  const [entries, stores, deals, ratePayload, freeGames, offers, giveaways] = await Promise.all([
+  const [entries, stores, deals, ratePayload, epicPayload, freeGames, offers, giveaways, channels] = await Promise.all([
     fetchJson(GAMERPOWER_API_URL, "GamerPower"),
     fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores"),
     fetchJson(CHEAPSHARK_DEALS_URL, "CheapShark deals"),
@@ -325,9 +455,15 @@ export async function main() {
       console.warn(`Could not refresh the USD/INR reference rate; preserving the previous verified rate. ${error.message}`);
       return null;
     }),
+    // Epic is checked directly; a failure here never blocks the other sources.
+    fetchJson(EPIC_PROMOTIONS_URL, "Epic Games Store promotions").catch((error) => {
+      console.warn(`Could not refresh Epic promotions directly. ${error.message}`);
+      return null;
+    }),
     readCollection(FREE_GAMES_FILE),
     readCollection(OFFERS_FILE),
-    readCollection(GIVEAWAYS_FILE)
+    readCollection(GIVEAWAYS_FILE),
+    readCollection(CHANNELS_FILE)
   ]);
   if (!Array.isArray(entries)) throw new Error("GamerPower returned an unexpected response");
   if (!Array.isArray(stores) || !Array.isArray(deals)) throw new Error("CheapShark returned an unexpected response");
@@ -345,11 +481,21 @@ export async function main() {
   // Offers are paid-game discounts from CheapShark; GamerPower DLC/soundtrack
   // items that previously landed there now live on the Giveaways page instead.
   const giveawayIncoming = active.map((entry) => generatedGamerPowerItem(entry));
-  const freeIncoming = giveawayIncoming.filter((item) => item.giveawayType === "game");
   const cheapSharkIncoming = normalizeCheapSharkDeals(deals, stores);
+  const knownTitles = new Set(giveawayIncoming.map((item) => item.title.trim().toLowerCase()));
+  const epicIncoming = normalizeEpicFreeGames(epicPayload, { now: Date.now() })
+    .filter((item) => !knownTitles.has(item.title.toLowerCase()));
+  const allGiveawayIncoming = giveawayIncoming.concat(epicIncoming);
+  const freeIncoming = allGiveawayIncoming.filter((item) => item.giveawayType === "game");
 
-  const mergedGiveaways = sortCollection(mergeSource(giveaways.items, giveawayIncoming, "gamerpower"));
+  const mergedGiveaways = sortCollection(mergeSource(giveaways.items, allGiveawayIncoming, "gamerpower"));
+  // Records from the epic source get their own merge pass so editor
+  // overrides on either source are respected.
+  const mergedGiveawaysWithEpic = sortCollection(
+    mergeSource(mergedGiveaways, epicIncoming, "epic")
+  );
   const mergedFree = sortCollection(mergeSource(freeGames.items, freeIncoming, "gamerpower"));
+  const mergedFreeWithEpic = sortCollection(mergeSource(mergedFree, freeIncoming.filter((item) => item.source === "epic"), "epic"));
   // Dropping automated GamerPower offers migrates the old DLC/soundtrack
   // records to giveaways.json; manually overridden cards are kept safe.
   const offersWithoutAutomatedGamerPower = stripAutomatedGamerPowerOffers(offers.items);
@@ -361,16 +507,28 @@ export async function main() {
     normalizeCurrencyConversion(offers.currencyConversion)
   ].filter(Boolean).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
 
+  // YouTube research videos from the admin-managed channels watchlist.
+  let researchVideos = Array.isArray(channels.videos) ? channels.videos : [];
+  try {
+    researchVideos = await collectChannelVideos(channels.items);
+  } catch (error) {
+    console.warn(`Could not refresh YouTube research videos. ${error.message}`);
+  }
+  const channelsMetadata = Object.fromEntries(
+    Object.entries(channels).filter(([key]) => !["lastUpdated", "videos", "items"].includes(key))
+  );
+
   await Promise.all([
-    writeFile(FREE_GAMES_FILE, `${JSON.stringify(buildCollectionOutput(freeGames, mergedFree, lastUpdated, currencyConversion), null, 2)}\n`),
+    writeFile(FREE_GAMES_FILE, `${JSON.stringify(buildCollectionOutput(freeGames, mergedFreeWithEpic, lastUpdated, currencyConversion), null, 2)}\n`),
     writeFile(OFFERS_FILE, `${JSON.stringify(buildCollectionOutput(offers, mergedOffers, lastUpdated, currencyConversion), null, 2)}\n`),
-    writeFile(GIVEAWAYS_FILE, `${JSON.stringify(buildCollectionOutput(giveaways, mergedGiveaways, lastUpdated, currencyConversion), null, 2)}\n`)
+    writeFile(GIVEAWAYS_FILE, `${JSON.stringify(buildCollectionOutput(giveaways, mergedGiveawaysWithEpic, lastUpdated, currencyConversion), null, 2)}\n`),
+    writeFile(CHANNELS_FILE, `${JSON.stringify({ ...channelsMetadata, lastUpdated: lastUpdated, videos: researchVideos, items: channels.items }, null, 2)}\n`)
   ]);
 
   const rateSummary = currencyConversion
     ? ` USD 1 ≈ INR ${currencyConversion.rate} (${currencyConversion.date}, Frankfurter reference rate).`
     : " No verified USD/INR reference rate is available, so approximate INR values will remain hidden.";
-  console.log(`Listing sync complete: ${mergedGiveaways.length} giveaways (${freeIncoming.length} full games, ${mergedGiveaways.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark deals.${rateSummary}`);
+  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} giveaways from ${new Set(allGiveawayIncoming.map((item) => item.source)).size} sources (${freeIncoming.length} full games, ${mergedGiveawaysWithEpic.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark deals, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

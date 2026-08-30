@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   buildCollectionOutput,
   classifyGiveaway,
+  collectChannelVideos,
+  normalizeEpicFreeGames,
   normalizeGiveawayType,
   stripAutomatedGamerPowerOffers,
   directStoreUrl,
@@ -182,4 +184,68 @@ test("migration strips automated GamerPower offers but keeps manual overrides", 
     "Cheap deal",
     "Handmade offer"
   ]);
+});
+
+test("Epic direct source: only live 100%-off promos become game listings", () => {
+  const now = Date.parse("2026-08-30T12:00:00Z");
+  const payload = {
+    data: { Catalog: { searchStore: { elements: [
+      {
+        id: "abc123", title: "Epic Racer", description: "A racing game free this week.",
+        productSlug: "epic-racer",
+        keyImages: [{ type: "OfferImageWide", url: "https://example.test/wide.jpg" }],
+        price: { totalPrice: { basePrice: 149900, fiatPrice: { currency: "INR", currencyInfo: { decimals: 2 }, integerAmounts: [{ amount: 149900 }] } } },
+        promotions: { promotionalOffers: [{ promotionalOffers: [{ startDate: "2026-08-28T00:00:00Z", endDate: "2026-09-04T00:00:00Z", discountSetting: { discountPercentage: 0 } }] }] }
+      },
+      {
+        id: "paid456", title: "Paid Game", productSlug: "paid-game",
+        promotions: { promotionalOffers: [{ promotionalOffers: [{ startDate: "2026-08-28T00:00:00Z", endDate: "2026-09-04T00:00:00Z", discountSetting: { discountPercentage: 30 } }] }] }
+      },
+      {
+        id: "future789", title: "Future Drop", productSlug: "future-drop",
+        promotions: { promotionalOffers: [{ promotionalOffers: [{ startDate: "2026-12-01T00:00:00Z", endDate: "2026-12-08T00:00:00Z", discountSetting: { discountPercentage: 0 } }] }] }
+      }
+    ] } } }
+  };
+
+  const items = normalizeEpicFreeGames(payload, { now });
+  assert.equal(items.length, 1);
+  const item = items[0];
+  assert.equal(item.source, "epic");
+  assert.equal(item.title, "Epic Racer");
+  assert.equal(item.store, "Epic Games Store");
+  assert.equal(item.giveawayType, "game");
+  assert.equal(item.url, "https://store.epicgames.com/en-US/p/epic-racer");
+  assert.equal(item.originalPrice, "1499.00");
+  assert.equal(item.priceCurrency, "INR");
+  assert.equal(item.salePrice, "0.00");
+  assert.equal(item.endDate, "2026-09-04T00:00:00.000Z");
+  assert.equal(normalizeEpicFreeGames({ data: null }).length, 0);
+});
+
+test("YouTube research hook scans channels and keeps the freshest giveaway videos", async () => {
+  const channelPage = '<html><head><link rel="alternate" type="application/rss+xml" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCABC123def456ghi789jklm"></head></html>';
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+      <entry><yt:videoId>vidFree0001</yt:videoId><title>FREE game this week!</title><published>2026-08-29T10:00:00Z</published><link href="https://www.youtube.com/watch?v=vidFree0001"/></entry>
+      <entry><yt:videoId>vidOld10001</yt:videoId><title>100% OFF giveaway claim guide</title><published>2026-08-28T10:00:00Z</published><link href="https://www.youtube.com/watch?v=vidOld10001"/></entry>
+      <entry><yt:videoId>vidCook0001</yt:videoId><title>I cooked dinner</title><published>2026-08-30T09:00:00Z</published><link href="https://www.youtube.com/watch?v=vidCook0001"/></entry>
+    </feed>`;
+  const fetchImpl = async (url) => {
+    if (String(url).includes("feeds/videos.xml")) return { ok: true, text: async () => feed };
+    return { ok: true, text: async () => channelPage };
+  };
+
+  const videos = await collectChannelVideos([
+    { name: "Deal Hunter", url: "https://www.youtube.com/@dealhunter" },
+    { name: "Not YouTube", url: "https://example.com/videos" },
+    { name: "No name channel", url: "https://www.youtube.com/@noname" }
+  ], fetchImpl);
+
+  assert.deepEqual(videos.map((video) => video.title), [
+    "FREE game this week!",
+    "100% OFF giveaway claim guide"
+  ]);
+  assert.equal(videos[0].channel, "Deal Hunter");
+  assert.equal(videos[0].url, "https://www.youtube.com/watch?v=vidFree0001");
 });

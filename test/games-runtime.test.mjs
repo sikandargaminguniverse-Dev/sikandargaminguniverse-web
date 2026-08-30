@@ -29,6 +29,7 @@ const files = {
   "giveaways.json": {
     items: [
       { title: "Mystery drop", url: "https://example.test/g3", source: "gamerpower", giveawayType: "other", date: "2099-08-10" },
+      { title: "Full game drop", url: "https://example.test/g0", source: "gamerpower", giveawayType: "game", date: "2099-08-01" },
       { title: "Skin pack drop", url: "https://example.test/g1", source: "gamerpower", giveawayType: "in-game", date: "2099-08-13", endDate: "2099-08-20T00:00:00Z" },
       { title: "Theme song drop", url: "https://example.test/g2", source: "gamerpower", giveawayType: "song-theme", date: "2099-08-12" },
       { title: "Expired giveaway", url: "https://example.test/g4", source: "gamerpower", giveawayType: "game", date: "2020-01-01", endDate: "2020-02-01" }
@@ -102,6 +103,7 @@ test("INR conversion is omitted for unsupported or invalid source currencies", (
 test("giveaways.json loads as its own listing type with classified chips", () => {
   assert.deepEqual(window.GamesUtils.byType("giveaway").map((item) => item.title), [
     "Mystery drop",
+    "Full game drop",
     "Skin pack drop",
     "Theme song drop"
   ]);
@@ -136,4 +138,20 @@ test("store chip list is ordered by the trusted starter set", () => {
     window.GamesUtils.byType("free").concat(window.GamesUtils.byType("giveaway"))
   );
   assert.deepEqual(stores, ["Epic Games Store", "Steam", "Gaming offer", "PC"]);
+});
+
+test("games-first sorting puts full games above in-game, songs and other", () => {
+  const sorted = window.GamesUtils.sortByGamesFirst(window.GamesUtils.byType("giveaway"))
+    .map((item) => item.title);
+  assert.deepEqual(sorted, [
+    "Full game drop",
+    "Skin pack drop",
+    "Theme song drop",
+    "Mystery drop"
+  ]);
+  // And it is wired into sortItems for the dropdown.
+  assert.deepEqual(
+    window.GamesUtils.sortItems(window.GamesUtils.byType("giveaway"), "games")[0].title,
+    "Full game drop"
+  );
 });

@@ -63,6 +63,17 @@ The panel works with Sveltia’s **Sign In with Token** quick start. One-click *
 
 The **Update game listings** Action runs once daily at **02:17 UTC / 07:47 IST** and supports **Run workflow** from GitHub’s Actions tab.
 
+### Sources the daily bot researches
+
+The bot never scrapes store pages — it uses official APIs and feeds only, so it keeps working:
+
+1. **GamerPower API** — aggregates limited-time giveaways from **Epic, Steam, GOG, Ubisoft Connect, itch.io, Prime Gaming, PlayStation, Xbox, Android and iOS**. Every active entry is classified (Game / In-game / Song-Theme / Other) into `content/giveaways.json`.
+2. **Epic Games Store promotions API (direct)** — checked on top of GamerPower so Epic drops the aggregator misses still land. Only live 100%-off promotions count.
+3. **CheapShark API** — genuine paid-game discounts (50%+ off) for the Offers page.
+4. **YouTube research channels** — the channels you add in **/admin → Giveaway Channels** are scanned every day; their newest free-game/giveaway videos show up on the Giveaways page as "Fresh research from YouTube".
+
+Steam gives no public API for discounts, so Steam deals reach the site through the sources above only. Instagram is never scraped (against their rules) — socials stay as plain links.
+
 ### GamerPower
 
 GamerPower’s public API requires no key. Every active entry is classified and stored in **Giveaways** (`content/giveaways.json`) with a `giveawayType` label:

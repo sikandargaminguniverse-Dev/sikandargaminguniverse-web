@@ -434,6 +434,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <div class="listing-controls">
       <label for="sortSelect" style="position:absolute;left:-9999px;">Sort offers</label>
       <select class="listing-sort" id="sortSelect" aria-label="Sort offers">
+        <option value="games">Games first</option>
         <option value="newest" selected>Sort: Newest ▾</option>
         <option value="discount">Highest discount</option>
         <option value="expiring">Expiring soon</option>
@@ -460,7 +461,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
 
 (function () {
   var view = new URLSearchParams(window.location.search).get("view") === "all" ? "all" : "offer";
-  var state = { store: "", order: "newest" };
+  var state = { store: "", order: view === "all" ? "games" : "newest" };
 
   var listTitle = document.getElementById("listTitle");
   var tabs = document.getElementById("listingTabs");
@@ -469,6 +470,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
   var list = document.getElementById("gamesFull");
 
   if (view === "all") {
+    sortSelect.value = "games";
     listTitle.innerHTML = '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways';
   }
   Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (tab) {

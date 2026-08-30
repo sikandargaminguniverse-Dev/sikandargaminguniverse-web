@@ -234,7 +234,8 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <div class="listing-controls">
       <label class="visually-hidden" for="sortSelect" style="position:absolute;left:-9999px;">Sort giveaways</label>
       <select class="listing-sort" id="sortSelect" aria-label="Sort giveaways">
-        <option value="newest" selected>Sort: Newest ▾</option>
+        <option value="games" selected>Sort: Games first ▾</option>
+        <option value="newest">Newest</option>
         <option value="expiring">Expiring soon</option>
         <option value="priority">Priority</option>
         <option value="oldest">Oldest</option>
@@ -260,6 +261,10 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <li>Check expiry before spending time on a giveaway.</li>
       <li>Free-to-play isn't always a giveaway — see what you actually get.</li>
     </ul>
+    <div id="channelVideos" hidden>
+      <h3 class="channel-tips-title" style="margin-top:12px;">Fresh research from YouTube</h3>
+      <ul class="channel-tips-videos" id="channelVideosList"></ul>
+    </div>
   </aside>
 
   <p class="data-credit">Giveaway info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Type labels are best-effort — anything unclear is shown as "Other", never guessed as a game. ₹ prices are estimates.</p>
@@ -276,7 +281,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
 
 (function () {
   var view = new URLSearchParams(window.location.search).get("view") === "all" ? "all" : "giveaway";
-  var state = { type: "", store: "", order: "newest" };
+  var state = { type: "", store: "", order: "games" };
 
   var listTitle = document.getElementById("listTitle");
   var tabs = document.getElementById("listingTabs");
@@ -358,6 +363,27 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
     });
 
     apply();
+
+    // Fresh research videos from the channels you manage in /admin.
+    var videoBox = document.getElementById("channelVideos");
+    var videoList = document.getElementById("channelVideosList");
+    if (videoBox && videoList && window.SGUContent) {
+      window.SGUContent.get("giveaway-channels.json", { videos: [] }).then(function (data) {
+        var videos = (data && Array.isArray(data.videos)) ? data.videos.slice(0, 3) : [];
+        if (!videos.length) return;
+        videos.forEach(function (video) {
+          var item = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = video.url || "#";
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "\u25B6 " + (video.title || "Video") + (video.channel ? " — " + video.channel : "");
+          item.appendChild(link);
+          videoList.appendChild(item);
+        });
+        videoBox.hidden = false;
+      });
+    }
   });
 })();
 </script>

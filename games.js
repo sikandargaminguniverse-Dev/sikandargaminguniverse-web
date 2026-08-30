@@ -80,11 +80,32 @@ window.GamesUtils = (function () {
     });
   }
 
+  /* "Games first": full games always outrank in-game extras, songs/themes,
+     and other items — requested default so drops never bury the games. */
+  function gamesFirstRank(item) {
+    if (item.type !== "giveaway") return 0;
+    const type = giveawayTypeOf(item);
+    if (type === "game") return 0;
+    if (type === "in-game") return 1;
+    if (type === "song-theme") return 2;
+    return 3;
+  }
+
+  function sortByGamesFirst(list) {
+    return [...list].sort(function (a, b) {
+      const difference = gamesFirstRank(a) - gamesFirstRank(b);
+      if (difference) return difference;
+      return toTimestamp(b) - toTimestamp(a)
+        || String(a.title || "").localeCompare(String(b.title || ""));
+    });
+  }
+
   function sortItems(list, order) {
     if (order === "priority") return sortByPriority(list);
     if (order === "discount") return sortByDiscount(list);
     if (order === "expiring") return sortByExpiring(list);
     if (order === "store") return sortByStore(list);
+    if (order === "games") return sortByGamesFirst(list);
     return sortByDateTime(list, order);
   }
 
@@ -493,6 +514,7 @@ window.GamesUtils = (function () {
     sortByDiscount,
     sortByExpiring,
     sortByStore,
+    sortByGamesFirst,
     sortItems,
     normalizeStore,
     isTrustedStore,

@@ -154,7 +154,7 @@ collections:
             minimize_collapsed: true
             fields:
               - { label: Channel name, name: name, widget: string }
-              - { label: Link, name: url, widget: string, hint: "Full URL of the channel or site." }
+              - { label: Link, name: url, widget: string, hint: "Full URL — YouTube channel links work great, e.g. https://www.youtube.com/@SomeChannel. Every day the bot scans these channels for fresh free-game/giveaway videos and shows the newest few on the Giveaways page." }
               - { label: Short note, name: note, widget: string, required: false }
 
   - name: products
