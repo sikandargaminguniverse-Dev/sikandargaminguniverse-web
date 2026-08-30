@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-08-30T18:24:44.925Z",
+  "lastUpdated": "2026-08-30T20:24:41.741Z",
   "items": [
+    {
+      "id": "youtube-rIDBQsOeBUc",
+      "source": "youtube",
+      "sourceId": "rIDBQsOeBUc",
+      "title": "I Finally Played Blox Fruits! 🥶🔥 | Part 2",
+      "url": "https://www.youtube.com/shorts/rIDBQsOeBUc",
+      "type": "short",
+      "date": "2026-08-30T19:26:05+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/rIDBQsOeBUc/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-4FfJTib1M9M",
       "source": "youtube",
