@@ -77,6 +77,8 @@ The bot never scrapes store pages — it uses official APIs and feeds only, so i
 
 Limited-time listings that have been expired for **180 days** (6 months) are removed automatically; cards you edited in the admin are never auto-deleted. Free-to-play entries have no expiry and stay.
 
+The "delete if nobody clicks for 90 days" rule needs click counts, which a no-backend static site cannot count honestly (we promised no backend, no tracking). If you ever want it, the cleanest free option is a tiny Cloudflare Worker + KV counter — say the word and it can be added.
+
 Steam gives no public API for discounts, so Steam deals reach the site through the sources above only. Instagram is never scraped (against their rules) — socials stay as plain links.
 
 ### GamerPower

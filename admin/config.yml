@@ -25,7 +25,10 @@ collections:
   - name: current_quest
     label: Current Quest
     icon: 🎯
-    description: The big card at the top of the homepage, right below Videos.
+    description: >
+      ⭐ Changes: the big quest card on the homepage.
+      👀 You see it: homepage, right below the Videos section.
+      🤖 Auto-updated: no — only you change this.
     files:
       - name: current_quest
         label: Edit Current Quest
@@ -43,7 +46,11 @@ collections:
   - name: free_games
     label: Free Games
     icon: 🎮
-    description: Games people can grab for free. These show on the Free Games page (and the homepage shows only Epic, Steam, Ubisoft or GOG ones). New ones are added daily on their own.
+    description: >
+      ⭐ Changes: the Free Games page and the two homepage preview cards.
+      👀 You see it: free-games.html + homepage "Free Games" column.
+      🤖 Auto-updated: every day by the bot (only full free games).
+      🔒 Turn ON "Keep my edits" on any card you change, and the bot will never touch it.
     files:
       - name: free_games
         label: Manage Free Games
@@ -99,7 +106,10 @@ collections:
   - name: offers
     label: Offers
     icon: 💰
-    description: Deals and giveaways — big discounts (50%+ off), free DLC, loot, beta access. These show on the Offers page.
+    description: >
+      ⭐ Changes: the Offers page (big discounts, 50%+ off).
+      👀 You see it: offers.html + homepage "Special Offers" column.
+      🤖 Auto-updated: every day by the bot.
     files:
       - name: offers
         label: Manage Offers
@@ -119,7 +129,10 @@ collections:
   - name: giveaways
     label: Giveaways
     icon: 🎁
-    description: Every active giveaway — full games, in-game loot, songs and themes, each clearly labelled. The Giveaways page shows all of them; only full games also appear on the Free Games page.
+    description: >
+      ⭐ Changes: the Giveaways page — every giveaway, clearly labelled Game / In-game / Song-Theme / Other.
+      👀 You see it: giveaways.html (not on the homepage).
+      🤖 Auto-updated: every day by the bot. Unclear items always say "Other" — never faked as a game.
     files:
       - name: giveaways
         label: Manage Giveaways
@@ -139,7 +152,10 @@ collections:
   - name: always_free
     label: Always Free
     icon: ♾️
-    description: Free-to-play games that stay free forever (Steam and friends). They live on their own "Always Free" page, separate from limited-time giveaways.
+    description: >
+      ⭐ Changes: the Always Free page — games that are free forever (free-to-play).
+      👀 You see it: always-free.html.
+      🤖 Auto-updated: every day by the bot.
     files:
       - name: always_free
         label: Manage Always Free
@@ -159,7 +175,10 @@ collections:
   - name: giveaway_channels
     label: Giveaway Channels
     icon: 📡
-    description: Optional watchlist for future auto-discovery — YouTube channels or sites you trust for giveaway news. Used by an upcoming update; safe to leave empty.
+    description: >
+      ⭐ Changes: which YouTube channels the bot checks every day for giveaway news.
+      👀 You see it: giveaways.html, under "Fresh research from YouTube".
+      ➕ Add channels one by one — paste the channel link (like https://www.youtube.com/@SomeChannel). A few defaults are already there; remove them anytime.
     files:
       - name: giveaway_channels
         label: Manage Channels
@@ -180,7 +199,10 @@ collections:
   - name: products
     label: Products
     icon: 🖥️
-    description: Your gear with affiliate links — the "My Gaming Setup" cards on the homepage.
+    description: >
+      ⭐ Changes: your gear cards with Amazon affiliate links.
+      👀 You see it: homepage, "My Gaming Setup Gear" section.
+      🤖 Auto-updated: no — only you change this.
     files:
       - name: products
         label: Manage Products
@@ -203,7 +225,10 @@ collections:
   - name: videos
     label: Videos
     icon: ▶️
-    description: Your YouTube videos. New uploads are added here on their own (every 2 hours). You can fix titles, pick Long Form or Short, and hide videos.
+    description: >
+      ⭐ Changes: the Videos section on the homepage and the Videos page.
+      👀 You see it: homepage Videos section + videos.html.
+      🤖 Auto-updated: every 2 hours from your YouTube channel. You can still fix titles, hide videos, or pick Long/Short.
     files:
       - name: videos
         label: Manage Videos
@@ -241,7 +266,10 @@ collections:
   - name: socials
     label: Social Links
     icon: 🔗
-    description: Your social buttons — the small icons at the top of the homepage and the "Party Up" section.
+    description: >
+      ⭐ Changes: your social buttons.
+      👀 You see it: homepage top (under the logo) + the "Party Up" section.
+      🤖 Auto-updated: no. Leave a link empty and that button hides itself.
     files:
       - name: socials
         label: Manage Social Links
@@ -261,7 +289,10 @@ collections:
   - name: achievements
     label: Achievements
     icon: 🏆
-    description: Add, delete, reorder and edit every Cookie Golem achievement. The game reads this list directly.
+    description: >
+      ⭐ Changes: the Cookie Golem achievements (badges players unlock).
+      👀 You see it: homepage, inside the Cookie Golem game.
+      🤖 Auto-updated: no.
     files:
       - name: achievements
         label: Manage Achievements
@@ -301,7 +332,10 @@ collections:
   - name: amazon_search
     label: Amazon Search
     icon: 🔍
-    description: The search bar above My Gaming Setup Gear — make any Amazon.in search open with your affiliate tag.
+    description: >
+      ⭐ Changes: the Amazon search bar (searches open with YOUR affiliate tag, you earn).
+      👀 You see it: homepage, right above "My Gaming Setup Gear".
+      ⚠️ Never put passwords here — only the public tracking ID (like sikandar03f-21).
     files:
       - name: amazon_search
         label: Amazon Search Settings
@@ -338,7 +372,9 @@ collections:
   - name: game
     label: Game
     icon: 🍪
-    description: Settings for the Cookie Golem game on the homepage.
+    description: >
+      ⭐ Changes: settings for the Cookie Golem game.
+      👀 You see it: homepage, "Boss Fight" section.
     files:
       - name: game_settings
         label: Game Settings

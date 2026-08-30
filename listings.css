@@ -363,3 +363,61 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* =========================================================================
+   PHONE POLISH: bigger taps, scrollable tabs, calm spacing
+   ========================================================================= */
+@media (max-width: 640px) {
+  .listing-toolbar {
+    gap: 10px;
+  }
+
+  /* Tabs become one clean swipeable row instead of wrapping into a wall */
+  .listing-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .listing-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .listing-tabs a {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  /* Comfortable touch targets */
+  .filter-chip {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .listing-sort {
+    padding: 10px 34px 10px 14px;
+    font-size: 12px;
+    min-height: 40px;
+  }
+
+  .game-open {
+    padding: 10px 14px;
+    font-size: 11px;
+    min-height: 38px;
+  }
+
+  .how-to-strip {
+    gap: 8px;
+  }
+
+  .how-to-watch {
+    margin-left: 0;
+  }
+
+  .channel-tips {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
