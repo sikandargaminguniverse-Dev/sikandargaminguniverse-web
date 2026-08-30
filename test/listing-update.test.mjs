@@ -4,8 +4,10 @@ import {
   buildCollectionOutput,
   classifyGiveaway,
   collectChannelVideos,
+  normalizeCheapSharkFreeGames,
   normalizeEpicFreeGames,
   normalizeGiveawayType,
+  purgeExpiredListings,
   stripAutomatedGamerPowerOffers,
   directStoreUrl,
   generatedGamerPowerItem,
@@ -248,4 +250,38 @@ test("YouTube research hook scans channels and keeps the freshest giveaway video
   ]);
   assert.equal(videos[0].channel, "Deal Hunter");
   assert.equal(videos[0].url, "https://www.youtube.com/watch?v=vidFree0001");
+});
+
+test("CheapShark free-to-play: only real $0 games, best-rated per store", () => {
+  const stores = [
+    { storeID: "1", storeName: "Steam", isActive: 1 },
+    { storeID: "7", storeName: "GOG", isActive: 1 }
+  ];
+  const deals = [
+    { dealID: "d1", gameID: "g1", title: "War Thunder", salePrice: 0, normalPrice: 0, storeID: "1", steamRatingPercent: 80, lastChange: 1756500000 },
+    { dealID: "d2", gameID: "g2", title: "Paid Game", salePrice: 9.99, normalPrice: 19.99, storeID: "1", lastChange: 1756500000 },
+    { dealID: "d3", gameID: "g3", title: "Free Dungeon", salePrice: 0, normalPrice: 9.99, storeID: "1", steamRatingPercent: 95, lastChange: 1756500000 }
+  ];
+  const items = normalizeCheapSharkFreeGames(deals, stores);
+  assert.deepEqual(items.map((item) => item.title), ["Free Dungeon", "War Thunder"]);
+  assert.equal(items[0].salePrice, "0.00");
+  assert.equal(items[0].discount, "Free to play");
+  assert.equal(items[0].giveawayType, "game");
+  assert.equal(items[0].endDate, "");
+  assert.equal(items[0].store, "Steam");
+});
+
+test("deletion rule: expired listings are purged after the retention window", () => {
+  const now = Date.parse("2026-08-30T00:00:00Z");
+  const items = [
+    { title: "Still fresh", endDate: "2026-08-01T00:00:00Z" },
+    { title: "Expired 6 months ago", endDate: "2026-02-01T00:00:00Z" },
+    { title: "Editor keeps me", endDate: "2026-01-01T00:00:00Z", manualOverride: true },
+    { title: "Always free has no end", endDate: "" }
+  ];
+  assert.deepEqual(purgeExpiredListings(items, { now, retentionDays: 180 }).map((item) => item.title), [
+    "Still fresh",
+    "Editor keeps me",
+    "Always free has no end"
+  ]);
 });

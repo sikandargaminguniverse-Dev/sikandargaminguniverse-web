@@ -353,7 +353,10 @@ window.GamesUtils = (function () {
 
     const badge = textElement("span", "game-deal-badge", "");
     const percent = discountPercent(item);
-    if (item.type === "free") {
+    if (item.type === "f2p") {
+      badge.textContent = "FREE TO PLAY";
+      badge.classList.add("game-deal-badge-free");
+    } else if (item.type === "free") {
       badge.textContent = "FREE NOW";
       badge.classList.add("game-deal-badge-free");
     } else if (percent) {
@@ -460,6 +463,34 @@ window.GamesUtils = (function () {
     items.forEach(function (item) { containerEl.appendChild(renderCard(item, options)); });
   }
 
+  /* "From the channel": shows the channel's own latest uploads (from
+     content/videos.json) as friendly tips on the listing pages, linking to
+     the real videos — the site stays connected to the YouTube channel. */
+  function renderChannelVideos(boxEl, limit) {
+    if (!boxEl || !window.SGUContent) return Promise.resolve();
+    const max = Math.max(1, Math.min(5, Number(limit) || 2));
+    return window.SGUContent.get("videos.json", { items: [] }).then(function (data) {
+      const videos = (Array.isArray(data && data.items) ? data.items : [])
+        .filter(function (video) { return video && video.title && video.url; })
+        .slice(0, max);
+      if (!videos.length) return;
+      const list = document.createElement("ul");
+      list.className = "channel-tips-videos";
+      videos.forEach(function (video) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = video.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "\u25B6 ".concat(video.title);
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      boxEl.appendChild(list);
+      boxEl.hidden = false;
+    });
+  }
+
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
       return game && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && !isExpired(game);
@@ -494,13 +525,14 @@ window.GamesUtils = (function () {
   const ready = Promise.all([
     loadFile("free-games.json", "free"),
     loadFile("offers.json", "offer"),
-    loadFile("giveaways.json", "giveaway")
+    loadFile("giveaways.json", "giveaway"),
+    loadFile("free-to-play.json", "f2p")
   ]).then(function (lists) {
     const conversions = lists.map(function (list) { return list.currencyConversion; }).filter(Boolean).sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date));
     });
     setCurrencyConversion(conversions[0] || null);
-    window.GAMES_DATA = lists[0].items.concat(lists[1].items, lists[2].items);
+    window.GAMES_DATA = lists[0].items.concat(lists[1].items, lists[2].items, lists[3].items);
     window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: window.GAMES_DATA }));
     return window.GAMES_DATA;
   });
@@ -532,6 +564,7 @@ window.GamesUtils = (function () {
     trustedHomepage,
     giveawayTypeOf,
     giveawayTypeLabel: function (item) { return GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"; },
+    renderChannelVideos,
     endsInText,
     allStores: function (items) {
       const seen = new Set();

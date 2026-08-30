@@ -409,6 +409,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="free-games.html" aria-current="page">Free Games</a>
       <a href="offers.html">Offers</a>
       <a href="giveaways.html">Giveaways</a>
+      <a href="always-free.html">Always Free</a>
     </nav>
   </div>
 </header>
@@ -429,6 +430,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="free-games.html" data-tab="free">Free</a>
       <a href="offers.html" data-tab="offer">Offers</a>
       <a href="giveaways.html" data-tab="giveaway">Giveaways</a>
+      <a href="always-free.html" data-tab="f2p">Always Free</a>
       <a href="free-games.html?view=all" data-tab="all">All</a>
     </nav>
     <div class="listing-controls">
@@ -452,8 +454,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <ul>
       <li>Claim early — limited-time free games often disappear.</li>
       <li>Check expiry before spending time on a giveaway.</li>
-      <li>Free-to-play isn't always a giveaway — see what you actually get.</li>
+      <li>Free-to-play isn't a limited-time giveaway — those live on the <a class="inline-link" href="always-free.html">Always Free page</a>.</li>
     </ul>
+    <div id="sguLatestVideos" hidden>
+      <h3 class="channel-tips-title" style="margin-top:12px;">From SGU's latest videos</h3>
+    </div>
   </aside>
 
   <p class="data-credit">Free-game info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Only full games are listed here — DLC, loot and soundtracks live on the <a href="giveaways.html">Giveaways page</a>. ₹ prices are estimates.</p>
@@ -491,7 +496,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
 
   function baseItems() {
     if (view === "all") {
-      return window.GamesUtils.byType("free").concat(window.GamesUtils.byType("offer"), window.GamesUtils.byType("giveaway"));
+      return window.GamesUtils.byType("free").concat(window.GamesUtils.byType("offer"), window.GamesUtils.byType("giveaway"), window.GamesUtils.byType("f2p"));
     }
     return window.GamesUtils.byType("free");
   }
@@ -540,6 +545,8 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
     });
 
     apply();
+
+    window.GamesUtils.renderChannelVideos(document.getElementById("sguLatestVideos"), 2);
   });
 })();
 </script>

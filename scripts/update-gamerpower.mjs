@@ -9,12 +9,17 @@ export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www
 export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
 export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=35";
 export const EPIC_PROMOTIONS_URL = process.env.EPIC_PROMOTIONS_URL || "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=IN&allowCountries=IN";
+export const CHEAPSHARK_F2P_DEALS_URL = process.env.CHEAPSHARK_F2P_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?priceRange=0,0&sortBy=Popularity&pageSize=24";
 export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
 const USER_AGENT = process.env.SGU_SYNC_USER_AGENT || "SikandarGamingUniverse-website/2.0 (https://github.com/sikandargaminguniverse-Dev/sikandargaminguniverse-web)";
 const FREE_GAMES_FILE = resolve("content/free-games.json");
 const OFFERS_FILE = resolve("content/offers.json");
 const GIVEAWAYS_FILE = resolve("content/giveaways.json");
+const FREE_TO_PLAY_FILE = resolve("content/free-to-play.json");
 const CHANNELS_FILE = resolve("content/giveaway-channels.json");
+// Deletion rule agreed in chat: once a limited-time listing has been expired
+// for this many days it is removed for good (manually edited cards survive).
+const EXPIRED_RETENTION_DAYS = Math.max(30, Number(process.env.SGU_EXPIRED_RETENTION_DAYS || 180));
 const CHEAPSHARK_MIN_DISCOUNT = Math.max(50, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 50));
 const CHEAPSHARK_LIMIT = Math.min(50, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 24)));
 
@@ -294,6 +299,88 @@ export function directStoreUrl(storeID, storeName, title) {
   return `https://duckduckgo.com/?q=${encodeURIComponent(searchQuery)}`;
 }
 
+/* Free-to-play ("always free") games from CheapShark. These are permanently
+   free titles — a different thing from limited-time giveaways — so they live
+   in their own file and on their own page. */
+export function normalizeCheapSharkFreeGames(deals, stores, options = {}) {
+  const limit = Math.min(50, Math.max(1, Number(options.limit || 24)));
+  const storeNames = new Map(
+    (Array.isArray(stores) ? stores : [])
+      .filter((store) => store && store.storeID && Number(store.isActive) !== 0)
+      .map((store) => [String(store.storeID), store.storeName || `Store ${store.storeID}`])
+  );
+  const bestByGameAndStore = new Map();
+
+  for (const deal of Array.isArray(deals) ? deals : []) {
+    const salePrice = Number(deal?.salePrice);
+    const normalPrice = Number(deal?.normalPrice);
+    const storeID = String(deal?.storeID || "");
+    if (!deal?.dealID || !deal?.title || !storeNames.has(storeID)) continue;
+    // Real free-to-play titles were often never sold, so a zero normal price
+    // is fine — only the sale price must actually be zero.
+    if (salePrice !== 0 || !Number.isFinite(normalPrice) || normalPrice < 0) continue;
+
+    const key = `${deal.gameID || deal.title}:${storeID}`;
+    const previous = bestByGameAndStore.get(key);
+    if (!previous || Number(deal.steamRatingPercent || 0) > Number(previous.steamRatingPercent || 0)) {
+      bestByGameAndStore.set(key, deal);
+    }
+  }
+
+  return [...bestByGameAndStore.values()]
+    .sort((a, b) => Number(b.steamRatingPercent || 0) - Number(a.steamRatingPercent || 0))
+    .slice(0, limit)
+    .map((deal) => {
+      const storeID = String(deal.storeID);
+      const store = storeNames.get(storeID);
+      const sourceId = `${deal.gameID || deal.title}:${storeID}`;
+      const title = String(deal.title).trim();
+      const normalPrice = Number(deal.normalPrice);
+      return {
+        id: `cheapshark-f2p-${sourceId.replace(/[^A-Za-z0-9_-]+/g, "-")}`,
+        source: "cheapshark",
+        sourceId,
+        sourceDealId: String(deal.dealID),
+        sourceType: "Free-to-play game",
+        giveawayType: "game",
+        image: deal.thumb || "",
+        title,
+        description: `${title} is free to play on ${store}. Optional buys (DLC, items) can exist inside the game.`,
+        url: directStoreUrl(storeID, store, title),
+        platform: "PC",
+        store,
+        sourceStore: store,
+        date: unixDate(deal.lastChange),
+        endDate: "",
+        originalPrice: normalPrice > 0 ? normalPrice.toFixed(2) : "",
+        salePrice: "0.00",
+        priceCurrency: normalPrice > 0 ? "USD" : "",
+        discountPercent: "",
+        discount: "Free to play",
+        order: 0,
+        hidden: false,
+        active: true,
+        manualOverride: false
+      };
+    });
+}
+
+/* Deletion rule: limited-time listings that expired more than
+   EXPIRED_RETENTION_DAYS ago are removed unless an editor overrode them.
+   Always-free listings have no end date and are never touched here. */
+export function purgeExpiredListings(items, options = {}) {
+  const now = options.now || Date.now();
+  const retentionDays = Math.max(30, Number(options.retentionDays || EXPIRED_RETENTION_DAYS));
+  const retentionMs = retentionDays * 24 * 60 * 60 * 1000;
+  return (Array.isArray(items) ? items : []).filter((item) => {
+    if (!item || item.manualOverride === true) return true;
+    if (!item.endDate) return true;
+    const end = Date.parse(item.endDate);
+    if (!Number.isFinite(end)) return true;
+    return now - end <= retentionMs;
+  });
+}
+
 export function normalizeCheapSharkDeals(deals, stores, options = {}) {
   const minDiscount = Math.max(50, Number(options.minDiscount || CHEAPSHARK_MIN_DISCOUNT));
   const limit = Math.min(50, Math.max(1, Number(options.limit || CHEAPSHARK_LIMIT)));
@@ -447,10 +534,14 @@ export async function fetchJson(url, label, fetchImpl = fetch) {
 }
 
 export async function main() {
-  const [entries, stores, deals, ratePayload, epicPayload, freeGames, offers, giveaways, channels] = await Promise.all([
+  const [entries, stores, deals, f2pDeals, ratePayload, epicPayload, freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
     fetchJson(GAMERPOWER_API_URL, "GamerPower"),
     fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores"),
     fetchJson(CHEAPSHARK_DEALS_URL, "CheapShark deals"),
+    fetchJson(CHEAPSHARK_F2P_DEALS_URL, "CheapShark free-to-play").catch((error) => {
+      console.warn(`Could not refresh free-to-play games. ${error.message}`);
+      return [];
+    }),
     fetchJson(USD_INR_RATE_URL, "Frankfurter USD/INR reference rate").catch((error) => {
       console.warn(`Could not refresh the USD/INR reference rate; preserving the previous verified rate. ${error.message}`);
       return null;
@@ -463,6 +554,7 @@ export async function main() {
     readCollection(FREE_GAMES_FILE),
     readCollection(OFFERS_FILE),
     readCollection(GIVEAWAYS_FILE),
+    readCollection(FREE_TO_PLAY_FILE),
     readCollection(CHANNELS_FILE)
   ]);
   if (!Array.isArray(entries)) throw new Error("GamerPower returned an unexpected response");
@@ -482,29 +574,33 @@ export async function main() {
   // items that previously landed there now live on the Giveaways page instead.
   const giveawayIncoming = active.map((entry) => generatedGamerPowerItem(entry));
   const cheapSharkIncoming = normalizeCheapSharkDeals(deals, stores);
+  const f2pIncoming = normalizeCheapSharkFreeGames(f2pDeals, stores);
   const knownTitles = new Set(giveawayIncoming.map((item) => item.title.trim().toLowerCase()));
   const epicIncoming = normalizeEpicFreeGames(epicPayload, { now: Date.now() })
     .filter((item) => !knownTitles.has(item.title.toLowerCase()));
   const allGiveawayIncoming = giveawayIncoming.concat(epicIncoming);
   const freeIncoming = allGiveawayIncoming.filter((item) => item.giveawayType === "game");
 
-  const mergedGiveaways = sortCollection(mergeSource(giveaways.items, allGiveawayIncoming, "gamerpower"));
+  const mergedGiveaways = sortCollection(mergeSource(purgeExpiredListings(giveaways.items), allGiveawayIncoming, "gamerpower"));
   // Records from the epic source get their own merge pass so editor
   // overrides on either source are respected.
   const mergedGiveawaysWithEpic = sortCollection(
     mergeSource(mergedGiveaways, epicIncoming, "epic")
   );
-  const mergedFree = sortCollection(mergeSource(freeGames.items, freeIncoming, "gamerpower"));
+  const mergedFree = sortCollection(mergeSource(purgeExpiredListings(freeGames.items), freeIncoming, "gamerpower"));
   const mergedFreeWithEpic = sortCollection(mergeSource(mergedFree, freeIncoming.filter((item) => item.source === "epic"), "epic"));
   // Dropping automated GamerPower offers migrates the old DLC/soundtrack
   // records to giveaways.json; manually overridden cards are kept safe.
-  const offersWithoutAutomatedGamerPower = stripAutomatedGamerPowerOffers(offers.items);
+  const offersWithoutAutomatedGamerPower = purgeExpiredListings(stripAutomatedGamerPowerOffers(offers.items));
   const mergedOffers = sortCollection(mergeSource(offersWithoutAutomatedGamerPower, cheapSharkIncoming, "cheapshark"));
+  const mergedFreeToPlay = sortCollection(mergeSource(freeToPlay.items, f2pIncoming, "cheapshark"));
   const lastUpdated = new Date().toISOString();
   const currencyConversion = [
     normalizeCurrencyConversion(ratePayload),
     normalizeCurrencyConversion(freeGames.currencyConversion),
-    normalizeCurrencyConversion(offers.currencyConversion)
+    normalizeCurrencyConversion(offers.currencyConversion),
+    normalizeCurrencyConversion(giveaways.currencyConversion),
+    normalizeCurrencyConversion(freeToPlay.currencyConversion)
   ].filter(Boolean).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
 
   // YouTube research videos from the admin-managed channels watchlist.
@@ -522,12 +618,14 @@ export async function main() {
     writeFile(FREE_GAMES_FILE, `${JSON.stringify(buildCollectionOutput(freeGames, mergedFreeWithEpic, lastUpdated, currencyConversion), null, 2)}\n`),
     writeFile(OFFERS_FILE, `${JSON.stringify(buildCollectionOutput(offers, mergedOffers, lastUpdated, currencyConversion), null, 2)}\n`),
     writeFile(GIVEAWAYS_FILE, `${JSON.stringify(buildCollectionOutput(giveaways, mergedGiveawaysWithEpic, lastUpdated, currencyConversion), null, 2)}\n`),
+    writeFile(FREE_TO_PLAY_FILE, `${JSON.stringify(buildCollectionOutput(freeToPlay, mergedFreeToPlay, lastUpdated, currencyConversion), null, 2)}\n`),
     writeFile(CHANNELS_FILE, `${JSON.stringify({ ...channelsMetadata, lastUpdated: lastUpdated, videos: researchVideos, items: channels.items }, null, 2)}\n`)
   ]);
 
   const rateSummary = currencyConversion
     ? ` USD 1 ≈ INR ${currencyConversion.rate} (${currencyConversion.date}, Frankfurter reference rate).`
     : " No verified USD/INR reference rate is available, so approximate INR values will remain hidden.";
+  console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
   console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} giveaways from ${new Set(allGiveawayIncoming.map((item) => item.source)).size} sources (${freeIncoming.length} full games, ${mergedGiveawaysWithEpic.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark deals, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }
 

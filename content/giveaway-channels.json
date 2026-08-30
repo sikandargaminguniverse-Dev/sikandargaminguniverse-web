@@ -1,4 +1,20 @@
 {
   "lastUpdated": "",
-  "items": []
+  "items": [
+    {
+      "name": "Epic Games Store",
+      "url": "https://www.youtube.com/@EpicGamesStore",
+      "note": "Default channel — announces the weekly free games. Remove or add your own in /admin."
+    },
+    {
+      "name": "PlayStation",
+      "url": "https://www.youtube.com/@PlayStation",
+      "note": "Default channel — monthly free games news. Remove or add your own in /admin."
+    },
+    {
+      "name": "Xbox",
+      "url": "https://www.youtube.com/@xbox",
+      "note": "Default channel — Game Pass and free-play days. Remove or add your own in /admin."
+    }
+  ]
 }

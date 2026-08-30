@@ -70,7 +70,12 @@ The bot never scrapes store pages — it uses official APIs and feeds only, so i
 1. **GamerPower API** — aggregates limited-time giveaways from **Epic, Steam, GOG, Ubisoft Connect, itch.io, Prime Gaming, PlayStation, Xbox, Android and iOS**. Every active entry is classified (Game / In-game / Song-Theme / Other) into `content/giveaways.json`.
 2. **Epic Games Store promotions API (direct)** — checked on top of GamerPower so Epic drops the aggregator misses still land. Only live 100%-off promotions count.
 3. **CheapShark API** — genuine paid-game discounts (50%+ off) for the Offers page.
-4. **YouTube research channels** — the channels you add in **/admin → Giveaway Channels** are scanned every day; their newest free-game/giveaway videos show up on the Giveaways page as "Fresh research from YouTube".
+4. **YouTube research channels** — starts with a small default set (Epic, PlayStation, Xbox); add your own in **/admin → Giveaway Channels**. Every day their newest free-game/giveaway videos show up on the Giveaways page as "Fresh research from YouTube".
+5. **CheapShark free-to-play feed** — permanently free-to-play games land in `content/free-to-play.json` and on the separate **Always Free** page (`always-free.html`), away from limited-time drops.
+
+### Cleanup rule (keeps pages fresh)
+
+Limited-time listings that have been expired for **180 days** (6 months) are removed automatically; cards you edited in the admin are never auto-deleted. Free-to-play entries have no expiry and stay.
 
 Steam gives no public API for discounts, so Steam deals reach the site through the sources above only. Instagram is never scraped (against their rules) — socials stay as plain links.
 

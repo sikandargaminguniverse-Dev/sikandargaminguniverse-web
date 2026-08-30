@@ -136,6 +136,26 @@ collections:
             minimize_collapsed: true
             fields: *game_fields
 
+  - name: always_free
+    label: Always Free
+    icon: ♾️
+    description: Free-to-play games that stay free forever (Steam and friends). They live on their own "Always Free" page, separate from limited-time giveaways.
+    files:
+      - name: always_free
+        label: Manage Always Free
+        file: content/free-to-play.json
+        format: json
+        fields:
+          - { label: Auto info — no need to touch, name: lastUpdated, widget: string, required: false }
+          - *currency_conversion
+          - label: Always-free games
+            name: items
+            widget: list
+            label_singular: Game
+            summary: "{{fields.title}} — {{fields.store}}"
+            minimize_collapsed: true
+            fields: *game_fields
+
   - name: giveaway_channels
     label: Giveaway Channels
     icon: 📡

@@ -341,3 +341,25 @@
 .channel-tips li + li {
   margin-top: 4px;
 }
+
+/* Linked video titles in the channel tips strip */
+.channel-tips-videos {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.channel-tips-videos li {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.channel-tips-videos a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.channel-tips-videos a:hover {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
