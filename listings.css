@@ -144,3 +144,200 @@
     -webkit-line-clamp: 2;
   }
 }
+
+/* =========================================================================
+   LISTING TOOLBAR: page tabs, sort dropdown, store + type filter chips
+   ========================================================================= */
+.listing-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.listing-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.listing-tabs a {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color .15s, border-color .15s;
+}
+
+.listing-tabs a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.listing-tabs a.active {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(255, 177, 0, .08);
+}
+
+.listing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.listing-sort {
+  appearance: none;
+  padding: 8px 32px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel)
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ffb100' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--text);
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.listing-sort:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.filter-chip {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+
+.filter-chip:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.filter-chip.active {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(255, 177, 0, .08);
+}
+
+.filter-row[hidden] {
+  display: none;
+}
+
+/* Giveaway type chip on cards */
+.game-type-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 177, 0, .35);
+  border-radius: 999px;
+  color: var(--amber);
+  font: 700 10px/1.2 var(--font-mono);
+}
+
+.game-type-chip[data-type="game"] {
+  border-color: rgba(52, 211, 153, .35);
+  color: var(--green);
+}
+
+.game-type-chip[data-type="in-game"] {
+  border-color: rgba(0, 229, 255, .35);
+  color: var(--cyan);
+}
+
+.game-type-chip[data-type="song-theme"] {
+  border-color: rgba(255, 61, 129, .35);
+  color: var(--magenta);
+}
+
+/* "How to get" strip on giveaway game cards */
+.how-to-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(255, 177, 0, .3);
+  border-radius: 8px;
+  background: rgba(255, 177, 0, .05);
+}
+
+.how-to-title {
+  color: var(--amber);
+  font: 800 10px/1 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.how-to-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how-to;
+}
+
+.how-to-step {
+  color: var(--muted);
+  font: 500 11px/1.4 var(--font-body);
+  counter-increment: how-to;
+}
+
+.how-to-step::before {
+  content: counter(how-to) ". ";
+  color: var(--amber);
+  font: 700 11px var(--font-mono);
+}
+
+.how-to-watch {
+  margin-left: auto;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+/* "From the channel" tip strip */
+.channel-tips {
+  margin: 26px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.channel-tips-title {
+  margin: 0 0 8px;
+  color: var(--cyan);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.channel-tips ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font: 400 13px/1.6 var(--font-body);
+}
+
+.channel-tips li + li {
+  margin-top: 4px;
+}

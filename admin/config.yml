@@ -85,6 +85,7 @@ collections:
               - { label: Currency, name: priceCurrency, widget: string, required: false, default: USD }
               - { label: Discount percent, name: discountPercent, widget: number, required: false, value_type: int, min: 0, max: 100 }
               - { label: Badge text on the card, name: discount, widget: string, required: false, hint: "Examples: Worth ₹999, 65% OFF, or Early Access." }
+              - { label: Giveaway type, name: giveawayType, widget: select, options: [game, in-game, song-theme, other], default: game, required: false, hint: "Game = a full game. In-game = skins/DLC/currency. Song-Theme = soundtracks/themes. Other = anything unclear. The daily update auto-fills this." }
               - { label: Sort order, name: order, widget: number, value_type: int, default: 0, hint: "Bigger number = higher up in Priority sorting." }
               - { label: Show on website, name: active, widget: boolean, default: true, hint: "Off = keep it saved, but not on the site." }
               - { label: Hide from website, name: hidden, widget: boolean, default: false }
@@ -114,6 +115,47 @@ collections:
             summary: "{{fields.title}} — {{fields.store}}"
             minimize_collapsed: true
             fields: *game_fields
+
+  - name: giveaways
+    label: Giveaways
+    icon: 🎁
+    description: Every active giveaway — full games, in-game loot, songs and themes, each clearly labelled. The Giveaways page shows all of them; only full games also appear on the Free Games page.
+    files:
+      - name: giveaways
+        label: Manage Giveaways
+        file: content/giveaways.json
+        format: json
+        fields:
+          - { label: Auto info — no need to touch, name: lastUpdated, widget: string, required: false }
+          - *currency_conversion
+          - label: Giveaways list
+            name: items
+            widget: list
+            label_singular: Giveaway
+            summary: "{{fields.title}} — {{fields.giveawayType}}"
+            minimize_collapsed: true
+            fields: *game_fields
+
+  - name: giveaway_channels
+    label: Giveaway Channels
+    icon: 📡
+    description: Optional watchlist for future auto-discovery — YouTube channels or sites you trust for giveaway news. Used by an upcoming update; safe to leave empty.
+    files:
+      - name: giveaway_channels
+        label: Manage Channels
+        file: content/giveaway-channels.json
+        format: json
+        fields:
+          - label: Channels list
+            name: items
+            widget: list
+            label_singular: Channel
+            summary: "{{fields.name}} — {{fields.url}}"
+            minimize_collapsed: true
+            fields:
+              - { label: Channel name, name: name, widget: string }
+              - { label: Link, name: url, widget: string, hint: "Full URL of the channel or site." }
+              - { label: Short note, name: note, widget: string, required: false }
 
   - name: products
     label: Products

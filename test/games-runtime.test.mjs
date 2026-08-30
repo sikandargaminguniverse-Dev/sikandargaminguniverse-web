@@ -25,6 +25,14 @@ const files = {
       { title: "String discount", url: "https://example.test/one", discountPercent: "", discount: "75% OFF", date: "2099-01-01" },
       { title: "Numeric discount", url: "https://example.test/two", discountPercent: 60, date: "2099-01-02" }
     ]
+  },
+  "giveaways.json": {
+    items: [
+      { title: "Mystery drop", url: "https://example.test/g3", source: "gamerpower", giveawayType: "other", date: "2099-08-10" },
+      { title: "Skin pack drop", url: "https://example.test/g1", source: "gamerpower", giveawayType: "in-game", date: "2099-08-13", endDate: "2099-08-20T00:00:00Z" },
+      { title: "Theme song drop", url: "https://example.test/g2", source: "gamerpower", giveawayType: "song-theme", date: "2099-08-12" },
+      { title: "Expired giveaway", url: "https://example.test/g4", source: "gamerpower", giveawayType: "game", date: "2020-01-01", endDate: "2020-02-01" }
+    ]
   }
 };
 
@@ -89,4 +97,43 @@ test("INR conversion is omitted for unsupported or invalid source currencies", (
   assert.equal(window.GamesUtils.approximateInr({ salePrice: "10.00" }), null);
   window.GamesUtils.setCurrencyConversion({ base: "USD", quote: "INR", rate: 0, date: "2026-08-13" });
   assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "USD", salePrice: "10.00" }), null);
+});
+
+test("giveaways.json loads as its own listing type with classified chips", () => {
+  assert.deepEqual(window.GamesUtils.byType("giveaway").map((item) => item.title), [
+    "Mystery drop",
+    "Skin pack drop",
+    "Theme song drop"
+  ]);
+  const giveaway = window.GamesUtils.byType("giveaway").find((item) => item.title === "Skin pack drop");
+  assert.equal(window.GamesUtils.giveawayTypeOf(giveaway), "in-game");
+  assert.equal(window.GamesUtils.giveawayTypeLabel(giveaway), "In-game");
+  assert.equal(
+    window.GamesUtils.giveawayTypeLabel({ title: "Unknown thing" }),
+    "Other"
+  );
+});
+
+test("relative end dates read naturally and mark ended giveaways", () => {
+  const now = new Date("2099-08-15T10:00:00Z").getTime();
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-17T10:00:00Z" }, now), "Ends in 2 days");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-16T10:00:00Z" }, now), "Ends in 1 day");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T12:30:00Z" }, now), "Ends in 3 hr");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T09:00:00Z" }, now), "Ended");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "" }, now), "");
+});
+
+test("expiring-soon and store sorting work alongside the classic orders", () => {
+  const giveaways = window.GamesUtils.byType("giveaway");
+  const soonest = window.GamesUtils.sortByExpiring(giveaways)[0];
+  assert.equal(soonest.endDate, "2099-08-20T00:00:00Z");
+  const byStore = window.GamesUtils.sortByStore(giveaways).map((item) => window.GamesUtils.normalizeStore(item));
+  assert.deepEqual(byStore, [...byStore].sort((a, b) => a.localeCompare(b)));
+});
+
+test("store chip list is ordered by the trusted starter set", () => {
+  const stores = window.GamesUtils.allStores(
+    window.GamesUtils.byType("free").concat(window.GamesUtils.byType("giveaway"))
+  );
+  assert.deepEqual(stores, ["Epic Games Store", "Steam", "Gaming offer", "PC"]);
 });

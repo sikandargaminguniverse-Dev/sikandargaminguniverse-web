@@ -408,6 +408,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="videos.html">Videos</a>
       <a href="free-games.html">Free Games</a>
       <a href="offers.html" aria-current="page">Offers</a>
+      <a href="giveaways.html">Giveaways</a>
     </nav>
   </div>
 </header>
@@ -421,13 +422,29 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ LIST ============ -->
 <section id="offer" class="offer-page-section">
-  <h2 class="section-title"><span class="tag tag-offer">OFFER</span> Gaming Offers</h2>
-  <div class="sort-toggle" data-target="gamesFull" data-type="offer">
-    <button class="sort-btn active" type="button" data-order="newest">Newest first</button>
-    <button class="sort-btn" type="button" data-order="oldest">Oldest first</button>
-    <button class="sort-btn" type="button" data-order="priority">Priority</button>
-    <button class="sort-btn" type="button" data-order="discount">Highest discount</button>
+  <h2 class="section-title" id="listTitle"><span class="tag tag-offer">OFFER</span> Gaming Offers</h2>
+
+  <div class="listing-toolbar">
+    <nav class="listing-tabs" aria-label="Listing pages" id="listingTabs">
+      <a href="free-games.html" data-tab="free">Free</a>
+      <a href="offers.html" data-tab="offer">Offers</a>
+      <a href="giveaways.html" data-tab="giveaway">Giveaways</a>
+      <a href="offers.html?view=all" data-tab="all">All</a>
+    </nav>
+    <div class="listing-controls">
+      <label for="sortSelect" style="position:absolute;left:-9999px;">Sort offers</label>
+      <select class="listing-sort" id="sortSelect" aria-label="Sort offers">
+        <option value="newest" selected>Sort: Newest ▾</option>
+        <option value="discount">Highest discount</option>
+        <option value="expiring">Expiring soon</option>
+        <option value="priority">Priority</option>
+        <option value="oldest">Oldest</option>
+        <option value="store">Store A–Z</option>
+      </select>
+    </div>
+    <div class="listing-controls filter-row" id="storeChips" role="group" aria-label="Filter by store"></div>
   </div>
+
   <div class="games-list" id="gamesFull"></div>
   <p class="data-credit">Deal info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>. ₹ prices are estimates.</p>
 </section>
@@ -435,31 +452,85 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
   <p>© <span id="yearText"></span> Sikandar Gaming Universe. All rights reserved.</p>
-  <p class="footer-sub"><a href="index.html" class="inline-link">← Back to home</a> · <a href="free-games.html" class="inline-link">See free games →</a></p>
+  <p class="footer-sub"><a href="index.html" class="inline-link">← Back to home</a> · <a href="free-games.html" class="inline-link">See free games →</a> · <a href="giveaways.html" class="inline-link">All giveaways →</a></p>
 </footer>
 
 <script>
 document.getElementById("yearText").textContent = new Date().getFullYear();
 
-async function renderSection(order) {
-  await window.GamesUtils.ready;
-  var items = window.GamesUtils.sortItems(window.GamesUtils.byType("offer"), order);
-  window.GamesUtils.renderList(
-    document.getElementById("gamesFull"),
-    items,
-    "offer" === "free" ? "No free games right now — check back soon!" : "No offers right now — check back soon!"
-  );
-}
+(function () {
+  var view = new URLSearchParams(window.location.search).get("view") === "all" ? "all" : "offer";
+  var state = { store: "", order: "newest" };
 
-renderSection("newest");
+  var listTitle = document.getElementById("listTitle");
+  var tabs = document.getElementById("listingTabs");
+  var sortSelect = document.getElementById("sortSelect");
+  var storeChips = document.getElementById("storeChips");
+  var list = document.getElementById("gamesFull");
 
-document.querySelectorAll(".sort-btn").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    document.querySelectorAll(".sort-btn").forEach(function (b) { b.classList.remove("active"); });
-    btn.classList.add("active");
-    renderSection(btn.getAttribute("data-order"));
+  if (view === "all") {
+    listTitle.innerHTML = '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways';
+  }
+  Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (tab) {
+    if (tab.getAttribute("data-tab") === view) {
+      tab.classList.add("active");
+      tab.setAttribute("aria-current", "page");
+    }
   });
-});
+
+  function baseItems() {
+    if (view === "all") {
+      return window.GamesUtils.byType("free").concat(window.GamesUtils.byType("offer"), window.GamesUtils.byType("giveaway"));
+    }
+    return window.GamesUtils.byType("offer");
+  }
+
+  function apply() {
+    var items = window.GamesUtils.sortItems(baseItems(), state.order);
+    if (state.store) {
+      items = items.filter(function (item) {
+        return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
+      });
+    }
+    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing is active right now — check back after the next update." : "No offers right now — check back soon!");
+  }
+
+  window.GamesUtils.ready.then(function () {
+    var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("offer"));
+    var allButton = document.createElement("button");
+    allButton.className = "filter-chip active";
+    allButton.type = "button";
+    allButton.setAttribute("data-store", "");
+    allButton.textContent = "All stores";
+    storeChips.appendChild(allButton);
+    stores.forEach(function (store) {
+      var chip = document.createElement("button");
+      chip.className = "filter-chip";
+      chip.type = "button";
+      chip.setAttribute("data-store", store);
+      chip.textContent = store;
+      storeChips.appendChild(chip);
+    });
+
+    storeChips.addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-store]");
+      if (!chip) return;
+      Array.prototype.forEach.call(storeChips.querySelectorAll(".filter-chip"), function (button) {
+        button.classList.remove("active");
+      });
+      chip.classList.add("active");
+      state.store = chip.getAttribute("data-store");
+      apply();
+    });
+
+    sortSelect.addEventListener("change", function () {
+      state.order = sortSelect.value;
+      apply();
+    });
+
+    apply();
+  });
+})();
 </script>
 </body>
 </html>

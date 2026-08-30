@@ -65,7 +65,18 @@ The **Update game listings** Action runs once daily at **02:17 UTC / 07:47 IST**
 
 ### GamerPower
 
-GamerPower’s public API requires no key. Complete entries whose upstream type is `Game` go to **Free Games**. DLC, loot, beta/early access, and other legitimate giveaway types go to **Offers**. Expired public entries are filtered out. The site displays linked GamerPower attribution wherever this data appears, as required by the source.
+GamerPower’s public API requires no key. Every active entry is classified and stored in **Giveaways** (`content/giveaways.json`) with a `giveawayType` label:
+
+- **Game** — a full game (also shown on the Free Games page);
+- **In-game** — DLC, skins, currency, loot, packs;
+- **Song-Theme** — soundtracks and themes;
+- **Other** — anything unclear. Unclear items are never presented as games.
+
+Expired public entries are filtered out. The site displays linked GamerPower attribution wherever this data appears, as required by the source.
+
+### Giveaways page
+
+`giveaways.html` lists every active giveaway with type tabs (Game / In-game / Song-Theme / Other), store filter chips, sorting (Newest, Expiring soon, Priority, Oldest, Store A–Z), a “How to get” strip with a Watch-video link on full-game cards, and a “From the channel” tips block. Free Games and Offers pages share the same tabs (Free / Offers / Giveaways / All) via `?view=all`, a sort dropdown, and store chips.
 
 ### CheapShark paid-game deals
 

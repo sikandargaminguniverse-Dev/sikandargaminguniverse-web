@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildCollectionOutput,
+  classifyGiveaway,
+  normalizeGiveawayType,
+  stripAutomatedGamerPowerOffers,
   directStoreUrl,
   generatedGamerPowerItem,
   mergeSource,
@@ -146,4 +149,37 @@ test("collection sorting uses priority and then newest date", () => {
     { title: "C", order: 0, date: "2026-08-14" }
   ]);
   assert.deepEqual(result.map((item) => item.title), ["B", "C", "A"]);
+});
+
+test("giveaway classification: full games, in-game DLC, songs and unknowns", () => {
+  assert.equal(classifyGiveaway({ type: "Game", title: "Rival Stars Horse Racing (Epic Games) Giveaway", description: "A relaxing horse racing game with a breeding system." }), "game");
+  assert.equal(classifyGiveaway({ type: "DLC", title: "DragonSword: Awakening - Abyssal Direwolf (Steam)", description: "Claim this familiar DLC for free." }), "in-game");
+  assert.equal(classifyGiveaway({ type: "DLC", title: "Microsoft Flight Simulator Suite: Themes Reimagined (Steam)", description: "Score the soundtrack for free." }), "song-theme");
+  assert.equal(classifyGiveaway({ type: "Game", title: "Mystery Drop", description: "" }), "game");
+  assert.equal(classifyGiveaway({ type: "Beta", title: "Closed beta access", description: "Try the beta." }), "other");
+  // A full game whose description merely mentions a soundtrack stays a game.
+  assert.equal(classifyGiveaway({ type: "Game", title: "Cool Racer (Epic Games) Giveaway", description: "Includes the full soundtrack." }), "game");
+  // Titles decide song-theme even for game-typed records.
+  assert.equal(classifyGiveaway({ type: "Game", title: "Piano Song Collection Giveaway", description: "" }), "song-theme");
+});
+
+test("giveaway type normalization accepts only known values", () => {
+  assert.equal(normalizeGiveawayType("Song-Theme"), "song-theme");
+  assert.equal(normalizeGiveawayType("in_game"), "in-game");
+  assert.equal(normalizeGiveawayType("free skins"), "");
+  assert.equal(normalizeGiveawayType(undefined), "");
+});
+
+test("migration strips automated GamerPower offers but keeps manual overrides", () => {
+  const items = [
+    { source: "gamerpower", sourceId: "1", manualOverride: false, title: "Automated DLC" },
+    { source: "gamerpower", sourceId: "2", manualOverride: true, title: "Editor-pinned DLC" },
+    { source: "cheapshark", sourceId: "3", title: "Cheap deal" },
+    { source: "manual", title: "Handmade offer" }
+  ];
+  assert.deepEqual(stripAutomatedGamerPowerOffers(items).map((item) => item.title), [
+    "Editor-pinned DLC",
+    "Cheap deal",
+    "Handmade offer"
+  ]);
 });

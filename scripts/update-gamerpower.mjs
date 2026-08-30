@@ -11,6 +11,7 @@ export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.fra
 const USER_AGENT = process.env.SGU_SYNC_USER_AGENT || "SikandarGamingUniverse-website/2.0 (https://github.com/sikandargaminguniverse-Dev/sikandargaminguniverse-web)";
 const FREE_GAMES_FILE = resolve("content/free-games.json");
 const OFFERS_FILE = resolve("content/offers.json");
+const GIVEAWAYS_FILE = resolve("content/giveaways.json");
 const CHEAPSHARK_MIN_DISCOUNT = Math.max(50, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 50));
 const CHEAPSHARK_LIMIT = Math.min(50, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 24)));
 
@@ -73,6 +74,34 @@ function knownStoreFromPlatform(platform) {
   return "";
 }
 
+/* -------------------------------------------------------------------------
+   Giveaway type classification: Game / In-game / Song-Theme / Other.
+   GamerPower's own type field is trusted first ("Game", "DLC", "Beta").
+   Titles/descriptions only split DLC into in-game extras vs soundtracks.
+   Anything still unclear stays "Other" and is never shown as a full game.
+   ---------------------------------------------------------------------- */
+const IN_GAME_PATTERN = /\b(dlc|skin|skins|item|items|currency|points|gems|coins|credits|emote|emotes|crate|crates|loot|boost(?:er)?|battle[\s-]?pass|season[\s-]?pass|expansion|add-?on|pack|bundle|cosmetic|outfit|weapon|mount|pet|unlock)\b/i;
+const SONG_THEME_PATTERN = /\b(soundtrack|ost|theme|themes|song|songs|music(?:al)?(\s+score)?|score)\b/i;
+const GAME_TYPE_VALUES = new Set(["game", "in-game", "song-theme", "other"]);
+
+export function classifyGiveaway(entry) {
+  const type = String(entry?.type || entry?.sourceType || "").trim().toLowerCase();
+  const title = String(entry?.title || "");
+  const text = `${title} ${entry?.description || ""}`;
+
+  // The title decides song/theme vs game — descriptions of full games often
+  // mention a soundtrack without the giveaway being one.
+  if (SONG_THEME_PATTERN.test(title)) return "song-theme";
+  if (type === "game") return "game";
+  if (type === "dlc" || IN_GAME_PATTERN.test(text)) return "in-game";
+  return "other";
+}
+
+export function normalizeGiveawayType(value) {
+  const type = String(value || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+  return GAME_TYPE_VALUES.has(type) ? type : "";
+}
+
 export function generatedGamerPowerItem(entry, previous) {
   const worth = entry.worth && entry.worth !== "N/A" ? `Worth ${entry.worth}` : entry.type || "Giveaway";
   const worthAmount = gamerPowerWorth(entry.worth);
@@ -86,6 +115,7 @@ export function generatedGamerPowerItem(entry, previous) {
     title: entry.title || "",
     description: entry.description || "",
     url: entry.open_giveaway_url || entry.open_giveaway || entry.gamerpower_url || "",
+    giveawayType: normalizeGiveawayType(previous?.giveawayType) || classifyGiveaway(entry),
     platform,
     store: knownStoreFromPlatform(platform),
     sourceStore: knownStoreFromPlatform(platform),
@@ -240,6 +270,15 @@ export function mergeSource(existingItems, incomingItems, source) {
   return untouched.concat(retainedOverrides, automated);
 }
 
+// One-time migration helper: automated GamerPower DLC/soundtrack records used
+// to be written into offers.json. They now belong to giveaways.json. Manually
+// overridden cards stay in offers so an editor's choices are never deleted.
+export function stripAutomatedGamerPowerOffers(items) {
+  return (Array.isArray(items) ? items : []).filter(
+    (item) => !(item && item.source === "gamerpower" && item.manualOverride !== true)
+  );
+}
+
 export function sortCollection(items) {
   return (Array.isArray(items) ? items : [])
     .filter((item) => item && item.title)
@@ -278,7 +317,7 @@ export async function fetchJson(url, label, fetchImpl = fetch) {
 }
 
 export async function main() {
-  const [entries, stores, deals, ratePayload, freeGames, offers] = await Promise.all([
+  const [entries, stores, deals, ratePayload, freeGames, offers, giveaways] = await Promise.all([
     fetchJson(GAMERPOWER_API_URL, "GamerPower"),
     fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores"),
     fetchJson(CHEAPSHARK_DEALS_URL, "CheapShark deals"),
@@ -287,7 +326,8 @@ export async function main() {
       return null;
     }),
     readCollection(FREE_GAMES_FILE),
-    readCollection(OFFERS_FILE)
+    readCollection(OFFERS_FILE),
+    readCollection(GIVEAWAYS_FILE)
   ]);
   if (!Array.isArray(entries)) throw new Error("GamerPower returned an unexpected response");
   if (!Array.isArray(stores) || !Array.isArray(deals)) throw new Error("CheapShark returned an unexpected response");
@@ -298,17 +338,22 @@ export async function main() {
     const end = isoDate(entry.end_date);
     return !end || new Date(end).getTime() >= now;
   });
-  const freeIncoming = active
-    .filter((entry) => String(entry.type).toLowerCase() === "game")
-    .map((entry) => generatedGamerPowerItem(entry));
-  const offerIncoming = active
-    .filter((entry) => String(entry.type).toLowerCase() !== "game")
-    .map((entry) => generatedGamerPowerItem(entry));
+
+  // Every active GamerPower giveaway lands in content/giveaways.json with a
+  // giveawayType (game / in-game / song-theme / other). Only clear full games
+  // also stay in content/free-games.json so the Free Games page stays honest.
+  // Offers are paid-game discounts from CheapShark; GamerPower DLC/soundtrack
+  // items that previously landed there now live on the Giveaways page instead.
+  const giveawayIncoming = active.map((entry) => generatedGamerPowerItem(entry));
+  const freeIncoming = giveawayIncoming.filter((item) => item.giveawayType === "game");
   const cheapSharkIncoming = normalizeCheapSharkDeals(deals, stores);
 
+  const mergedGiveaways = sortCollection(mergeSource(giveaways.items, giveawayIncoming, "gamerpower"));
   const mergedFree = sortCollection(mergeSource(freeGames.items, freeIncoming, "gamerpower"));
-  const withGamerPower = mergeSource(offers.items, offerIncoming, "gamerpower");
-  const mergedOffers = sortCollection(mergeSource(withGamerPower, cheapSharkIncoming, "cheapshark"));
+  // Dropping automated GamerPower offers migrates the old DLC/soundtrack
+  // records to giveaways.json; manually overridden cards are kept safe.
+  const offersWithoutAutomatedGamerPower = stripAutomatedGamerPowerOffers(offers.items);
+  const mergedOffers = sortCollection(mergeSource(offersWithoutAutomatedGamerPower, cheapSharkIncoming, "cheapshark"));
   const lastUpdated = new Date().toISOString();
   const currencyConversion = [
     normalizeCurrencyConversion(ratePayload),
@@ -318,13 +363,14 @@ export async function main() {
 
   await Promise.all([
     writeFile(FREE_GAMES_FILE, `${JSON.stringify(buildCollectionOutput(freeGames, mergedFree, lastUpdated, currencyConversion), null, 2)}\n`),
-    writeFile(OFFERS_FILE, `${JSON.stringify(buildCollectionOutput(offers, mergedOffers, lastUpdated, currencyConversion), null, 2)}\n`)
+    writeFile(OFFERS_FILE, `${JSON.stringify(buildCollectionOutput(offers, mergedOffers, lastUpdated, currencyConversion), null, 2)}\n`),
+    writeFile(GIVEAWAYS_FILE, `${JSON.stringify(buildCollectionOutput(giveaways, mergedGiveaways, lastUpdated, currencyConversion), null, 2)}\n`)
   ]);
 
   const rateSummary = currencyConversion
     ? ` USD 1 ≈ INR ${currencyConversion.rate} (${currencyConversion.date}, Frankfurter reference rate).`
     : " No verified USD/INR reference rate is available, so approximate INR values will remain hidden.";
-  console.log(`Listing sync complete: ${freeIncoming.length} free games, ${offerIncoming.length} GamerPower offers, ${cheapSharkIncoming.length} CheapShark deals.${rateSummary}`);
+  console.log(`Listing sync complete: ${mergedGiveaways.length} giveaways (${freeIncoming.length} full games, ${mergedGiveaways.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark deals.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

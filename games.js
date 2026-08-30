@@ -61,10 +61,66 @@ window.GamesUtils = (function () {
     });
   }
 
+  function sortByExpiring(list) {
+    return [...list].sort(function (a, b) {
+      const endA = a && a.endDate ? new Date(a.endDate).getTime() : Infinity;
+      const endB = b && b.endDate ? new Date(b.endDate).getTime() : Infinity;
+      const validA = Number.isFinite(endA);
+      const validB = Number.isFinite(endB);
+      if (validA !== validB) return validA ? -1 : 1;
+      if (validA && endA !== endB) return endA - endB;
+      return toTimestamp(b) - toTimestamp(a);
+    });
+  }
+
+  function sortByStore(list) {
+    return [...list].sort(function (a, b) {
+      return String(normalizeStore(a)).localeCompare(String(normalizeStore(b)))
+        || toTimestamp(b) - toTimestamp(a);
+    });
+  }
+
   function sortItems(list, order) {
     if (order === "priority") return sortByPriority(list);
     if (order === "discount") return sortByDiscount(list);
+    if (order === "expiring") return sortByExpiring(list);
+    if (order === "store") return sortByStore(list);
     return sortByDateTime(list, order);
+  }
+
+  /* Giveaway type: Game / In-game / Song-Theme / Other. The stored
+     giveawayType wins; unknown manual records get a cautious fallback of
+     "other" so they are never shown as full games without evidence. */
+  const GIVEAWAY_TYPE_LABELS = {
+    "game": "Game",
+    "in-game": "In-game",
+    "song-theme": "Song-Theme",
+    "other": "Other"
+  };
+
+  function giveawayTypeOf(item) {
+    const raw = String(item && (item.giveawayType || item.sourceType) || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+    if (GIVEAWAY_TYPE_LABELS[raw]) return raw;
+    if (raw === "dlc") return "in-game";
+    if (raw === "beta") return "other";
+    if (raw === "early access") return "other";
+    return "other";
+  }
+
+  function endsInText(item, at) {
+    if (!item || !item.endDate) return "";
+    const end = new Date(item.endDate).getTime();
+    if (!Number.isFinite(end)) return "";
+    const now = at || Date.now();
+    const minutes = Math.round((end - now) / 60000);
+    if (minutes <= 0) return "Ended";
+    const hours = Math.round(minutes / 60);
+    if (hours < 1) return `Ends in ${minutes} min`;
+    const days = Math.round(hours / 24);
+    if (hours < 24) return `Ends in ${hours} hr`;
+    if (days === 1) return "Ends in 1 day";
+    if (days <= 30) return `Ends in ${days} days`;
+    return `Ends ${formatDate(item.endDate)}`;
   }
 
   function hostname(value) {
@@ -225,7 +281,34 @@ window.GamesUtils = (function () {
     return element;
   }
 
-  function renderCard(item) {
+  /* "How to get" strip for game cards on the Giveaways page: three short
+     steps plus a Watch video button that opens a YouTube search for the
+     game. Editors can replace the generic search with a specific link later
+     via the item's howToVideoUrl field. */
+  function buildHowToStrip(item) {
+    const strip = document.createElement("div");
+    strip.className = "how-to-strip";
+    strip.appendChild(textElement("span", "how-to-title", "How to get"));
+    const steps = document.createElement("ol");
+    steps.className = "how-to-steps";
+    ["Open the link", "Claim / download", "Play"].forEach(function (step) {
+      steps.appendChild(textElement("li", "how-to-step", step));
+    });
+    strip.appendChild(steps);
+    const watch = document.createElement("a");
+    watch.className = "btn btn-ghost how-to-watch";
+    watch.target = "_blank";
+    watch.rel = "noopener";
+    watch.href = item.howToVideoUrl
+      || `https://www.youtube.com/results?search_query=${encodeURIComponent(`how to get ${item.title || ""} free`)}`;
+    watch.textContent = "▶ Watch video";
+    watch.setAttribute("aria-label", `Watch how to get ${item.title || "this game"}`);
+    strip.appendChild(watch);
+    return strip;
+  }
+
+  function renderCard(item, options) {
+    const settings = options || {};
     const card = document.createElement("article");
     card.className = "game-card";
 
@@ -266,6 +349,9 @@ window.GamesUtils = (function () {
     const metadata = document.createElement("div");
     metadata.className = "game-card-meta";
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
+    if (item.type === "giveaway") {
+      metadata.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
+    }
     body.appendChild(metadata);
 
     const details = priceDetails(item);
@@ -300,8 +386,16 @@ window.GamesUtils = (function () {
     const dates = document.createElement("div");
     dates.className = "game-dates";
     if (item.date) dates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
-    if (item.endDate) dates.appendChild(textElement("span", "game-date-chip game-date-end", `Ends ${formatDate(item.endDate)}`));
+    if (item.endDate) {
+      const endsIn = endsInText(item);
+      const endLabel = /^Ends in/.test(endsIn) ? `${endsIn} (${formatDate(item.endDate)})` : endsIn || `Ends ${formatDate(item.endDate)}`;
+      dates.appendChild(textElement("span", "game-date-chip game-date-end", endLabel));
+    }
     if (dates.childNodes.length) body.appendChild(dates);
+
+    if (settings.showHowTo && item.type === "giveaway" && giveawayTypeOf(item) === "game") {
+      body.appendChild(buildHowToStrip(item));
+    }
 
     const footer = document.createElement("div");
     footer.className = "game-card-footer";
@@ -315,12 +409,23 @@ window.GamesUtils = (function () {
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
       footer.appendChild(open);
     }
+    if (item.type === "giveaway" && !settings.showHowTo) {
+      const watch = document.createElement("a");
+      watch.className = "btn btn-ghost game-open";
+      watch.target = "_blank";
+      watch.rel = "noopener";
+      watch.href = item.howToVideoUrl
+        || `https://www.youtube.com/results?search_query=${encodeURIComponent(`how to get ${item.title || ""} free`)}`;
+      watch.textContent = "▶ Video";
+      watch.setAttribute("aria-label", `Watch how to get ${item.title || "this giveaway"}`);
+      footer.appendChild(watch);
+    }
     body.appendChild(footer);
     card.append(media, body);
     return card;
   }
 
-  function renderList(containerEl, items, emptyText) {
+  function renderList(containerEl, items, emptyText, options) {
     if (!containerEl) return;
     containerEl.textContent = "";
     if (!items.length) {
@@ -331,7 +436,7 @@ window.GamesUtils = (function () {
       containerEl.appendChild(empty);
       return;
     }
-    items.forEach(function (item) { containerEl.appendChild(renderCard(item)); });
+    items.forEach(function (item) { containerEl.appendChild(renderCard(item, options)); });
   }
 
   function byType(type) {
@@ -367,13 +472,14 @@ window.GamesUtils = (function () {
 
   const ready = Promise.all([
     loadFile("free-games.json", "free"),
-    loadFile("offers.json", "offer")
+    loadFile("offers.json", "offer"),
+    loadFile("giveaways.json", "giveaway")
   ]).then(function (lists) {
     const conversions = lists.map(function (list) { return list.currencyConversion; }).filter(Boolean).sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date));
     });
     setCurrencyConversion(conversions[0] || null);
-    window.GAMES_DATA = lists[0].items.concat(lists[1].items);
+    window.GAMES_DATA = lists[0].items.concat(lists[1].items, lists[2].items);
     window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: window.GAMES_DATA }));
     return window.GAMES_DATA;
   });
@@ -385,6 +491,8 @@ window.GamesUtils = (function () {
     sortByDateTime,
     sortByPriority,
     sortByDiscount,
+    sortByExpiring,
+    sortByStore,
     sortItems,
     normalizeStore,
     isTrustedStore,
@@ -399,6 +507,31 @@ window.GamesUtils = (function () {
     renderCard,
     renderList,
     byType,
-    trustedHomepage
+    trustedHomepage,
+    giveawayTypeOf,
+    giveawayTypeLabel: function (item) { return GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"; },
+    endsInText,
+    allStores: function (items) {
+      const seen = new Set();
+      const stores = [];
+      (Array.isArray(items) ? items : []).forEach(function (item) {
+        const store = normalizeStore(item);
+        if (store && !seen.has(store.toLowerCase())) {
+          seen.add(store.toLowerCase());
+          stores.push(store);
+        }
+      });
+      const order = [
+        "Epic Games Store", "Steam", "GOG", "Ubisoft Connect", "Humble",
+        "Fanatical", "GamerPower", "itch.io", "Prime Gaming", "PlayStation",
+        "Xbox", "Android", "iOS"
+      ];
+      return stores.sort(function (a, b) {
+        const indexA = order.findIndex(function (name) { return a.toLowerCase().includes(name.toLowerCase()); });
+        const indexB = order.findIndex(function (name) { return b.toLowerCase().includes(name.toLowerCase()); });
+        if (indexA !== indexB) return (indexA < 0 ? order.length : indexA) - (indexB < 0 ? order.length : indexB);
+        return a.localeCompare(b);
+      });
+    }
   };
 })();
