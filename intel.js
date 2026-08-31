@@ -66,6 +66,25 @@
   panel.className = "sgu-intel-panel";
   panel.setAttribute("aria-hidden", "true");
 
+  var tipEl = null;
+  var rotateTimer = null;
+  var usedIndex = Math.floor(Date.now() / 86400000) % TIPS.length;
+
+  function nextTip() {
+    // Keeps cycling so every open (and every minute) shows something new —
+    // the day's official pick comes first, then it keeps rotating.
+    usedIndex = (usedIndex + 1) % TIPS.length;
+    return TIPS[usedIndex];
+  }
+
+  function setTip() {
+    if (!tipEl) return;
+    tipEl.textContent = "💡 " + nextTip();
+    tipEl.classList.remove("flip");
+    void tipEl.offsetWidth;
+    tipEl.classList.add("flip");
+  }
+
   function buildPanel() {
     panel.innerHTML = "";
 
@@ -86,32 +105,14 @@
     date.textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
     panel.appendChild(date);
 
-    var tip = document.createElement("p");
-    tip.className = "sgu-intel-tip";
-    tip.textContent = "💡 " + tipForToday();
-    panel.appendChild(tip);
-
-    var row = document.createElement("div");
-    row.className = "sgu-intel-row";
-
-    var shuffle = document.createElement("button");
-    shuffle.type = "button";
-    shuffle.className = "sgu-intel-shuffle";
-    shuffle.textContent = "↻ another";
-    shuffle.addEventListener("click", function (event) {
-      event.stopPropagation();
-      tip.textContent = "💡 " + TIPS[Math.floor(Math.random() * TIPS.length)];
-      tip.classList.remove("flip");
-      void tip.offsetWidth;
-      tip.classList.add("flip");
-    });
-
-    row.appendChild(shuffle);
-    panel.appendChild(row);
+    tipEl = document.createElement("p");
+    tipEl.className = "sgu-intel-tip";
+    tipEl.textContent = "💡 " + nextTip();
+    panel.appendChild(tipEl);
 
     var hint = document.createElement("span");
     hint.className = "sgu-intel-hint";
-    hint.textContent = "New intel every day · tap anywhere or 💡 to close";
+    hint.textContent = "Fresh intel every minute · tap anywhere or 💡 to close";
     panel.appendChild(hint);
   }
 
@@ -120,12 +121,17 @@
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
     launcher.classList.add("active");
+    // No buttons — the tip changes itself every minute while open.
+    clearInterval(rotateTimer);
+    rotateTimer = setInterval(setTip, 60000);
   }
 
   function hidePanel() {
     panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
     launcher.classList.remove("active");
+    clearInterval(rotateTimer);
+    rotateTimer = null;
   }
 
   launcher.addEventListener("click", function (event) {
