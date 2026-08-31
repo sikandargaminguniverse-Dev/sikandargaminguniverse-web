@@ -116,12 +116,12 @@ test("giveaways.json loads as its own listing type with classified chips", () =>
   );
 });
 
-test("relative end dates read naturally and mark ended giveaways", () => {
+test("relative end dates read gamer-style and mark ended giveaways", () => {
   const now = new Date("2099-08-15T10:00:00Z").getTime();
-  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-17T10:00:00Z" }, now), "Ends in 2 days");
-  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-16T10:00:00Z" }, now), "Ends in 1 day");
-  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T12:30:00Z" }, now), "Ends in 3 hr");
-  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T09:00:00Z" }, now), "Ended");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-17T10:00:00Z" }, now), "2 days left");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-16T10:00:00Z" }, now), "ends today");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T12:30:00Z" }, now), "3 hr left");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T09:00:00Z" }, now), "expired");
   assert.equal(window.GamesUtils.endsInText({ endDate: "" }, now), "");
 });
 
@@ -154,4 +154,11 @@ test("games-first sorting puts full games above in-game, songs and other", () =>
     window.GamesUtils.sortItems(window.GamesUtils.byType("giveaway"), "games")[0].title,
     "Full game drop"
   );
+});
+
+test("urgent flag fires for drops ending within 48 hours", () => {
+  const now = new Date("2099-08-15T10:00:00Z").getTime();
+  assert.equal(window.GamesUtils.endsInUrgent({ endDate: "2099-08-16T10:00:00Z" }, now), true);
+  assert.equal(window.GamesUtils.endsInUrgent({ endDate: "2099-08-25T10:00:00Z" }, now), false);
+  assert.equal(window.GamesUtils.endsInUrgent({ endDate: "" }, now), false);
 });

@@ -134,14 +134,22 @@ window.GamesUtils = (function () {
     if (!Number.isFinite(end)) return "";
     const now = at || Date.now();
     const minutes = Math.round((end - now) / 60000);
-    if (minutes <= 0) return "Ended";
+    if (minutes <= 0) return "expired";
     const hours = Math.round(minutes / 60);
-    if (hours < 1) return `Ends in ${minutes} min`;
+    if (hours < 1) return `${minutes} min left`;
     const days = Math.round(hours / 24);
-    if (hours < 24) return `Ends in ${hours} hr`;
-    if (days === 1) return "Ends in 1 day";
-    if (days <= 30) return `Ends in ${days} days`;
-    return `Ends ${formatDate(item.endDate)}`;
+    if (hours < 24) return `${hours} hr left`;
+    if (days === 1) return "ends today";
+    if (days <= 30) return `${days} days left`;
+    return "";
+  }
+
+  function endsInUrgent(item, at) {
+    const text = endsInText(item, at);
+    if (!text || text === "expired") return false;
+    if (/min|hr|today/.test(text)) return true;
+    const days = parseInt(text, 10);
+    return Number.isFinite(days) && days <= 2;
   }
 
   /* Tiny vibe category for the card face — one or two words, colour-coded.
@@ -421,29 +429,18 @@ window.GamesUtils = (function () {
     }
     body.appendChild(metadata);
 
-    // Urgent? Keep a single short "Ends in…" pill on the face.
+    // Urgent countdown pill on the face, gamer style.
     const endsIn = endsInText(item);
-    if (/^Ends in/.test(endsIn)) {
+    if (endsIn && endsIn !== "expired") {
       const dates = document.createElement("div");
       dates.className = "game-dates";
-      dates.appendChild(textElement("span", "game-date-chip game-date-end", endsIn));
+      const pill = textElement("span", "game-date-chip game-date-end", (endsInUrgent(item) ? "⚡ " : "⏳ ") + endsIn);
+      if (endsInUrgent(item)) pill.classList.add("urgent");
+      dates.appendChild(pill);
       body.appendChild(dates);
     }
 
-    // Paid deals keep one tiny price line on the face — free items stay clean.
-    if (item.type === "offer") {
-      const details = priceDetails(item);
-      const sourceCurrency = itemCurrency(item);
-      const original = formatMoney(details.originalValue, sourceCurrency);
-      const sale = formatMoney(details.saleValue, sourceCurrency);
-      if (sale || original) {
-        const prices = document.createElement("div");
-        prices.className = "game-prices";
-        if (original) prices.appendChild(textElement("span", "game-price-original", original));
-        if (sale) prices.appendChild(textElement("span", "game-price-sale", sale));
-        body.appendChild(prices);
-      }
-    }
+    // Prices live only inside the Details overlay — the tile stays clean.
 
     const footer = document.createElement("div");
     footer.className = "game-card-footer";
@@ -522,7 +519,7 @@ window.GamesUtils = (function () {
     detailDates.className = "game-dates";
     if (item.date) detailDates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
     if (item.endDate) {
-      const endLabel = endsIn || `Ends ${formatDate(item.endDate)}`;
+      const endLabel = endsIn ? `${endsIn} · ${formatDate(item.endDate)}` : `Ends ${formatDate(item.endDate)}`;
       detailDates.appendChild(textElement("span", "game-date-chip game-date-end", endLabel));
     }
     if (detailDates.childNodes.length) overlay.appendChild(detailDates);
@@ -671,6 +668,7 @@ window.GamesUtils = (function () {
     byType,
     trustedHomepage,
     giveawayTypeOf,
+    endsInUrgent,
     guessGenre,
     genreLabel: function (item) { return GENRE_LABELS[guessGenre(item)] || "Game"; },
     giveawayTypeLabel: function (item) { return GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"; },
