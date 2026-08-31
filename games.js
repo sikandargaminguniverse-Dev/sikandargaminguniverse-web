@@ -152,6 +152,44 @@ window.GamesUtils = (function () {
     return Number.isFinite(days) && days <= 2;
   }
 
+  /* ---------------------------------------------------------------------
+     friendlyDescription: turns source boilerplate into how a friend would
+     say it. GamerPower/CheapShark send templated sentences like "Ever
+     wished you could get a horse? Well, you can grab …" — we drop those,
+     keep the real game info, and shorten it. Automated for every game.
+     ------------------------------------------------------------------ */
+  const BOILERPLATE_PATTERNS = [
+    /^ever wished .*$/i,
+    /^well, you can grab .*$/i,
+    /^no rush to claim .*$/i,
+    /^grab .* for free .*$/i,
+    /^claim .* for free .*$/i,
+    /^score .* for free .*$/i,
+    /^.* is currently \d+% off at [^.]*\.$/i,
+    /^please note .*$/i,
+    /^free now\.?$/i
+  ];
+
+  function friendlyDescription(item) {
+    const raw = String(item && (item.description || item.note) || "").replace(/\s+/g, " ").trim();
+    const store = normalizeStore(item);
+    const keep = raw
+      .split(/(?<=[.!?])\s+/)
+      .filter(function (sentence) {
+        return sentence && !BOILERPLATE_PATTERNS.some(function (pattern) { return pattern.test(sentence); });
+      })
+      .join(" ");
+
+    let text = keep;
+    if (!text) {
+      if (item && item.type === "f2p") text = "Free to play forever — jump in whenever you feel like it.";
+      else if (item && item.type === "offer") text = `A big discount live on ${store} right now — deal while it lasts.`;
+      else text = `Free on ${store} right now — grab it before it's gone!`;
+    }
+    if (text.length > 160) text = text.slice(0, 157).replace(/[,;:.!?\s]+$/, "") + "…";
+    return text;
+  }
+
   /* Tiny vibe category for the card face — one or two words, colour-coded.
      Guessed from the title first (most honest), then the description.
      Fallback is a neutral "Game" — never a fake specific genre. */
@@ -569,9 +607,7 @@ window.GamesUtils = (function () {
     }
     overlay.appendChild(genreRow);
 
-    if (item.description || item.note) {
-      overlay.appendChild(textElement("p", "game-card-description", item.description || item.note));
-    }
+    overlay.appendChild(textElement("p", "game-card-description", friendlyDescription(item)));
 
     const fullDetails = priceDetails(item);
     const fullCurrency = itemCurrency(item);
@@ -767,6 +803,7 @@ window.GamesUtils = (function () {
     byType,
     trustedHomepage,
     giveawayTypeOf,
+    friendlyDescription,
     storeAppUrl,
     openListing,
     endsInUrgent,

@@ -50,8 +50,6 @@
     "Follow SGU on YouTube — honest gameplay before you spend money on any game."
   ];
 
-  var CHANNEL_URL = "https://www.youtube.com/@SikandarGamingUniverse";
-
   function tipForToday() {
     var dayIndex = Math.floor(Date.now() / 86400000);
     return TIPS[dayIndex % TIPS.length];
@@ -108,20 +106,12 @@
       tip.classList.add("flip");
     });
 
-    var channel = document.createElement("a");
-    channel.className = "sgu-intel-channel";
-    channel.href = CHANNEL_URL;
-    channel.target = "_blank";
-    channel.rel = "noopener";
-    channel.textContent = "▶ SGU";
-
     row.appendChild(shuffle);
-    row.appendChild(channel);
     panel.appendChild(row);
 
     var hint = document.createElement("span");
     hint.className = "sgu-intel-hint";
-    hint.textContent = "New intel every day · tap anywhere to close";
+    hint.textContent = "New intel every day · tap anywhere or 💡 to close";
     panel.appendChild(hint);
   }
 
@@ -153,6 +143,20 @@
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") hidePanel();
   });
+
+  /* Scroll manners: the launcher tucks itself away while you scroll down
+     (never covers what you are reading) and slides back when you scroll up
+     or stop. */
+  var lastScroll = 0;
+
+  window.addEventListener("scroll", function () {
+    var now = window.scrollY || 0;
+    var delta = now - lastScroll;
+    lastScroll = now;
+    if (panel.classList.contains("open")) return;
+    if (delta > 6) launcher.classList.add("away");
+    else if (delta < -6 || now < 40) launcher.classList.remove("away");
+  }, { passive: true });
 
   function mount() {
     if (!document.body) {

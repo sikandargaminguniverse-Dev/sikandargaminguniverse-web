@@ -179,3 +179,22 @@ test("store app deep links: Steam, Epic and GOG map to their desktop apps", () =
   assert.equal(window.GamesUtils.storeAppUrl({ url: "https://www.amazon.ae/dp/B086ZSLPN1", store: "Amazon" }), "");
   assert.equal(window.GamesUtils.storeAppUrl({ url: "" }), "");
 });
+
+test("friendlyDescription strips source boilerplate like a friend retelling it", () => {
+  const item = {
+    title: "Rival Stars Horse Racing (Epic Games) Giveaway",
+    description: "Ever wished you could get a horse? Well, you can grab Rival Stars Horse Racing: Desktop Edition for free on the Epic Games Store instead! Rival Stars Horse Racing: Desktop Edition is a 3d relaxing Horse racing game with a breeding system and several gameplay modes.",
+    store: "Epic Games Store",
+    type: "free"
+  };
+  const text = window.GamesUtils.friendlyDescription(item);
+  assert.ok(!/ever wished|well, you can grab/i.test(text), "boilerplate removed");
+  assert.ok(/relaxing Horse racing game/i.test(text), "real game info kept");
+  assert.ok(text.length <= 160, "kept short");
+
+  // CheapShark discount boilerplate is dropped too, and empties get a warm fallback.
+  assert.equal(
+    window.GamesUtils.friendlyDescription({ description: "NoRush is currently 0% off at Epic Games Store.", store: "Epic Games Store", type: "free" }),
+    "Free on Epic Games Store right now — grab it before it's gone!"
+  );
+});

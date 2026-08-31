@@ -458,18 +458,14 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .achievement-badge.unlocked{ opacity: 1; filter: none; border-style: solid; border-color: var(--amber); background: rgba(255,177,0,0.06); box-shadow: 0 4px 16px rgba(255,177,0,0.12); }
 .achievement-badge::after{
-  content: "🍪"; position: absolute; top: -9px; right: -9px; font-size: 13px; background: var(--panel);
+  content: "🔒"; position: absolute; top: -9px; right: -9px; font-size: 12px; background: var(--panel);
   border: 1px solid var(--line); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
 }
-.achievement-badge.unlocked::after{ border-color: var(--amber); background: var(--amber); }
-.achievement-icon{ font-size: 22px; margin-bottom: 4px; }
+.achievement-badge.unlocked::after{ content: "✦"; color: #17110a; border-color: var(--amber); background: var(--amber); font-weight: 800; }
+.achievement-icon{ font-size: 24px; margin-bottom: 4px; }
+.achievement-badge:not(.unlocked) .achievement-icon{ filter: blur(1px); }
 .achievement-name{ font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text); }
 .achievement-description{ font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-top: 2px; }
-.achievement-status{
-  display: inline-block; margin-top: 4px; padding: 2px 6px;
-  border: 1px dashed var(--amber); border-radius: 999px;
-  color: var(--amber); font-family: var(--font-mono); font-size: 9px;
-}
 .hud-row{ display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .hp-bar{ height: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .hp-fill{ height: 100%; width: 100%; background: linear-gradient(to right, var(--magenta), var(--amber)); transition: width 0.15s ease-out; }
@@ -586,11 +582,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 </style>
 
-<link rel="stylesheet" href="listings.css?v=7">
+<link rel="stylesheet" href="listings.css?v=8">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 <script src="content.js"></script>
-<script src="games.js?v=7"></script>
+<script src="games.js?v=8"></script>
 <script src="videos.js"></script>
 </head>
 <body>
@@ -633,7 +629,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     </div>
     <p class="eyebrow" id="handleText">@SikandarGamingUniverse</p>
     <h1 class="hero-title" id="nameText">SIKANDAR GAMING UNIVERSE</h1>
-    <p class="hero-tagline" id="taglineText">Full send, every match.</p>
+    <p class="hero-tagline" id="taglineText">Free games, honest deals and daily drops — welcome to the squad. 🎮</p>
     <div class="hero-cta" id="heroSocials"><!-- social icons injected --></div>
   </div>
 </section>
@@ -811,7 +807,7 @@ window.SITE_CONFIG = {
   profile: {
     name: "Sikandar Gaming Universe",
     handle: "@SikandarGamingUniverse",
-    tagline: "Full send, every match. Gameplay, gear reviews & the loot drops worth grabbing.",
+    tagline: "Free games, honest deals and daily drops — welcome to the squad. 🎮",
     avatar: "assets/logo.png"
   }
 };
@@ -1429,7 +1425,7 @@ window.SITE_CONFIG = {
   function requirementText(achievement) {
     const requirements = [];
     if (achievement.damage > 0) requirements.push(`${achievement.damage.toLocaleString("en-IN")} DMG`);
-    if (achievement.kills > 0) requirements.push(`${achievement.kills.toLocaleString("en-IN")} kills`);
+    if (achievement.kills > 0) requirements.push(`${achievement.kills.toLocaleString("en-IN")} ${achievement.kills === 1 ? "kill" : "kills"}`);
     if (achievement.power > 0) requirements.push(`${achievement.power.toLocaleString("en-IN")} Power`);
     return requirements.length ? requirements.join(" • ") : "Open achievement";
   }
@@ -1451,11 +1447,7 @@ window.SITE_CONFIG = {
       const description = document.createElement("div");
       description.className = "achievement-description";
       description.textContent = unlocked ? achievement.description : requirementText(achievement);
-      const status = document.createElement("div");
-      status.className = "achievement-status";
-      status.textContent = unlocked ? "Unlocked" : "Locked";
-
-      badge.append(icon, name, description, status);
+      badge.append(icon, name, description);
       els.gallery.appendChild(badge);
     });
   }
@@ -1648,6 +1640,6 @@ window.SITE_CONFIG = {
   }
 })();
 </script>
-<script src="intel.js?v=4" defer></script>
+<script src="intel.js?v=5" defer></script>
 </body>
 </html>
