@@ -374,6 +374,58 @@ window.GamesUtils = (function () {
     return strip;
   }
 
+  /* ---------------------------------------------------------------------
+     Open in the store's own DESKTOP APP when it exists (Steam, Epic, GOG).
+     If the app is not installed, the plain website opens instead — the
+     visitor never hits a dead end. Phones always get the website directly.
+     ------------------------------------------------------------------ */
+  function storeAppUrl(item) {
+    const url = String(item && item.url || "");
+    const store = normalizeStore(item);
+    if (!url) return "";
+    if (store === "Steam" && /store\.steampowered\.com/i.test(url)) {
+      return `steam://openurl/${url}`;
+    }
+    const epic = url.match(/store\.epicgames\.com\/(?:[a-z-]+\/)?p\/([a-z0-9-]+)/i);
+    if (store === "Epic Games Store" && epic) {
+      return `com.epicgames.launcher://store/en-US/p/${epic[1]}`;
+    }
+    if (store === "GOG" && /gog\.com/i.test(url)) {
+      return `goggalaxy://openUrl/${url}`;
+    }
+    return "";
+  }
+
+  function isDesktopBrowser() {
+    const finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    const notTouch = !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    return Boolean(finePointer && notTouch);
+  }
+
+  function openListing(item) {
+    const webUrl = String(item && item.url || "");
+    const appUrl = isDesktopBrowser() ? storeAppUrl(item) : "";
+    if (!appUrl || !webUrl) {
+      if (webUrl) window.open(webUrl, "_blank", "noopener");
+      return;
+    }
+    // App first: if the store app takes over, the page hides and the web
+    // fallback is cancelled. Otherwise the website opens after a beat.
+    let fallbackTimer = setTimeout(function () {
+      window.open(webUrl, "_blank", "noopener");
+    }, 1400);
+    document.addEventListener("visibilitychange", function onHide() {
+      if (document.hidden) clearTimeout(fallbackTimer);
+      document.removeEventListener("visibilitychange", onHide);
+    });
+    try {
+      window.location.href = appUrl;
+    } catch (error) {
+      clearTimeout(fallbackTimer);
+      if (webUrl) window.open(webUrl, "_blank", "noopener");
+    }
+  }
+
   function renderCard(item, options) {
     const settings = options || {};
     const card = document.createElement("article");
@@ -476,6 +528,12 @@ window.GamesUtils = (function () {
       open.rel = "noopener";
       open.textContent = "GET IT ↗";
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
+      open.addEventListener("click", function (event) {
+        const appUrl = isDesktopBrowser() ? storeAppUrl(item) : "";
+        if (!appUrl) return; // no store app on this device → normal website link
+        event.preventDefault();
+        openListing(item);
+      });
       footer.appendChild(open);
     }
     const more = document.createElement("button");
@@ -709,6 +767,8 @@ window.GamesUtils = (function () {
     byType,
     trustedHomepage,
     giveawayTypeOf,
+    storeAppUrl,
+    openListing,
     endsInUrgent,
     guessGenre,
     genreLabel: function (item) { return GENRE_LABELS[guessGenre(item)] || "Game"; },

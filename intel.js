@@ -185,7 +185,10 @@
     setTimeout(function () { pill.remove(); }, 2400);
   }
 
-  /* ---------------- Install as app (service worker) ---------------- */
+  /* ---------------- App-like behaviour (silent) ----------------
+     The service worker keeps SGU fast and working offline; browsers may
+     still offer "Install app" from their own menu. No nagging chip. */
+
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {
@@ -193,59 +196,6 @@
       });
     });
   }
-
-  /* ---------------- "Install SGU app" chip ----------------
-     Browsers that allow install get a small chip; tapping it opens the
-     native install prompt. People who installed launch SGU from their home
-     screen / desktop — it opens as the app. Everyone else just keeps using
-     the website, exactly as before. */
-  var deferredInstall = null;
-  var installChip = null;
-
-  function showInstallChip() {
-    if (installChip || !document.body) return;
-    installChip = document.createElement("button");
-    installChip.type = "button";
-    installChip.className = "sgu-install-chip";
-    installChip.innerHTML = '📲 Install SGU app<span class="x">✕</span>';
-    installChip.addEventListener("click", function (event) {
-      if (event.target.classList.contains("x") || !deferredInstall) {
-        installChip.remove();
-        installChip = null;
-        return;
-      }
-      deferredInstall.prompt();
-      deferredInstall.userChoice.then(function (choice) {
-        if (choice && choice.outcome === "accepted") {
-          installChip.remove();
-          installChip = null;
-        }
-        deferredInstall = null;
-      });
-    });
-    document.body.appendChild(installChip);
-  }
-
-  window.addEventListener("beforeinstallprompt", function (event) {
-    event.preventDefault();
-    deferredInstall = event;
-    if (!localStorage.getItem("sgu-install-dismissed")) showInstallChip();
-  });
-
-  window.addEventListener("appinstalled", function () {
-    if (installChip) {
-      installChip.remove();
-      installChip = null;
-    }
-    deferredInstall = null;
-    toast("📲 SGU installed — find it on your home screen!");
-  });
-
-  document.addEventListener("click", function (event) {
-    if (installChip && event.target.classList && event.target.classList.contains("x")) {
-      localStorage.setItem("sgu-install-dismissed", "1");
-    }
-  });
 
   if (window.console && console.log) {
     console.log("%cSGU %c— psst… try typing \"god\" 👑",

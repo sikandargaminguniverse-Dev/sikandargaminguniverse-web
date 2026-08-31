@@ -968,36 +968,6 @@
   box-shadow: 0 0 26px -6px rgba(0, 229, 255, .7);
 }
 
-/* ---- Install-the-app chip (appears only when the browser allows install).
-   Installed users launch SGU from their home screen; everyone else simply
-   keeps using the website. ---- */
-.sgu-install-chip {
-  position: fixed;
-  left: 14px;
-  bottom: 14px;
-  z-index: 1500;
-  padding: 11px 16px;
-  border: 1px solid rgba(52, 211, 153, .5);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(9, 12, 16, .96), rgba(14, 18, 24, .96));
-  color: var(--green);
-  font: 700 11px/1 var(--font-mono);
-  letter-spacing: .05em;
-  cursor: pointer;
-  box-shadow: 0 10px 30px -12px rgba(52, 211, 153, .5);
-  transition: transform .15s, box-shadow .15s;
-}
-
-.sgu-install-chip:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px -12px rgba(52, 211, 153, .7);
-}
-
-.sgu-install-chip .x {
-  margin-left: 10px;
-  color: var(--muted);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sgu-god-mode .game-card .game-open,
   .sgu-god-mode .btn-gamer {

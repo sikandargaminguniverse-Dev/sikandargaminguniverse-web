@@ -162,3 +162,20 @@ test("urgent flag fires for drops ending within 48 hours", () => {
   assert.equal(window.GamesUtils.endsInUrgent({ endDate: "2099-08-25T10:00:00Z" }, now), false);
   assert.equal(window.GamesUtils.endsInUrgent({ endDate: "" }, now), false);
 });
+
+test("store app deep links: Steam, Epic and GOG map to their desktop apps", () => {
+  assert.equal(
+    window.GamesUtils.storeAppUrl({ url: "https://store.steampowered.com/app/570/Dota_2/", store: "Steam" }),
+    "steam://openurl/https://store.steampowered.com/app/570/Dota_2/"
+  );
+  assert.equal(
+    window.GamesUtils.storeAppUrl({ url: "https://store.epicgames.com/en-US/p/rival-stars-horse-racing-dd09de", store: "Epic Games Store" }),
+    "com.epicgames.launcher://store/en-US/p/rival-stars-horse-racing-dd09de"
+  );
+  assert.equal(
+    window.GamesUtils.storeAppUrl({ url: "https://www.gog.com/game/witcher_3", store: "GOG" }),
+    "goggalaxy://openUrl/https://www.gog.com/game/witcher_3"
+  );
+  assert.equal(window.GamesUtils.storeAppUrl({ url: "https://www.amazon.ae/dp/B086ZSLPN1", store: "Amazon" }), "");
+  assert.equal(window.GamesUtils.storeAppUrl({ url: "" }), "");
+});
