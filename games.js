@@ -515,6 +515,7 @@ window.GamesUtils = (function () {
     metadata.appendChild(textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game"));
     metadata.lastChild.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
+    if (item.isAAA) metadata.appendChild(textElement("span", "game-aaa-chip", "⭐ AAA"));
     if (item.type === "giveaway") {
       metadata.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
     }
@@ -602,6 +603,7 @@ window.GamesUtils = (function () {
     genreChip.setAttribute("data-genre", genre);
     genreRow.appendChild(genreChip);
     genreRow.appendChild(textElement("span", "game-store", normalizeStore(item)));
+    if (item.isAAA) genreRow.appendChild(textElement("span", "game-aaa-chip", "⭐ AAA"));
     if (item.type === "giveaway") {
       genreRow.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
     }

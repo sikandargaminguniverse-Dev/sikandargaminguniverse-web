@@ -7,7 +7,8 @@ import { extractChannelId, parseAtomFeed } from "./update-youtube-videos.mjs";
 
 export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
 export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
-export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=35";
+export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=30";
+export const STEAM_SPECIALS_URL = process.env.STEAM_SPECIALS_URL || "https://store.steampowered.com/api/featuredcategories/?cc=us";
 export const EPIC_PROMOTIONS_URL = process.env.EPIC_PROMOTIONS_URL || "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=IN&allowCountries=IN";
 export const CHEAPSHARK_F2P_DEALS_URL = process.env.CHEAPSHARK_F2P_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?priceRange=0,0&sortBy=Popularity&pageSize=24";
 export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
@@ -20,8 +21,12 @@ const CHANNELS_FILE = resolve("content/giveaway-channels.json");
 // Deletion rule agreed in chat: once a limited-time listing has been expired
 // for this many days it is removed for good (manually edited cards survive).
 const EXPIRED_RETENTION_DAYS = Math.max(30, Number(process.env.SGU_EXPIRED_RETENTION_DAYS || 180));
-const CHEAPSHARK_MIN_DISCOUNT = Math.max(50, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 50));
-const CHEAPSHARK_LIMIT = Math.min(50, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 24)));
+// Reader's bar: only serious discounts make the Offers page (60%+ by
+// default), with the deepest cuts and the big stores lifted to the top.
+const CHEAPSHARK_MIN_DISCOUNT = Math.max(60, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 60));
+const CHEAPSHARK_LIMIT = Math.min(50, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 30)));
+const STEAM_SPECIALS_MIN_DISCOUNT = Math.max(60, Number(process.env.STEAM_SPECIALS_MIN_DISCOUNT || 60));
+const STEAM_SPECIALS_LIMIT = Math.min(20, Math.max(1, Number(process.env.STEAM_SPECIALS_LIMIT || 12)));
 
 export async function readCollection(path) {
   try {
@@ -365,6 +370,74 @@ export function normalizeCheapSharkFreeGames(deals, stores, options = {}) {
     });
 }
 
+/* ---------------------------------------------------------------------
+   AAA detection: known big franchises always count, and any game with a
+   full price of $30+ is treated as a blockbuster. Used only to PRIORITIZE
+   offers (and flag them on the site) — never to hide anything.
+   ------------------------------------------------------------------ */
+const AAA_TITLE_PATTERN = /\b(gta|grand theft auto|call of duty|cod\b|battlefield|assassin's creed|fifa|ea (sports|fc)|need for speed|cyberpunk|witcher|elder scrolls|skyrim|fallout|red dead|elden ring|dark souls|sekiro|god of war|horizon|last of us|spider-?man|halo|gears of war|forza|doom|wolfenstein|tomb raider|mortal kombat|street fighter|tekken|monster hunter|resident evil|silent hill|far cry|watch dogs|rainbow six|destiny|borderlands|hogwarts|star wars|baldur's gate|hogwarts legacy|helldivers|sea of thieves|metro|deus ex|just cause|saints row|hitman|dishonored|prey\b|quake|diablo|overwatch|apex legends|frostpunk|total war|civilization|age of empires|company of heroes|mount & blade|days gone|death stranding|ghost of tsushima|returnal|ratchet & clank|crash bandicoot|spyro|persona|final fantasy|kingdom hearts|dragon quest|yakuza|like a dragon|nfs\b|f1\b(?!ormula)|moto gp|for honor|the crew|grow:|subnautica|green hell|the forest|sons of the forest|rust\b|ark: survival)\b/i;
+
+export function isAAAItem(item) {
+  if (!item) return false;
+  const title = String(item.title || "");
+  if (AAA_TITLE_PATTERN.test(title)) return true;
+  const price = Number(item.originalPrice);
+  return Number.isFinite(price) && price >= 29.99;
+}
+
+/* Steam's own storefront specials feed (the same JSON the Steam client
+   uses). Only 60%+ discounts are kept, USD prices, capped count. */
+export function normalizeSteamSpecials(payload, options = {}) {
+  const minDiscount = Math.max(60, Number(options.minDiscount || STEAM_SPECIALS_MIN_DISCOUNT));
+  const limit = Math.min(20, Math.max(1, Number(options.limit || STEAM_SPECIALS_LIMIT)));
+  const specials = payload && payload.specials;
+  if (!specials || !Array.isArray(specials.items)) return [];
+
+  return specials.items
+    .map(function (entry) {
+      const percent = Number(entry && entry.discount_percent);
+      const appId = String(entry && entry.id || "");
+      if (!Number.isFinite(percent) || percent < minDiscount || !appId || !entry.name) return null;
+      const title = String(entry.name).trim();
+      const originalPrice = (Number(entry.original_price) / 100).toFixed(2);
+      const salePrice = (Number(entry.discounted_price) / 100).toFixed(2);
+      const item = {
+        id: `steam-specials-${appId}`,
+        source: "steam",
+        sourceId: `steam-specials-${appId}`,
+        sourceDealId: appId,
+        sourceType: "Steam store special",
+        image: String(entry.header_image || entry.large_capsule_image || ""),
+        title,
+        description: `${title} is ${percent}% off on Steam right now. Deal availability and pricing can change.`,
+        url: `https://store.steampowered.com/app/${appId}/`,
+        platform: "PC",
+        store: "Steam",
+        sourceStore: "Steam",
+        date: new Date().toISOString(),
+        endDate: "",
+        originalPrice,
+        salePrice,
+        priceCurrency: "USD",
+        discountPercent: Math.min(100, Math.max(60, Math.round(percent))),
+        discount: `${percent}% OFF`,
+        order: 0,
+        hidden: false,
+        active: true,
+        manualOverride: false
+      };
+      // Priority: AAA games and Steam/Epic/Xbox-family stores rise to the top.
+      item.isAAA = isAAAItem(item);
+      item.order = (item.isAAA ? 40 : 0) + 10;
+      return item;
+    })
+    .filter(Boolean)
+    .sort(function (a, b) {
+      return Number(b.discountPercent) - Number(a.discountPercent) || a.title.localeCompare(b.title);
+    })
+    .slice(0, limit);
+}
+
 /* Deletion rule: limited-time listings that expired more than
    EXPIRED_RETENTION_DAYS ago are removed unless an editor overrode them.
    Always-free listings have no end date and are never touched here. */
@@ -534,10 +607,20 @@ export async function fetchJson(url, label, fetchImpl = fetch) {
 }
 
 export async function main() {
-  const [entries, stores, deals, f2pDeals, ratePayload, epicPayload, freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
+  const [entries, stores, deals, dealsPage2, steamSpecials, f2pDeals, ratePayload, epicPayload, freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
     fetchJson(GAMERPOWER_API_URL, "GamerPower"),
     fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores"),
     fetchJson(CHEAPSHARK_DEALS_URL, "CheapShark deals"),
+    // A second savings-sorted page widens the pool for the 60%+ bar.
+    fetchJson(`${CHEAPSHARK_DEALS_URL}&page=1`, "CheapShark deals page 2").catch((error) => {
+      console.warn(`Could not fetch the second CheapShark page; using one page. ${error.message}`);
+      return [];
+    }),
+    // Steam's own storefront specials — the deep discounts on Steam itself.
+    fetchJson(STEAM_SPECIALS_URL, "Steam specials").catch((error) => {
+      console.warn(`Could not refresh Steam specials. ${error.message}`);
+      return null;
+    }),
     fetchJson(CHEAPSHARK_F2P_DEALS_URL, "CheapShark free-to-play").catch((error) => {
       console.warn(`Could not refresh free-to-play games. ${error.message}`);
       return [];
@@ -573,7 +656,15 @@ export async function main() {
   // Offers are paid-game discounts from CheapShark; GamerPower DLC/soundtrack
   // items that previously landed there now live on the Giveaways page instead.
   const giveawayIncoming = active.map((entry) => generatedGamerPowerItem(entry));
-  const cheapSharkIncoming = normalizeCheapSharkDeals(deals, stores);
+  const combinedDeals = (Array.isArray(deals) ? deals : []).concat(Array.isArray(dealsPage2) ? dealsPage2 : []);
+  const cheapSharkIncoming = normalizeCheapSharkDeals(combinedDeals, stores).map(function (item) {
+    item.isAAA = isAAAItem(item);
+    item.order = (item.isAAA ? 40 : 0)
+      + (/steam|epic|xbox|microsoft/i.test(`${item.store} ${item.sourceStore}`) ? 10 : 0)
+      + Math.floor(Number(item.discountPercent || 0) / 10);
+    return item;
+  });
+  const steamSpecialsIncoming = normalizeSteamSpecials(steamSpecials);
   const f2pIncoming = normalizeCheapSharkFreeGames(f2pDeals, stores);
   const knownTitles = new Set(giveawayIncoming.map((item) => item.title.trim().toLowerCase()));
   const epicIncoming = normalizeEpicFreeGames(epicPayload, { now: Date.now() })
@@ -592,7 +683,8 @@ export async function main() {
   // Dropping automated GamerPower offers migrates the old DLC/soundtrack
   // records to giveaways.json; manually overridden cards are kept safe.
   const offersWithoutAutomatedGamerPower = purgeExpiredListings(stripAutomatedGamerPowerOffers(offers.items));
-  const mergedOffers = sortCollection(mergeSource(offersWithoutAutomatedGamerPower, cheapSharkIncoming, "cheapshark"));
+  const withCheapShark = mergeSource(offersWithoutAutomatedGamerPower, cheapSharkIncoming, "cheapshark");
+  const mergedOffers = sortCollection(mergeSource(withCheapShark, steamSpecialsIncoming, "steam"));
   const mergedFreeToPlay = sortCollection(mergeSource(freeToPlay.items, f2pIncoming, "cheapshark"));
   const lastUpdated = new Date().toISOString();
   const currencyConversion = [
@@ -626,7 +718,7 @@ export async function main() {
     ? ` USD 1 ≈ INR ${currencyConversion.rate} (${currencyConversion.date}, Frankfurter reference rate).`
     : " No verified USD/INR reference rate is available, so approximate INR values will remain hidden.";
   console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
-  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} giveaways from ${new Set(allGiveawayIncoming.map((item) => item.source)).size} sources (${freeIncoming.length} full games, ${mergedGiveawaysWithEpic.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark deals, ${researchVideos.length} YouTube research videos.${rateSummary}`);
+  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} giveaways from ${new Set(allGiveawayIncoming.map((item) => item.source)).size} sources (${freeIncoming.length} full games, ${mergedGiveawaysWithEpic.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

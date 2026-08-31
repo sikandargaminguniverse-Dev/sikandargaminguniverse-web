@@ -69,7 +69,16 @@ The bot never scrapes store pages — it uses official APIs and feeds only, so i
 
 1. **GamerPower API** — aggregates limited-time giveaways from **Epic, Steam, GOG, Ubisoft Connect, itch.io, Prime Gaming, PlayStation, Xbox, Android and iOS**. Every active entry is classified (Game / In-game / Song-Theme / Other) into `content/giveaways.json`.
 2. **Epic Games Store promotions API (direct)** — checked on top of GamerPower so Epic drops the aggregator misses still land. Only live 100%-off promotions count.
-3. **CheapShark API** — genuine paid-game discounts (50%+ off) for the Offers page.
+3. **CheapShark API** — genuine paid-game discounts, now with a **60%+ bar** (two savings-sorted pages scanned for a wider pool).
+4. **Steam storefront specials API** — Steam's own deep-discount feed (60%+ off only), pulled directly from the store the Steam client uses.
+
+### Offer prioritisation (Offers page)
+
+- **AAA games first**: known franchises (GTA, Elden Ring, CoD, God of War, FIFA/FC, Cyberpunk, Resident Evil…) and any $30+ game get the ⭐ AAA chip and top placement.
+- **Trusted stores rise**: Steam, Epic and Xbox/Microsoft-published games rank above smaller stores.
+- **Deepest discounts win**: within the same tier, bigger % off comes first.
+- The Offers page defaults to **"Best first"** (priority) sorting for this.
+- Honest note: **Microsoft/Xbox Store has no public deals API**, so Xbox-specific discounts can't be pulled directly — big Xbox-published titles still appear through Steam/CheapShark because they're sold there too.
 4. **YouTube research channels** — starts with a small default set (Epic, PlayStation, Xbox); add your own in **/admin → Giveaway Channels**. Every day their newest free-game/giveaway videos show up on the Giveaways page as "Fresh research from YouTube".
 5. **CheapShark free-to-play feed** — permanently free-to-play games land in `content/free-to-play.json` and on the separate **Always Free** page (`always-free.html`), away from limited-time drops.
 

@@ -392,11 +392,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=9">
+<link rel="stylesheet" href="listings.css?v=10">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 
-<script src="games.js?v=8"></script>
+<script src="games.js?v=10"></script>
 </head>
 <body>
 
@@ -440,7 +440,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <label for="sortSelect" style="position:absolute;left:-9999px;">Sort offers</label>
       <select class="listing-sort" id="sortSelect" aria-label="Sort offers">
         <option value="games">Games first</option>
-        <option value="newest" selected>Sort: Newest ▾</option>
+        <option value="priority" selected>Sort: Best first ▾</option>
         <option value="discount">Highest discount</option>
         <option value="expiring">Expiring soon</option>
         <option value="priority">Priority</option>
@@ -466,7 +466,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
 
 (function () {
   var view = new URLSearchParams(window.location.search).get("view") === "all" ? "all" : "offer";
-  var state = { store: "", order: view === "all" ? "games" : "newest" };
+  var state = { store: "", order: view === "all" ? "games" : "priority" };
 
   var listTitle = document.getElementById("listTitle");
   var tabs = document.getElementById("listingTabs");

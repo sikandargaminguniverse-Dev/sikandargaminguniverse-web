@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildCollectionOutput,
+  isAAAItem,
   classifyGiveaway,
   collectChannelVideos,
   normalizeCheapSharkFreeGames,
   normalizeEpicFreeGames,
+  normalizeSteamSpecials,
   normalizeGiveawayType,
   purgeExpiredListings,
   stripAutomatedGamerPowerOffers,
@@ -284,4 +286,43 @@ test("deletion rule: expired listings are purged after the retention window", ()
     "Editor keeps me",
     "Always free has no end"
   ]);
+});
+
+test("AAA detection: franchises and full-price blockbusters count", () => {
+  assert.equal(isAAAItem({ title: "Cyberpunk 2077 (Steam)", originalPrice: "29.99" }), true);
+  assert.equal(isAAAItem({ title: "Some Indie Puzzle", originalPrice: "9.99" }), false);
+  assert.equal(isAAAItem({ title: "Cozy Garden Simulator", originalPrice: "34.99" }), true);
+  assert.equal(isAAAItem({ title: "Battlefield V", originalPrice: "19.99" }), true);
+});
+
+test("Steam specials: only 60%+ discounts, Steam store, AAA-first priority", () => {
+  const payload = {
+    specials: {
+      items: [
+        { id: "570", name: "Dota 2", discount_percent: 0, original_price: 0, discounted_price: 0 },
+        { id: "1091500", name: "Cyberpunk 2077", discount_percent: 50, original_price: 5999, discounted_price: 2999 },
+        { id: "1245620", name: "ELDEN RING", discount_percent: 60, original_price: 5999, discounted_price: 2399, header_image: "https://example.test/elden.jpg" },
+        { id: "1174180", name: "Red Dead Redemption 2", discount_percent: 75, original_price: 5999, discounted_price: 1499, header_image: "https://example.test/rdr.jpg" },
+        { id: "632360", name: "Risk of Rain 2", discount_percent: 67, original_price: 2499, discounted_price: 824, header_image: "https://example.test/ror.jpg" }
+      ]
+    }
+  };
+
+  const items = normalizeSteamSpecials(payload);
+  assert.deepEqual(items.map((item) => item.title), ["Red Dead Redemption 2", "Risk of Rain 2", "ELDEN RING"]);
+  const rdr = items[0];
+  assert.equal(rdr.source, "steam");
+  assert.equal(rdr.store, "Steam");
+  assert.equal(rdr.discountPercent, 75);
+  assert.equal(rdr.originalPrice, "59.99");
+  assert.equal(rdr.salePrice, "14.99");
+  assert.equal(rdr.priceCurrency, "USD");
+  assert.equal(rdr.url, "https://store.steampowered.com/app/1174180/");
+  assert.equal(rdr.isAAA, true);
+  assert.equal(rdr.order, 50); // AAA (40) + Steam (10)
+  const ror = items[1];
+  assert.equal(ror.isAAA, false);
+  assert.equal(ror.order, 10); // Steam only
+  assert.equal(items[2].isAAA, true);
+  assert.equal(normalizeSteamSpecials(null).length, 0);
 });
