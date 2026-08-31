@@ -584,32 +584,14 @@ window.GamesUtils = (function () {
     footer.appendChild(more);
     body.appendChild(footer);
 
-    // ---- Hover / tap details overlay: the full story lives here ----
-    const overlay = document.createElement("div");
-    overlay.className = "game-card-details";
+    /* ---- Details: a calm slide-open section under the buttons. No overlay,
+       no hover tricks — nothing can flash, stick or lag. The buttons above
+       never move. ---- */
+    const details = document.createElement("div");
+    details.className = "game-details";
+    details.hidden = true;
 
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "game-details-close";
-    close.textContent = "✕";
-    close.setAttribute("aria-label", "Hide details");
-    overlay.appendChild(close);
-
-    overlay.appendChild(textElement("h4", "game-details-title", item.title || "Untitled drop"));
-
-    const genreRow = document.createElement("div");
-    genreRow.className = "game-card-meta";
-    const genreChip = textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game");
-    genreChip.setAttribute("data-genre", genre);
-    genreRow.appendChild(genreChip);
-    genreRow.appendChild(textElement("span", "game-store", normalizeStore(item)));
-    if (item.isAAA) genreRow.appendChild(textElement("span", "game-aaa-chip", "⭐ AAA"));
-    if (item.type === "giveaway") {
-      genreRow.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
-    }
-    overlay.appendChild(genreRow);
-
-    overlay.appendChild(textElement("p", "game-card-description", friendlyDescription(item)));
+    details.appendChild(textElement("p", "game-card-description", friendlyDescription(item)));
 
     const fullDetails = priceDetails(item);
     const fullCurrency = itemCurrency(item);
@@ -625,14 +607,14 @@ window.GamesUtils = (function () {
           fullIsFreeValue ? `Worth ${fullOriginal}` : fullOriginal));
       }
       if (fullSale) prices.appendChild(textElement("span", "game-price-sale", fullSale));
-      overlay.appendChild(prices);
+      details.appendChild(prices);
     }
 
     const approximate = approximateInr(item, fullDetails);
     if (approximate) {
       const inr = textElement("div", "game-price-inr", approximate.text);
       inr.title = `Reference conversion using Frankfurter's USD/INR rate dated ${formatDate(`${approximate.date}T00:00:00Z`)}. This is not an Indian regional store or checkout price.`;
-      overlay.appendChild(inr);
+      details.appendChild(inr);
     }
 
     const detailDates = document.createElement("div");
@@ -641,24 +623,23 @@ window.GamesUtils = (function () {
     if (item.endDate) {
       detailDates.appendChild(textElement("span", "game-date-chip game-date-end", `Ends ${formatDate(item.endDate)}`));
     }
-    if (detailDates.childNodes.length) overlay.appendChild(detailDates);
+    if (detailDates.childNodes.length) details.appendChild(detailDates);
 
     if (settings.showHowTo && item.type === "giveaway" && giveawayTypeOf(item) === "game") {
-      overlay.appendChild(buildHowToStrip(item));
+      details.appendChild(buildHowToStrip(item));
     }
 
     more.addEventListener("click", function (event) {
       event.preventDefault();
-      const revealed = card.classList.toggle("revealed");
-      more.setAttribute("aria-expanded", revealed ? "true" : "false");
-    });
-    close.addEventListener("click", function (event) {
-      event.preventDefault();
-      card.classList.remove("revealed");
-      more.setAttribute("aria-expanded", "false");
+      const openNow = details.hidden;
+      details.hidden = !openNow;
+      details.classList.toggle("open", openNow);
+      more.textContent = openNow ? "Close" : "Details";
+      more.setAttribute("aria-expanded", openNow ? "true" : "false");
     });
 
-    card.append(media, body, overlay);
+    body.appendChild(details);
+    card.append(media, body);
     return card;
   }
 
