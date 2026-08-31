@@ -192,11 +192,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=6">
+<link rel="stylesheet" href="listings.css?v=7">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 
-<script src="games.js?v=6"></script>
+<script src="games.js?v=7"></script>
 </head>
 <body>
 
@@ -274,7 +274,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     </div>
   </aside>
 
-  <p class="data-credit">Giveaway info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Type labels are best-effort — anything unclear is shown as "Other", never guessed as a game. ₹ prices are estimates.</p>
+  <p class="data-credit">Not sure what a drop is? It's labelled Other — we never guess · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -327,7 +327,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
       });
     }
-    window.GamesUtils.renderList(list, items, "No giveaways match these filters right now — clear a filter or check back after the next update.", { showHowTo: view === "giveaway" });
+    window.GamesUtils.renderList(list, items, "Nothing matches these filters right now — try another chip, new drops land every day.", { showHowTo: view === "giveaway" });
   }
 
   window.GamesUtils.ready.then(function () {

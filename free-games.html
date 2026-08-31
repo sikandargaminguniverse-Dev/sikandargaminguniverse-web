@@ -392,11 +392,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=6">
+<link rel="stylesheet" href="listings.css?v=7">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 
-<script src="games.js?v=6"></script>
+<script src="games.js?v=7"></script>
 </head>
 <body>
 
@@ -464,7 +464,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     </div>
   </aside>
 
-  <p class="data-credit">Free-game info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Only full games are listed here — DLC, loot and soundtracks live on the <a href="giveaways.html">Giveaways page</a>. ₹ prices are estimates.</p>
+  <p class="data-credit">New free drops added every day · always linked to the official store · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -511,7 +511,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
       });
     }
-    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing is active right now — check back after the next update." : "No free games right now — check back soon!");
+    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing here right now — new drops land every day." : "No free games right now — check back soon!");
   }
 
   window.GamesUtils.ready.then(function () {

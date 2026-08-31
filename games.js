@@ -659,7 +659,7 @@ window.GamesUtils = (function () {
       const empty = document.createElement("div");
       empty.className = "games-empty";
       empty.appendChild(textElement("strong", "games-empty-title", "No active drops right now"));
-      empty.appendChild(textElement("span", "games-empty-copy", emptyText || "Nothing verified is available yet. Check back after the next update."));
+      empty.appendChild(textElement("span", "games-empty-copy", emptyText || "Nothing here right now — new drops land every day."));
       containerEl.appendChild(empty);
       return;
     }

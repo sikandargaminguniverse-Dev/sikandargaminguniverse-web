@@ -392,11 +392,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=6">
+<link rel="stylesheet" href="listings.css?v=7">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 
-<script src="games.js?v=6"></script>
+<script src="games.js?v=7"></script>
 </head>
 <body>
 
@@ -452,7 +452,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   </div>
 
   <div class="games-list" id="gamesFull"></div>
-  <p class="data-credit">Deal info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>. ₹ prices are estimates.</p>
+  <p class="data-credit">Fresh deals every day · prices checked when posted · data via <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> &amp; <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -499,7 +499,7 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
       });
     }
-    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing is active right now — check back after the next update." : "No offers right now — check back soon!");
+    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing here right now — new deals land every day." : "No offers right now — check back soon!");
   }
 
   window.GamesUtils.ready.then(function () {
