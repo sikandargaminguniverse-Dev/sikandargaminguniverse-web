@@ -1,160 +1,203 @@
 /* =========================================================================
-   SGU INTEL — hidden channel easter egg
+   SGU DAILY INTEL — side launcher widget + hidden GOD MODE + app install
    -------------------------------------------------------------------------
-   Type "sgu" anywhere on the page (or tap the SGU logo 5 times) to open the
-   Intel Terminal: stats and the latest uploads from the Sikandar Gaming
-   Universe channel, read live from content/videos.json (the bot refreshes
-   that every 2 hours). The "Daily Intel" line is picked by the calendar
-   date, so it changes exactly once per day — as requested.
+   • A small SGU launcher sits on the right edge of every page. Tapping it
+     slides in a slim panel with ONE useful gaming/device tip for today
+     (changes every day). Tapping anywhere else slides it back — it never
+     covers the screen.
+   • Hidden easter egg: type "god" anywhere → GOD MODE (rainbow buttons).
+   • Registers the service worker so SGU can be installed as an app on
+     phones and desktops (Add to Home Screen / Install).
    ========================================================================= */
 (function () {
-  var SECRET = "sgu";
-  var buffer = "";
-  var taps = 0;
-  var tapTimer = null;
+  /* ---- Daily gaming & device intel — one line each, useful for everyone -- */
+  var TIPS = [
+    "Claim Epic's free game even if you won't play it — once added to your library, it's yours forever.",
+    "Steam game crashing? Right-click it → Properties → Installed Files → Verify game files. Fixes most errors.",
+    "Turn on Windows Game Mode (Settings → Gaming → Game Mode) — games get priority, background apps get slowed.",
+    "Phone heating while gaming? Remove the cover and drop graphics to Medium — FPS becomes stable.",
+    "Epic & Steam refunds: under 2 hours played + within 14 days = full refund, no questions asked.",
+    "Update your GPU drivers monthly — new drivers give free FPS boosts in new games.",
+    "High ping? Use a LAN cable instead of Wi-Fi, or sit closer to the router. Instant fix.",
+    "Restart your Wi-Fi router once a week — long uptimes slowly make your ping worse.",
+    "Win + Shift + S = instant screenshot of any area. Win + Alt + G = save your last 30 seconds of gameplay.",
+    "Close background Chrome tabs before gaming — every tab quietly eats your RAM.",
+    "Enable the real 144Hz: Windows Settings → Display → Advanced. Many gamers play on 60Hz by mistake!",
+    "Phone storage full? Clear the app CACHE, not data — your logins and progress stay safe.",
+    "Keep your phone battery between 20–80% and avoid heavy gaming while charging — battery lives longer.",
+    "Steam wishlist + Google Play wishlist both send you automatic sale alerts. Wishlist everything you want.",
+    "Old PC? Drop resolution to 1600×900 before touching graphics settings — biggest FPS win per click.",
+    "Controller stick drifting? Clean around the stick with a cotton bud and a drop of isopropyl alcohol.",
+    "Turn on Do Not Disturb before ranked matches — one notification can kill a clutch.",
+    "Warm up 10 minutes in deathmatch before ranked. Cold hands lose rounds.",
+    "Discord stream laggy? Toggle Hardware Acceleration off and on — it re-syncs the video encoder.",
+    "Use push-to-talk in Discord — saves everyone from your keyboard clacks and background chaos.",
+    "Xbox Game Pass & PS Plus Extra: check the catalog before buying any full-price game.",
+    "Cloud gaming free tiers (like GeForce Now) let you test heavy games on a weak laptop before paying.",
+    "Plug your keyboard into a USB port on the PC directly, not through a hub — fixes key ghosting.",
+    "Mute toxic teammates instantly. Calm comms = calm aim.",
+    "Night light / eye comfort mode after sunset — your eyes and your sleep will thank you.",
+    "Turn off auto-update apps on mobile data — updates eat your pack silently in the background.",
+    "Wipe your phone camera lens with a soft cloth before recording gameplay — instant clarity boost.",
+    "Enable two-factor login on Steam, Discord and Epic — losing a gaming account hurts more than a phone.",
+    "Free game ending today? Claim it NOW — it never comes back for free once it's gone.",
+    "Shadows and anti-aliasing are the heaviest graphics settings — lower them first for FPS.",
+    "Full-screen (not windowed) usually gives the best FPS — check your game's display mode.",
+    "Uninstall games you finished — your SSD stays fast when it's not almost full.",
+    "Bookmark SGU's Giveaways page — fresh drops are added every single day.",
+    "Watch a pro play your main game once a week — you steal one new trick every time.",
+    "If a game feels too hard, lower difficulty without shame — games are for fun.",
+    "Follow SGU on YouTube — honest gameplay before you spend money on any game."
+  ];
+
+  var CHANNEL_URL = "https://www.youtube.com/@SikandarGamingUniverse";
+
+  function tipForToday() {
+    var dayIndex = Math.floor(Date.now() / 86400000);
+    return TIPS[dayIndex % TIPS.length];
+  }
+
+  /* ---------------- Side launcher + slide-in panel ---------------- */
+  var launcher = document.createElement("button");
+  launcher.type = "button";
+  launcher.className = "sgu-intel-launcher";
+  launcher.setAttribute("aria-label", "Open SGU daily gaming intel");
+  launcher.innerHTML = "💡";
+
+  var panel = document.createElement("aside");
+  panel.className = "sgu-intel-panel";
+  panel.setAttribute("aria-hidden", "true");
+
+  function buildPanel() {
+    panel.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "sgu-intel-head";
+    head.textContent = "SGU DAILY INTEL";
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "sgu-intel-close";
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "Close intel");
+    close.addEventListener("click", hidePanel);
+    head.appendChild(close);
+    panel.appendChild(head);
+
+    var date = document.createElement("span");
+    date.className = "sgu-intel-date";
+    date.textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+    panel.appendChild(date);
+
+    var tip = document.createElement("p");
+    tip.className = "sgu-intel-tip";
+    tip.textContent = "💡 " + tipForToday();
+    panel.appendChild(tip);
+
+    var row = document.createElement("div");
+    row.className = "sgu-intel-row";
+
+    var shuffle = document.createElement("button");
+    shuffle.type = "button";
+    shuffle.className = "sgu-intel-shuffle";
+    shuffle.textContent = "↻ another";
+    shuffle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      tip.textContent = "💡 " + TIPS[Math.floor(Math.random() * TIPS.length)];
+      tip.classList.remove("flip");
+      void tip.offsetWidth;
+      tip.classList.add("flip");
+    });
+
+    var channel = document.createElement("a");
+    channel.className = "sgu-intel-channel";
+    channel.href = CHANNEL_URL;
+    channel.target = "_blank";
+    channel.rel = "noopener";
+    channel.textContent = "▶ SGU";
+
+    row.appendChild(shuffle);
+    row.appendChild(channel);
+    panel.appendChild(row);
+
+    var hint = document.createElement("span");
+    hint.className = "sgu-intel-hint";
+    hint.textContent = "New intel every day · tap anywhere to close";
+    panel.appendChild(hint);
+  }
+
+  function showPanel() {
+    buildPanel();
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    launcher.classList.add("active");
+  }
+
+  function hidePanel() {
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    launcher.classList.remove("active");
+  }
+
+  launcher.addEventListener("click", function (event) {
+    event.stopPropagation();
+    if (panel.classList.contains("open")) hidePanel();
+    else showPanel();
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!panel.classList.contains("open")) return;
+    if (panel.contains(event.target) || launcher.contains(event.target)) return;
+    hidePanel();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") hidePanel();
+  });
+
+  function mount() {
+    if (!document.body) {
+      setTimeout(mount, 60);
+      return;
+    }
+    document.body.appendChild(panel);
+    document.body.appendChild(launcher);
+  }
+
+  /* ---------------- Hidden GOD MODE easter egg ---------------- */
+  var godBuffer = "";
 
   window.addEventListener("keydown", function (event) {
     if (!event.key || event.key.length !== 1) return;
     if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-    buffer = (buffer + event.key.toLowerCase()).slice(-SECRET.length);
-    if (buffer === SECRET) {
-      buffer = "";
-      openIntel();
+    godBuffer = (godBuffer + event.key.toLowerCase()).slice(-3);
+    if (godBuffer === "god") {
+      godBuffer = "";
+      var on = document.body.classList.toggle("sgu-god-mode");
+      toast(on ? "👑 GOD MODE ACTIVATED" : "GOD MODE OFF");
     }
   });
 
-  document.addEventListener("click", function (event) {
-    var logo = event.target.closest(".nav-logo");
-    if (!logo) return;
-    taps += 1;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(function () { taps = 0; }, 2500);
-    if (taps >= 5) {
-      taps = 0;
-      openIntel();
-    }
-  });
-
-  function openIntel() {
-    if (document.getElementById("sguIntelBackdrop")) return;
-    var loader = window.SGUContent && window.SGUContent.get;
-    var data = loader
-      ? window.SGUContent.get("videos.json", { items: [], lastUpdated: "" })
-      : Promise.resolve({ items: [], lastUpdated: "" });
-    data.then(render);
+  function toast(message) {
+    var pill = document.createElement("div");
+    pill.className = "sgu-toast";
+    pill.textContent = message;
+    document.body.appendChild(pill);
+    setTimeout(function () { pill.remove(); }, 2400);
   }
 
-  function dailyLine(latestTitle) {
-    var lines = [
-      "Intel report: new drops are checked for you every single day. You never miss a freebie.",
-      "Intel report: giveaways get labelled Game / In-game / Song-Theme — no more guessing.",
-      "Intel report: the Always Free arcade never expires. Jump in any time.",
-      "Intel report: claim limited-time games early — they disappear fast.",
-      "Intel report: the Cookie Golem grows +10 HP every defeat. Legends only.",
-      latestTitle
-        ? "Intel report: the squad is watching \"" + latestTitle + "\" right now. Are you?"
-        : "Intel report: stay tuned — fresh uploads land here first."
-    ];
-    var dayIndex = Math.floor(Date.now() / 86400000);
-    return lines[dayIndex % lines.length];
-  }
-
-  function statCell(value, label) {
-    var cell = document.createElement("div");
-    cell.className = "intel-stat";
-    var num = document.createElement("span");
-    num.className = "intel-stat-num";
-    num.textContent = value;
-    var lab = document.createElement("span");
-    lab.className = "intel-stat-label";
-    lab.textContent = label;
-    cell.append(num, lab);
-    return cell;
-  }
-
-  function render(data) {
-    var items = (Array.isArray(data && data.items) ? data.items : [])
-      .filter(function (video) { return video && video.title && video.url; });
-
-    var backdrop = document.createElement("div");
-    backdrop.id = "sguIntelBackdrop";
-
-    var panel = document.createElement("div");
-    panel.className = "intel-panel";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "SGU Intel Terminal");
-
-    var head = document.createElement("div");
-    head.className = "intel-head";
-    head.appendChild(document.createTextNode("🕵️ SGU INTEL TERMINAL"));
-    var close = document.createElement("button");
-    close.type = "button";
-    close.className = "intel-close";
-    close.textContent = "✕";
-    close.setAttribute("aria-label", "Close intel");
-    close.addEventListener("click", function () { backdrop.remove(); });
-    head.appendChild(close);
-    panel.appendChild(head);
-
-    var daily = document.createElement("p");
-    daily.className = "intel-daily";
-    var latest = items[0];
-    daily.textContent = "[" + new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) + "] " + dailyLine(latest && latest.title);
-    panel.appendChild(daily);
-
-    var longCount = items.filter(function (v) { return v.type === "long"; }).length;
-    var shortCount = items.filter(function (v) { return v.type === "short"; }).length;
-    var stats = document.createElement("div");
-    stats.className = "intel-stats";
-    stats.appendChild(statCell(String(items.length), "videos tracked"));
-    stats.appendChild(statCell(String(longCount), "long form"));
-    stats.appendChild(statCell(String(shortCount), "shorts"));
-    panel.appendChild(stats);
-
-    if (items.length) {
-      var latestBox = document.createElement("div");
-      latestBox.className = "intel-latest";
-      var latestLabel = document.createElement("span");
-      latestLabel.className = "intel-latest-label";
-      latestLabel.textContent = "LATEST UPLOAD";
-      var latestLink = document.createElement("a");
-      latestLink.href = latest.url;
-      latestLink.target = "_blank";
-      latestLink.rel = "noopener";
-      latestLink.textContent = "▶ " + latest.title;
-      latestBox.append(latestLabel, latestLink);
-      panel.appendChild(latestBox);
-    }
-
-    var updated = document.createElement("p");
-    updated.className = "intel-updated";
-    var updatedDate = data && data.lastUpdated ? new Date(data.lastUpdated) : null;
-    updated.textContent = "Intel synced: " + (updatedDate && !Number.isNaN(updatedDate.getTime())
-      ? updatedDate.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })
-      : "waiting for the next bot run") + " · refreshes automatically";
-    panel.appendChild(updated);
-
-    var hint = document.createElement("p");
-    hint.className = "intel-hint-line";
-    hint.textContent = "You found the hidden terminal — re-open any time by typing \"sgu\".";
-    panel.appendChild(hint);
-
-    backdrop.appendChild(panel);
-    backdrop.addEventListener("click", function (event) {
-      if (event.target === backdrop) backdrop.remove();
+  /* ---------------- Install as app (service worker) ---------------- */
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {
+        // Install silently unavailable (e.g. preview sandbox) — never breaks the page.
+      });
     });
-    document.addEventListener("keydown", function onEsc(event) {
-      if (event.key === "Escape") {
-        backdrop.remove();
-        document.removeEventListener("keydown", onEsc);
-      }
-    });
-    document.body.appendChild(backdrop);
   }
 
-  // Console breadcrumb for the curious ones.
   if (window.console && console.log) {
-    console.log("%cSGU %c— psst… type \"sgu\" on the page for channel intel 🕵️",
+    console.log("%cSGU %c— psst… try typing \"god\" 👑",
       "color:#ffb100;font-weight:800;font-size:16px", "color:#8a93a6");
   }
+
+  mount();
 })();

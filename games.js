@@ -429,18 +429,41 @@ window.GamesUtils = (function () {
     }
     body.appendChild(metadata);
 
-    // Urgent countdown pill on the face, gamer style.
+    // Live countdown pill: ticks every second (setInterval ticker below).
     const endsIn = endsInText(item);
     if (endsIn && endsIn !== "expired") {
       const dates = document.createElement("div");
       dates.className = "game-dates";
       const pill = textElement("span", "game-date-chip game-date-end", (endsInUrgent(item) ? "⚡ " : "⏳ ") + endsIn);
+      pill.setAttribute("data-end", item.endDate);
       if (endsInUrgent(item)) pill.classList.add("urgent");
       dates.appendChild(pill);
       body.appendChild(dates);
     }
 
-    // Prices live only inside the Details overlay — the tile stays clean.
+    // One compact price line on the face — visible before AND after hover.
+    {
+      const faceDetails = priceDetails(item);
+      const faceCurrency = itemCurrency(item);
+      const faceWorth = formatMoney(faceDetails.originalValue, faceCurrency);
+      const faceWorthFree = faceDetails.valueFromBadge
+        || (Number.isFinite(faceDetails.originalAmount) && faceDetails.originalAmount > 0 && faceDetails.saleAmount === 0);
+      const facePrices = document.createElement("div");
+      facePrices.className = "game-prices face-prices";
+      if (item.type === "offer") {
+        const original = formatMoney(faceDetails.originalValue, faceCurrency);
+        const sale = formatMoney(faceDetails.saleValue, faceCurrency);
+        if (original) facePrices.appendChild(textElement("span", "game-price-original", original));
+        if (sale) facePrices.appendChild(textElement("span", "game-price-sale", sale));
+      } else if (item.type === "f2p") {
+        facePrices.appendChild(textElement("span", "game-price-sale", "Free forever"));
+        if (faceWorth && !faceWorthFree) facePrices.appendChild(textElement("span", "game-price-original", faceWorth));
+      } else {
+        facePrices.appendChild(textElement("span", "game-price-sale", "Free"));
+        if (faceWorth) facePrices.appendChild(textElement("span", faceWorthFree ? "game-price-value" : "game-price-original", `Worth ${faceWorth}`));
+      }
+      if (facePrices.childNodes.length) body.appendChild(facePrices);
+    }
 
     const footer = document.createElement("div");
     footer.className = "game-card-footer";
@@ -519,8 +542,7 @@ window.GamesUtils = (function () {
     detailDates.className = "game-dates";
     if (item.date) detailDates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
     if (item.endDate) {
-      const endLabel = endsIn ? `${endsIn} · ${formatDate(item.endDate)}` : `Ends ${formatDate(item.endDate)}`;
-      detailDates.appendChild(textElement("span", "game-date-chip game-date-end", endLabel));
+      detailDates.appendChild(textElement("span", "game-date-chip game-date-end", `Ends ${formatDate(item.endDate)}`));
     }
     if (detailDates.childNodes.length) overlay.appendChild(detailDates);
 
@@ -554,6 +576,34 @@ window.GamesUtils = (function () {
     return card;
   }
 
+  /* Live countdown ticker: every pill with data-end ticks every second.
+     Starts lazily the first time a list renders — one interval for the page. */
+  let tickerStarted = false;
+
+  function startTicker() {
+    if (tickerStarted) return;
+    tickerStarted = true;
+    setInterval(function () {
+      document.querySelectorAll(".game-date-end[data-end]").forEach(function (pill) {
+        const end = Date.parse(pill.getAttribute("data-end"));
+        if (!Number.isFinite(end)) return;
+        const diff = end - Date.now();
+        if (diff <= 0) {
+          pill.remove();
+          return;
+        }
+        const seconds = Math.floor(diff / 1000);
+        const days = Math.floor(seconds / 86400);
+        const hours = Math.floor((seconds % 86400) / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+        const clock = `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        pill.textContent = days >= 1 ? `⚡ ${days}d ${clock} left` : `⚡ ${clock} left`;
+        pill.classList.add("urgent");
+      });
+    }, 1000);
+  }
+
   function renderList(containerEl, items, emptyText, options) {
     if (!containerEl) return;
     containerEl.textContent = "";
@@ -566,6 +616,7 @@ window.GamesUtils = (function () {
       return;
     }
     items.forEach(function (item) { containerEl.appendChild(renderCard(item, options)); });
+    startTicker();
   }
 
   /* "From the channel": shows the channel's own latest uploads (from
