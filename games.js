@@ -421,6 +421,7 @@ window.GamesUtils = (function () {
     const metadata = document.createElement("div");
     metadata.className = "game-card-meta";
     const genre = guessGenre(item);
+    card.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game"));
     metadata.lastChild.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
@@ -548,17 +549,6 @@ window.GamesUtils = (function () {
 
     if (settings.showHowTo && item.type === "giveaway" && giveawayTypeOf(item) === "game") {
       overlay.appendChild(buildHowToStrip(item));
-    }
-
-    if (item.url) {
-      const openIn = document.createElement("a");
-      openIn.className = "btn btn-primary game-open";
-      openIn.href = item.url;
-      openIn.target = "_blank";
-      openIn.rel = "noopener";
-      openIn.textContent = "GET IT ↗";
-      openIn.setAttribute("aria-label", `Open ${item.title || "listing"}`);
-      overlay.appendChild(openIn);
     }
 
     more.addEventListener("click", function (event) {

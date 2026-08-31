@@ -476,11 +476,11 @@
 .game-genre-chip[data-genre="horror"]     { border-color: rgba(239, 68, 68, .4);   color: #ef4444; background: rgba(239, 68, 68, .08); }
 .game-genre-chip[data-genre="f2p"]        { border-color: rgba(52, 211, 153, .4);  color: #34d399; background: rgba(52, 211, 153, .08); }
 
-/* Juicy card hover: lift + amber glow + gentle image zoom */
+/* Juicy card hover: glow grows, image zooms — the card and its buttons
+   never move, so GET IT stays exactly where it is */
 .game-card:hover,
 .game-card:focus-within {
   border-color: rgba(255, 177, 0, .6);
-  transform: translateY(-4px);
   box-shadow: 0 14px 40px -18px rgba(255, 177, 0, .45);
 }
 
@@ -543,15 +543,22 @@
   font: 700 10px/1.2 var(--font-mono);
 }
 
-/* ---- Hover / tap details overlay: full info slides up ---- */
+/* ---- Hover / tap details overlay: slides up BEHIND the button bar so
+   GET IT / Details never move ---- */
+.game-card .game-card-footer {
+  position: relative;
+  z-index: 7;
+  background: var(--panel);
+}
+
 .game-card-details {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding: 18px;
+  padding: 18px 18px 86px;
   overflow-y: auto;
   background: linear-gradient(180deg, rgba(9, 12, 16, .94), rgba(13, 17, 23, .98));
   backdrop-filter: blur(6px);
@@ -926,19 +933,32 @@
 }
 
 /* =========================================================================
-   MORE COLOURS: animated multi-colour CTAs + GOD MODE rainbow
+   COLOURS RELATED TO THE GAME: the CTA picks up the card's genre colour —
+   static, calm, no chameleon cycling. GOD MODE stays the only rainbow.
    ========================================================================= */
-.game-card .game-open {
-  background: linear-gradient(120deg, #ffb100, #ff5e3a, #ff3d81, #00e5ff, #ffb100);
-  background-size: 300% 100%;
-  animation: ctaShift 6s linear infinite;
-}
-
 @keyframes ctaShift {
-  to { background-position: 300% 0; }
+  to { background-position: 400% 0; }
 }
 
-/* Type "god" anywhere → GOD MODE: full rainbow gamer buttons */
+.game-card .game-open {
+  background: linear-gradient(135deg, #ffb100, #ff5e3a);
+  box-shadow: 0 6px 18px -6px rgba(255, 94, 58, .55);
+}
+
+.game-card[data-genre="adventure"] .game-open  { background: linear-gradient(135deg, #2dd4bf, #0f766e); box-shadow: 0 6px 18px -6px rgba(45, 212, 191, .55); }
+.game-card[data-genre="action"] .game-open     { background: linear-gradient(135deg, #ff5e3a, #c2410c); box-shadow: 0 6px 18px -6px rgba(255, 94, 58, .55); }
+.game-card[data-genre="shooter"] .game-open    { background: linear-gradient(135deg, #ff3d81, #c31450); box-shadow: 0 6px 18px -6px rgba(255, 61, 129, .55); }
+.game-card[data-genre="racing"] .game-open     { background: linear-gradient(135deg, #ff8a00, #ff3d00); box-shadow: 0 6px 18px -6px rgba(255, 138, 0, .55); }
+.game-card[data-genre="rpg"] .game-open        { background: linear-gradient(135deg, #a78bfa, #6d28d9); box-shadow: 0 6px 18px -6px rgba(167, 139, 250, .55); }
+.game-card[data-genre="strategy"] .game-open   { background: linear-gradient(135deg, #a3e635, #4d7c0f); box-shadow: 0 6px 18px -6px rgba(163, 230, 53, .55); }
+.game-card[data-genre="simulation"] .game-open { background: linear-gradient(135deg, #38bdf8, #0369a1); box-shadow: 0 6px 18px -6px rgba(56, 189, 248, .55); }
+.game-card[data-genre="sports"] .game-open     { background: linear-gradient(135deg, #4ade80, #15803d); box-shadow: 0 6px 18px -6px rgba(74, 222, 128, .55); }
+.game-card[data-genre="puzzle"] .game-open     { background: linear-gradient(135deg, #f472b6, #be185d); box-shadow: 0 6px 18px -6px rgba(244, 114, 182, .55); }
+.game-card[data-genre="platformer"] .game-open { background: linear-gradient(135deg, #facc15, #a16207); box-shadow: 0 6px 18px -6px rgba(250, 204, 21, .55); }
+.game-card[data-genre="horror"] .game-open     { background: linear-gradient(135deg, #ef4444, #7f1d1d); box-shadow: 0 6px 18px -6px rgba(239, 68, 68, .55); }
+.game-card[data-genre="f2p"] .game-open        { background: linear-gradient(135deg, #34d399, #047857); box-shadow: 0 6px 18px -6px rgba(52, 211, 153, .55); }
+
+/* Type "god" anywhere → GOD MODE: full rainbow gamer buttons (easter egg only) */
 .sgu-god-mode .game-card .game-open,
 .sgu-god-mode .btn-gamer {
   background: linear-gradient(120deg, #ff3d81, #ffb100, #34d399, #00e5ff, #a78bfa, #ff3d81);
@@ -946,6 +966,44 @@
   color: #0a0d11;
   animation: ctaShift 3s linear infinite;
   box-shadow: 0 0 26px -6px rgba(0, 229, 255, .7);
+}
+
+/* ---- Install-the-app chip (appears only when the browser allows install).
+   Installed users launch SGU from their home screen; everyone else simply
+   keeps using the website. ---- */
+.sgu-install-chip {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1500;
+  padding: 11px 16px;
+  border: 1px solid rgba(52, 211, 153, .5);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(9, 12, 16, .96), rgba(14, 18, 24, .96));
+  color: var(--green);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: .05em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -12px rgba(52, 211, 153, .5);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.sgu-install-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -12px rgba(52, 211, 153, .7);
+}
+
+.sgu-install-chip .x {
+  margin-left: 10px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgu-god-mode .game-card .game-open,
+  .sgu-god-mode .btn-gamer {
+    animation: none;
+    background: linear-gradient(120deg, #ffb100, #ff5e3a);
+  }
 }
 
 /* Compact price line on the card face (visible before AND after hover) */
