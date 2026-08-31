@@ -144,6 +144,44 @@ window.GamesUtils = (function () {
     return `Ends ${formatDate(item.endDate)}`;
   }
 
+  /* Tiny vibe category for the card face — one or two words, colour-coded.
+     Guessed from the title first (most honest), then the description.
+     Fallback is a neutral "Game" — never a fake specific genre. */
+  const GENRE_PATTERNS = [
+    ["racing", /\b(racing|racer|drift|moto(r)?|kart|car\b|cars\b|speed|horse racing)\b/i],
+    ["shooter", /\b(shooter|shoot(er)?|fps|zombie|zombies|gun|warfare|strike|battle royale|survival shooter)\b/i],
+    ["horror", /\b(horror|scary|haunted|creepy|nightmare|fear)\b/i],
+    ["rpg", /\b(rpg|role[- ]play|dungeon|souls|fantasy|magic|dragon|quest|loot|rune)\b/i],
+    ["strategy", /\b(strategy|tactics|tower defense|tycoon|empire|kingdom|builder|colony|army)\b/i],
+    ["simulation", /\b(simulator|simulation|farming|farm\b|flight|truck|bus|life sim|hospital|school)\b/i],
+    ["sports", /\b(football|soccer|cricket|basketball|golf|tennis|hockey|skate|boxing|wrestling)\b/i],
+    ["puzzle", /\b(puzzle|match[- ]3|block|brain|logic|maze|sudoku|minesweeper)\b/i],
+    ["platformer", /\b(platformer|side[- ]scroll|jump|runner|parkour)\b/i],
+    ["adventure", /\b(adventure|explore|island|survival|craft|world|story|journey|open[- ]world|mystery)\b/i],
+    ["action", /\b(action|fight|combat|ninja|samurai|arena|boss)\b/i]
+  ];
+
+  function guessGenre(item) {
+    if (!item) return "game";
+    if (item.type === "f2p" || /free[- ]to[- ]play/i.test(String(item.sourceType || ""))) return "f2p";
+    const title = String(item.title || "");
+    const text = `${title} ${item.description || ""}`;
+    for (const [genre, pattern] of GENRE_PATTERNS) {
+      if (pattern.test(title)) return genre;
+    }
+    for (const [genre, pattern] of GENRE_PATTERNS) {
+      if (pattern.test(text)) return genre;
+    }
+    return "game";
+  }
+
+  const GENRE_LABELS = {
+    racing: "🏎️ Racing", shooter: "🎯 Shooter", horror: "👻 Horror", rpg: "🐉 RPG",
+    strategy: "♟️ Strategy", simulation: "🛠️ Simulator", sports: "⚽ Sports",
+    puzzle: "🧩 Puzzle", platformer: "🕹️ Platformer", adventure: "🗺️ Adventure",
+    action: "💥 Action", f2p: "♾️ Free-to-Play", game: "🎮 Game"
+  };
+
   function hostname(value) {
     if (!value) return "";
     try {
@@ -368,57 +406,43 @@ window.GamesUtils = (function () {
 
     const body = document.createElement("div");
     body.className = "game-card-body";
+
     body.appendChild(textElement("h3", "game-card-title", item.title || "Untitled drop"));
 
+    // Minimal vibe row: colour-coded genre chip + store chip (+ giveaway type)
     const metadata = document.createElement("div");
     metadata.className = "game-card-meta";
+    const genre = guessGenre(item);
+    metadata.appendChild(textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game"));
+    metadata.lastChild.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
     if (item.type === "giveaway") {
       metadata.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
     }
     body.appendChild(metadata);
 
-    const details = priceDetails(item);
-    const sourceCurrency = itemCurrency(item);
-    const original = formatMoney(details.originalValue, sourceCurrency);
-    const isFreeValue = details.valueFromBadge
-      || (Number.isFinite(details.originalAmount) && details.originalAmount > 0 && details.saleAmount === 0);
-    const sale = isFreeValue ? "Free" : formatMoney(details.saleValue, sourceCurrency);
-    if (original || sale) {
-      const prices = document.createElement("div");
-      prices.className = "game-prices";
-      if (original) {
-        const originalLabel = isFreeValue ? `Value ${original}` : original;
-        const originalClass = isFreeValue ? "game-price-value" : "game-price-original";
-        prices.appendChild(textElement("span", originalClass, originalLabel));
+    // Urgent? Keep a single short "Ends in…" pill on the face.
+    const endsIn = endsInText(item);
+    if (/^Ends in/.test(endsIn)) {
+      const dates = document.createElement("div");
+      dates.className = "game-dates";
+      dates.appendChild(textElement("span", "game-date-chip game-date-end", endsIn));
+      body.appendChild(dates);
+    }
+
+    // Paid deals keep one tiny price line on the face — free items stay clean.
+    if (item.type === "offer") {
+      const details = priceDetails(item);
+      const sourceCurrency = itemCurrency(item);
+      const original = formatMoney(details.originalValue, sourceCurrency);
+      const sale = formatMoney(details.saleValue, sourceCurrency);
+      if (sale || original) {
+        const prices = document.createElement("div");
+        prices.className = "game-prices";
+        if (original) prices.appendChild(textElement("span", "game-price-original", original));
+        if (sale) prices.appendChild(textElement("span", "game-price-sale", sale));
+        body.appendChild(prices);
       }
-      if (sale) prices.appendChild(textElement("span", "game-price-sale", sale));
-      body.appendChild(prices);
-    }
-
-    const approximate = approximateInr(item, details);
-    if (approximate) {
-      const inr = textElement("div", "game-price-inr", approximate.text);
-      inr.title = `Reference conversion using Frankfurter's USD/INR rate dated ${formatDate(`${approximate.date}T00:00:00Z`)}. This is not an Indian regional store or checkout price.`;
-      body.appendChild(inr);
-    }
-
-    if (item.description || item.note) {
-      body.appendChild(textElement("p", "game-card-description", item.description || item.note));
-    }
-
-    const dates = document.createElement("div");
-    dates.className = "game-dates";
-    if (item.date) dates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
-    if (item.endDate) {
-      const endsIn = endsInText(item);
-      const endLabel = /^Ends in/.test(endsIn) ? `${endsIn} (${formatDate(item.endDate)})` : endsIn || `Ends ${formatDate(item.endDate)}`;
-      dates.appendChild(textElement("span", "game-date-chip game-date-end", endLabel));
-    }
-    if (dates.childNodes.length) body.appendChild(dates);
-
-    if (settings.showHowTo && item.type === "giveaway" && giveawayTypeOf(item) === "game") {
-      body.appendChild(buildHowToStrip(item));
     }
 
     const footer = document.createElement("div");
@@ -429,23 +453,107 @@ window.GamesUtils = (function () {
       open.href = item.url;
       open.target = "_blank";
       open.rel = "noopener";
-      open.textContent = "Open ↗";
+      open.textContent = "GET IT ↗";
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
       footer.appendChild(open);
     }
-    if (item.type === "giveaway" && !settings.showHowTo) {
-      const watch = document.createElement("a");
-      watch.className = "btn btn-ghost game-open";
-      watch.target = "_blank";
-      watch.rel = "noopener";
-      watch.href = item.howToVideoUrl
-        || `https://www.youtube.com/results?search_query=${encodeURIComponent(`how to get ${item.title || ""} free`)}`;
-      watch.textContent = "▶ Video";
-      watch.setAttribute("aria-label", `Watch how to get ${item.title || "this giveaway"}`);
-      footer.appendChild(watch);
-    }
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "game-details-toggle";
+    more.textContent = "Details";
+    more.setAttribute("aria-expanded", "false");
+    more.setAttribute("aria-label", `Show details for ${item.title || "listing"}`);
+    footer.appendChild(more);
     body.appendChild(footer);
-    card.append(media, body);
+
+    // ---- Hover / tap details overlay: the full story lives here ----
+    const overlay = document.createElement("div");
+    overlay.className = "game-card-details";
+
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "game-details-close";
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "Hide details");
+    overlay.appendChild(close);
+
+    overlay.appendChild(textElement("h4", "game-details-title", item.title || "Untitled drop"));
+
+    const genreRow = document.createElement("div");
+    genreRow.className = "game-card-meta";
+    const genreChip = textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game");
+    genreChip.setAttribute("data-genre", genre);
+    genreRow.appendChild(genreChip);
+    genreRow.appendChild(textElement("span", "game-store", normalizeStore(item)));
+    if (item.type === "giveaway") {
+      genreRow.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
+    }
+    overlay.appendChild(genreRow);
+
+    if (item.description || item.note) {
+      overlay.appendChild(textElement("p", "game-card-description", item.description || item.note));
+    }
+
+    const fullDetails = priceDetails(item);
+    const fullCurrency = itemCurrency(item);
+    const fullOriginal = formatMoney(fullDetails.originalValue, fullCurrency);
+    const fullIsFreeValue = fullDetails.valueFromBadge
+      || (Number.isFinite(fullDetails.originalAmount) && fullDetails.originalAmount > 0 && fullDetails.saleAmount === 0);
+    const fullSale = fullIsFreeValue ? "Free" : formatMoney(fullDetails.saleValue, fullCurrency);
+    if (fullOriginal || fullSale) {
+      const prices = document.createElement("div");
+      prices.className = "game-prices";
+      if (fullOriginal) {
+        prices.appendChild(textElement("span", fullIsFreeValue ? "game-price-value" : "game-price-original",
+          fullIsFreeValue ? `Worth ${fullOriginal}` : fullOriginal));
+      }
+      if (fullSale) prices.appendChild(textElement("span", "game-price-sale", fullSale));
+      overlay.appendChild(prices);
+    }
+
+    const approximate = approximateInr(item, fullDetails);
+    if (approximate) {
+      const inr = textElement("div", "game-price-inr", approximate.text);
+      inr.title = `Reference conversion using Frankfurter's USD/INR rate dated ${formatDate(`${approximate.date}T00:00:00Z`)}. This is not an Indian regional store or checkout price.`;
+      overlay.appendChild(inr);
+    }
+
+    const detailDates = document.createElement("div");
+    detailDates.className = "game-dates";
+    if (item.date) detailDates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
+    if (item.endDate) {
+      const endLabel = endsIn || `Ends ${formatDate(item.endDate)}`;
+      detailDates.appendChild(textElement("span", "game-date-chip game-date-end", endLabel));
+    }
+    if (detailDates.childNodes.length) overlay.appendChild(detailDates);
+
+    if (settings.showHowTo && item.type === "giveaway" && giveawayTypeOf(item) === "game") {
+      overlay.appendChild(buildHowToStrip(item));
+    }
+
+    if (item.url) {
+      const openIn = document.createElement("a");
+      openIn.className = "btn btn-primary game-open";
+      openIn.href = item.url;
+      openIn.target = "_blank";
+      openIn.rel = "noopener";
+      openIn.textContent = "GET IT ↗";
+      openIn.setAttribute("aria-label", `Open ${item.title || "listing"}`);
+      overlay.appendChild(openIn);
+    }
+
+    more.addEventListener("click", function (event) {
+      event.preventDefault();
+      const revealed = card.classList.toggle("revealed");
+      more.setAttribute("aria-expanded", revealed ? "true" : "false");
+    });
+    close.addEventListener("click", function (event) {
+      event.preventDefault();
+      card.classList.remove("revealed");
+      more.setAttribute("aria-expanded", "false");
+    });
+
+    card.append(media, body, overlay);
     return card;
   }
 
@@ -563,6 +671,8 @@ window.GamesUtils = (function () {
     byType,
     trustedHomepage,
     giveawayTypeOf,
+    guessGenre,
+    genreLabel: function (item) { return GENRE_LABELS[guessGenre(item)] || "Game"; },
     giveawayTypeLabel: function (item) { return GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"; },
     renderChannelVideos,
     endsInText,
