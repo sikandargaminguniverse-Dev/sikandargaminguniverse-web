@@ -777,7 +777,9 @@ window.GamesUtils = (function () {
 
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
-      return game && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && !isExpired(game);
+      // Always-free 60-day rule: games still inside their 60-day proof window
+    // (provenFree === false) wait in the data but never reach the page.
+    return game && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && game.provenFree !== false && !isExpired(game);
     });
   }
 
