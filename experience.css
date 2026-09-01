@@ -352,6 +352,148 @@ body::after{
 }
 
 /* =========================================================================
+   SGU DAILY INTEL — side launcher + slim slide-in panel (never fullscreen)
+   ========================================================================= */
+.sgu-intel-launcher {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1500;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 177, 0, .5);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(18, 22, 29, .96), rgba(9, 12, 16, .96));
+  color: var(--amber);
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(255, 177, 0, .55);
+  transition: transform .25s ease, box-shadow .15s, opacity .25s;
+}
+
+.sgu-intel-launcher:hover,
+.sgu-intel-launcher.active {
+  transform: scale(1.08);
+  box-shadow: 0 14px 36px -10px rgba(255, 177, 0, .75);
+}
+
+/* Tucked away while scrolling down — slides back on scroll up */
+.sgu-intel-launcher.away {
+  transform: translateX(calc(100% + 26px));
+  opacity: .25;
+  pointer-events: none;
+}
+
+.sgu-intel-launcher.away:hover {
+  transform: translateX(calc(100% + 26px));
+}
+
+.sgu-intel-panel {
+  position: fixed;
+  right: 14px;
+  bottom: 74px;
+  z-index: 1500;
+  width: min(320px, calc(100vw - 28px));
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(255, 177, 0, .45);
+  background: linear-gradient(180deg, rgba(9, 12, 16, .97), rgba(14, 18, 24, .99));
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, .8), 0 0 30px -14px rgba(255, 177, 0, .4);
+  transform: translateY(16px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .28s ease, opacity .28s ease, visibility .28s;
+  font-family: var(--font-mono);
+}
+
+.sgu-intel-panel.open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.sgu-intel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--amber);
+  font: 800 11px/1 var(--font-mono);
+  letter-spacing: .14em;
+}
+
+.sgu-intel-close {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: 700 12px/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.sgu-intel-close:hover {
+  color: var(--magenta);
+  border-color: var(--magenta);
+}
+
+.sgu-intel-date {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--green);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.sgu-intel-tip {
+  margin: 0 0 12px;
+  color: var(--text);
+  font: 500 13px/1.6 var(--font-body);
+  transition: opacity .2s;
+}
+
+.sgu-intel-tip.flip {
+  animation: tipFlip .3s ease;
+}
+
+@keyframes tipFlip {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sgu-intel-hint {
+  display: block;
+  margin-top: 10px;
+  color: #4a5266;
+  font: 500 9px/1.4 var(--font-mono);
+}
+
+/* God mode toast */
+.sgu-toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 2000;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border: 1px solid var(--amber);
+  background: rgba(9, 12, 16, .95);
+  color: var(--amber);
+  font: 800 13px/1 var(--font-mono);
+  letter-spacing: .1em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: 0 0 40px -10px rgba(255, 177, 0, .7);
+  animation: toastIn .25s ease;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+
+/* =========================================================================
    DAY THEMES — corners + a faint glow change on special days.
    daytheme.js sets data-day + the --radius/--corner-glow values; this just
    consumes them. Default days: untouched, exactly as designed.
@@ -541,4 +683,10 @@ body::after{
 
   /* Sticky sub-bars inside cards stay put */
   .game-card .game-card-footer{ background: var(--panel); }
+
+  /* Daily Intel widget: dock it neatly in the bottom-right corner on phones
+     and keep the ☀ theme / ♫ sound buttons beside it — nothing floats
+     over the content or overlaps the bulb. */
+  .sgu-intel-launcher{ right: 12px; bottom: 12px; width: 46px; height: 46px; font-size: 20px; }
+  .sgu-experience-controls{ right: 66px; bottom: 12px; }
 }
