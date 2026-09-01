@@ -1,5 +1,6 @@
 {
-  "lastUpdated": "preview-seed",
+  "lastUpdated": "2026-09-01T04:19:13.725Z",
+  "videos": [],
   "items": [
     {
       "name": "Epic Games Store",
@@ -15,26 +16,6 @@
       "name": "Xbox",
       "url": "https://www.youtube.com/@xbox",
       "note": "Default channel — Game Pass and free-play days. Remove or add your own in /admin."
-    }
-  ],
-  "videos": [
-    {
-      "title": "I Finally Got ICE FRUIT in Blox Fruits!",
-      "url": "https://www.youtube.com/watch?v=4FfJTib1M9M",
-      "channel": "Sikandar Gaming Universe",
-      "published": "2026-08-30T16:00:22+00:00"
-    },
-    {
-      "title": "I Finally Got a PAID Brand Collaboration… Then THIS Happened 💀 | Part 1",
-      "url": "https://www.youtube.com/shorts/22IDPzi_pf8",
-      "channel": "Sikandar Gaming Universe",
-      "published": "2026-08-29T13:30:24+00:00"
-    },
-    {
-      "title": "@FarooqAhmadYT  Is No More 🕊️💔",
-      "url": "https://www.youtube.com/shorts/nCPqpuNT_Ss",
-      "channel": "Sikandar Gaming Universe",
-      "published": "2026-08-28T13:37:06+00:00"
     }
   ]
 }

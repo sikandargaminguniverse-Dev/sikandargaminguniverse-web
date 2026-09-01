@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-08-30T17:40:43.808Z",
+  "lastUpdated": "2026-09-01T04:19:13.725Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.47,
-    "date": "2026-08-29",
+    "rate": 95.34,
+    "date": "2026-09-01",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
@@ -18,6 +18,7 @@
       "title": "Microsoft Flight Simulator Suite: Themes Reimagined (Steam) Giveaway",
       "description": "Score Microsoft Flight Simulator Suite: Themes Reimagined (Soundrack) for FREE via Steam!",
       "url": "https://www.gamerpower.com/open/microsoft-flight-simulator-suite-themes-reimagined-steam-giveaway",
+      "giveawayType": "song-theme",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -31,58 +32,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "song-theme"
-    },
-    {
-      "id": "gamerpower-3749",
-      "source": "gamerpower",
-      "sourceId": "3749",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6a8321de68bfd.jpg",
-      "title": "World of Tanks 16th Anniversary Gift Pack",
-      "description": "World of Tanks is turning 16, and you can claim a bunch of in-game items for free just by creating an account. Even if you’re already a WoT player, there are gifts for you too!",
-      "url": "https://www.gamerpower.com/open/world-of-tanks-16th-anniversary-gift-pack",
-      "platform": "PC",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-08-17T10:59:42.000Z",
-      "endDate": "2026-08-31T23:59:00.000Z",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "DLC",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
-    },
-    {
-      "id": "gamerpower-3739",
-      "source": "gamerpower",
-      "sourceId": "3739",
-      "sourceType": "Early Access",
-      "image": "https://www.gamerpower.com/offers/1b/6a7612ab0b8e8.jpg",
-      "title": "Drop Loot (Playtest) Steam Key Giveaway",
-      "description": "Claim your free Drop Loot Playtest Steam Key and join the playtest!",
-      "url": "https://www.gamerpower.com/open/drop-loot-playtest-steam-key-giveaway",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-08-07T13:15:23.000Z",
-      "endDate": "",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Early Access",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3728",
@@ -93,6 +43,7 @@
       "title": "Reverse: 1999 Bonus Pack Key Giveaway",
       "description": "Claim your free Reverse: 1999 Bonus Pack Key and unlock in-game items for Reverse: 1999 including Picrasma Candy, Dust and Sharpodonty.",
       "url": "https://www.gamerpower.com/open/reverse-1999-bonus-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Android, iOS",
       "store": "",
       "sourceStore": "",
@@ -106,33 +57,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
-    },
-    {
-      "id": "gamerpower-3723",
-      "source": "gamerpower",
-      "sourceId": "3723",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6a678fd0be9b0.jpg",
-      "title": "DragonSword: Awakening - Abyssal Direwolf (Steam) Giveaway",
-      "description": "Claim DragonSword : Awakening - Familiar : Abyssal Direwolf (DLC) for free on Steam for a limited time (Until August 31, 2026)! Please note the game is required to enjoy this DLC content.",
-      "url": "https://www.gamerpower.com/open/dragonsword-awakening-abyssal-direwolf-steam-giveaway",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-07-27T13:05:20.000Z",
-      "endDate": "2026-08-31T23:59:00.000Z",
-      "originalPrice": "7.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $7.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3719",
@@ -143,6 +68,7 @@
       "title": "Fantasy Grounds Dragons NPC Dice Pack Volume 1 Steam Key Giveaway",
       "description": "Claim your free Fantasy Grounds Dragons NPC Dice Pack Volume 1 (DLC) Steam key. Please note that this DLC giveaway requires the base game and 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP for free every day simply by logging into the website.",
       "url": "https://www.gamerpower.com/open/fantasy-grounds-dragons-npc-dice-pack-volume-1-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -156,8 +82,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3718",
@@ -168,6 +93,7 @@
       "title": "Deadswitch Combat Vehicle Bundle Steam Key Giveaway",
       "description": "Claim your free Deadswitch Combat Vehicle Bundle (DLC) Steam key. Please note that this DLC giveaway requires the base game and 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP for free every day simply by logging into the website.",
       "url": "https://www.gamerpower.com/open/deadswitch-combat-vehicle-bundle-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -181,8 +107,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3704",
@@ -193,6 +118,7 @@
       "title": "GOALS: AMD Kit Key Giveaway",
       "description": "Claim your free key with the AMD Advanced Kit and enjoy GOALS in style. Please note the base game GOALS (free-to-play) is required to enjoy this DLC content.",
       "url": "https://www.gamerpower.com/open/goals-amd-kit-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -206,8 +132,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3696",
@@ -218,6 +143,7 @@
       "title": "World of Warships Alienware Flag Pack Key Giveaway",
       "description": "Redeem your Alienware Flag key in World of Warships and set sail in style.",
       "url": "https://www.gamerpower.com/open/world-of-warships-alienware-flag-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -231,8 +157,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3691",
@@ -243,6 +168,7 @@
       "title": "Crystal Saga Nova: Free Gift Pack Keys",
       "description": "Claim your free Crystal Saga Nova Gift Pack key and unlock free in-game items including Dragon Coins and more!",
       "url": "https://www.gamerpower.com/open/crystal-saga-nova-free-gift-pack-keys",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -256,33 +182,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
-    },
-    {
-      "id": "gamerpower-3686",
-      "source": "gamerpower",
-      "sourceId": "3686",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6a30710ca9c7d.jpg",
-      "title": "Mongil: Star Dive Gift Pack Key Giveaway",
-      "description": "Claim your free Mongil: Star Dive Gift Pack Key and unlock 50,000 In-Game Gold and Cappy Mama 2 Monsterling.",
-      "url": "https://www.gamerpower.com/open/mongil-star-dive-gift-pack-key-giveaway",
-      "platform": "PC, Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-06-15T17:39:24.000Z",
-      "endDate": "2026-08-31T14:55:54.000Z",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "DLC",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3675",
@@ -293,6 +193,7 @@
       "title": "Neverwinter: Cape of the Noble North Key Giveaway",
       "description": "Claim your free Neverwinter Cape of the Noble North key, unlock this cosmetic item, and explore Neverwinter in style.",
       "url": "https://www.gamerpower.com/open/neverwinter-cape-of-the-noble-north-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -306,8 +207,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3656",
@@ -318,6 +218,7 @@
       "title": "007 First Light: Ops Radiant Outfit Key Giveaway",
       "description": "Redeem the 007 First Light: Ops Radiant Outfit Key to unlock the Ops Radiant outfit for 007. Please note this giveaway requires 5 ARP (Alienware Rewards Points) to claim a key. Fortunately, you can earn ARP daily for free.",
       "url": "https://www.gamerpower.com/open/007-first-light-ops-radiant-outfit-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Xbox Series X|S, Nintendo Switch",
       "store": "",
       "sourceStore": "",
@@ -331,8 +232,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3624",
@@ -343,6 +243,7 @@
       "title": "Without a Hitch UFO Hat Key Giveaway",
       "description": "Grab your free Without a Hitch UFO hat and show off your extraterrestrial style!",
       "url": "https://www.gamerpower.com/open/without-a-hitch-ufo-hat-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -356,8 +257,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1920",
@@ -368,6 +268,7 @@
       "title": "Genshin Impact: New Primogems Codes",
       "description": "Grab these NEW Genshin Impact: Primogems Codes before they expire and unlock several in-game items for Genshin Impact including Primogems, ora, Hero's Wit and much more!",
       "url": "https://www.gamerpower.com/open/genshin-impact-new-primogems-codes",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Playstation 4",
       "store": "",
       "sourceStore": "",
@@ -381,8 +282,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3592",
@@ -393,6 +293,7 @@
       "title": "Arknights: Endfield Gift Pack Key Giveaway",
       "description": "Claim your free Arknights: Endfield Gift Pack Key and unlock 5,000 T-Creds and 10 Intermediate Combat Records. Please note that 5 ARP (Arena Rewards Points) are required to claim this key.",
       "url": "https://www.gamerpower.com/open/arknights-endfield-gift-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Android, iOS",
       "store": "",
       "sourceStore": "",
@@ -406,8 +307,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3584",
@@ -418,6 +318,7 @@
       "title": "Super Animal Royale Bundle Key Giveaway",
       "description": "Claim your free Super Animal Royale bundle key and unlock free in-game items, including an outfit, hairband, pen melee weapon, and book gravestone. Please note that 5 ARP (Arena Rewards Points) are required to claim this key.",
       "url": "https://www.gamerpower.com/open/super-animal-royale-bundle-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -431,8 +332,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3582",
@@ -443,6 +343,7 @@
       "title": "Idle Champions Lae'zel Key Giveaway",
       "description": "Claim your free Idle Champions Lae'zel Key and unlock the Champion Lae'zel and Three Gold Lae'zel Chests. Please note this DLC giveaway requires the base game and 5 ARP to claim a key. Fortunately, you can earn ARP daily for free.",
       "url": "https://www.gamerpower.com/open/idle-champions-lae-zel-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Xbox Series X|S, Playstation 4, Xbox One, Android, iOS",
       "store": "",
       "sourceStore": "",
@@ -456,8 +357,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3568",
@@ -468,6 +368,7 @@
       "title": "Deadswitch Combat: Soldier Bundle (Steam) Giveaway",
       "description": "Claim your free Deadswitch Combat: Soldier Bundle Steam DLC key and unlock all 300+ soldier items! Please note this DLC giveaway requires the base game and 5 ARP to claim a key. Fortunately, you can earn ARP daily for free.",
       "url": "https://www.gamerpower.com/open/deadswitch-combat-soldier-bundle-steam-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -481,8 +382,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3513",
@@ -493,6 +393,7 @@
       "title": "Star Trek Online: Corruption Gift Pack Key Giveaway",
       "description": "Claim your free Star Trek Online: Corruption Gift Pack Key and unlock free in-game items, including 1 Terran Empire Odyssey Outfit, 1 Elite Services Pack, and 1 Small XP Boost. Please note that 5 ARP (Arena Reward Points) are required to claim this key.",
       "url": "https://www.gamerpower.com/open/star-trek-online-corruption-gift-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -506,8 +407,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3508",
@@ -518,6 +418,7 @@
       "title": "Blade and Soul NEO Anniversary Weapon Skin Key Giveaway",
       "description": "Claim your free Blade and Soul NEO Anniversary Weapon Skin Key to unlock a Hot Pink Illusion Weapon Chest and one Character Alteration Voucher. Please note that 5 ARP (Arena Rewards Points) are required to claim this key.",
       "url": "https://www.gamerpower.com/open/blade-and-soul-neo-anniversary-weapon-skin-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -531,8 +432,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3488",
@@ -543,6 +443,7 @@
       "title": "Deadswitch Combat: Weapons Skins Steam Key Giveaway",
       "description": "Claim your free Deadswitch Combat: Weapon Skins Bundle Steam DLC key and unlock 200+ weapon skins! Please note this DLC giveaway requires the base game and 10 ARP to claim a key. Fortunately, you can earn ARP daily for free.",
       "url": "https://www.gamerpower.com/open/deadswitch-combat-weapons-skins-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -556,8 +457,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3489",
@@ -568,6 +468,7 @@
       "title": "KARDS Special Bundle Key Giveaway",
       "description": "Score your free KARDS Special Bundle Key! Please note this DLC giveaway requires the base game and 10 ARP to claim a key. Fortunately, you can earn ARP daily for free.",
       "url": "https://www.gamerpower.com/open/kards-special-bundle-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -581,8 +482,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3486",
@@ -593,6 +493,7 @@
       "title": "Chop Shop Playtest (Steam) Key Giveaway",
       "description": "Claim your free Chop Shop Playtest Steam Key and join the playtest!",
       "url": "https://www.gamerpower.com/open/chop-shop-playtest-steam-key-giveaway",
+      "giveawayType": "other",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -606,8 +507,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "other"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3482",
@@ -618,6 +518,7 @@
       "title": "Endless Space 2 - Untold Tales DLC (Steam) Giveaway",
       "description": "Claim your free DLC for Endless Space 2 (limited stock)!",
       "url": "https://www.gamerpower.com/open/endless-space-2-untold-tales-dlc-steam-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -631,8 +532,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3475",
@@ -643,6 +543,7 @@
       "title": "Untrusted 10K Credits Key Giveaway",
       "description": "Claim this key to receive 10,000 in-game Credits for Untrusted, absolutely free! Plus, the game is currently free to keep, but only if you act fast!",
       "url": "https://www.gamerpower.com/open/untrusted-10k-credits-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -656,8 +557,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3408",
@@ -668,6 +568,7 @@
       "title": "Tomb Raider Legacy of Atlantis: Lara Croft Wetsuit Skin Giveaway",
       "description": "Amazon Games is giving away the Mediterranean Wetsuit Outfit for Tomb Raider: Legacy of Atlantis. To claim it, simply sign up for an Amazon Games ID account and link it to your Steam, PlayStation Network, or Xbox account.",
       "url": "https://www.gamerpower.com/open/tomb-raider-legacy-of-atlantis-lara-croft-wetsuit-skin-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Xbox One",
       "store": "",
       "sourceStore": "",
@@ -681,8 +582,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3398",
@@ -693,6 +593,7 @@
       "title": "Bethesda Bundle Giveaway",
       "description": "Claim your free Bethesda bundle and unlock in-game items for Fallout 76 and Starfield! This bundle includes the Vault 21 Jumpsuit and Joshua Tree for Fallout 76, along with the Battle-Hardened Beowulf weapon skin for Starfield.",
       "url": "https://www.gamerpower.com/open/bethesda-bundle-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -706,8 +607,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3381",
@@ -718,6 +618,7 @@
       "title": "DK Online: Season 4 First Steps Pack (Steam) Giveaway",
       "description": "Claim your free DK Online: Season 4 First Steps Pack on Steam for a limited time and unlock 1000 Premium Points and 3 Premium Buff Sets (7-day duration).",
       "url": "https://www.gamerpower.com/open/dk-online-season-4-first-steps-pack-steam-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -731,8 +632,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3373",
@@ -743,6 +643,7 @@
       "title": "Dominion Synergy Gift Pack Key Giveaway",
       "description": "Claim your free Dominion Synergy Gift Pack Key and unlock a Pearl Magnum Gunskin plus 1-month Ultimate Battle Pass.",
       "url": "https://www.gamerpower.com/open/dominion-synergy-gift-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
@@ -756,8 +657,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3321",
@@ -768,6 +668,7 @@
       "title": "Vampire Master Gift Pack Codes Giveaway",
       "description": "Claim your free gift pack code to unlock in-game items for Vampire Master, including Treasure Tickets and more!",
       "url": "https://www.gamerpower.com/open/vampire-master-gift-pack-codes-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -781,8 +682,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3145",
@@ -793,6 +693,7 @@
       "title": "Arena Breakout: Infinite Koen Pack Key Giveaway",
       "description": "Claim your free Arena Breakout: Infinite Koen Pack Key and unlock 300,000 Koen (in-game currency)!",
       "url": "https://www.gamerpower.com/open/arena-breakout-infinite-koen-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -806,8 +707,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3293",
@@ -818,6 +718,7 @@
       "title": "DungeonLoot: Open Beta Has Arrived!",
       "description": "The GamerPower team is on a quest to bring more loot to gamers, so we created DungeonLoot. The idea is something like Amazon Prime Gaming, but completely free. No subscriptions or costs, just a place where you can claim gaming loot anytime. Our goal? To make DungeonLoot the ultimate place for gaming giveaways.",
       "url": "https://www.gamerpower.com/open/dungeonloot-open-beta-has-arrived",
+      "giveawayType": "in-game",
       "platform": "PC, Steam, Epic Games Store, Playstation 5, Xbox Series X|S, Nintendo Switch, Android, iOS",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -831,8 +732,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3291",
@@ -843,6 +743,7 @@
       "title": "World of Warships Economic Bonuses Codes Giveaway",
       "description": "Claim your free World of Warships Economic Bonuses Code and score a bunch of bonuses including +25% credits, +25% Exp, +25% Exp for the commander, and +25% free Exp.",
       "url": "https://www.gamerpower.com/open/world-of-warships-economic-bonuses-codes-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -856,8 +757,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2856",
@@ -868,6 +768,7 @@
       "title": "DAVE THE DIVER - Godzilla Content Pack (Steam) Giveaway",
       "description": "Grab your free Godzilla DLC for DAVE THE DIVER on Steam! DAVE THE DIVER - Godzilla Content Pack is a time-limited free DLC, only available until December 31, 2026. Please note the base game DAVE THE DIVER is required to enjoy this content.",
       "url": "https://www.gamerpower.com/open/dave-the-diver-godzilla-content-pack-steam-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -881,8 +782,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3144",
@@ -893,6 +793,7 @@
       "title": "Magic: The Gathering Arena Sliver Overlord Sleeve Key Giveaway",
       "description": "Claim your free Sliver Overlord Sleeve in MTG Arena and rule the battlefield!",
       "url": "https://www.gamerpower.com/open/magic-the-gathering-arena-sliver-overlord-sleeve-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -906,8 +807,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3112",
@@ -918,6 +818,7 @@
       "title": "ScreenPlay CCG: Box Office Bundle Key Giveaway",
       "description": "Score your free ScreenPlay CCG: Box Office Bundle Key and unlock free in-game items!",
       "url": "https://www.gamerpower.com/open/screenplay-ccg-box-office-bundle-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -931,8 +832,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-3086",
@@ -943,6 +843,7 @@
       "title": "3on3 FreeStyle: Beginner's Starter Kit (Steam) Giveaway",
       "description": "Claim your 3on3 FreeStyle - Beginner's Starter Kit for free via Steam and get started with confidence! Each starter kit is packed with essential in-game items to boost your early progress!",
       "url": "https://www.gamerpower.com/open/3on3-freestyle-beginner-s-starter-kit-steam-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -956,8 +857,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2965",
@@ -968,6 +868,7 @@
       "title": "World of Tanks - Invite/Bonus Code Giveaway",
       "description": "Unlock free in-game rewards with your World of Tanks Invite or Bonus Code. Whether you're a new or existing player, you can claim your code today. Please note that the rewards will vary depending on your player status. This giveaway is for new players and existing players who haven't played for the last 30 days or more.\r\n\r\nRewards:\r\n- New players: 7 days of WoT Premium Account, 200 000 credits, T2 Light Tank\r\n- Old players: 3 days of WoT Premium Account, 50TP Prototyp for 7 days, “Bargain” 2D style",
       "url": "https://www.gamerpower.com/open/world-of-tanks-invite-bonus-code-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -981,8 +882,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2823",
@@ -993,6 +893,7 @@
       "title": "The Elder Scrolls Online: Experience Scroll Key Giveaway",
       "description": "Claim your free The Elder Scrolls Online: Experience Scroll Key and unlock a (3x) Grand Gold coast Experience Scroll. This scroll will give you 150% Experience Point bonus from all sources for 1 hour.",
       "url": "https://www.gamerpower.com/open/the-elder-scrolls-online-experience-scroll-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Xbox Series X|S, Playstation 4, Xbox One",
       "store": "",
       "sourceStore": "",
@@ -1006,8 +907,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2875",
@@ -1018,6 +918,7 @@
       "title": "Homeworld 3 Emblem Key Giveaway",
       "description": "Are you playing Homeworld 3? Claim your free Alienware Emblem! Please note the base game Homeworld 3 is required to enjoy this add-on content.",
       "url": "https://www.gamerpower.com/open/homeworld-3-emblem-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1031,8 +932,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2871",
@@ -1043,6 +943,7 @@
       "title": "The Elder Scrolls Online: Pyromancer's Quandary Emote Key Giveaway",
       "description": "Are you playing The Elder Scrolls Online? Claim your free gift Key, unlock the Pyromancer's Quandary Emote and ignite the world!",
       "url": "https://www.gamerpower.com/open/the-elder-scrolls-online-pyromancer-s-quandary-emote-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 5, Xbox Series X|S, Playstation 4, Xbox One",
       "store": "",
       "sourceStore": "",
@@ -1056,8 +957,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2835",
@@ -1068,6 +968,7 @@
       "title": "EVERSPACE 2 Decal DLC Steam Key Giveaway",
       "description": "Claim your free Steam key and unlock the \"Alienware decal\" for your ships in EVERSPACE 2! Please note the base game EVERSPACE 2 on Steam is required to enjoy this content.",
       "url": "https://www.gamerpower.com/open/everspace-2-decal-dlc-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1081,8 +982,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2817",
@@ -1093,6 +993,7 @@
       "title": "Zero King (Beta) Steam Key Giveaway",
       "description": "Claim your free Zero King Beta Steam Key and join the beta test today! Plus by joining this beta, you'll have a chance to unlock a limited edition ship! Zero King is a free-to-play post-apocalyptic, 4v4 King of the Hill style online PvP battle arenas. Check it out!",
       "url": "https://www.gamerpower.com/open/zero-king-beta-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1106,8 +1007,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2734",
@@ -1118,6 +1018,7 @@
       "title": "Metaball Jersey Key Giveaway",
       "description": "Claim your free Metaball Alienware Jersey Key and dominate the court with a touch of style! Metaball is a free-to-play online multiplayer sports game based on Basketball.",
       "url": "https://www.gamerpower.com/open/metaball-jersey-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1131,8 +1032,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2733",
@@ -1143,6 +1043,7 @@
       "title": "Death or Glory Beginner's Champion Pack Key Giveaway",
       "description": "Grab your free Beginner's Champion Pack key and unlock a character of your choice and 20 diamonds to get you started on your adventure! Death or Glory is a free-to-play card game in a fantasy world where magic and bullets collide.",
       "url": "https://www.gamerpower.com/open/death-or-glory-beginner-s-champion-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1156,8 +1057,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2394",
@@ -1168,6 +1068,7 @@
       "title": "World of Tanks: Starter Pack Giveaway",
       "description": "Claim your free World of Tanks Starter Pack and dive into the action fully equipped! Each pack unlocks a Tier II Premium tank, 7 days of Premium Account, 1 Garage slot, 100% Trained Crew and 200,000 credits. Please note this Starter Pack is for new players only!",
       "url": "https://www.gamerpower.com/open/world-of-tanks-starter-pack-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1181,8 +1082,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2646",
@@ -1193,6 +1093,7 @@
       "title": "Neverwinter Xaryxian Aristrocrat's Drapery Cape Key Giveaway",
       "description": "Claim your free Neverwinter key and unlock the exclusive Xaryxian Aristocrat's Drapery Cape! Please note this giveaways is for PC only. Neverwinter is a popular free-to-play MMORPG based on the acclaimed Dungeons and Dragons roleplaying game.",
       "url": "https://www.gamerpower.com/open/neverwinter-xaryxian-aristrocrat-s-drapery-cape-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1206,8 +1107,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2527",
@@ -1218,6 +1118,7 @@
       "title": "Pirate Souls In-Game Pack Key Giveaway",
       "description": "Claim your free Pirate Souls In-Game Pack key and unlock lots of in-game items! Each pack includes 500 Berries, 10 Notes Sheet, 20 Throwing Knife and much more!",
       "url": "https://www.gamerpower.com/open/pirate-souls-in-game-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1231,8 +1132,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2509",
@@ -1243,6 +1143,7 @@
       "title": "Destiny 2 Emblem Key Giveaway",
       "description": "Claim your free SteelSeries Destiny 2 Emblem Key and dive into the world of Destiny 2!",
       "url": "https://www.gamerpower.com/open/destiny-2-emblem-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One",
       "store": "",
       "sourceStore": "",
@@ -1256,8 +1157,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2485",
@@ -1268,6 +1168,7 @@
       "title": "Exoprimal: Alienware Decal Steam Key Giveaway",
       "description": "Claim your free Exoprimal: Alienware Decal Steam Key and customize your exosuit! Please note the base game Exoprimal is required to enjoy this content.",
       "url": "https://www.gamerpower.com/open/exoprimal-alienware-decal-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1281,8 +1182,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2456",
@@ -1293,6 +1193,7 @@
       "title": "Neverwinter Frayed Silken Cloak Key Giveaway",
       "description": "Claim your free Neverwinter Frayed Silken Cloak Key! Each key unlocks the Frayed Silken Cloak (bound to account).",
       "url": "https://www.gamerpower.com/open/neverwinter-frayed-silken-cloak-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1306,8 +1207,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2447",
@@ -1318,6 +1218,7 @@
       "title": "Deadswitch 3: Delta Force Supply Cache Key Giveaway",
       "description": "Incoming drop! Claim your free Deadswitch 3: Delta Force Supply Cache Key and unlock shards, boosts, weapons, headgear and much more!",
       "url": "https://www.gamerpower.com/open/deadswitch-3-delta-force-supply-cache-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1331,8 +1232,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2409",
@@ -1343,6 +1243,7 @@
       "title": "Giveaway Alerts Chrome Extension",
       "description": "Don´t miss any giveaway! Our Chrome extension is here to keep you in the loop by sending timely notifications for the best giveaways in gaming! With the GamerPower Giveaway Alerts Chrome Extension installed, you'll have a constant companion tirelessly scanning the web for the latest and greatest gaming giveaways.",
       "url": "https://www.gamerpower.com/open/giveaway-alerts-chrome-extension",
+      "giveawayType": "other",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1356,8 +1257,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "other"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2341",
@@ -1368,6 +1268,7 @@
       "title": "Age of Wonders 4: Special Godir Helmet Steam Key Giveaway",
       "description": "Claim your free Age of Wonders 4: Special Godir Helmet Steam Key! To grab a key you just need to subscribe to their newsletter! That's it! Please note the base game Age of Wonders 4 is required to enjoy this DLC content.",
       "url": "https://www.gamerpower.com/open/age-of-wonders-4-special-godir-helmet-steam-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1381,8 +1282,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-2318",
@@ -1393,6 +1293,7 @@
       "title": "Dinogen Online Survival Bundle Key Giveaway",
       "description": "Claim your free Dinogen Online Survival Bundle Key and get in-game items for Dinogen Online. Each key unlocks 15 Shards (in-game currency) and 31/31 Support Items.",
       "url": "https://www.gamerpower.com/open/dinogen-online-survival-bundle-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1406,8 +1307,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1890",
@@ -1418,6 +1318,7 @@
       "title": "Minecraft: Peace Builders (DLC)",
       "description": "Claim your Minecraft: Peace Builders (DLC) for free and join an adventure to build and protect peace around the globe.",
       "url": "https://www.gamerpower.com/open/minecraft-peace-builders-dlc",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One, Nintendo Switch, Android, iOS",
       "store": "",
       "sourceStore": "",
@@ -1431,8 +1332,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1812",
@@ -1443,6 +1343,7 @@
       "title": "Untrusted Starter Pack Key Giveaway",
       "description": "Claim your free Untrusted Starter Pack Key and unlock x5000 In-game Coins plus 1 Exclusive Spearphisher Hallucination avatar.",
       "url": "https://www.gamerpower.com/open/untrusted-starter-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1456,8 +1357,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1599",
@@ -1468,6 +1368,7 @@
       "title": "DarkStory Online Gift Box Key Giveaway",
       "description": "Claim your free DarkStory Online Gift Box Key and enter the world of DarkStory Online with free in-game loot! Each gift box unlocks 1 Cthulhu Hat, 1 Crococha's Armor, 1 Umba Cape, 1 Dark Spirit and 1 Amber!",
       "url": "https://www.gamerpower.com/open/darkstory-online-gift-box-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1481,8 +1382,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1531",
@@ -1493,6 +1393,7 @@
       "title": "GamerPower Mobile App",
       "description": "The GamerPower Team is pleased to announce the beta launch of the GamerPower App, a new mobile app available via the Google Play store and App Store. We are trying to build something really special, the GamerPower App was built from the ground up using the latest tech to deliver the best giveaways in gaming directly to your mobile device.\r\n\r\nGive it a try, leave us a review and share it with your friends, that would mean a lot to us. Please note the App is still in development and new features are coming. The GamerPower App will also be coming to iOS devices in the near future.",
       "url": "https://www.gamerpower.com/open/gamerpower-mobile-app",
+      "giveawayType": "other",
       "platform": "Android",
       "store": "",
       "sourceStore": "",
@@ -1506,8 +1407,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "other"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1498",
@@ -1518,6 +1418,7 @@
       "title": "Thunder League Online: Free Points Key Giveaway",
       "description": "Grab a free Thunder League Online bundle of 1,000 Thunder Points (in-game currency). Thunder Points can be used to purchase anything from the in-game shop!",
       "url": "https://www.gamerpower.com/open/thunder-league-online-free-points-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1531,8 +1432,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1268",
@@ -1543,6 +1443,7 @@
       "title": "Doomtrooper CCG Card Pack Key Giveaway",
       "description": "Claim your free Doomtrooper CCG Card Pack Key and unlock 5 free packs and a card back for Doomtrooper CCG!",
       "url": "https://www.gamerpower.com/open/doomtrooper-ccg-card-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1556,8 +1457,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1266",
@@ -1568,6 +1468,7 @@
       "title": "Dead Frontier 2 Survivor Starter Pack Key Giveaway",
       "description": "Claim your Dead Frontier 2 Survivor Starter Pack Key and unlock lots of in-game items including a Survivor's Boomstick (Shotgun), Survivor's Stab Vest, and much more!",
       "url": "https://www.gamerpower.com/open/dead-frontier-2-survivor-starter-pack-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1581,8 +1482,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1262",
@@ -1593,6 +1493,7 @@
       "title": "SMITE 3 Day Account Booster Key Giveaway",
       "description": "Claim your SMITE 3 Day Account Booster Key and unlock more rewards while you play! Increase Favor gain by 100%, Increase account experience and Worshipper gain by 25% plus 30 Battle Pass Points each time a daily login reward is claimed!",
       "url": "https://www.gamerpower.com/open/smite-3-day-account-booster-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1606,8 +1507,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1231",
@@ -1618,6 +1518,7 @@
       "title": "Destiny 2: Be True Emblem Code",
       "description": "Claim your Destiny 2: Be True Emblem Code for free! Find the code below and follow the instructions to redeem your Emblem code.\r\n\r\nCODE: ML3-FD4-ND9",
       "url": "https://www.gamerpower.com/open/destiny-2-be-true-emblem-code",
+      "giveawayType": "in-game",
       "platform": "PC, Steam, Playstation 5, Xbox Series X|S, Playstation 4, Xbox One",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1631,8 +1532,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1130",
@@ -1643,6 +1543,7 @@
       "title": "Minecraft: Seaside Story (DLC)",
       "description": "Claim your free Minecraft: Seaside Story (DLC) and go fishing, customize your boat, upgrade the island and discover amazing creatures in brand new ocean biomes!",
       "url": "https://www.gamerpower.com/open/minecraft-seaside-story-dlc",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One, Nintendo Switch, Android, iOS",
       "store": "",
       "sourceStore": "",
@@ -1656,8 +1557,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-1106",
@@ -1668,6 +1568,7 @@
       "title": "Minecraft: Vibrant Adventurers Volume 1, 2 and 3",
       "description": "Grab the The Vibrant Adventurers Volume 1, 2 and 3 for Minecraft. All links below.",
       "url": "https://www.gamerpower.com/open/minecraft-vibrant-adventurers-volume-1-2-and-3",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Nintendo Switch, Xbox 360, Android, iOS",
       "store": "",
       "sourceStore": "",
@@ -1681,8 +1582,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-988",
@@ -1693,6 +1593,7 @@
       "title": "Crown: Neon Rox Skin Key Giveaway",
       "description": "Claim your Crown Exclusive Neon Rox Skin Key! Please note you must redeem your key in-game, and not via Steam.",
       "url": "https://www.gamerpower.com/open/crown-neon-rox-skin-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1706,8 +1607,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-868",
@@ -1718,6 +1618,7 @@
       "title": "World Of Warships Godzilla vs. Kong Supply Drop Key",
       "description": "Claim your free World Of Warships Godzilla vs. Kong Supply Drop key! Each Supply Drop key unlocks 10 of each themed Monster camouflages.",
       "url": "https://www.gamerpower.com/open/world-of-warships-godzilla-vs-kong-supply-drop-key",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1731,8 +1632,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-785",
@@ -1743,6 +1643,7 @@
       "title": "Magic: The Gathering Arena - 5 Card Sleeves",
       "description": "Use the codes below and unlock 5 Card Sleeves for Magic: The Gathering Arena!\r\n\r\nCodes:\r\nDebateDuelists - (Silverquill Sleeve)\r\nMathWhizzes - (Quandrix Sleeve)\r\nSwampPunks - (Witherbloom Sleeve)\r\nArtClub - (Prismari Sleeve)\r\nRockJocks - (Lorehold Sleeve)",
       "url": "https://www.gamerpower.com/open/magic-the-gathering-arena-5-card-sleeves",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1756,8 +1657,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-14",
@@ -1768,6 +1668,7 @@
       "title": "Free MTG: Arena Codes",
       "description": "Below you will find all the free Magic: The Gathering Arena Codes we found. Redeem all this Magic Arena codes and unlock Set Packs, XP, card styles and other rewards for free.\r\n\r\nCodes:\r\n\r\nPlayKaldheim (3 packs)\r\nPlayZendikar (3 packs)\r\nPlayM21 (3 packs)\r\nFNMATHOME (1 pack)\r\nPlayIkoria (3 packs)\r\nPlayTheros (3 packs)\r\nPlayRavnica (3 packs)\r\nPlayAllegiance (3 packs)\r\nPlayWarSpark (3 packs)\r\nPlayM20 (3 packs)\r\nPlayEldraine (3 packs)\r\nTryKaladesh (1 pack)\r\nSuperScry (1 card + card style)\r\nParallaxPotion (1 card + card style)\r\nFoilFungus (1 card + card style)\r\nShinyGoblinPirate (1 card + card style)\r\nSparkleDruid (1 card + card style)\r\nOverTheMoon (1 card style)\r\nInnerDemon (1 card style)\r\nShieldsUp (1 card style)\r\nWrittenInStone (1 card style)\r\nEnlightenMe (1 card style)\r\nLevelUp (2000 XP)",
       "url": "https://www.gamerpower.com/open/free-mtg-arena-codes",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1781,8 +1682,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-555",
@@ -1793,6 +1693,7 @@
       "title": "DRAG: Special Event Key Giveaway",
       "description": "Claim your DRAG: Special Event Key to unlock the Special Event Racetrack Zone-A 5 event! Plus you can use this code on the demo!",
       "url": "https://www.gamerpower.com/open/drag-special-event-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1806,8 +1707,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-457",
@@ -1818,6 +1718,7 @@
       "title": "Two Point Hospital: SEGA 60th Items DLC",
       "description": "Claim your Two Point Hospital: SEGA 60th Items DLC on Steam for free! Please note the base game Two Point Hospital is required to enjoy this DLC content.",
       "url": "https://www.gamerpower.com/open/two-point-hospital-sega-60th-items-dlc",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1831,8 +1732,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-383",
@@ -1843,6 +1743,7 @@
       "title": "Causa, Voices of the Dusk Game Packs Bundle Keys",
       "description": "Claim your Causa, Voices of the Dusk Game Packs Bundle Key and unlock 7 Card Packs and 1 Premium Card Back!",
       "url": "https://www.gamerpower.com/open/causa-voices-of-the-dusk-game-packs-bundle-keys",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1856,8 +1757,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-157",
@@ -1868,6 +1768,7 @@
       "title": "Free Bomb Bots Arena Gift Pack Keys",
       "description": "Claim your Bomb Bots Arena exclusive gift pack key and unlock in-game items for Bomb Bots Arena (on PC, Android and iOS)! Each pack key includes a head, body and a hat!\r\n\r\n*Please note these are not Steam keys, if you pick the Steam version please follow the instructions and redeem the key inside the game.",
       "url": "https://www.gamerpower.com/open/free-bomb-bots-arena-gift-pack-keys",
+      "giveawayType": "in-game",
       "platform": "PC, Steam, Android, iOS",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1881,8 +1782,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-40",
@@ -1893,6 +1793,7 @@
       "title": "Payday 2: Free In-game Items Giveaway",
       "description": "OVERKILL is giving away free in-game items for Payday 2! You just need to complete some easy steps to unlock several in-game items including masks, hats and more!",
       "url": "https://www.gamerpower.com/open/payday-2-free-in-game-items-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1906,8 +1807,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-16",
@@ -1918,6 +1818,7 @@
       "title": "Collective Free Hero Skin Key",
       "description": "Grab your Collective Hero Skin key now before it's too late!",
       "url": "https://www.gamerpower.com/open/collective-free-hero-skin-key",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -1931,8 +1832,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-152",
@@ -1943,6 +1843,7 @@
       "title": "Dream of Mirror Online Summer Fun DLC Pack Steam Keys",
       "description": "Claim your Dream of Mirror Online Summer Fun DLC Pack Steam Key and unlock lots of in-game items for Dream of Mirror Online. Please note the base game Dream Of Mirror Online (free to play) is required to play this DLC content.",
       "url": "https://www.gamerpower.com/open/domo-summer-fun-dlc-steam-keys",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1956,8 +1857,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-42",
@@ -1968,6 +1868,7 @@
       "title": "Overstep Skin Key Giveaway",
       "description": "Grab this key and unlock an exclusive skin for Overstep! Please note you must redeem this key in-game.",
       "url": "https://www.gamerpower.com/open/overstep-skin-key-giveaway",
+      "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
@@ -1981,8 +1882,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-9",
@@ -1993,6 +1893,7 @@
       "title": "Free Rocket League Codes",
       "description": "Rocket League is giving away free in-game items, to unlock those items you just need to use the codes below. Please note the base game is required to play this DLC content.\r\n\r\nActive Codes:\r\npopcorn\r\n\r\nThis codes will expire soon so redeem the code now!",
       "url": "https://www.gamerpower.com/open/free-rocket-league-codes",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One",
       "store": "",
       "sourceStore": "",
@@ -2006,8 +1907,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-7",
@@ -2018,6 +1918,7 @@
       "title": "Destiny 2: Free Emblem Codes",
       "description": "Score free in-game Emblems for Destiny 2! You just need to redeem the codes bellow. Best of all, it&#39;s free! If anyone knows other Emblem codes, please feel free to share them! Please note that emblem codes probably have an expiration date, and will not work once expired\r\n\r\n    X9FGMAH6D\r\n    XFV-KHP-N97\r\n    A7LFYC44X\r\n    JDT-NLC-JKM\r\n    N3LXN6PXF\r\n    7CP-94V-LFP\r\n    FJ9-LAM-67F\r\n    7F9-767-F74\r\n    X4C-FGX-MX3\r\n    JD7-4CM-HJG\r\n    JNX-DMH-XLA\r\n    3VF-LGC-RLX",
       "url": "https://www.gamerpower.com/open/destiny-2-free-emblem-codes",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One",
       "store": "",
       "sourceStore": "",
@@ -2031,8 +1932,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-6",
@@ -2043,6 +1943,7 @@
       "title": "Warframe Free Promo Codes",
       "description": "Here's a list with all the free Warframe promo codes we have found so far. If anyone knows other Warframe promo codes, please feel free to share them!\r\n\r\nPromo Codes:\r\n\r\nPARVOS (Golden Hand Decoration)\r\n\r\nGlypth Codes:\r\n\r\n    Triburos\r\n    KingGothaLion\r\n    Golden\r\n    GermanCommunityDiscord\r\n    Xenogelion\r\n    Bwana\r\n    BigJimID\r\n    Deejayknight\r\n    MCGamerCZ\r\n    Sn0wRC\r\n    Gara\r\n    VAMP6X6X6X\r\n    TioRamon\r\n    FeelLikeAPlayer\r\n    Bricky\r\n    MadFury\r\n    Char\r\n    ToxickToe\r\n    SerdarSari\r\n    InfoDiversao\r\n    Macho\r\n    TeaWrex\r\n    Kiwad\r\n    TacticalPotato\r\n    AnnoyingKillah\r\n    UnrealYuki\r\n    VVhiteAngel\r\n    OrpheusDeluxe\r\n    ConclaveDiscord\r\n    Sherpa\r\n    ReyGanso\r\n    TotalN3wb\r\n    Strippin\r\n    Makarimorph\r\n    McMonkeys\r\n    Reddit\r\n    DanielTheDemon\r\n    AnjetCat\r\n    CohhCarnage\r\n    NoSympathyy\r\n    WarframeCommunityDiscord\r\n    FromThe70s\r\n    DKDiamantes\r\n    Tanchan\r\n    Vernoc\r\n    GlamShatterSkull\r\n    MichelPostma\r\n    PokketNinja\r\n    TioMario\r\n    AeonKnight86\r\n    MrSteelWar\r\n    H3DSH0T\r\n    Woxli\r\n    VoidFissureBR\r\n    LilLexi\r\n    BrazilCommunityDiscord\r\n    MikeTheBard\r\n    DjTechLive\r\n    BurnBxx\r\n    Aznitrous\r\n    DimitriV2\r\n    AngryUnicorn\r\n    CGsKnackie\r\n    ExtraCredits\r\n    Emovj\r\n    LynxAria\r\n    Kr1ptonPlayer\r\n    JoeyZero\r\n    Amprov\r\n    LeyzarGamingViews\r\n    MrWarframeGuy\r\n    Wanderbots\r\n    Homiinvocado\r\n    TinBears\r\n    Eduiy16\r\n    Frozenballz\r\n    AshiSogiTenno\r\n    ElDanker\r\n    HotShomStories\r\n    Shul\r\n    JustRLC\r\n    Rahetalius\r\n    AGayGuyPlays\r\n    VoltTheHero\r\n    BlackOni\r\n    Endotti\r\n    GrindHardSquad\r\n    Smoodie\r\n    DillyFrame\r\n    PostiTV\r\n    Rippz0r\r\n    DeuceTheGamer\r\n    Sapmatic\r\n    DeepBlueBeard\r\n    SkillUp\r\n    Mogamu\r\n    RebelDustyPinky\r\n    IWoply\r\n    Brozime\r\n    ProfessorBroman\r\n    AdmiralBahroo\r\n    OriginalWickedFun\r\n    SarahTsang\r\n    Hydroxate",
       "url": "https://www.gamerpower.com/open/warframe-free-promo-codes",
+      "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One, Nintendo Switch",
       "store": "",
       "sourceStore": "",
@@ -2056,8 +1957,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     },
     {
       "id": "gamerpower-5",
@@ -2068,6 +1968,7 @@
       "title": "Farming Simulator 2017: Free Horsch Agrovation DLC",
       "description": "Grab this Horsch Agrovation DLC Code for Farming Simulator 2017. On the Farming Simulator 2017 page, just paste the following key code into the field provided: 143208267411\r\n\r\nYou will receive a link to the Horsch Agrovation DLC released during Agritechnica event. It is a 1.1GB download that gives you a .exe file.",
       "url": "https://www.gamerpower.com/open/farming-simulator-2017-free-horsch-agrovation-dlc",
+      "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
@@ -2081,8 +1982,7 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false,
-      "giveawayType": "in-game"
+      "manualOverride": false
     }
   ]
 }
