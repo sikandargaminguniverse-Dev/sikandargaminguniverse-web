@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-01T14:30:42.763Z",
+  "lastUpdated": "2026-09-01T16:44:02.525Z",
   "items": [
+    {
+      "id": "youtube-KVur7mr9q8A",
+      "source": "youtube",
+      "sourceId": "KVur7mr9q8A",
+      "title": "I Spent Robux on My Roblox Avatar for the FIRST TIME… 😳",
+      "url": "https://www.youtube.com/watch?v=KVur7mr9q8A",
+      "type": "long",
+      "date": "2026-09-01T14:36:49+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/KVur7mr9q8A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-rS5Hjxy7O-o",
       "source": "youtube",
