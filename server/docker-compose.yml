@@ -1,0 +1,36 @@
+# One command to bring the whole voice stack up:  docker compose up -d
+# Media never touches the token server — it goes browser <-> livekit.
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+      - /etc/letsencrypt/live/REPLACE_ME.com:/certs:ro
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /etc/letsencrypt/live/REPLACE_ME.com:/certs:ro
+      - caddy_data:/data
+
+  voice-server:
+    build: .
+    # Or, if you prefer plain node on the host:
+    #   image: node:22-slim  +  volumes: ./:/app  +  working_dir: /app  +  command: node voice-server.mjs
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  caddy_data:

@@ -1,0 +1,11 @@
+{
+  "name": "sgu-voice-server",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Room passwords + LiveKit access tokens for the SGU voice rooms. No dependencies.",
+  "scripts": {
+    "start": "node voice-server.mjs",
+    "set-password": "node set-password.mjs"
+  }
+}

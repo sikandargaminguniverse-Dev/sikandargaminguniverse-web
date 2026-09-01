@@ -1,0 +1,68 @@
+{
+  "updatedAt": "2026-09-01T15:51:48.419Z",
+  "rooms": [
+    {
+      "id": "general",
+      "name": "General",
+      "emoji": "🎧",
+      "locked": false,
+      "capacity": 25,
+      "salt": "",
+      "hash": ""
+    },
+    {
+      "id": "bgmi",
+      "name": "BGMI Squad",
+      "emoji": "🎯",
+      "locked": false,
+      "capacity": 25,
+      "salt": "",
+      "hash": ""
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "emoji": "🟥",
+      "locked": false,
+      "capacity": 25,
+      "salt": "",
+      "hash": ""
+    },
+    {
+      "id": "gta",
+      "name": "GTA V",
+      "emoji": "🚗",
+      "locked": false,
+      "capacity": 25,
+      "salt": "",
+      "hash": ""
+    },
+    {
+      "id": "fps",
+      "name": "FPS Night",
+      "emoji": "🔫",
+      "locked": false,
+      "capacity": 25,
+      "salt": "",
+      "hash": ""
+    },
+    {
+      "id": "chill",
+      "name": "Chill & Chat",
+      "emoji": "☕",
+      "locked": false,
+      "capacity": 25,
+      "salt": "",
+      "hash": ""
+    },
+    {
+      "id": "squad",
+      "name": "Squad Room",
+      "emoji": "🔒",
+      "locked": true,
+      "capacity": 12,
+      "salt": "58dde46390b108a870d2710a69590d01",
+      "hash": "125c862432d5495abdca32de0f47ce8aae90259a25a0e01de58b9ac9d7032e95"
+    }
+  ]
+}

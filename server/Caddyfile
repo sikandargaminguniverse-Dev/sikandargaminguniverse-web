@@ -1,0 +1,18 @@
+# Caddy terminates TLS in front of LiveKit and the token server.
+# Replace both hostnames. Certificates come from acme.sh (/etc/letsencrypt).
+{
+	admin off
+}
+
+voice.REPLACE_ME.com {
+	tls /certs/fullchain.pem /certs/privkey.pem
+
+	# LiveKit signalling (websocket)
+	reverse_proxy livekit:7880
+}
+
+tokens.REPLACE_ME.com {
+	tls /certs/fullchain.pem /certs/privkey.pem
+
+	reverse_proxy voice-server:8787
+}
