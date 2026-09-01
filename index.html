@@ -893,10 +893,15 @@ window.SITE_CONFIG = {
     const GU = window.GamesUtils;
     const dayMs = 24 * 60 * 60 * 1000;
     const freePool = GU.byType("free");
-    const offerPool = GU.byType("offer").slice().sort(function (a, b) {
-      return (Number(b.order || 0) - Number(a.order || 0))
-        || (Number(b.discountPercent || 0) - Number(a.discountPercent || 0));
-    });
+    // Use the same careful homepage rule as the offers preview: a popular
+    // game at ₹500 or less with a 60%+ discount gets first pick, while click
+    // history can still promote any currently valid deal.
+    const offerPool = typeof GU.homepageOffers === "function"
+      ? GU.homepageOffers(GU.byType("offer").length)
+      : GU.byType("offer").slice().sort(function (a, b) {
+          return (Number(b.order || 0) - Number(a.order || 0))
+            || (Number(b.discountPercent || 0) - Number(a.discountPercent || 0));
+        });
 
     const videos = window.SGUVideos ? window.SGUVideos.visibleItems(videoItems || []) : [];
     const shorts = videos.filter(function (video) { return video.type === "short"; });

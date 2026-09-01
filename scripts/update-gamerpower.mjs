@@ -307,6 +307,74 @@ export function directStoreUrl(storeID, storeName, title) {
   return `https://duckduckgo.com/?q=${encodeURIComponent(searchQuery)}`;
 }
 
+/* CheapShark's zero-price deals feed is useful, but it does not contain
+   every permanent free-to-play game (for example VALORANT and Roblox are not
+   sold through CheapShark). Keep a small, explicit catalog of well-known
+   evergreen games so the Always Free page is useful even when that feed is
+   empty. These are not limited-time promotions and are refreshed only when
+   their official links change. */
+const CURATED_ALWAYS_FREE_GAMES = [
+  ["valorant", "VALORANT", "https://playvalorant.com/", "Riot Games", "PC"],
+  ["roblox", "Roblox", "https://www.roblox.com/", "Roblox", "PC, Mobile, Console"],
+  ["fortnite", "Fortnite", "https://store.epicgames.com/en-US/p/fortnite", "Epic Games Store", "PC, Console, Mobile"],
+  ["league-of-legends", "League of Legends", "https://www.leagueoflegends.com/", "Riot Games", "PC"],
+  ["dota-2", "Dota 2", "https://store.steampowered.com/app/570/", "Steam", "PC"],
+  ["counter-strike-2", "Counter-Strike 2", "https://store.steampowered.com/app/730/", "Steam", "PC"],
+  ["apex-legends", "Apex Legends", "https://store.steampowered.com/app/1172470/", "Steam", "PC, Console"],
+  ["warframe", "Warframe", "https://store.steampowered.com/app/230410/", "Steam", "PC, Console"],
+  ["pubg-battlegrounds", "PUBG: BATTLEGROUNDS", "https://store.steampowered.com/app/578080/", "Steam", "PC, Console"],
+  ["destiny-2", "Destiny 2", "https://store.steampowered.com/app/1085660/", "Steam", "PC, Console"],
+  ["rocket-league", "Rocket League", "https://store.epicgames.com/en-US/p/rocket-league", "Epic Games Store", "PC, Console"],
+  ["overwatch-2", "Overwatch 2", "https://overwatch.blizzard.com/", "Battle.net", "PC, Console"],
+  ["genshin-impact", "Genshin Impact", "https://genshin.hoyoverse.com/en/", "HoYoverse", "PC, Console, Mobile"],
+  ["honkai-star-rail", "Honkai: Star Rail", "https://hsr.hoyoverse.com/en-us/", "HoYoverse", "PC, Console, Mobile"],
+  ["call-of-duty-warzone", "Call of Duty: Warzone", "https://www.callofduty.com/warzone", "Activision", "PC, Console"],
+  ["path-of-exile", "Path of Exile", "https://store.steampowered.com/app/238960/", "Steam", "PC, Console"],
+  ["the-finals", "THE FINALS", "https://store.steampowered.com/app/2073850/", "Steam", "PC, Console"],
+  ["marvel-rivals", "Marvel Rivals", "https://store.steampowered.com/app/2767030/", "Steam", "PC, Console"],
+  ["brawlhalla", "Brawlhalla", "https://store.steampowered.com/app/291550/", "Steam", "PC, Console, Mobile"],
+  ["paladins", "Paladins", "https://store.steampowered.com/app/444090/", "Steam", "PC, Console"],
+  ["efootball", "eFootball", "https://store.steampowered.com/app/1665460/", "Steam", "PC, Console, Mobile"],
+  ["halo-infinite", "Halo Infinite Multiplayer", "https://www.xbox.com/en-US/games/halo-infinite", "Xbox", "PC, Console"]
+];
+
+const CURATED_ALWAYS_FREE_RELEASED_MS = Date.UTC(2020, 0, 1);
+
+export function curatedAlwaysFreeGames() {
+  return CURATED_ALWAYS_FREE_GAMES.map(([id, title, url, store, platform]) => {
+    const steamMatch = url.match(/store\.steampowered\.com\/app\/(\d+)/);
+    const image = steamMatch
+      ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${steamMatch[1]}/header.jpg`
+      : "";
+    return {
+      id: `curated-f2p-${id}`,
+      source: "curated-f2p",
+      sourceId: `curated-f2p-${id}`,
+      sourceType: "Curated evergreen free-to-play",
+      giveawayType: "game",
+      image,
+      title,
+      description: `${title} is free to play forever on ${store}. Optional purchases may be available, but there is no claim deadline.`,
+      url,
+      platform,
+      store,
+      sourceStore: store,
+      date: "2026-09-01T00:00:00.000Z",
+      endDate: "",
+      releasedMs: CURATED_ALWAYS_FREE_RELEASED_MS,
+      originalPrice: "",
+      salePrice: "0.00",
+      priceCurrency: "",
+      discountPercent: "",
+      discount: "Free to play",
+      order: 0,
+      hidden: false,
+      active: true,
+      manualOverride: false
+    };
+  });
+}
+
 /* Free-to-play ("always free") games from CheapShark. These are permanently
    free titles — a different thing from limited-time giveaways — so they live
    in their own file and on their own page. */
@@ -409,7 +477,185 @@ export function isAAAItem(item) {
 }
 
 /* Steam's own storefront specials feed (the same JSON the Steam client
-   uses). Only 60%+ discounts are kept, USD prices, capped count. */
+   uses). Only 60%+ discounts are kept, with prices normalized to the
+   currency units visitors see. Steam normally sends integer paisa values,
+   but it has also returned formatted strings such as "1,249.75". */
+export function parseSteamFeedPrice(value) {
+  if (value === null || value === undefined || value === "") return NaN;
+  if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? value / 100 : NaN;
+
+  const raw = String(value).trim();
+  if (!raw || /^(?:nan|n\/a|null|undefined|-)$/i.test(raw)) return NaN;
+
+  // A decimal or grouped value is already a human-facing rupee amount. A
+  // plain integer string follows the Steam feed contract and is in paisa.
+  const looksFormatted = raw.includes(".") || /,\s*\d{3}(?:\D|$)/.test(raw);
+  const normalized = raw.replace(/[^\d.,-]/g, "").replace(/,/g, "");
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalized)) return NaN;
+  const amount = Number(normalized);
+  if (!Number.isFinite(amount) || amount < 0) return NaN;
+  return looksFormatted ? amount : amount / 100;
+}
+
+function steamPriceDescription(title, percent, currency = "INR") {
+  const storefront = String(currency).toUpperCase() === "INR"
+    ? "Steam India's own ₹ pricing"
+    : "Steam's US pricing (shown approximately in ₹ on the site)";
+  return `${title} is ${percent}% off on Steam right now. Prices use ${storefront}. Deals can change.`;
+}
+
+function priceString(amount) {
+  return Number.isFinite(amount) && amount >= 0 ? amount.toFixed(2) : "";
+}
+
+/* Steam's store-page fallback ------------------------------------------------
+   When the specials feed does not contain a usable full/sale pair, copy the
+   game's own store page and read the price markup. This keeps the automation
+   generic: it repairs any future Steam game, not just a known app ID. */
+function stripHtmlAndEntities(value) {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, decimal) => String.fromCodePoint(Number(decimal)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parsePageMoney(value, paisa = false) {
+  const text = stripHtmlAndEntities(value);
+  const match = text.match(/(?:\d{1,3}(?:[ ,]\d{3})+|\d+)(?:\.\d{1,2})?/);
+  if (!match) return NaN;
+  const amount = Number(match[0].replace(/[ ,]/g, ""));
+  if (!Number.isFinite(amount) || amount < 0) return NaN;
+  return paisa ? amount / 100 : amount;
+}
+
+function classContent(html, className) {
+  const escaped = className.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `<[^>]*class=["'][^"']*\\b${escaped}\\b[^"']*["'][^>]*>([\\s\\S]*?)<\\/[^>]+>`,
+    "i"
+  );
+  return String(html || "").match(pattern)?.[1] || "";
+}
+
+export function parsePagePrices(html) {
+  const text = String(html || "");
+  if (!text.trim()) return null;
+
+  let original = parsePageMoney(classContent(text, "discount_original_price"));
+  let sale = parsePageMoney(classContent(text, "discount_final_price"));
+
+  // Steam has used data-price-final (integer paisa) in newer markup. On a
+  // page containing a discount block, the pair is ordered full price, sale
+  // price; the text classes above remain the preferred and clearer source.
+  const dataPrices = [...text.matchAll(/data-price-final=["'](\d+)["']/gi)]
+    .map((match) => parsePageMoney(match[1], true));
+  if (!Number.isFinite(original) && dataPrices.length >= 2) original = dataPrices[0];
+  if (!Number.isFinite(sale) && dataPrices.length >= 1) sale = dataPrices.length >= 2 ? dataPrices[1] : dataPrices[0];
+
+  // Embedded price_overview data is another copy of the store-page prices and
+  // survives when Steam changes the visible HTML classes.
+  if (!Number.isFinite(original)) {
+    const initialFormatted = text.match(/(?:initial_formatted|initialFormatted)["']?\s*:\s*["']([^"']+)["']/i)?.[1];
+    const initial = text.match(/(?:["']initial["']|\binitial)\s*:\s*(\d+)/i)?.[1];
+    original = initialFormatted ? parsePageMoney(initialFormatted) : parsePageMoney(initial, true);
+  }
+  if (!Number.isFinite(sale)) {
+    const finalFormatted = text.match(/(?:final_formatted|finalFormatted)["']?\s*:\s*["']([^"']+)["']/i)?.[1];
+    const final = text.match(/(?:["']final["']|\bfinal)\s*:\s*(\d+)/i)?.[1];
+    sale = finalFormatted ? parsePageMoney(finalFormatted) : parsePageMoney(final, true);
+  }
+
+  // A non-discounted purchase block has one price, which is both the full and
+  // sale price. This is also useful for 100%/zero-price edge cases.
+  if (!Number.isFinite(original) && !Number.isFinite(sale)) {
+    const plain = classContent(text, "game_purchase_price");
+    const price = parsePageMoney(plain);
+    if (Number.isFinite(price)) original = price, sale = price;
+  }
+
+  if (!Number.isFinite(original) && !Number.isFinite(sale)) return null;
+  return { original, sale };
+}
+
+async function fetchPageCopy(appId, cc) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const safeAppId = encodeURIComponent(String(appId || ""));
+    const response = await fetch(`https://store.steampowered.com/app/${safeAppId}/?cc=${cc}&l=english`, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "SGU-deals-bot (static site; contact via repo)",
+        accept: "text/html,application/xhtml+xml"
+      }
+    });
+    if (!response.ok) return null;
+    return await response.text();
+  } catch (error) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function hasPricePair(prices) {
+  return Boolean(prices)
+    && Number.isFinite(prices.original)
+    && prices.original >= 0
+    && Number.isFinite(prices.sale)
+    && prices.sale >= 0;
+}
+
+export async function repairSteamPrices(items, pageFetcher = fetchPageCopy) {
+  const output = [];
+  let repaired = 0;
+
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || !item.needsPagePrice) {
+      if (item) output.push(item);
+      continue;
+    }
+
+    let page = null;
+    let currency = "INR";
+    try {
+      page = parsePagePrices(await pageFetcher(item.sourceDealId, "in"));
+    } catch (error) {
+      page = null;
+    }
+    if (!hasPricePair(page)) {
+      currency = "USD";
+      try {
+        page = parsePagePrices(await pageFetcher(item.sourceDealId, "us"));
+      } catch (error) {
+        page = null;
+      }
+    }
+    // A card with only one price is not trustworthy. Drop it rather than ever
+    // writing NaN or inventing the missing value.
+    if (!hasPricePair(page)) continue;
+
+    const repairedItem = {
+      ...item,
+      originalPrice: priceString(page.original),
+      salePrice: priceString(page.sale),
+      priceCurrency: currency,
+      description: steamPriceDescription(item.title, item.discountPercent, currency),
+      needsPagePrice: false
+    };
+    repairedItem.isAAA = isAAAItem(repairedItem);
+    repairedItem.order = (repairedItem.isAAA ? 40 : 0) + 10;
+    output.push(repairedItem);
+    repaired += 1;
+  }
+
+  return { items: output, repaired };
+}
+
 export function normalizeSteamSpecials(payload, options = {}) {
   const minDiscount = Math.max(60, Number(options.minDiscount || STEAM_SPECIALS_MIN_DISCOUNT));
   const limit = Math.min(20, Math.max(1, Number(options.limit || STEAM_SPECIALS_LIMIT)));
@@ -422,8 +668,12 @@ export function normalizeSteamSpecials(payload, options = {}) {
       const appId = String(entry && entry.id || "");
       if (!Number.isFinite(percent) || percent < minDiscount || !appId || !entry.name) return null;
       const title = String(entry.name).trim();
-      const originalPrice = (Number(entry.original_price) / 100).toFixed(2);
-      const salePrice = (Number(entry.discounted_price) / 100).toFixed(2);
+      const originalAmount = parseSteamFeedPrice(entry.original_price);
+      const feedSaleAmount = parseSteamFeedPrice(entry.discounted_price);
+      const saleAmount = Number.isFinite(feedSaleAmount)
+        ? feedSaleAmount
+        : (Number.isFinite(originalAmount) ? originalAmount * (1 - percent / 100) : NaN);
+      const needsPagePrice = !Number.isFinite(originalAmount) || !Number.isFinite(saleAmount);
       const item = {
         id: `steam-specials-${appId}`,
         source: "steam",
@@ -432,22 +682,23 @@ export function normalizeSteamSpecials(payload, options = {}) {
         sourceType: "Steam store special",
         image: String(entry.header_image || entry.large_capsule_image || ""),
         title,
-        description: `${title} is ${percent}% off on Steam (India) right now. Prices are Steam India's own ₹ pricing. Deals can change.`,
+        description: steamPriceDescription(title, percent, STEAM_SPECIALS_CURRENCY),
         url: `https://store.steampowered.com/app/${appId}/`,
         platform: "PC",
         store: "Steam",
         sourceStore: "Steam",
         date: new Date().toISOString(),
         endDate: "",
-        originalPrice,
-        salePrice,
+        originalPrice: priceString(originalAmount),
+        salePrice: priceString(saleAmount),
         priceCurrency: STEAM_SPECIALS_CURRENCY,
         discountPercent: Math.min(100, Math.max(60, Math.round(percent))),
         discount: `${percent}% OFF`,
         order: 0,
         hidden: false,
         active: true,
-        manualOverride: false
+        manualOverride: false,
+        needsPagePrice
       };
       // Priority: AAA games and Steam/Epic/Xbox-family stores rise to the top.
       item.isAAA = isAAAItem(item);
@@ -759,8 +1010,25 @@ export async function main() {
       + Math.floor(Number(item.discountPercent || 0) / 10);
     return item;
   });
-  const steamSpecialsIncoming = normalizeSteamSpecials(steamSpecials);
-  const f2pIncoming = applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals, stores));
+  const normalizedSteamSpecials = normalizeSteamSpecials(steamSpecials);
+  let steamSpecialsIncoming = normalizedSteamSpecials;
+  try {
+    const repaired = await repairSteamPrices(normalizedSteamSpecials);
+    steamSpecialsIncoming = repaired.items;
+    if (repaired.repaired > 0) {
+      console.log(`Steam page-copy fallback: read both prices from the store page for ${repaired.repaired} game(s) the feed could not parse.`);
+    }
+  } catch (error) {
+    // A failed fallback must never make an unresolved price card reach the
+    // JSON files. Resolved feed records can still be published normally.
+    steamSpecialsIncoming = normalizedSteamSpecials.filter((item) => !item.needsPagePrice);
+    console.warn(`Steam page-copy fallback skipped: ${error.message}`);
+  }
+  const curatedF2pIncoming = applyLaunchGate(curatedAlwaysFreeGames());
+  const curatedTitles = new Set(curatedF2pIncoming.map((item) => normalizeTitleKey(item.title)));
+  const cheapSharkF2pIncoming = applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals, stores))
+    .filter((item) => !curatedTitles.has(normalizeTitleKey(item.title)));
+  const f2pIncoming = cheapSharkF2pIncoming.concat(curatedF2pIncoming);
   const f2pProven = f2pIncoming.filter((item) => item.provenFree).length;
   const knownTitles = new Set(giveawayIncoming.map((item) => item.title.trim().toLowerCase()));
   const epicIncoming = normalizeEpicFreeGames(epicPayload, { now: Date.now() })
@@ -788,7 +1056,13 @@ export async function main() {
   // Same game on CheapShark AND Steam specials? Visitors see it once — best deal kept.
   const mergedOffers = sortCollection(dedupeByTitle(mergedOffersUnfiltered));
   const duplicateCount = mergedOffersUnfiltered.length - mergedOffers.length;
-  const mergedFreeToPlay = sortCollection(mergeSource(freeToPlay.items, f2pIncoming, "cheapshark"));
+  const mergedFreeToPlay = sortCollection(
+    mergeSource(
+      mergeSource(freeToPlay.items, cheapSharkF2pIncoming, "cheapshark"),
+      curatedF2pIncoming,
+      "curated-f2p"
+    )
+  );
   const lastUpdated = new Date().toISOString();
   const currencyConversion = [
     normalizeCurrencyConversion(ratePayload),

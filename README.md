@@ -80,7 +80,7 @@ The bot never scrapes store pages — it uses official APIs and feeds only, so i
 - The Offers page defaults to **"Best first"** (priority) sorting for this.
 - Honest note: **Microsoft/Xbox Store has no public deals API**, so Xbox-specific discounts can't be pulled directly — big Xbox-published titles still appear through Steam/CheapShark because they're sold there too.
 4. **YouTube research channels** — starts with a small default set (Epic, PlayStation, Xbox); add your own in **/admin → Giveaway Channels**. Every day their newest free-game/giveaway videos show up on the Giveaways page as "Fresh research from YouTube".
-5. **CheapShark free-to-play feed** — permanently free-to-play games land in `content/free-to-play.json` and on the separate **Always Free** page (`always-free.html`), away from limited-time drops.
+5. **Always-free catalog + CheapShark feed** — popular permanent free-to-play games (including VALORANT, Roblox, Fortnite, Dota 2, CS2, Apex Legends and more) plus verified CheapShark zero-price titles land in `content/free-to-play.json` and on the separate **Always Free** page (`always-free.html`), away from limited-time drops.
 
 ### Cleanup rule (keeps pages fresh)
 

@@ -289,9 +289,13 @@ window.GamesUtils = (function () {
 
   function formatMoney(value, currency, options) {
     if (value === undefined || value === null || value === "") return "";
-    if (!currency && typeof value === "string" && /[^\d.,\s-]/.test(value)) return value;
+    // Bad upstream prices must disappear, not be rendered as user-facing
+    // text. The listing updater also filters these before writing content, but
+    // this guard protects visitors from stale or manually edited JSON.
+    if (/^(?:nan|n\/a|null|undefined|[+-]?infinity)$/i.test(String(value).trim())) return "";
     const amount = moneyAmount(value);
-    if (!Number.isFinite(amount)) return String(value);
+    if (!Number.isFinite(amount)) return "";
+    if (!currency && typeof value === "string" && /[^\d.,\s-]/.test(value)) return value;
     const settings = options || {};
     try {
       if (!currency) {
@@ -788,7 +792,57 @@ window.GamesUtils = (function () {
     });
   }
 
+  /* Homepage offer rule: surface a genuinely popular game when it is a
+     serious deal (sale price ₹1–₹500 and at least 60% off). Popularity is
+     deliberately conservative — a curated franchise/title list or an
+     explicit editor flag — so a cheap unknown game cannot take over the
+     homepage just because its discount is large. USD offers are checked
+     after the verified USD→INR conversion above. */
+  const POPULAR_GAME_PATTERN = /\b(?:apex legends|ark(?:\s*:\s*survival)?|assassin'?s creed|baldur'?s gate|battlefield|borderlands|call of duty|civilization|cyberpunk|dark souls|days gone|death stranding|destiny|diablo|doom|dragon age|dragon ball|dying light|elden ring|fallout|far cry|fifa|final fantasy|forza|ghost of tsushima|god of war|grand theft auto|gta\b|hades|halo|helldivers|hogwarts|hollow knight|horizon|hunger games|kingdom hearts|like a dragon|madden|mario|mass effect|metro|minecraft|monster hunter|mortal kombat|need for speed|nfs\b|overwatch|persona|pokemon|pubg|red dead|resident evil|rdr2|rainbow six|rust\b|saints row|sea of thieves|sekiro|silent hill|skyrim|sons? of the forest|spider-?man|star wars|starfield|stardew valley|street fighter|subnautica|tekken|terraria|the last of us|the witcher|tomb raider|total war|undertale|valorant|watch dogs|world of warcraft|yakuza)\b/i;
+
+  function isPopularGame(item) {
+    if (!item) return false;
+    if (item.popular === true || item.isPopular === true) return true;
+    return POPULAR_GAME_PATTERN.test(String(item.title || ""));
+  }
+
+  function salePriceInr(item) {
+    const details = priceDetails(item);
+    if (itemCurrency(item) === "INR") return details.saleAmount;
+    const converted = approximateInr(item, details);
+    return converted ? converted.saleAmount : NaN;
+  }
+
+  function popularBudgetDeals(items) {
+    return (Array.isArray(items) ? items : [])
+      .filter(function (item) {
+        const saleInr = salePriceInr(item);
+        return isPopularGame(item)
+          && discountPercent(item) >= 60
+          && Number.isFinite(saleInr)
+          && saleInr > 0
+          && saleInr <= 500;
+      })
+      .sort(function (a, b) {
+        return discountPercent(b) - discountPercent(a)
+          || salePriceInr(a) - salePriceInr(b)
+          || toTimestamp(b) - toTimestamp(a);
+      });
+  }
+
+  function homepageOffers(limit) {
+    const max = Math.max(1, Number(limit) || 2);
+    const pool = byType("offer").filter(isTrustedStore);
+    const featured = popularBudgetDeals(pool);
+    const featuredKeys = new Set(featured.map(function (item) { return item.id || item.url; }));
+    const rest = sortByDateTime(pool, "newest").filter(function (item) {
+      return !featuredKeys.has(item.id || item.url);
+    });
+    return featured.concat(rest).slice(0, max);
+  }
+
   function trustedHomepage(type, limit) {
+    if (type === "offer") return homepageOffers(limit);
     return sortByDateTime(byType(type).filter(isTrustedStore), "newest").slice(0, limit || 2);
   }
 
@@ -852,6 +906,9 @@ window.GamesUtils = (function () {
     renderCard,
     renderList,
     byType,
+    isPopularGame,
+    popularBudgetDeals,
+    homepageOffers,
     trustedHomepage,
     trackClick,
     clickCount,

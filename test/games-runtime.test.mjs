@@ -71,6 +71,35 @@ test("homepage selection is newest-first, trusted-only, and limited", () => {
   ]);
 });
 
+test("homepage offers promote only famous games under ₹500 with heavy discounts", () => {
+  const deals = [
+    { title: "Unknown Indie", priceCurrency: "INR", originalPrice: "1000.00", salePrice: "100.00", discountPercent: 90, url: "https://example.test/indie" },
+    { title: "Red Dead Redemption 2", priceCurrency: "INR", originalPrice: "4999.00", salePrice: "390.00", discountPercent: 75, url: "https://example.test/rdr2" },
+    { title: "ELDEN RING", priceCurrency: "INR", originalPrice: "3999.00", salePrice: "501.00", discountPercent: 90, url: "https://example.test/elden" },
+    { title: "Hades", priceCurrency: "INR", originalPrice: "2499.00", salePrice: "500.00", discountPercent: 59, url: "https://example.test/hades" }
+  ];
+  assert.equal(window.GamesUtils.isPopularGame(deals[0]), false);
+  assert.equal(window.GamesUtils.isPopularGame(deals[1]), true);
+  assert.deepEqual(window.GamesUtils.popularBudgetDeals(deals).map((item) => item.title), [
+    "Red Dead Redemption 2"
+  ]);
+});
+
+test("homepageOffers puts a popular budget deal before normal offers", () => {
+  const regular = { title: "Normal Offer", priceCurrency: "INR", originalPrice: "1000.00", salePrice: "700.00", discountPercent: 30, url: "https://example.test/normal", store: "Steam" };
+  const featured = { title: "Sons Of The Forest", priceCurrency: "INR", originalPrice: "1300.00", salePrice: "390.00", discountPercent: 70, url: "https://example.test/sons", store: "Steam" };
+  const originalData = window.GAMES_DATA;
+  try {
+    window.GAMES_DATA = [
+      { ...regular, type: "offer", date: "2099-08-14", active: true },
+      { ...featured, type: "offer", date: "2099-08-01", active: true }
+    ];
+    assert.equal(window.GamesUtils.homepageOffers(2)[0].title, "Sons Of The Forest");
+  } finally {
+    window.GAMES_DATA = originalData;
+  }
+});
+
 test("highest-discount sorting falls back to the display label", () => {
   const sorted = window.GamesUtils.sortItems(window.GamesUtils.byType("offer"), "discount");
   assert.deepEqual(sorted.map((item) => item.title), ["String discount", "Numeric discount"]);
@@ -92,6 +121,12 @@ test("USD prices are converted to rupees for display (Steam India ₹ passes thr
 
   // Real ₹ items (Steam India) are never converted — exact as posted.
   assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "INR", salePrice: "1599.00" }), null);
+});
+
+test("invalid price text is hidden instead of rendered as NaN", () => {
+  assert.equal(window.GamesUtils.formatMoney("NaN", "INR"), "");
+  assert.equal(window.GamesUtils.formatMoney("NaN", ""), "");
+  assert.equal(window.GamesUtils.formatMoney("N/A", "USD"), "");
 });
 
 test("INR conversion is omitted for unsupported or invalid source currencies", () => {
