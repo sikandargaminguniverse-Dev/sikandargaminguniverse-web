@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  dedupeByTitle,
+  normalizeTitleKey,
   buildCollectionOutput,
   isAAAItem,
   classifyGiveaway,
@@ -18,6 +20,7 @@ import {
   normalizeCurrencyConversion,
   sortCollection
 } from "../scripts/update-gamerpower.mjs";
+
 
 test("GamerPower entries use the normalized listing schema", () => {
   const item = generatedGamerPowerItem({
@@ -325,4 +328,28 @@ test("Steam specials: only 60%+ discounts, Steam store, AAA-first priority", () 
   assert.equal(ror.order, 10); // Steam only
   assert.equal(items[2].isAAA, true);
   assert.equal(normalizeSteamSpecials(null).length, 0);
+});
+
+// ---- Cross-source duplicate check (CheapShark deal + Steam special = ONE card) ----
+test("same game from two sources collapses into one listing — best deal kept", () => {
+  const merged = dedupeByTitle([
+    { source: "cheapshark", sourceId: "521", title: "ELDEN RING", discountPercent: 60, url: "https://cheapshark.test/a", originalPrice: "59.99" },
+    { source: "steam", sourceId: "steam-specials-1245620", title: "Elden  Ring!", discountPercent: 60, url: "https://store.steampowered.com/app/1245620/" },
+    { source: "cheapshark", sourceId: "99", title: "Red Dead Redemption 2", discountPercent: 67, url: "https://cheapshark.test/b" },
+    { source: "steam", sourceId: "steam-specials-1174180", title: "Red Dead Redemption 2", discountPercent: 60, url: "https://store.steampowered.com/app/1174180/" },
+    { source: "cheapshark", sourceId: "7", title: "Only On CheapShark", discountPercent: 80, url: "https://cheapshark.test/c" }
+  ]);
+
+  assert.equal(merged.length, 3, "duplicates removed");
+  const elden = merged.find((item) => /elden/i.test(item.title));
+  assert.equal(elden.source, "steam", "equal discount → Steam's own feed wins");
+  const rdr = merged.find((item) => /red dead/i.test(item.title));
+  assert.equal(rdr.source, "cheapshark", "bigger discount wins regardless of source");
+  assert.equal(rdr.discountPercent, 67);
+  assert.ok(merged.some((item) => item.title === "Only On CheapShark"), "unique games untouched");
+});
+
+test("title keys ignore case, spacing and punctuation", () => {
+  assert.equal(normalizeTitleKey("GTA V: Premium Edition!"), normalizeTitleKey("gta  v   premium… edition"));
+  assert.notEqual(normalizeTitleKey("Halo"), normalizeTitleKey("Halo 2"));
 });

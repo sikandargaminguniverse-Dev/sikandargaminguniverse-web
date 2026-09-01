@@ -560,6 +560,64 @@ export function mergeSource(existingItems, incomingItems, source) {
   return untouched.concat(retainedOverrides, automated);
 }
 
+/* ---- Cross-source duplicate check --------------------------------------
+   The same game can show up on more than one source in one run (a CheapShark
+   deal AND a Steam special for the same title, for example). Visitors should
+   see that game ONCE — the single best listing. The keeper is chosen by:
+   1. biggest discount, then 2. preferred source (Steam's own feed beats
+   aggregators), then 3. the more complete record (image/endDate). ---- */
+export function normalizeTitleKey(title) {
+  return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+const DEDUPE_SOURCE_RANK = ["steam", "cheapshark", "epic", "gamerpower"];
+
+export function dedupeByTitle(items) {
+  const withTitle = [];
+  const withoutTitle = [];
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item) continue;
+    (item.title ? withTitle : withoutTitle).push(item);
+  }
+
+  const byKey = new Map();
+  const kept = [];
+  for (const item of withTitle) {
+    const key = normalizeTitleKey(item.title);
+    if (!key) { kept.push(item); continue; }
+
+    const existing = byKey.get(key);
+    if (!existing) {
+      byKey.set(key, item);
+      kept.push(item);
+      continue;
+    }
+
+    const winner = betterListing(item, existing);
+    if (winner === item) {
+      kept[kept.indexOf(existing)] = item;
+      byKey.set(key, item);
+    }
+  }
+  return kept.concat(withoutTitle);
+}
+
+function betterListing(a, b) {
+  const byDiscount = Number(b.discountPercent || 0) - Number(a.discountPercent || 0);
+  if (byDiscount !== 0) return byDiscount > 0 ? b : a;
+
+  const rank = (item) => {
+    const index = DEDUPE_SOURCE_RANK.indexOf(item.source);
+    return index === -1 ? DEDUPE_SOURCE_RANK.length : index;
+  };
+  const bySource = rank(a) - rank(b);
+  if (bySource !== 0) return bySource < 0 ? a : b;
+
+  const completeness = (item) =>
+    (item.image ? 1 : 0) + (item.endDate ? 1 : 0) + (item.originalPrice ? 1 : 0);
+  return completeness(a) >= completeness(b) ? a : b;
+}
+
 // One-time migration helper: automated GamerPower DLC/soundtrack records used
 // to be written into offers.json. They now belong to giveaways.json. Manually
 // overridden cards stay in offers so an editor's choices are never deleted.
@@ -684,7 +742,10 @@ export async function main() {
   // records to giveaways.json; manually overridden cards are kept safe.
   const offersWithoutAutomatedGamerPower = purgeExpiredListings(stripAutomatedGamerPowerOffers(offers.items));
   const withCheapShark = mergeSource(offersWithoutAutomatedGamerPower, cheapSharkIncoming, "cheapshark");
-  const mergedOffers = sortCollection(mergeSource(withCheapShark, steamSpecialsIncoming, "steam"));
+  const mergedOffersUnfiltered = sortCollection(mergeSource(withCheapShark, steamSpecialsIncoming, "steam"));
+  // Same game on CheapShark AND Steam specials? Visitors see it once — best deal kept.
+  const mergedOffers = sortCollection(dedupeByTitle(mergedOffersUnfiltered));
+  const duplicateCount = mergedOffersUnfiltered.length - mergedOffers.length;
   const mergedFreeToPlay = sortCollection(mergeSource(freeToPlay.items, f2pIncoming, "cheapshark"));
   const lastUpdated = new Date().toISOString();
   const currencyConversion = [
@@ -717,6 +778,9 @@ export async function main() {
   const rateSummary = currencyConversion
     ? ` USD 1 ≈ INR ${currencyConversion.rate} (${currencyConversion.date}, Frankfurter reference rate).`
     : " No verified USD/INR reference rate is available, so approximate INR values will remain hidden.";
+  console.log(duplicateCount > 0
+    ? `Duplicate check: ${duplicateCount} same-game listing(s) appeared on more than one source — the single best deal was kept.`
+    : "Duplicate check: no same-game duplicates across sources.");
   console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
   console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} giveaways from ${new Set(allGiveawayIncoming.map((item) => item.source)).size} sources (${freeIncoming.length} full games, ${mergedGiveawaysWithEpic.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }

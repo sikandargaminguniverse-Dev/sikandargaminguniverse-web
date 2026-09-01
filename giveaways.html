@@ -162,8 +162,12 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .data-credit{ color: var(--muted); font: 10px var(--font-mono); margin: 24px 0 0; }
 .data-credit a{ color: var(--cyan); text-underline-offset: 3px; }
 @media (max-width: 600px){
-  .games-list{ grid-template-columns: 1fr; }
-  .game-card-footer{ align-items: flex-end; }
+  .games-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .game-card-body{ padding: 10px 12px 12px; }
+  .game-card-title{ font-size: 13.5px; }
+  .game-card-footer{ flex-wrap: wrap; gap: 8px; }
+  .game-card-footer .game-open,
+  .game-card-footer .game-details-toggle{ flex: 1 1 100%; }
 }
 
 /* =========================================================================
@@ -192,7 +196,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=11">
+<link rel="stylesheet" href="listings.css?v=12">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 

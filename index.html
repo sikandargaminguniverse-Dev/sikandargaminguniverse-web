@@ -225,6 +225,15 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   grid-column: 1 / -1; color: var(--muted); font-size: 13px;
   background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px;
 }
+/* Phones: tiles stay side by side — same 2x2 as desktop, just tighter */
+@media (max-width: 640px){
+  .trending-grid{ gap: 10px; }
+  .trend-tile{ padding: 10px; gap: 6px; }
+  .trend-chip{ font-size: 8.5px; padding: 3px 7px; }
+  .trend-thumb{ border-radius: 6px; font-size: 20px; }
+  .trend-title{ font-size: 11.5px; }
+  .trend-meta{ font-size: 9.5px; }
+}
 
 /* =========================================================================
    SECTION SHARED
@@ -315,7 +324,10 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 @media (max-width: 840px){ .videos-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px){
-  .videos-grid{ grid-template-columns: 1fr; }
+  .videos-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .video-body{ padding: 10px 12px; }
+  .video-title{ font-size: 12.5px; }
+  .video-footer .btn{ padding: 7px 10px; font-size: 10px; }
   .video-preview-actions{ width: 100%; }
   .video-preview-actions .btn{ flex: 1 1 150px; justify-content: center; }
 }
@@ -326,7 +338,17 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .games-columns{
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
 }
-@media (max-width: 720px){ .games-columns{ grid-template-columns: 1fr; } }
+@media (max-width: 720px){
+  .games-columns{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .games-col-title{ font-size: 13px; gap: 7px; margin-bottom: 10px; }
+  .games-col .btn-gamer{ width: 100%; text-align: center; }
+  .games-list{ gap: 10px; }
+  .game-card-body{ padding: 10px 12px 12px; }
+  .game-card-title{ font-size: 13.5px; }
+  .game-card-footer{ flex-wrap: wrap; gap: 8px; }
+  .game-card-footer .game-open,
+  .game-card-footer .game-details-toggle{ flex: 1 1 100%; }
+}
 
 .games-col-title{
   display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 14px;
@@ -591,7 +613,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 </style>
 
-<link rel="stylesheet" href="listings.css?v=11">
+<link rel="stylesheet" href="listings.css?v=12">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 <script src="content.js"></script>
