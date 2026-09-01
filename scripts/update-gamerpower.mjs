@@ -354,7 +354,7 @@ export function curatedAlwaysFreeGames() {
       giveawayType: "game",
       image,
       title,
-      description: `${title} is free to play forever on ${store}. Optional purchases may be available, but there is no claim deadline.`,
+      description: `${title} is free forever on ${store}. There is no expiry — jump in whenever you want. Optional in-game purchases may be available.`,
       url,
       platform,
       store,
