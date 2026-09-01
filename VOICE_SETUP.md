@@ -74,7 +74,21 @@ tokens.yourdomain.com   A   <public ip>
 
 ---
 
-## 3. Install Docker + get certificates
+## 3. Install everything (one command)
+
+```bash
+sudo bash install.sh voice.yourdomain.com you@example.com
+```
+
+That script installs Docker + certbot, gets the certificate, generates the
+LiveKit keys and admin key, fills in every config file, starts the stack and
+prints exactly what to paste into `content/voice.json`. Re-running it reuses
+the existing certificate, so it is safe to run twice.
+
+<details>
+<summary>Prefer to do it by hand? Expand.</summary>
+
+
 
 ```bash
 ssh -i yourkey.key ubuntu@<public ip>
@@ -102,9 +116,12 @@ sudo crontab -e
 0 4 * * * certbot renew --quiet --deploy-hook "cd /opt/sgu-voice/server && docker compose restart caddy livekit"
 ```
 
+
+</details>
+
 ---
 
-## 4. Start the stack
+## 4. Start the stack (only if you did it by hand)
 
 ```bash
 sudo mkdir -p /opt/sgu-voice && sudo chown $USER /opt/sgu-voice
