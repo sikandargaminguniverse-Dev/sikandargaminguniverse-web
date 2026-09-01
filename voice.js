@@ -141,7 +141,13 @@ function wireUi() {
 
   el("voiceRooms").addEventListener("click", (event) => {
     const button = event.target.closest("[data-room]");
-    if (button) joinRoom(button.getAttribute("data-room"));
+    if (!button) return;
+    const roomId = button.getAttribute("data-room");
+    const room = state.rooms.find((item) => item.id === roomId);
+    // Nothing pops up on its own — the key only appears when you ask for
+    // the locked room, then you type it and press Unlock.
+    if (room && room.locked && !state.joined) return requestKey(room);
+    joinRoom(roomId);
   });
 
   el("voiceLeave").addEventListener("click", leaveRoom);
@@ -193,13 +199,6 @@ function wireUi() {
     });
   });
 
-  el("voicePasswordForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const roomId = el("voicePasswordRoom").value;
-    closePasswordModal();
-    joinRoom(roomId, el("voicePasswordInput").value);
-  });
-  el("voicePasswordCancel").addEventListener("click", closePasswordModal);
 
   // Hold V for push-to-talk (works even while typing in chat? no — only outside inputs)
   document.addEventListener("keydown", (event) => {
@@ -232,7 +231,10 @@ function showPanel(name) {
 function renderKeyBoxes() {
   const locked = state.rooms.filter((room) => room.locked);
   const box = locked[0];
-  ["voiceKeyTop", "voiceKeySide"].forEach((id) => { if (el(id)) el(id).hidden = !box; });
+  // Hidden until the visitor actually clicks the locked room.
+  ["voiceKeyTop", "voiceKeySide"].forEach((id) => {
+    if (el(id)) el(id).hidden = !(box && state.keyRevealed);
+  });
   if (!box) return;
   document.querySelectorAll(".voice-keybox-label").forEach((node) => {
     node.textContent = `${box.emoji || "👑"} ${box.name} key`;
@@ -277,6 +279,15 @@ function renderRooms() {
   });
 }
 
+function requestKey(room) {
+  state.keyRevealed = true;
+  renderKeyBoxes();
+  const inputs = ["voiceKeyTopInput", "voiceKeySideInput"].map(el).filter(Boolean);
+  const visible = inputs.find((input) => input.offsetParent !== null) || inputs[0];
+  if (visible) visible.focus();
+  status(`${room.emoji || "👑"} ${room.name} needs a key — type it above and press Unlock.`);
+}
+
 function flagKeyBoxes(message) {
   ["voiceKeyTop", "voiceKeySide"].forEach((id) => { if (el(id)) el(id).classList.add("bad"); });
   const note = el("voiceKeySideNote");
@@ -288,6 +299,7 @@ function flagKeyBoxes(message) {
 }
 
 function clearKeyBoxes() {
+  state.keyRevealed = false;
   ["voiceKeyTop", "voiceKeySide"].forEach((id) => {
     const node = el(id);
     if (!node) return;
@@ -319,7 +331,7 @@ async function joinRoom(roomId, password) {
   el("voiceName").value = name;
   localStorage.setItem(NAME_KEY, name);
 
-  if (room.locked && !password) return openPasswordModal(room);
+  if (room.locked && !password) return requestKey(room);
 
   try {
     if (state.room) await leaveRoom();
@@ -367,18 +379,10 @@ async function joinRoom(roomId, password) {
     renderMembers();
   } catch (error) {
     console.warn(error);
-    const fromKeyBox = state.unlockSource === "keybox";
-    state.unlockSource = null;
     status(error.message || "Could not join.", "bad");
     if (state.joined?.id === roomId) state.joined = null;
     paintEmpty(error.message || "Could not join that room.");
-    if (/password/i.test(error.message || "")) {
-      if (fromKeyBox) {
-        flagKeyBoxes(error.message);
-        return;
-      }
-      openPasswordModal(room, error.message);
-    }
+    if (/password|key/i.test(error.message || "")) flagKeyBoxes(error.message);
   }
 }
 
@@ -838,19 +842,7 @@ async function refreshDevices() {
   } catch { /* permissions not granted yet */ }
 }
 
-/* ------------------------------------------------------- password + modal */
-function openPasswordModal(room, error) {
-  el("voicePasswordRoom").value = room.id;
-  el("voicePasswordTitle").textContent = `🔒 ${room.name}`;
-  el("voicePasswordError").textContent = error || "";
-  el("voicePasswordInput").value = "";
-  el("voicePasswordModal").hidden = false;
-  el("voicePasswordInput").focus();
-}
-
-function closePasswordModal() {
-  el("voicePasswordModal").hidden = true;
-}
+/* -------------------------------------------------------------- room key */
 
 /* -------------------------------------------------------------- demo mode */
 /* No server yet? You can still check your camera, mic and screen share

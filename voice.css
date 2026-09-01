@@ -1,6 +1,9 @@
 /* =========================================================================
    SGU Voice — Discord-style room UI, matched to the site's dark theme.
    ========================================================================= */
+/* Class rules with `display:` beat the hidden attribute — keep it winning. */
+[hidden]{ display: none !important; }
+
 .voice-shell{
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr) 300px;
