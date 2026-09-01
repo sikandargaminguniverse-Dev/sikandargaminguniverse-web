@@ -627,6 +627,20 @@ export function stripAutomatedGamerPowerOffers(items) {
   );
 }
 
+/* Giveaways page shows LOOT (in-game items, keys, songs, other extras).
+   Full free games live on the Free Games page only, so the two pages never
+   repeat the same title. Editor-overridden cards are always kept safe. */
+export function stripAutomatedFullGamesFromGiveaways(items) {
+  return (Array.isArray(items) ? items : []).filter(
+    (item) => !(
+      item &&
+      item.giveawayType === "game" &&
+      item.manualOverride !== true &&
+      (item.source === "gamerpower" || item.source === "epic" || !item.source)
+    )
+  );
+}
+
 export function sortCollection(items) {
   return (Array.isArray(items) ? items : [])
     .filter((item) => item && item.title)
@@ -729,12 +743,16 @@ export async function main() {
     .filter((item) => !knownTitles.has(item.title.toLowerCase()));
   const allGiveawayIncoming = giveawayIncoming.concat(epicIncoming);
   const freeIncoming = allGiveawayIncoming.filter((item) => item.giveawayType === "game");
+  // Giveaways page = extras only (in-game items, songs, other). Full games
+  // belong to the Free Games page — the two pages stay different on purpose.
+  const giveawayOnlyIncoming = allGiveawayIncoming.filter((item) => item.giveawayType !== "game");
 
-  const mergedGiveaways = sortCollection(mergeSource(purgeExpiredListings(giveaways.items), allGiveawayIncoming, "gamerpower"));
+  const cleanGiveaways = stripAutomatedFullGamesFromGiveaways(purgeExpiredListings(giveaways.items));
+  const mergedGiveaways = sortCollection(mergeSource(cleanGiveaways, giveawayOnlyIncoming, "gamerpower"));
   // Records from the epic source get their own merge pass so editor
   // overrides on either source are respected.
   const mergedGiveawaysWithEpic = sortCollection(
-    mergeSource(mergedGiveaways, epicIncoming, "epic")
+    mergeSource(mergedGiveaways, giveawayOnlyIncoming.filter((item) => item.source === "epic"), "epic")
   );
   const mergedFree = sortCollection(mergeSource(purgeExpiredListings(freeGames.items), freeIncoming, "gamerpower"));
   const mergedFreeWithEpic = sortCollection(mergeSource(mergedFree, freeIncoming.filter((item) => item.source === "epic"), "epic"));
@@ -782,7 +800,7 @@ export async function main() {
     ? `Duplicate check: ${duplicateCount} same-game listing(s) appeared on more than one source — the single best deal was kept.`
     : "Duplicate check: no same-game duplicates across sources.");
   console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
-  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} giveaways from ${new Set(allGiveawayIncoming.map((item) => item.source)).size} sources (${freeIncoming.length} full games, ${mergedGiveawaysWithEpic.length - freeIncoming.length} in-game/song/other), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
+  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} loot/in-game giveaways on the Giveaways page + ${freeIncoming.length} full free games on the Free Games page (kept different on purpose), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

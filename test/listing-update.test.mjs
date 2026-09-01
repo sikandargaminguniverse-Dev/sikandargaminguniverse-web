@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   dedupeByTitle,
+  stripAutomatedFullGamesFromGiveaways,
   normalizeTitleKey,
   buildCollectionOutput,
   isAAAItem,
@@ -352,4 +353,23 @@ test("same game from two sources collapses into one listing — best deal kept",
 test("title keys ignore case, spacing and punctuation", () => {
   assert.equal(normalizeTitleKey("GTA V: Premium Edition!"), normalizeTitleKey("gta  v   premium… edition"));
   assert.notEqual(normalizeTitleKey("Halo"), normalizeTitleKey("Halo 2"));
+});
+
+// ---- Giveaways page = extras only; full games live on the Free Games page ----
+test("full-game giveaways are stripped from the giveaways collection, loot kept", () => {
+  const kept = stripAutomatedFullGamesFromGiveaways([
+    { source: "gamerpower", giveawayType: "game", title: "Automated full game" },
+    { source: "epic", giveawayType: "game", title: "Epic weekly" },
+    { giveawayType: "game", title: "Legacy record without a source" },
+    { source: "gamerpower", giveawayType: "in-game", title: "Loot pack" },
+    { source: "gamerpower", giveawayType: "song-theme", title: "Soundtrack" },
+    { source: "gamerpower", giveawayType: "other", title: "Mystery drop" },
+    { source: "gamerpower", giveawayType: "game", title: "Editor-pinned game", manualOverride: true }
+  ]);
+  assert.deepEqual(kept.map((item) => item.title), [
+    "Loot pack",
+    "Soundtrack",
+    "Mystery drop",
+    "Editor-pinned game"
+  ], "only automated full games are removed; loot + editor picks stay");
 });

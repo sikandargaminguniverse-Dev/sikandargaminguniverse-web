@@ -396,11 +396,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=12">
+<link rel="stylesheet" href="listings.css?v=13">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 
-<script src="games.js?v=11"></script>
+<script src="games.js?v=12"></script>
 </head>
 <body>
 
@@ -452,7 +452,10 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
         <option value="store">Store A–Z</option>
       </select>
     </div>
-    <div class="listing-controls filter-row" id="storeChips" role="group" aria-label="Filter by store"></div>
+    <details class="filter-dropdown">
+      <summary>⚙ Filters <span class="filter-caret">▾</span></summary>
+      <div class="listing-controls filter-row" id="storeChips" role="group" aria-label="Filter by store"></div>
+    </details>
   </div>
 
   <div class="games-list" id="gamesFull"></div>

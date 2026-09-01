@@ -148,6 +148,23 @@
 /* =========================================================================
    LISTING TOOLBAR: page tabs, sort dropdown, store + type filter chips
    ========================================================================= */
+
+/* Filters live behind ONE tidy drop-down button, so the toolbar stays
+   1-2 lines: tabs → sort → [⚙ Filters ▾]. Chips only appear when opened. */
+.filter-dropdown summary{
+  list-style: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 9px 16px; cursor: pointer; transition: border-color .15s, color .15s;
+}
+.filter-dropdown summary::-webkit-details-marker{ display: none; }
+.filter-dropdown summary:hover,
+.filter-dropdown[open] summary{ border-color: var(--amber); color: var(--amber); }
+.filter-dropdown[open] .filter-caret{ display: inline-block; transform: rotate(180deg); }
+.filter-dropdown .filter-row{ margin-top: 10px; }
+
 .listing-toolbar {
   display: flex;
   flex-direction: column;
