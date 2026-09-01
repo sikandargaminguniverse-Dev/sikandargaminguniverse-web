@@ -386,3 +386,81 @@ collections:
             widget: boolean
             default: true
             hint: "ON = title popups and the achievement cards under the game. OFF = game still works, just no achievements. Flip this one switch anytime."
+
+  - name: roblox
+    label: Roblox Zone
+    icon: 🟥
+    description: >
+      ⭐ Changes: the Roblox Zone below the Free Games page + the Roblox card on the homepage.
+      👀 You see it: free-games.html (Roblox section) + homepage "Roblox Zone" card.
+      🤖 Auto-updated: no — everything here is edited by you.
+      🎮 Weekly picks rotate by themselves every Monday: the "Try this week" block moves
+      three experiences forward automatically, so just keep the list full.
+    files:
+      - name: roblox
+        label: Manage Roblox Zone
+        file: content/roblox.json
+        format: json
+        fields:
+          - { label: Section label, name: label, widget: string, default: ROBLOX ZONE }
+          - { label: Section title, name: title, widget: string, default: Roblox Zone }
+          - { label: Intro line, name: intro, widget: text, required: false, hint: "One line under the title explaining the section." }
+          - { label: YouTube channel link, name: channelUrl, widget: string, default: "https://www.youtube.com/@SikandarGamingUniverse" }
+          - { label: Discord invite link, name: discordUrl, widget: string, default: "https://discord.gg/XQ7BvyUQr7" }
+          - { label: Board note, name: boardNote, widget: text, required: false, hint: "Shown above the community board form." }
+          - label: Free items & codes
+            name: items
+            widget: list
+            label_singular: Free item
+            summary: "{{fields.title}} — {{fields.kind}}"
+            minimize_collapsed: true
+            hint: "The first three 'Top item' cards also show on the homepage. Add this week's promo codes here — leave Code empty if the card is a link instead."
+            fields:
+              - { label: Item or code name, name: title, widget: string }
+              - label: Type
+                name: kind
+                widget: select
+                default: Promo code
+                options: ["Promo code", "Free UGC", "Event reward", "Community", "Safety"]
+              - { label: Code, name: code, widget: string, required: false, hint: "Optional. When filled, visitors get a Copy button." }
+              - { label: Where it opens, name: url, widget: string, default: "https://www.roblox.com/redeem" }
+              - { label: Note, name: note, widget: text, required: false }
+              - { label: Top item (homepage), name: top, widget: boolean, default: false, hint: "ON = this card is pinned to the top of the list and used on the homepage." }
+              - { label: Show this card, name: active, widget: boolean, default: true }
+          - label: Experiences (rotates weekly)
+            name: experiences
+            widget: list
+            label_singular: Experience
+            summary: "{{fields.title}} — {{fields.genre}}"
+            minimize_collapsed: true
+            hint: "Every Monday the section moves to the next three in this list. Paste the exact Roblox game link in URL for a direct open."
+            fields:
+              - { label: Experience name, name: title, widget: string }
+              - { label: Genre, name: genre, widget: string, default: Action }
+              - { label: Vibe, name: vibe, widget: string, required: false, hint: "e.g. Chill, Grind-heavy, Competitive" }
+              - { label: Why play it, name: blurb, widget: text, required: false }
+              - { label: Tags, name: tags, widget: list, required: false, field: { label: Tag, widget: string } }
+              - { label: Roblox link, name: url, widget: string, required: false, hint: "Leave empty to auto-link to a Roblox search for the name." }
+              - { label: Show this card, name: active, widget: boolean, default: true }
+          - label: Starter community posts
+            name: communitySeed
+            widget: list
+            label_singular: Post
+            summary: "{{fields.name}} — {{fields.kind}}"
+            minimize_collapsed: true
+            hint: "These show the first time someone opens the board. Visitor posts are saved in their own browser."
+            fields:
+              - { label: In-game name, name: name, widget: string }
+              - label: Kind
+                name: kind
+                widget: select
+                default: question
+                options: [question, suggestion, answer]
+              - { label: Message, name: text, widget: text }
+              - label: Replies
+                name: replies
+                widget: list
+                required: false
+                fields:
+                  - { label: In-game name, name: name, widget: string }
+                  - { label: Reply, name: text, widget: text }

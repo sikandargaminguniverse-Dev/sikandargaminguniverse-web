@@ -1,0 +1,264 @@
+{
+  "lastUpdated": "2026-09-01",
+  "label": "ROBLOX ZONE",
+  "title": "Roblox Zone",
+  "intro": "Free items and codes, three experiences to try this week, my Roblox videos, and a community board where you can ask, suggest and answer using your in-game name.",
+  "channelUrl": "https://www.youtube.com/@SikandarGamingUniverse",
+  "discordUrl": "https://discord.gg/XQ7BvyUQr7",
+  "boardNote": "Write your in-game name and ask anything, suggest a video, or answer someone else. Posts are saved in this browser for now — say the word and I will wire a shared board.",
+  "items": [
+    {
+      "id": "roblox-redeem",
+      "title": "Redeem a promo code",
+      "kind": "Promo code",
+      "code": "",
+      "url": "https://www.roblox.com/redeem",
+      "note": "The only official code page. Paste the code and hit Redeem — add this week's codes in the CMS and they appear here.",
+      "top": true,
+      "active": true
+    },
+    {
+      "id": "roblox-free-avatar",
+      "title": "Free avatar items",
+      "kind": "Free UGC",
+      "code": "",
+      "url": "https://www.roblox.com/catalog",
+      "note": "Open the Avatar Shop and filter Price → Free. Roblox adds new free items all the time, no Robux needed.",
+      "top": true,
+      "active": true
+    },
+    {
+      "id": "roblox-events",
+      "title": "Event rewards & free UGC",
+      "kind": "Event reward",
+      "code": "",
+      "url": "https://www.roblox.com/discover",
+      "note": "Limited-time events hand out free shoulders, backs and pets just for playing. Check back during event weeks.",
+      "top": true,
+      "active": true
+    },
+    {
+      "id": "roblox-free-robux",
+      "title": "Free Robux — official only",
+      "kind": "Safety",
+      "code": "",
+      "url": "https://www.roblox.com/upgrades/robux",
+      "note": "Only roblox.com can give Robux for free. Never type your password on a 'free Robux generator' site — every single one is a scam.",
+      "top": false,
+      "active": true
+    },
+    {
+      "id": "roblox-discord-codes",
+      "title": "Code drops on Discord",
+      "kind": "Community",
+      "code": "",
+      "url": "https://discord.gg/XQ7BvyUQr7",
+      "note": "I post new Roblox codes and stream nights in Discord first — join and turn on notifications.",
+      "top": false,
+      "active": true
+    },
+    {
+      "id": "roblox-avatar-shop-free",
+      "title": "Free bundles & classics",
+      "kind": "Free UGC",
+      "code": "",
+      "url": "https://www.roblox.com/catalog?Category=3",
+      "note": "Roblox keeps a set of classic free bundles and body parts live — grab them once and they stay in your inventory forever.",
+      "top": false,
+      "active": true
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-blox-fruits",
+      "title": "Blox Fruits",
+      "genre": "Action RPG",
+      "vibe": "Grind-heavy",
+      "blurb": "Eat a fruit, sail the seas and grind levels. The most-played Roblox RPG for a reason — great for long streams.",
+      "tags": ["Anime", "Co-op", "Grind"],
+      "url": "https://www.roblox.com/search?keyword=Blox%20Fruits",
+      "active": true
+    },
+    {
+      "id": "exp-jailbreak",
+      "title": "Jailbreak",
+      "genre": "Action",
+      "vibe": "Competitive",
+      "blurb": "Cops vs robbers across a giant map. Easy to learn, endless to master, and perfect for chaotic squad videos.",
+      "tags": ["Cops & Robbers", "Vehicles", "Squad"],
+      "url": "https://www.roblox.com/search?keyword=Jailbreak",
+      "active": true
+    },
+    {
+      "id": "exp-brookhaven",
+      "title": "Brookhaven RP",
+      "genre": "Roleplay",
+      "vibe": "Chill",
+      "blurb": "Pick a house, a job and a story. Super relaxing to stream and the roleplay moments write themselves.",
+      "tags": ["Roleplay", "Chill", "Social"],
+      "url": "https://www.roblox.com/search?keyword=Brookhaven%20RP",
+      "active": true
+    },
+    {
+      "id": "exp-grow-a-garden",
+      "title": "Grow a Garden",
+      "genre": "Simulation",
+      "vibe": "Chill",
+      "blurb": "Plant, harvest and quietly build the strangest garden on the server. The cozy hit of the year.",
+      "tags": ["Cozy", "Farming", "Idle"],
+      "url": "https://www.roblox.com/search?keyword=Grow%20a%20Garden",
+      "active": true
+    },
+    {
+      "id": "exp-steal-a-brainrot",
+      "title": "Steal a Brainrot",
+      "genre": "Party",
+      "vibe": "Funny",
+      "blurb": "Grab the meme characters before someone grabs yours. Pure chaos and very clip-friendly.",
+      "tags": ["Meme", "Chaos", "Party"],
+      "url": "https://www.roblox.com/search?keyword=Steal%20a%20Brainrot",
+      "active": true
+    },
+    {
+      "id": "exp-99-nights",
+      "title": "99 Nights in the Forest",
+      "genre": "Horror survival",
+      "vibe": "Co-op",
+      "blurb": "Survive night after night in the woods with your squad. Genuinely scary with friends and great for reactions.",
+      "tags": ["Horror", "Survival", "Co-op"],
+      "url": "https://www.roblox.com/search?keyword=99%20Nights%20in%20the%20Forest",
+      "active": true
+    },
+    {
+      "id": "exp-doors",
+      "title": "DOORS",
+      "genre": "Horror",
+      "vibe": "Co-op",
+      "blurb": "One hundred doors, one very bad elevator ride. Short runs and big jump scares — a stream staple.",
+      "tags": ["Horror", "Jump scares", "Co-op"],
+      "url": "https://www.roblox.com/search?keyword=Doors",
+      "active": true
+    },
+    {
+      "id": "exp-rivals",
+      "title": "RIVALS",
+      "genre": "Shooter",
+      "vibe": "Competitive",
+      "blurb": "Fast 1v1 gun duels. This is the one I played on stream — perfect if you want quick, sweaty rounds.",
+      "tags": ["FPS", "1v1", "Ranked"],
+      "url": "https://www.roblox.com/search?keyword=RIVALS",
+      "active": true
+    },
+    {
+      "id": "exp-tower-of-hell",
+      "title": "Tower of Hell",
+      "genre": "Obby",
+      "vibe": "Competitive",
+      "blurb": "No checkpoints, no mercy. A pure platforming climb that is funny to fail at on camera.",
+      "tags": ["Obby", "Parkour", "Rage"],
+      "url": "https://www.roblox.com/search?keyword=Tower%20of%20Hell",
+      "active": true
+    },
+    {
+      "id": "exp-murder-mystery-2",
+      "title": "Murder Mystery 2",
+      "genre": "Party",
+      "vibe": "Social",
+      "blurb": "Find the murderer before they find you. Round-based, easy to jump into mid-stream.",
+      "tags": ["Social deduction", "Rounds", "Party"],
+      "url": "https://www.roblox.com/search?keyword=Murder%20Mystery%202",
+      "active": true
+    },
+    {
+      "id": "exp-dress-to-impress",
+      "title": "Dress to Impress",
+      "genre": "Dress-up",
+      "vibe": "Chill",
+      "blurb": "Theme, timer, runway. Creative, friendly, and the fits always end up in the thumbnail.",
+      "tags": ["Fashion", "Creative", "Chill"],
+      "url": "https://www.roblox.com/search?keyword=Dress%20to%20Impress",
+      "active": true
+    },
+    {
+      "id": "exp-adopt-me",
+      "title": "Adopt Me!",
+      "genre": "Roleplay",
+      "vibe": "Family",
+      "blurb": "Hatch pets, trade and build a house. Still the friendliest first Roblox game for new players.",
+      "tags": ["Pets", "Trading", "Family"],
+      "url": "https://www.roblox.com/search?keyword=Adopt%20Me",
+      "active": true
+    },
+    {
+      "id": "exp-fisch",
+      "title": "Fisch",
+      "genre": "Simulation",
+      "vibe": "Chill",
+      "blurb": "Fish, upgrade your rod and hunt the weird ones. Slow, satisfying progress that is easy to talk over.",
+      "tags": ["Fishing", "Chill", "Grind"],
+      "url": "https://www.roblox.com/search?keyword=Fisch",
+      "active": true
+    },
+    {
+      "id": "exp-blade-ball",
+      "title": "Blade Ball",
+      "genre": "Action",
+      "vibe": "Competitive",
+      "blurb": "Deflect the ball, block the blades, last one standing wins. Ten-second rounds, huge hype.",
+      "tags": ["Reflex", "PvP", "Rounds"],
+      "url": "https://www.roblox.com/search?keyword=Blade%20Ball",
+      "active": true
+    },
+    {
+      "id": "exp-piggy",
+      "title": "Piggy",
+      "genre": "Horror",
+      "vibe": "Co-op",
+      "blurb": "Escape the map while Piggy hunts you. Story chapters plus endless fan-made maps.",
+      "tags": ["Horror", "Escape", "Story"],
+      "url": "https://www.roblox.com/search?keyword=Piggy",
+      "active": true
+    },
+    {
+      "id": "exp-create-my-game",
+      "title": "Build your own (Roblox Studio)",
+      "genre": "Create",
+      "vibe": "Creative",
+      "blurb": "The reason I started making Roblox videos — open Roblox Studio and ship a tiny obby. I will play yours on stream.",
+      "tags": ["Studio", "Dev log", "Learn"],
+      "url": "https://create.roblox.com/",
+      "active": true
+    }
+  ],
+  "communitySeed": [
+    {
+      "id": "seed-1",
+      "name": "Sikandar_OP",
+      "kind": "question",
+      "text": "Which Roblox experience should I stream next — Blox Fruits or 99 Nights? Drop your in-game name and I will invite you.",
+      "createdAt": "2026-09-01T05:30:00.000Z",
+      "replies": [
+        { "id": "seed-1-r1", "name": "NoobMaster_99", "text": "99 Nights! I play as Crafty_Fox, add me and let's survive night 30.", "createdAt": "2026-09-01T07:10:00.000Z" },
+        { "id": "seed-1-r2", "name": "xX_FruitLord_Xx", "text": "Blox Fruits please, I am Buddha main (IGN: FruitLordOP).", "createdAt": "2026-09-01T08:02:00.000Z" }
+      ]
+    },
+    {
+      "id": "seed-2",
+      "name": "Crafty_Fox",
+      "kind": "suggestion",
+      "text": "Can we get a weekly 'Roblox with subscribers' night in Discord? Saturday 8 pm IST works for most of us.",
+      "createdAt": "2026-09-01T09:15:00.000Z",
+      "replies": [
+        { "id": "seed-2-r1", "name": "Sikandar_OP", "text": "Doing it — first session is this Saturday, bring your in-game names.", "createdAt": "2026-09-01T10:00:00.000Z" }
+      ]
+    },
+    {
+      "id": "seed-3",
+      "name": "FruitLordOP",
+      "kind": "answer",
+      "text": "For anyone stuck: codes are redeemed on roblox.com/redeem, not inside the game. If a site asks for your password, it is a scam.",
+      "createdAt": "2026-09-01T11:45:00.000Z",
+      "replies": []
+    }
+  ]
+}

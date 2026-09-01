@@ -24,7 +24,16 @@ import {
   parseSteamFeedPrice,
   parsePagePrices,
   repairSteamPrices,
-  sortCollection
+  sortCollection,
+  fetchCheapSharkDealPages,
+  fetchPopularWatchlistDeals,
+  isFamousTitle,
+  trustedStoreRank,
+  famousRank,
+  CHEAPSHARK_MIN_DISCOUNT,
+  CHEAPSHARK_MAX_DISCOUNT,
+  FAMOUS_MIN_DISCOUNT,
+  POPULAR_DEAL_TITLES
 } from "../scripts/update-gamerpower.mjs";
 
 
@@ -316,7 +325,7 @@ test("AAA detection: franchises and full-price blockbusters count", () => {
   assert.equal(isAAAItem({ title: "Battlefield V", originalPrice: "19.99" }), true);
 });
 
-test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority", () => {
+test("Steam India specials: paisa → ₹ prices, 60–99% band, famous floor, priority", () => {
   const payload = {
     specials: {
       items: [
@@ -330,7 +339,13 @@ test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority"
   };
 
   const items = normalizeSteamSpecials(payload);
-  assert.deepEqual(items.map((item) => item.title), ["Red Dead Redemption 2", "Risk of Rain 2", "ELDEN RING"]);
+  // Cyberpunk 2077 at 50% now rides the famous-game floor (25%): big
+  // franchises belong on Offers + Home even below the 60% band. Dota 2 at 0%
+  // is not a discount at all and stays out.
+  assert.deepEqual(items.map((item) => item.title), ["Red Dead Redemption 2", "Risk of Rain 2", "ELDEN RING", "Cyberpunk 2077"]);
+  const cyberpunk = items[3];
+  assert.equal(cyberpunk.popular, true, "a famous franchise is flagged so the site can pin it");
+  assert.equal(cyberpunk.discountPercent, 50, "the real discount is shown, never inflated to 60");
   const rdr = items[0];
   assert.equal(rdr.source, "steam");
   assert.equal(rdr.store, "Steam");
@@ -340,7 +355,7 @@ test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority"
   assert.equal(rdr.priceCurrency, "INR", "Steam India prices are real ₹");
   assert.equal(rdr.url, "https://store.steampowered.com/app/1174180/");
   assert.equal(rdr.isAAA, true);
-  assert.equal(rdr.order, 50); // AAA (40) + Steam (10)
+  assert.equal(rdr.order, 110); // famous (60) + AAA (40) + Steam (10)
   const ror = items[1];
   assert.equal(ror.isAAA, false, "₹999 is below the ₹2499 AAA bar");
   assert.equal(ror.order, 10); // Steam only
@@ -527,4 +542,114 @@ test("always-free: proven purely by the game's own launch date", () => {
 test("always-free: a game that stops being free is deleted by the merge", () => {
   const existing = [{ source: "cheapshark", sourceId: "gone", title: "Went Paid" }];
   assert.equal(mergeSource(existing, [], "cheapshark").length, 0, "dropped from the zero-price feed → removed");
+});
+
+/* ---------------------------------------------------------------------------
+   Offers band + famous games (60–99% for everything, famous pins on top)
+   --------------------------------------------------------------------------- */
+
+test("offers band defaults: every discount from 60% to 99% is an offer", () => {
+  assert.equal(CHEAPSHARK_MIN_DISCOUNT, 60);
+  assert.equal(CHEAPSHARK_MAX_DISCOUNT, 99, "100% off is a free game, not an offer");
+  assert.equal(FAMOUS_MIN_DISCOUNT, 25, "big franchises ride a lower floor");
+
+  const stores = [
+    { storeID: "1", storeName: "Steam", isActive: 1 },
+    { storeID: "25", storeName: "Epic Games Store", isActive: 1 },
+    { storeID: "15", storeName: "WinGameStore", isActive: 1 }
+  ];
+  const deal = (id, title, savings, storeID = "1") => ({
+    dealID: id, gameID: id, storeID, title,
+    normalPrice: "100", salePrice: String(100 - savings), savings: String(savings),
+    dealRating: "8", lastChange: "1786500000"
+  });
+  const result = normalizeCheapSharkDeals([
+    deal("ninety-nine", "Peak Discount Game", 99),
+    deal("sixty", "Band Edge Game", 60),
+    deal("fifty-nine", "Just Under The Band", 59),
+    deal("free", "Actually Free Game", 100),
+    deal("reseller", "Cheap Reseller Keys", 75, "15")
+  ], stores);
+
+  const titles = result.map((item) => item.title).sort();
+  assert.deepEqual(titles, ["Band Edge Game", "Cheap Reseller Keys", "Peak Discount Game"],
+    "everything inside 60–99% from every store stays; 100% and below-band go");
+  assert.equal(result.find((item) => item.title === "Band Edge Game").discountPercent, 60,
+    "the real discount is published, never rounded up to a fake 50 floor");
+});
+
+test("famous franchises are imported below the band and flagged popular", () => {
+  const stores = [{ storeID: "1", storeName: "Steam", isActive: 1 }];
+  const deal = (id, title, savings) => ({
+    dealID: id, gameID: id, storeID: "1", title,
+    normalPrice: "100", salePrice: String(100 - savings), savings: String(savings),
+    dealRating: "8", lastChange: "1786500000"
+  });
+  const result = normalizeCheapSharkDeals([
+    deal("ark", "ARK: Survival Ascended", 45),
+    deal("no-name", "Obscure Puzzle Bundle", 45),
+    deal("tiny", "Grand Theft Auto V", 10)
+  ], stores);
+
+  const byTitle = Object.fromEntries(result.map((item) => [item.title, item]));
+  assert.ok(byTitle["ARK: Survival Ascended"], "a famous game at 45% still reaches Offers + Home");
+  assert.equal(byTitle["ARK: Survival Ascended"].popular, true, "flagged so the site can pin it");
+  assert.equal(byTitle["ARK: Survival Ascended"].discountPercent, 45);
+  assert.equal(byTitle["Obscure Puzzle Bundle"], undefined, "an unknown game at 45% stays out");
+  assert.equal(byTitle["Grand Theft Auto V"], undefined, "10% off is not a deal even for GTA");
+});
+
+test("trusted stores rank above the reseller tail", () => {
+  assert.equal(isFamousTitle("Red Dead Redemption 2"), true);
+  assert.equal(isFamousTitle("Cozy Garden Simulator"), false);
+  assert.equal(famousRank({ title: "Elden Ring" }), 60);
+  assert.equal(famousRank({ title: "Cozy Garden Simulator" }), 0);
+  assert.ok(trustedStoreRank({ store: "Steam" }) > trustedStoreRank({ store: "WinGameStore" }));
+  assert.ok(trustedStoreRank({ store: "Epic Games Store" }) > 0);
+});
+
+test("band walk pages through CheapShark and stops when deals leave the band", async () => {
+  const calls = [];
+  const page = (savings) => savings.map((value, index) => ({
+    dealID: `deal-${value}-${index}`, title: `Game ${value}`, savings: String(value)
+  }));
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    return { ok: true, json: async () => (calls.length === 1 ? page([95, 85, 75]) : page([70, 65, 55])) };
+  };
+
+  const deals = await fetchCheapSharkDealPages(10, { pageSize: 3, delayMs: 0, fetchImpl });
+  assert.equal(calls.length, 2, "the third page is never requested — 55% is below the band");
+  assert.match(calls[0], /pageNumber=0/);
+  assert.match(calls[1], /pageNumber=1/);
+  assert.equal(deals.length, 6);
+});
+
+test("band walk aborts when the very first page fails", async () => {
+  const fetchImpl = async () => { throw new Error("offline"); };
+  await assert.rejects(() => fetchCheapSharkDealPages(10, { delayMs: 0, fetchImpl }), /offline/,
+    "a dead first page must fail the run instead of wiping offers.json");
+});
+
+test("famous-game lookups keep only real discounts on famous titles", async () => {
+  assert.ok(POPULAR_DEAL_TITLES.includes("ark survival ascended"), "the watchlist covers the big franchises");
+  const fetchImpl = async () => ({
+    ok: true,
+    json: async () => ([
+      { dealID: "a1", title: "ARK: Survival Ascended", savings: "40" },
+      { dealID: "a2", title: "Some Fuzzy Indie Match", savings: "80" },
+      { dealID: "a3", title: "Red Dead Redemption 2", savings: "10" },
+      { dealID: "a4", title: "Elden Ring", savings: "100" }
+    ])
+  });
+
+  const deals = await fetchPopularWatchlistDeals(["ark"], { delayMs: 0, fetchImpl });
+  assert.deepEqual(deals.map((deal) => deal.dealID), ["a1"],
+    "famous + inside 25–99% only: no indie fuzzy matches, no 10% cuts, no 100%-off freebies");
+});
+
+test("famous-game lookups never break the sync when a lookup fails", async () => {
+  const fetchImpl = async () => { throw new Error("rate limited"); };
+  const deals = await fetchPopularWatchlistDeals(["ark", "gta"], { delayMs: 0, fetchImpl });
+  assert.deepEqual(deals, [], "a failed lookup is skipped, the rest of the sync continues");
 });

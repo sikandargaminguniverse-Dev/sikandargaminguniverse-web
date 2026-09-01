@@ -426,7 +426,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Special Offers</h1>
-  <p class="offers-page-sub">Huge discounts (50%+ off), verified daily — deal like a pro. 💰</p>
+  <p class="offers-page-sub">Every real discount from <strong>60% to 99% off</strong>, verified daily — Steam, Epic and more, trusted stores first. Famous games are pinned at the top. 🔥</p>
 </div>
 
 <!-- ============ LIST ============ -->
@@ -501,7 +501,10 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
   }
 
   function apply() {
-    var items = window.GamesUtils.sortItems(baseItems(), state.order);
+    var sorted = window.GamesUtils.sortItems(baseItems(), state.order);
+    // Famous franchises stay pinned above the rest on every sort — the
+    // names people search for should never be buried in the band.
+    var items = window.GamesUtils.famousFirst(sorted);
     if (state.store) {
       items = items.filter(function (item) {
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();

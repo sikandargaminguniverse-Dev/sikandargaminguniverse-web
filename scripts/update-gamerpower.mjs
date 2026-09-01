@@ -7,7 +7,9 @@ import { extractChannelId, parseAtomFeed } from "./update-youtube-videos.mjs";
 
 export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
 export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
-export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=30";
+// pageSize=60 is CheapShark's maximum; sortBy=Savings means page 0 holds the
+// deepest cuts, so paging forward walks the whole 60–99% band in order.
+export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=60";
 // cc=in → Steam's INDIAN storefront: prices come in paisa and are real ₹
 // deals Indian gamers actually see (regional pricing differs from the US).
 export const STEAM_SPECIALS_URL = process.env.STEAM_SPECIALS_URL || "https://store.steampowered.com/api/featuredcategories/?cc=in&l=english";
@@ -24,12 +26,69 @@ const CHANNELS_FILE = resolve("content/giveaway-channels.json");
 // Deletion rule agreed in chat: once a limited-time listing has been expired
 // for this many days it is removed for good (manually edited cards survive).
 const EXPIRED_RETENTION_DAYS = Math.max(30, Number(process.env.SGU_EXPIRED_RETENTION_DAYS || 180));
-// Reader's bar: only serious discounts make the Offers page (60%+ by
-// default), with the deepest cuts and the big stores lifted to the top.
-const CHEAPSHARK_MIN_DISCOUNT = Math.max(60, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 60));
-const CHEAPSHARK_LIMIT = Math.min(50, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 30)));
-const STEAM_SPECIALS_MIN_DISCOUNT = Math.max(60, Number(process.env.STEAM_SPECIALS_MIN_DISCOUNT || 60));
-const STEAM_SPECIALS_LIMIT = Math.min(20, Math.max(1, Number(process.env.STEAM_SPECIALS_LIMIT || 12)));
+/* Offers band: EVERY real discount from 60% to 99% belongs on the Offers
+   page. 100% off is not an offer — those are free games and they stay on the
+   Free Games page. CheapShark is queried savings-first, so walking whole
+   pages collects the whole band instead of a 30-deal sample. */
+export const CHEAPSHARK_MIN_DISCOUNT = Math.min(99, Math.max(1, Number(process.env.CHEAPSHARK_MIN_DISCOUNT || 60)));
+export const CHEAPSHARK_MAX_DISCOUNT = Math.min(99, Math.max(CHEAPSHARK_MIN_DISCOUNT, Number(process.env.CHEAPSHARK_MAX_DISCOUNT || 99)));
+const CHEAPSHARK_LIMIT = Math.min(5000, Math.max(1, Number(process.env.CHEAPSHARK_LIMIT || 400)));
+export const STEAM_SPECIALS_MIN_DISCOUNT = Math.min(99, Math.max(1, Number(process.env.STEAM_SPECIALS_MIN_DISCOUNT || 60)));
+export const STEAM_SPECIALS_MAX_DISCOUNT = Math.min(99, Math.max(STEAM_SPECIALS_MIN_DISCOUNT, Number(process.env.STEAM_SPECIALS_MAX_DISCOUNT || 99)));
+const STEAM_SPECIALS_LIMIT = Math.min(200, Math.max(1, Number(process.env.STEAM_SPECIALS_LIMIT || 100)));
+/* Famous-game floor: a big franchise is worth a slot even when its cut is
+   below the 60% bar (GTA at 40% still matters). Famous picks are pinned to
+   the top of the Offers page and get the homepage card. */
+export const FAMOUS_MIN_DISCOUNT = Math.min(99, Math.max(1, Number(process.env.FAMOUS_MIN_DISCOUNT || 25)));
+export const CHEAPSHARK_PAGE_SIZE = Math.min(60, Math.max(1, Number(process.env.CHEAPSHARK_PAGE_SIZE || 60)));
+export const CHEAPSHARK_DEAL_PAGES = Math.min(40, Math.max(1, Number(process.env.CHEAPSHARK_DEAL_PAGES || 15)));
+export const WATCHLIST_DELAY_MS = Math.max(0, Number(process.env.SGU_WATCHLIST_DELAY_MS || 120));
+
+/* Famous franchises — mirrors the homepage popularity list in games.js so a
+   card is "famous" in exactly one place. */
+export const FAMOUS_GAME_PATTERN = /\b(?:apex legends|ark(?:\s*:\s*survival)?|assassin'?s creed|baldur'?s gate|battlefield|borderlands|call of duty|civilization|cyberpunk|dark souls|days gone|death stranding|destiny|diablo|doom|dragon age|dragon ball|dying light|elden ring|fallout|far cry|fifa|final fantasy|forza|ghost of tsushima|god of war|grand theft auto|gta\b|hades|halo|helldivers|hogwarts|hollow knight|horizon|hunger games|kingdom hearts|like a dragon|madden|mario|mass effect|metro|minecraft|monster hunter|mortal kombat|need for speed|nfs\b|overwatch|persona|pokemon|pubg|red dead|resident evil|rdr2|rainbow six|rust\b|saints row|sea of thieves|sekiro|silent hill|skyrim|sons? of the forest|spider-?man|star wars|starfield|stardew valley|street fighter|subnautica|tekken|terraria|the last of us|the witcher|tomb raider|total war|undertale|valorant|watch dogs|world of warcraft|yakuza)\b/i;
+
+export function isFamousTitle(title) {
+  return FAMOUS_GAME_PATTERN.test(String(title || ""));
+}
+
+/* Stores Indian gamers know and can actually redeem, kept ahead of the
+   long tail of key resellers. Other stores still appear — they just rank
+   below the trusted ones. */
+const TRUSTED_OFFER_STORES = /steam|epic|gog|ubisoft|xbox|microsoft/i;
+
+export function trustedStoreRank(item) {
+  return TRUSTED_OFFER_STORES.test(`${item?.store || ""} ${item?.sourceStore || ""}`) ? 25 : 0;
+}
+
+export function famousRank(item) {
+  return item?.popular === true || isFamousTitle(item?.title) ? 60 : 0;
+}
+
+/* Name lookups for the big franchises: savings-sorted pages only reach deep
+   into the 60–99% band, so a famous game on a smaller cut is fetched by
+   name. Set SGU_POPULAR_DEAL_TITLES="" to switch the lookups off. */
+const DEFAULT_WATCHLIST_TITLES = [
+  "ark survival ascended", "red dead redemption 2", "elden ring", "cyberpunk 2077",
+  "grand theft auto", "gta", "god of war", "the witcher", "resident evil",
+  "call of duty", "battlefield", "far cry", "assassin's creed", "watch dogs",
+  "need for speed", "forza horizon", "star wars", "hogwarts legacy", "starfield",
+  "fallout", "skyrim", "doom", "dark souls", "sekiro", "dead cells", "hades",
+  "hollow knight", "stardew valley", "terraria", "minecraft", "rust", "valheim",
+  "subnautica", "sons of the forest", "dying light", "dayz", "7 days to die",
+  "borderlands", "bioshock", "dishonored", "prey", "deathloop", "control",
+  "alan wake", "hitman", "tomb raider", "shadow of the tomb raider", "metro",
+  "sid meier's civilization", "total war", "company of heroes", "age of empires",
+  "monster hunter", "devil may cry", "nier", "persona", "like a dragon",
+  "yakuza", "tekken", "street fighter", "mortal kombat", "dead island",
+  "dying light 2", "dead space", "mass effect", "dragon age", "baldur's gate",
+  "kingdom come deliverance", "the last of us", "uncharted", "spider-man",
+  "marvel's guardians", "sleeping dogs", "mad max", "middle-earth"
+];
+
+export const POPULAR_DEAL_TITLES = (process.env.SGU_POPULAR_DEAL_TITLES
+  ? process.env.SGU_POPULAR_DEAL_TITLES.split(",").map((title) => title.trim()).filter(Boolean)
+  : DEFAULT_WATCHLIST_TITLES);
 
 export async function readCollection(path) {
   try {
@@ -657,8 +716,10 @@ export async function repairSteamPrices(items, pageFetcher = fetchPageCopy) {
 }
 
 export function normalizeSteamSpecials(payload, options = {}) {
-  const minDiscount = Math.max(60, Number(options.minDiscount || STEAM_SPECIALS_MIN_DISCOUNT));
-  const limit = Math.min(20, Math.max(1, Number(options.limit || STEAM_SPECIALS_LIMIT)));
+  const minDiscount = Math.min(99, Math.max(1, Number(options.minDiscount ?? STEAM_SPECIALS_MIN_DISCOUNT)));
+  const maxDiscount = Math.min(99, Math.max(minDiscount, Number(options.maxDiscount ?? STEAM_SPECIALS_MAX_DISCOUNT)));
+  const famousMinDiscount = Math.min(99, Math.max(1, Number(options.famousMinDiscount ?? FAMOUS_MIN_DISCOUNT)));
+  const limit = Math.min(200, Math.max(1, Number(options.limit ?? STEAM_SPECIALS_LIMIT)));
   const specials = payload && payload.specials;
   if (!specials || !Array.isArray(specials.items)) return [];
 
@@ -666,7 +727,12 @@ export function normalizeSteamSpecials(payload, options = {}) {
     .map(function (entry) {
       const percent = Number(entry && entry.discount_percent);
       const appId = String(entry && entry.id || "");
-      if (!Number.isFinite(percent) || percent < minDiscount || !appId || !entry.name) return null;
+      const famous = isFamousTitle(entry && entry.name);
+      if (!Number.isFinite(percent) || !appId || !entry.name) return null;
+      // 100% off is a free game, not an offer — it never lands here.
+      if (percent > maxDiscount) return null;
+      // Famous franchises ride a lower floor so a 40% GTA cut still shows.
+      if (percent < minDiscount && !(famous && percent >= famousMinDiscount)) return null;
       const title = String(entry.name).trim();
       const originalAmount = parseSteamFeedPrice(entry.original_price);
       const feedSaleAmount = parseSteamFeedPrice(entry.discounted_price);
@@ -692,17 +758,19 @@ export function normalizeSteamSpecials(payload, options = {}) {
         originalPrice: priceString(originalAmount),
         salePrice: priceString(saleAmount),
         priceCurrency: STEAM_SPECIALS_CURRENCY,
-        discountPercent: Math.min(100, Math.max(60, Math.round(percent))),
+        discountPercent: Math.min(100, Math.max(0, Math.round(percent))),
         discount: `${percent}% OFF`,
         order: 0,
         hidden: false,
         active: true,
         manualOverride: false,
+        popular: famous,
         needsPagePrice
       };
-      // Priority: AAA games and Steam/Epic/Xbox-family stores rise to the top.
+      // Priority: famous franchises first, then AAA games and Steam's own
+      // India storefront, so the biggest names lead the Offers page.
       item.isAAA = isAAAItem(item);
-      item.order = (item.isAAA ? 40 : 0) + 10;
+      item.order = famousRank(item) + (item.isAAA ? 40 : 0) + 10;
       return item;
     })
     .filter(Boolean)
@@ -729,8 +797,10 @@ export function purgeExpiredListings(items, options = {}) {
 }
 
 export function normalizeCheapSharkDeals(deals, stores, options = {}) {
-  const minDiscount = Math.max(50, Number(options.minDiscount || CHEAPSHARK_MIN_DISCOUNT));
-  const limit = Math.min(50, Math.max(1, Number(options.limit || CHEAPSHARK_LIMIT)));
+  const minDiscount = Math.min(99, Math.max(1, Number(options.minDiscount ?? CHEAPSHARK_MIN_DISCOUNT)));
+  const maxDiscount = Math.min(99, Math.max(minDiscount, Number(options.maxDiscount ?? CHEAPSHARK_MAX_DISCOUNT)));
+  const famousMinDiscount = Math.min(99, Math.max(1, Number(options.famousMinDiscount ?? FAMOUS_MIN_DISCOUNT)));
+  const limit = Math.min(5000, Math.max(1, Number(options.limit ?? CHEAPSHARK_LIMIT)));
   const storeNames = new Map(
     (Array.isArray(stores) ? stores : [])
       .filter((store) => store && store.storeID && Number(store.isActive) !== 0)
@@ -746,7 +816,13 @@ export function normalizeCheapSharkDeals(deals, stores, options = {}) {
     if (!deal?.dealID || !deal?.title || !storeNames.has(storeID)) continue;
     if (!Number.isFinite(normalPrice) || !Number.isFinite(salePrice) || !Number.isFinite(savings)) continue;
     const calculatedSavings = ((normalPrice - salePrice) / normalPrice) * 100;
-    if (normalPrice <= 0 || salePrice <= 0 || salePrice >= normalPrice || savings < minDiscount || calculatedSavings < minDiscount) continue;
+    if (normalPrice <= 0 || salePrice <= 0 || salePrice >= normalPrice) continue;
+    // 100% off is a free game, not an offer — it never lands here.
+    if (savings > maxDiscount || calculatedSavings > maxDiscount) continue;
+    // Inside the band, or a famous franchise riding the lower floor.
+    const famous = isFamousTitle(deal?.title);
+    const floor = famous ? Math.min(minDiscount, famousMinDiscount) : minDiscount;
+    if (savings < floor || calculatedSavings < floor) continue;
 
     const key = `${deal.gameID || deal.title}:${storeID}`;
     const previous = bestByGameAndStore.get(key);
@@ -758,7 +834,7 @@ export function normalizeCheapSharkDeals(deals, stores, options = {}) {
     .slice(0, limit)
     .map((deal) => {
       const storeID = String(deal.storeID);
-      const discountPercent = Math.max(50, Math.min(100, Math.round(Number(deal.savings))));
+      const discountPercent = Math.min(100, Math.max(0, Math.round(Number(deal.savings))));
       const sourceId = `${deal.gameID || deal.title}:${storeID}`;
       const title = String(deal.title).trim();
       const store = storeNames.get(storeID);
@@ -785,7 +861,8 @@ export function normalizeCheapSharkDeals(deals, stores, options = {}) {
         order: 0,
         hidden: false,
         active: true,
-        manualOverride: false
+        manualOverride: false,
+        popular: isFamousTitle(title)
       };
     });
 }
@@ -952,16 +1029,79 @@ export async function fetchJson(url, label, fetchImpl = fetch) {
   throw lastError;
 }
 
+/* Offers band walk: CheapShark is sorted by savings, so page 0 holds the
+   deepest cuts. Pages are read until the discounts drop out of the 60–99%
+   band (or the page cap is reached) — that collects the whole band instead
+   of a 30-deal sample. A failure on the first page aborts the run so the
+   previous offers.json survives untouched; a later page ends the walk. */
+export async function fetchCheapSharkDealPages(pages, options = {}) {
+  const maxPages = Math.min(40, Math.max(1, Number(options.pages ?? pages)));
+  const pageSize = Math.min(60, Math.max(1, Number(options.pageSize ?? CHEAPSHARK_PAGE_SIZE)));
+  const floor = Math.min(99, Math.max(1, Number(options.stopBelow ?? CHEAPSHARK_MIN_DISCOUNT)));
+  const delayMs = Math.max(0, Number(options.delayMs ?? WATCHLIST_DELAY_MS));
+  const fetchImpl = options.fetchImpl || fetch;
+  const deals = [];
+
+  for (let page = 0; page < maxPages; page += 1) {
+    if (page > 0 && delayMs) await new Promise((resolveDelay) => setTimeout(resolveDelay, delayMs));
+    let pageDeals;
+    try {
+      pageDeals = await fetchJson(`${CHEAPSHARK_DEALS_URL}&pageNumber=${page}`, `CheapShark deals page ${page}`, fetchImpl);
+    } catch (error) {
+      if (page === 0) throw error;
+      console.warn(`Stopped walking CheapShark deals after page ${page}: ${error.message}`);
+      break;
+    }
+    if (!Array.isArray(pageDeals) || pageDeals.length === 0) break;
+    deals.push(...pageDeals);
+    const lowestOnPage = Math.min(...pageDeals.map((deal) => Number(deal.savings)).filter(Number.isFinite));
+    if (Number.isFinite(lowestOnPage) && lowestOnPage < floor) break; // left the band
+    if (pageDeals.length < pageSize) break; // short page = end of results
+  }
+
+  return deals;
+}
+
+/* Famous franchises looked up by name. Savings-sorted pages only dig through
+   the 60–99% band, so a 40% cut on GTA or Elden Ring would never surface —
+   this keeps the big names on the Offers page and the homepage. */
+export async function fetchPopularWatchlistDeals(titles, options = {}) {
+  const list = (Array.isArray(titles) ? titles : []).map((title) => String(title).trim()).filter(Boolean);
+  const floor = Math.min(99, Math.max(1, Number(options.floor ?? FAMOUS_MIN_DISCOUNT)));
+  const ceiling = Math.min(99, Math.max(floor, Number(options.ceiling ?? CHEAPSHARK_MAX_DISCOUNT)));
+  const delayMs = Math.max(0, Number(options.delayMs ?? WATCHLIST_DELAY_MS));
+  const fetchImpl = options.fetchImpl || fetch;
+  const found = new Map();
+
+  for (const title of list) {
+    let pageDeals;
+    try {
+      pageDeals = await fetchJson(
+        `${CHEAPSHARK_DEALS_URL}&title=${encodeURIComponent(title)}&onSale=1&sortBy=Savings`,
+        `CheapShark lookup "${title}"`,
+        fetchImpl
+      );
+    } catch (error) {
+      console.warn(`Famous-game lookup skipped for "${title}": ${error.message}`);
+      continue;
+    }
+    (Array.isArray(pageDeals) ? pageDeals : []).forEach((deal) => {
+      const savings = Number(deal?.savings);
+      if (!deal?.dealID || !Number.isFinite(savings)) return;
+      if (savings < floor || savings > ceiling) return;
+      if (!isFamousTitle(deal.title)) return; // fuzzy title match guard
+      found.set(String(deal.dealID), deal);
+    });
+    if (delayMs) await new Promise((resolveDelay) => setTimeout(resolveDelay, delayMs));
+  }
+
+  return [...found.values()];
+}
+
 export async function main() {
-  const [entries, stores, deals, dealsPage2, steamSpecials, f2pDeals, ratePayload, epicPayload, freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
+  const [entries, stores, steamSpecials, f2pDeals, ratePayload, epicPayload, freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
     fetchJson(GAMERPOWER_API_URL, "GamerPower"),
     fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores"),
-    fetchJson(CHEAPSHARK_DEALS_URL, "CheapShark deals"),
-    // A second savings-sorted page widens the pool for the 60%+ bar.
-    fetchJson(`${CHEAPSHARK_DEALS_URL}&page=1`, "CheapShark deals page 2").catch((error) => {
-      console.warn(`Could not fetch the second CheapShark page; using one page. ${error.message}`);
-      return [];
-    }),
     // Steam's own storefront specials — the deep discounts on Steam itself.
     fetchJson(STEAM_SPECIALS_URL, "Steam specials").catch((error) => {
       console.warn(`Could not refresh Steam specials. ${error.message}`);
@@ -987,7 +1127,17 @@ export async function main() {
     readCollection(CHANNELS_FILE)
   ]);
   if (!Array.isArray(entries)) throw new Error("GamerPower returned an unexpected response");
-  if (!Array.isArray(stores) || !Array.isArray(deals)) throw new Error("CheapShark returned an unexpected response");
+  if (!Array.isArray(stores)) throw new Error("CheapShark returned an unexpected response");
+
+  /* Offers = every 60–99% discount on sale (all stores; Steam, Epic, GOG and
+     Ubisoft rank first) plus famous franchises looked up by name, so a big
+     title with a smaller cut still reaches the Offers page and the homepage. */
+  const bandDeals = await fetchCheapSharkDealPages(CHEAPSHARK_DEAL_PAGES, { pageSize: CHEAPSHARK_PAGE_SIZE });
+  const bandTitleKeys = new Set(bandDeals.map((deal) => normalizeTitleKey(deal && deal.title)));
+  const watchlistDeals = await fetchPopularWatchlistDeals(
+    POPULAR_DEAL_TITLES.filter((title) => !bandTitleKeys.has(normalizeTitleKey(title)))
+  );
+  const combinedDeals = bandDeals.concat(watchlistDeals);
 
   const now = Date.now();
   const active = entries.filter((entry) => {
@@ -1002,11 +1152,13 @@ export async function main() {
   // Offers are paid-game discounts from CheapShark; GamerPower DLC/soundtrack
   // items that previously landed there now live on the Giveaways page instead.
   const giveawayIncoming = active.map((entry) => generatedGamerPowerItem(entry));
-  const combinedDeals = (Array.isArray(deals) ? deals : []).concat(Array.isArray(dealsPage2) ? dealsPage2 : []);
   const cheapSharkIncoming = normalizeCheapSharkDeals(combinedDeals, stores).map(function (item) {
     item.isAAA = isAAAItem(item);
-    item.order = (item.isAAA ? 40 : 0)
-      + (/steam|epic|xbox|microsoft/i.test(`${item.store} ${item.sourceStore}`) ? 10 : 0)
+    // Priority: famous franchises first, then AAA, then the trusted stores
+    // Indian gamers can actually redeem — deepest cut breaks the tie.
+    item.order = famousRank(item)
+      + (item.isAAA ? 40 : 0)
+      + trustedStoreRank(item)
       + Math.floor(Number(item.discountPercent || 0) / 10);
     return item;
   });
@@ -1099,7 +1251,8 @@ export async function main() {
     : "Duplicate check: no same-game duplicates across sources.");
   console.log(`Always-free 60-day rule: ${f2pProven} of ${f2pIncoming.length} zero-price games launched 60+ days ago — the rest wait (launch date unknown or too recent).`);
   console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
-  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} loot/in-game giveaways on the Giveaways page + ${freeIncoming.length} full free games on the Free Games page (kept different on purpose), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam (India ₹) specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
+  const famousCount = mergedOffers.filter((item) => item.popular === true || isFamousTitle(item.title)).length;
+  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} loot/in-game giveaways on the Giveaways page + ${freeIncoming.length} full free games on the Free Games page (kept different on purpose), ${cheapSharkIncoming.length} CheapShark deals in the ${CHEAPSHARK_MIN_DISCOUNT}–${CHEAPSHARK_MAX_DISCOUNT}% band (${bandDeals.length} band deals + ${watchlistDeals.length} famous-game lookups), ${steamSpecialsIncoming.length} Steam (India ₹) specials, ${famousCount} famous picks pinned to the top of Offers + Home, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

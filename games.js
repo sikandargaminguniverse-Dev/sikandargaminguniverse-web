@@ -525,6 +525,7 @@ window.GamesUtils = (function () {
     metadata.lastChild.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
     if (item.isAAA) metadata.appendChild(textElement("span", "game-aaa-chip", "⭐ AAA"));
+    if (item.type === "offer" && isPopularGame(item)) metadata.appendChild(textElement("span", "game-famous-chip", "🔥 FAMOUS"));
     if (item.type === "giveaway") {
       metadata.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
     }
@@ -813,6 +814,37 @@ window.GamesUtils = (function () {
     return converted ? converted.saleAmount : NaN;
   }
 
+  /* Famous games: the big franchises people search for by name. They are
+     pinned to the top of the Offers page and given the homepage card even
+     when their discount sits below the 60% band (GTA at 40% still matters). */
+  function famousPicks(items, limit) {
+    const pool = (Array.isArray(items) ? items : [])
+      .filter(function (item) { return isPopularGame(item) && discountPercent(item) > 0; })
+      .sort(function (a, b) {
+        return discountPercent(b) - discountPercent(a)
+          || toTimestamp(b) - toTimestamp(a);
+      });
+    return limit ? pool.slice(0, Math.max(1, Number(limit))) : pool;
+  }
+
+  function dedupeById(items) {
+    const seen = new Set();
+    return (Array.isArray(items) ? items : []).filter(function (item) {
+      const key = item && (item.id || item.url);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  /* Stable "famous first" partition — keeps whatever order the caller
+     already sorted by, just lifts the famous cards above the rest. */
+  function famousFirst(list) {
+    const items = Array.isArray(list) ? [...list] : [];
+    return items.filter(function (item) { return isPopularGame(item); })
+      .concat(items.filter(function (item) { return !isPopularGame(item); }));
+  }
+
   function popularBudgetDeals(items) {
     return (Array.isArray(items) ? items : [])
       .filter(function (item) {
@@ -832,13 +864,18 @@ window.GamesUtils = (function () {
 
   function homepageOffers(limit) {
     const max = Math.max(1, Number(limit) || 2);
-    const pool = byType("offer").filter(isTrustedStore);
-    const featured = popularBudgetDeals(pool);
-    const featuredKeys = new Set(featured.map(function (item) { return item.id || item.url; }));
-    const rest = sortByDateTime(pool, "newest").filter(function (item) {
-      return !featuredKeys.has(item.id || item.url);
+    const all = byType("offer");
+    // Trusted stores lead, but the homepage never goes empty just because a
+    // famous deal lives on a smaller store.
+    const pool = all.filter(isTrustedStore);
+    const source = pool.length ? pool : all;
+    const featured = famousPicks(source);
+    const budget = popularBudgetDeals(source);
+    const used = new Set(featured.concat(budget).map(function (item) { return item.id || item.url; }));
+    const rest = sortByDateTime(source, "newest").filter(function (item) {
+      return !used.has(item.id || item.url);
     });
-    return featured.concat(rest).slice(0, max);
+    return dedupeById(featured.concat(budget, rest)).slice(0, max);
   }
 
   function trustedHomepage(type, limit) {
@@ -907,6 +944,9 @@ window.GamesUtils = (function () {
     renderList,
     byType,
     isPopularGame,
+    famousPicks,
+    famousFirst,
+    dedupeById,
     popularBudgetDeals,
     homepageOffers,
     trustedHomepage,
