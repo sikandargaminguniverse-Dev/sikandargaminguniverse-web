@@ -1,5 +1,28 @@
 # SGU Voice — free server setup (Oracle Cloud Always Free)
 
+> ## Status: built, waiting for a server
+>
+> Everything is written and committed — nothing needs re-doing. The voice
+> page runs in **preview mode** (your own camera + screen share only) until a
+> server exists.
+>
+> **To resume, you only need to do three things:**
+> 1. Create a host for it — Oracle Cloud Always Free VM (needs a card for
+>    identity check) *or* LiveKit Cloud free tier (no card, GitHub login).
+> 2. Point `voice.` / `turn.` / `tokens.` at it — or copy the two URLs from
+>    LiveKit Cloud.
+> 3. Put those two URLs in `content/voice.json`:
+>    ```json
+>    { "serverUrl": "https://tokens.<your-host>", "livekitUrl": "wss://voice.<your-host>" }
+>    ```
+>    and push. That is the only site change needed.
+>
+> Already done and saved: `voice.html`, `voice.js`, `voice.css`,
+> `voice-admin.html`, `server/voice-server.mjs`, `server/install.sh`,
+> `server/docker-compose.yml`, `server/livekit.yaml`, `server/Caddyfile`,
+> `content/voice.json` and 98 tests. Room key: `sikandar_gaming_universe`
+> for 👑 OG Corner — the other six rooms stay open.
+
 > ### Your setup: `sikandar.in`
 >
 > | Hostname | Type | Value | Use |
