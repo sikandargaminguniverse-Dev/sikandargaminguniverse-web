@@ -6,6 +6,9 @@
 <title>Videos — Sikandar Gaming Universe</title>
 <script src="theme-init.js"></script>
 <link rel="icon" href="assets/logo.png" type="image/png">
+<meta name="theme-color" content="#090c10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <meta name="description" content="The newest long-form videos and Shorts from Sikandar Gaming Universe on YouTube.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -43,8 +46,9 @@ a{color:inherit} img{display:block;max-width:100%} h1,h2,h3{margin:0;font-family
 </style>
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
+<script src="daytheme.js?v=1" defer></script>
 <script src="content.js"></script>
-<script src="videos.js"></script>
+<script src="videos.js?v=2"></script>
 </head>
 <body>
 <div class="crt-overlay" aria-hidden="true"></div>
@@ -56,6 +60,8 @@ a{color:inherit} img{display:block;max-width:100%} h1,h2,h3{margin:0;font-family
       <a href="videos.html" aria-current="page">Videos</a>
       <a href="free-games.html">Free Games</a>
       <a href="offers.html">Offers</a>
+      <a href="giveaways.html">Giveaways</a>
+      <a href="always-free.html">Always Free</a>
     </nav>
   </div>
 </header>
@@ -63,7 +69,7 @@ a{color:inherit} img{display:block;max-width:100%} h1,h2,h3{margin:0;font-family
   <div class="page-header-inner">
     <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
     <h1 class="page-title">Videos</h1>
-    <p class="page-sub">All my long videos and Shorts in one place, newest first.</p>
+    <p class="page-sub">All my long videos and Shorts in one place — come hang out! 📺</p>
   </div>
 </header>
 <main class="page">
@@ -78,7 +84,7 @@ a{color:inherit} img{display:block;max-width:100%} h1,h2,h3{margin:0;font-family
   <div class="videos-grid" id="videosGrid" aria-live="polite"></div>
 </main>
 <footer class="footer">
-  <p>© <span id="yearText"></span> Sikandar Gaming Universe · <a href="index.html">Back to home</a></p>
+  <p><span id="dayThemeTag"></span>© <span id="yearText"></span> Sikandar Gaming Universe · <a href="index.html">Back to home</a></p>
 </footer>
 <script>
 document.getElementById("yearText").textContent = new Date().getFullYear();
@@ -86,5 +92,6 @@ window.SGUVideos.load().then(function (data) {
   window.SGUVideos.render(document.getElementById("videosGrid"), data.items, { controls: "#videoFilters .filter-btn" });
 });
 </script>
+<script src="intel.js?v=6" defer></script>
 </body>
 </html>

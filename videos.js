@@ -101,6 +101,10 @@ window.SGUVideos = (function () {
     open.rel = "noopener";
     open.textContent = "Open ↗";
     open.setAttribute("aria-label", `Open ${item.title} on YouTube`);
+    open.addEventListener("click", function () {
+      // counts toward the homepage "most-watched" trending tiles
+      if (window.GamesUtils) window.GamesUtils.trackClick("videos", item.sourceId || item.url);
+    });
     footer.append(date, open);
     body.append(title, footer);
     card.append(media, body);

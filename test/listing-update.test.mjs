@@ -1,7 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  dedupeByTitle,
+  applyLaunchGate,
+  stripAutomatedFullGamesFromGiveaways,
+  normalizeTitleKey,
   buildCollectionOutput,
+  isAAAItem,
+  classifyGiveaway,
+  collectChannelVideos,
+  normalizeCheapSharkFreeGames,
+  normalizeEpicFreeGames,
+  normalizeSteamSpecials,
+  normalizeGiveawayType,
+  purgeExpiredListings,
+  stripAutomatedGamerPowerOffers,
   directStoreUrl,
   generatedGamerPowerItem,
   mergeSource,
@@ -9,6 +22,7 @@ import {
   normalizeCurrencyConversion,
   sortCollection
 } from "../scripts/update-gamerpower.mjs";
+
 
 test("GamerPower entries use the normalized listing schema", () => {
   const item = generatedGamerPowerItem({
@@ -146,4 +160,247 @@ test("collection sorting uses priority and then newest date", () => {
     { title: "C", order: 0, date: "2026-08-14" }
   ]);
   assert.deepEqual(result.map((item) => item.title), ["B", "C", "A"]);
+});
+
+test("giveaway classification: full games, in-game DLC, songs and unknowns", () => {
+  assert.equal(classifyGiveaway({ type: "Game", title: "Rival Stars Horse Racing (Epic Games) Giveaway", description: "A relaxing horse racing game with a breeding system." }), "game");
+  assert.equal(classifyGiveaway({ type: "DLC", title: "DragonSword: Awakening - Abyssal Direwolf (Steam)", description: "Claim this familiar DLC for free." }), "in-game");
+  assert.equal(classifyGiveaway({ type: "DLC", title: "Microsoft Flight Simulator Suite: Themes Reimagined (Steam)", description: "Score the soundtrack for free." }), "song-theme");
+  assert.equal(classifyGiveaway({ type: "Game", title: "Mystery Drop", description: "" }), "game");
+  assert.equal(classifyGiveaway({ type: "Beta", title: "Closed beta access", description: "Try the beta." }), "other");
+  // A full game whose description merely mentions a soundtrack stays a game.
+  assert.equal(classifyGiveaway({ type: "Game", title: "Cool Racer (Epic Games) Giveaway", description: "Includes the full soundtrack." }), "game");
+  // Titles decide song-theme even for game-typed records.
+  assert.equal(classifyGiveaway({ type: "Game", title: "Piano Song Collection Giveaway", description: "" }), "song-theme");
+});
+
+test("giveaway type normalization accepts only known values", () => {
+  assert.equal(normalizeGiveawayType("Song-Theme"), "song-theme");
+  assert.equal(normalizeGiveawayType("in_game"), "in-game");
+  assert.equal(normalizeGiveawayType("free skins"), "");
+  assert.equal(normalizeGiveawayType(undefined), "");
+});
+
+test("migration strips automated GamerPower offers but keeps manual overrides", () => {
+  const items = [
+    { source: "gamerpower", sourceId: "1", manualOverride: false, title: "Automated DLC" },
+    { source: "gamerpower", sourceId: "2", manualOverride: true, title: "Editor-pinned DLC" },
+    { source: "cheapshark", sourceId: "3", title: "Cheap deal" },
+    { source: "manual", title: "Handmade offer" }
+  ];
+  assert.deepEqual(stripAutomatedGamerPowerOffers(items).map((item) => item.title), [
+    "Editor-pinned DLC",
+    "Cheap deal",
+    "Handmade offer"
+  ]);
+});
+
+test("Epic direct source: only live 100%-off promos become game listings", () => {
+  const now = Date.parse("2026-08-30T12:00:00Z");
+  const payload = {
+    data: { Catalog: { searchStore: { elements: [
+      {
+        id: "abc123", title: "Epic Racer", description: "A racing game free this week.",
+        productSlug: "epic-racer",
+        keyImages: [{ type: "OfferImageWide", url: "https://example.test/wide.jpg" }],
+        price: { totalPrice: { basePrice: 149900, fiatPrice: { currency: "INR", currencyInfo: { decimals: 2 }, integerAmounts: [{ amount: 149900 }] } } },
+        promotions: { promotionalOffers: [{ promotionalOffers: [{ startDate: "2026-08-28T00:00:00Z", endDate: "2026-09-04T00:00:00Z", discountSetting: { discountPercentage: 0 } }] }] }
+      },
+      {
+        id: "paid456", title: "Paid Game", productSlug: "paid-game",
+        promotions: { promotionalOffers: [{ promotionalOffers: [{ startDate: "2026-08-28T00:00:00Z", endDate: "2026-09-04T00:00:00Z", discountSetting: { discountPercentage: 30 } }] }] }
+      },
+      {
+        id: "future789", title: "Future Drop", productSlug: "future-drop",
+        promotions: { promotionalOffers: [{ promotionalOffers: [{ startDate: "2026-12-01T00:00:00Z", endDate: "2026-12-08T00:00:00Z", discountSetting: { discountPercentage: 0 } }] }] }
+      }
+    ] } } }
+  };
+
+  const items = normalizeEpicFreeGames(payload, { now });
+  assert.equal(items.length, 1);
+  const item = items[0];
+  assert.equal(item.source, "epic");
+  assert.equal(item.title, "Epic Racer");
+  assert.equal(item.store, "Epic Games Store");
+  assert.equal(item.giveawayType, "game");
+  assert.equal(item.url, "https://store.epicgames.com/en-US/p/epic-racer");
+  assert.equal(item.originalPrice, "1499.00");
+  assert.equal(item.priceCurrency, "INR");
+  assert.equal(item.salePrice, "0.00");
+  assert.equal(item.endDate, "2026-09-04T00:00:00.000Z");
+  assert.equal(normalizeEpicFreeGames({ data: null }).length, 0);
+});
+
+test("YouTube research hook scans channels and keeps the freshest giveaway videos", async () => {
+  const channelPage = '<html><head><link rel="alternate" type="application/rss+xml" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCABC123def456ghi789jklm"></head></html>';
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+      <entry><yt:videoId>vidFree0001</yt:videoId><title>FREE game this week!</title><published>2026-08-29T10:00:00Z</published><link href="https://www.youtube.com/watch?v=vidFree0001"/></entry>
+      <entry><yt:videoId>vidOld10001</yt:videoId><title>100% OFF giveaway claim guide</title><published>2026-08-28T10:00:00Z</published><link href="https://www.youtube.com/watch?v=vidOld10001"/></entry>
+      <entry><yt:videoId>vidCook0001</yt:videoId><title>I cooked dinner</title><published>2026-08-30T09:00:00Z</published><link href="https://www.youtube.com/watch?v=vidCook0001"/></entry>
+    </feed>`;
+  const fetchImpl = async (url) => {
+    if (String(url).includes("feeds/videos.xml")) return { ok: true, text: async () => feed };
+    return { ok: true, text: async () => channelPage };
+  };
+
+  const videos = await collectChannelVideos([
+    { name: "Deal Hunter", url: "https://www.youtube.com/@dealhunter" },
+    { name: "Not YouTube", url: "https://example.com/videos" },
+    { name: "No name channel", url: "https://www.youtube.com/@noname" }
+  ], fetchImpl);
+
+  assert.deepEqual(videos.map((video) => video.title), [
+    "FREE game this week!",
+    "100% OFF giveaway claim guide"
+  ]);
+  assert.equal(videos[0].channel, "Deal Hunter");
+  assert.equal(videos[0].url, "https://www.youtube.com/watch?v=vidFree0001");
+});
+
+test("CheapShark free-to-play: only real $0 games, best-rated per store", () => {
+  const stores = [
+    { storeID: "1", storeName: "Steam", isActive: 1 },
+    { storeID: "7", storeName: "GOG", isActive: 1 }
+  ];
+  const deals = [
+    { dealID: "d1", gameID: "g1", title: "War Thunder", salePrice: 0, normalPrice: 0, storeID: "1", steamRatingPercent: 80, lastChange: 1756500000 },
+    { dealID: "d2", gameID: "g2", title: "Paid Game", salePrice: 9.99, normalPrice: 19.99, storeID: "1", lastChange: 1756500000 },
+    { dealID: "d3", gameID: "g3", title: "Free Dungeon", salePrice: 0, normalPrice: 9.99, storeID: "1", steamRatingPercent: 95, lastChange: 1756500000 }
+  ];
+  const items = normalizeCheapSharkFreeGames(deals, stores);
+  assert.deepEqual(items.map((item) => item.title), ["Free Dungeon", "War Thunder"]);
+  assert.equal(items[0].salePrice, "0.00");
+  assert.equal(items[0].discount, "Free to play");
+  assert.equal(items[0].giveawayType, "game");
+  assert.equal(items[0].endDate, "");
+  assert.equal(items[0].store, "Steam");
+});
+
+test("deletion rule: expired listings are purged after the retention window", () => {
+  const now = Date.parse("2026-08-30T00:00:00Z");
+  const items = [
+    { title: "Still fresh", endDate: "2026-08-01T00:00:00Z" },
+    { title: "Expired 6 months ago", endDate: "2026-02-01T00:00:00Z" },
+    { title: "Editor keeps me", endDate: "2026-01-01T00:00:00Z", manualOverride: true },
+    { title: "Always free has no end", endDate: "" }
+  ];
+  assert.deepEqual(purgeExpiredListings(items, { now, retentionDays: 180 }).map((item) => item.title), [
+    "Still fresh",
+    "Editor keeps me",
+    "Always free has no end"
+  ]);
+});
+
+test("AAA detection: franchises and full-price blockbusters count", () => {
+  assert.equal(isAAAItem({ title: "Cyberpunk 2077 (Steam)", originalPrice: "29.99" }), true);
+  assert.equal(isAAAItem({ title: "Some Indie Puzzle", originalPrice: "9.99" }), false);
+  assert.equal(isAAAItem({ title: "Cozy Garden Simulator", originalPrice: "34.99" }), true);
+  assert.equal(isAAAItem({ title: "Battlefield V", originalPrice: "19.99" }), true);
+});
+
+test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority", () => {
+  const payload = {
+    specials: {
+      items: [
+        { id: "570", name: "Dota 2", discount_percent: 0, original_price: 0, discounted_price: 0 },
+        { id: "1091500", name: "Cyberpunk 2077", discount_percent: 50, original_price: 349900, discounted_price: 174900 },
+        { id: "1245620", name: "ELDEN RING", discount_percent: 60, original_price: 399900, discounted_price: 159900, header_image: "https://example.test/elden.jpg" },
+        { id: "1174180", name: "Red Dead Redemption 2", discount_percent: 75, original_price: 289900, discounted_price: 72475, header_image: "https://example.test/rdr.jpg" },
+        { id: "632360", name: "Risk of Rain 2", discount_percent: 67, original_price: 99900, discounted_price: 32900, header_image: "https://example.test/ror.jpg" }
+      ]
+    }
+  };
+
+  const items = normalizeSteamSpecials(payload);
+  assert.deepEqual(items.map((item) => item.title), ["Red Dead Redemption 2", "Risk of Rain 2", "ELDEN RING"]);
+  const rdr = items[0];
+  assert.equal(rdr.source, "steam");
+  assert.equal(rdr.store, "Steam");
+  assert.equal(rdr.discountPercent, 75);
+  assert.equal(rdr.originalPrice, "2899.00", "paisa → rupees");
+  assert.equal(rdr.salePrice, "724.75");
+  assert.equal(rdr.priceCurrency, "INR", "Steam India prices are real ₹");
+  assert.equal(rdr.url, "https://store.steampowered.com/app/1174180/");
+  assert.equal(rdr.isAAA, true);
+  assert.equal(rdr.order, 50); // AAA (40) + Steam (10)
+  const ror = items[1];
+  assert.equal(ror.isAAA, false, "₹999 is below the ₹2499 AAA bar");
+  assert.equal(ror.order, 10); // Steam only
+  assert.equal(items[2].isAAA, true);
+  assert.equal(normalizeSteamSpecials(null).length, 0);
+});
+
+test("AAA price bar is currency-aware: $30+ or ₹2499+", () => {
+  assert.equal(isAAAItem({ title: "Some Indie", originalPrice: "2498.00", priceCurrency: "INR" }), false);
+  assert.equal(isAAAItem({ title: "Some Indie", originalPrice: "2499.00", priceCurrency: "INR" }), true);
+  assert.equal(isAAAItem({ title: "Some Indie", originalPrice: "29.98" }), false);
+  assert.equal(isAAAItem({ title: "Some Indie", originalPrice: "29.99" }), true);
+});
+
+// ---- Cross-source duplicate check (CheapShark deal + Steam special = ONE card) ----
+test("same game from two sources collapses into one listing — best deal kept", () => {
+  const merged = dedupeByTitle([
+    { source: "cheapshark", sourceId: "521", title: "ELDEN RING", discountPercent: 60, url: "https://cheapshark.test/a", originalPrice: "59.99" },
+    { source: "steam", sourceId: "steam-specials-1245620", title: "Elden  Ring!", discountPercent: 60, url: "https://store.steampowered.com/app/1245620/" },
+    { source: "cheapshark", sourceId: "99", title: "Red Dead Redemption 2", discountPercent: 67, url: "https://cheapshark.test/b" },
+    { source: "steam", sourceId: "steam-specials-1174180", title: "Red Dead Redemption 2", discountPercent: 60, url: "https://store.steampowered.com/app/1174180/" },
+    { source: "cheapshark", sourceId: "7", title: "Only On CheapShark", discountPercent: 80, url: "https://cheapshark.test/c" }
+  ]);
+
+  assert.equal(merged.length, 3, "duplicates removed");
+  const elden = merged.find((item) => /elden/i.test(item.title));
+  assert.equal(elden.source, "steam", "equal discount → Steam's own feed wins");
+  const rdr = merged.find((item) => /red dead/i.test(item.title));
+  assert.equal(rdr.source, "cheapshark", "bigger discount wins regardless of source");
+  assert.equal(rdr.discountPercent, 67);
+  assert.ok(merged.some((item) => item.title === "Only On CheapShark"), "unique games untouched");
+});
+
+test("title keys ignore case, spacing and punctuation", () => {
+  assert.equal(normalizeTitleKey("GTA V: Premium Edition!"), normalizeTitleKey("gta  v   premium… edition"));
+  assert.notEqual(normalizeTitleKey("Halo"), normalizeTitleKey("Halo 2"));
+});
+
+// ---- Giveaways page = extras only; full games live on the Free Games page ----
+test("full-game giveaways are stripped from the giveaways collection, loot kept", () => {
+  const kept = stripAutomatedFullGamesFromGiveaways([
+    { source: "gamerpower", giveawayType: "game", title: "Automated full game" },
+    { source: "epic", giveawayType: "game", title: "Epic weekly" },
+    { giveawayType: "game", title: "Legacy record without a source" },
+    { source: "gamerpower", giveawayType: "in-game", title: "Loot pack" },
+    { source: "gamerpower", giveawayType: "song-theme", title: "Soundtrack" },
+    { source: "gamerpower", giveawayType: "other", title: "Mystery drop" },
+    { source: "gamerpower", giveawayType: "game", title: "Editor-pinned game", manualOverride: true }
+  ]);
+  assert.deepEqual(kept.map((item) => item.title), [
+    "Loot pack",
+    "Soundtrack",
+    "Mystery drop",
+    "Editor-pinned game"
+  ], "only automated full games are removed; loot + editor picks stay");
+});
+
+// ---- Always-free 60-day rule (launch-date based) ----
+test("always-free: proven purely by the game's own launch date", () => {
+  const now = Date.parse("2026-09-01T00:00:00Z");
+  const day = 24 * 60 * 60 * 1000;
+  const gated = applyLaunchGate([
+    { sourceId: "old-launch", title: "Launched 90 days ago", releasedMs: now - 90 * day },
+    { sourceId: "exactly-60", title: "Launched exactly 60 days ago", releasedMs: now - 60 * day },
+    { sourceId: "new-launch", title: "Launched last week", releasedMs: now - 7 * day },
+    { sourceId: "no-date", title: "No release date known", releasedMs: "" }
+  ], now);
+
+  const by = Object.fromEntries(gated.map((item) => [item.sourceId, item]));
+  assert.equal(by["old-launch"].provenFree, true);
+  assert.equal(by["exactly-60"].provenFree, true, "60 days is the bar");
+  assert.equal(by["new-launch"].provenFree, false, "too recent — waits");
+  assert.equal(by["no-date"].provenFree, false, "unknown launch — waits");
+});
+
+test("always-free: a game that stops being free is deleted by the merge", () => {
+  const existing = [{ source: "cheapshark", sourceId: "gone", title: "Went Paid" }];
+  assert.equal(mergeSource(existing, [], "cheapshark").length, 0, "dropped from the zero-price feed → removed");
 });

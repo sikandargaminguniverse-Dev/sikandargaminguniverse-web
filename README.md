@@ -63,9 +63,47 @@ The panel works with Sveltia’s **Sign In with Token** quick start. One-click *
 
 The **Update game listings** Action runs once daily at **02:17 UTC / 07:47 IST** and supports **Run workflow** from GitHub’s Actions tab.
 
+### Sources the daily bot researches
+
+The bot never scrapes store pages — it uses official APIs and feeds only, so it keeps working:
+
+1. **GamerPower API** — aggregates limited-time giveaways from **Epic, Steam, GOG, Ubisoft Connect, itch.io, Prime Gaming, PlayStation, Xbox, Android and iOS**. Every active entry is classified (Game / In-game / Song-Theme / Other) into `content/giveaways.json`.
+2. **Epic Games Store promotions API (direct)** — checked on top of GamerPower so Epic drops the aggregator misses still land. Only live 100%-off promotions count.
+3. **CheapShark API** — genuine paid-game discounts, now with a **60%+ bar** (two savings-sorted pages scanned for a wider pool). US prices in USD; the site shows a live ₹ estimate beside them.
+4. **Steam storefront specials API — Indian storefront (`cc=in`)** — Steam's own deep-discount feed (60%+ off only) with REAL Indian rupee prices (Steam India regional pricing), pulled directly from the store the Steam client uses.
+
+### Offer prioritisation (Offers page)
+
+- **AAA games first**: known franchises (GTA, Elden Ring, CoD, God of War, FIFA/FC, Cyberpunk, Resident Evil…) and any $30+ game get the ⭐ AAA chip and top placement.
+- **Trusted stores rise**: Steam, Epic and Xbox/Microsoft-published games rank above smaller stores.
+- **Deepest discounts win**: within the same tier, bigger % off comes first.
+- The Offers page defaults to **"Best first"** (priority) sorting for this.
+- Honest note: **Microsoft/Xbox Store has no public deals API**, so Xbox-specific discounts can't be pulled directly — big Xbox-published titles still appear through Steam/CheapShark because they're sold there too.
+4. **YouTube research channels** — starts with a small default set (Epic, PlayStation, Xbox); add your own in **/admin → Giveaway Channels**. Every day their newest free-game/giveaway videos show up on the Giveaways page as "Fresh research from YouTube".
+5. **CheapShark free-to-play feed** — permanently free-to-play games land in `content/free-to-play.json` and on the separate **Always Free** page (`always-free.html`), away from limited-time drops.
+
+### Cleanup rule (keeps pages fresh)
+
+Limited-time listings that have been expired for **180 days** (6 months) are removed automatically; cards you edited in the admin are never auto-deleted. Free-to-play entries have no expiry and stay.
+
+The "delete if nobody clicks for 90 days" rule needs click counts, which a no-backend static site cannot count honestly (we promised no backend, no tracking). If you ever want it, the cleanest free option is a tiny Cloudflare Worker + KV counter — say the word and it can be added.
+
+Steam gives no public API for discounts, so Steam deals reach the site through the sources above only. Instagram is never scraped (against their rules) — socials stay as plain links.
+
 ### GamerPower
 
-GamerPower’s public API requires no key. Complete entries whose upstream type is `Game` go to **Free Games**. DLC, loot, beta/early access, and other legitimate giveaway types go to **Offers**. Expired public entries are filtered out. The site displays linked GamerPower attribution wherever this data appears, as required by the source.
+GamerPower’s public API requires no key. Every active entry is classified and stored in **Giveaways** (`content/giveaways.json`) with a `giveawayType` label:
+
+- **Game** — a full game (also shown on the Free Games page);
+- **In-game** — DLC, skins, currency, loot, packs;
+- **Song-Theme** — soundtracks and themes;
+- **Other** — anything unclear. Unclear items are never presented as games.
+
+Expired public entries are filtered out. The site displays linked GamerPower attribution wherever this data appears, as required by the source.
+
+### Giveaways page
+
+`giveaways.html` lists every active giveaway with type tabs (Game / In-game / Song-Theme / Other), store filter chips, sorting (Newest, Expiring soon, Priority, Oldest, Store A–Z), a “How to get” strip with a Watch-video link on full-game cards, and a “From the channel” tips block. Free Games and Offers pages share the same tabs (Free / Offers / Giveaways / All) via `?view=all`, a sort dropdown, and store chips.
 
 ### CheapShark paid-game deals
 

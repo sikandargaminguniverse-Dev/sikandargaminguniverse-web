@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-09-01T02:27:07.467Z",
+  "lastUpdated": "2026-08-30T17:40:43.808Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.37,
-    "date": "2026-08-31",
+    "rate": 95.47,
+    "date": "2026-08-29",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
@@ -31,7 +31,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3709",
@@ -55,7 +56,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3760",
@@ -79,7 +81,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3759",
@@ -103,7 +106,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-2336",
@@ -127,7 +131,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3316",
@@ -151,7 +156,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3555",
@@ -175,7 +181,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3313",
@@ -199,7 +206,33 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
+    },
+    {
+      "id": "gamerpower-3742",
+      "source": "gamerpower",
+      "sourceId": "3742",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6a7ce767b76aa.jpg",
+      "title": "Targeted – 10 Days (Epic Games) Giveaway",
+      "description": "New Giveaway! Download Targeted – 10 Days for free via Epic Games Store! Targeted – 10 Days is a 3d escape-room-style game with multiple difficulty levels.",
+      "url": "https://www.gamerpower.com/open/targeted-10-days-epic-games-giveaway",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-08-12T17:36:39.000Z",
+      "endDate": "2026-08-31T23:59:00.000Z",
+      "originalPrice": "4.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $4.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3301",
@@ -223,7 +256,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3716",
@@ -247,7 +281,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3306",
@@ -271,7 +306,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3697",
@@ -295,7 +331,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3676",
@@ -319,31 +356,33 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
-      "id": "gamerpower-3421",
+      "id": "gamerpower-3621",
       "source": "gamerpower",
-      "sourceId": "3421",
+      "sourceId": "3621",
       "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6946b7c157bca.jpg",
-      "title": "Very Realistic Game Dev Simulator (Itch.io) Giveaway",
-      "description": "Are you planning on getting into game dev? Then this might be for you! Very Realistic Game Dev Simulator is free on Itch.io for a limited time!",
-      "url": "https://www.gamerpower.com/open/very-realistic-game-dev-simulator-itch-io-giveaway",
-      "platform": "PC, Itch.io, DRM-Free",
+      "image": "https://www.gamerpower.com/offers/1b/69f62055a39a0.jpg",
+      "title": "Forget-me-not (itchio) Giveaway",
+      "description": "Grab Forget-me-not for free on itch.io! Forget-me-not is a yuri Visual Novel. Give it a look!",
+      "url": "https://www.gamerpower.com/open/forget-me-not-itchio-giveaway",
+      "platform": "PC, Itch.io",
       "store": "",
       "sourceStore": "",
-      "date": "2026-02-16T09:50:41.000Z",
-      "endDate": "2026-09-05T23:59:35.000Z",
-      "originalPrice": "1.99",
+      "date": "2026-05-03T11:16:01.000Z",
+      "endDate": "2026-08-31T23:59:00.000Z",
+      "originalPrice": "6.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
       "discountPercent": "",
-      "discount": "Worth $1.99",
+      "discount": "Worth $6.99",
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3496",
@@ -367,7 +406,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3446",
@@ -391,7 +431,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3422",
@@ -415,7 +456,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-3251",
@@ -439,7 +481,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     },
     {
       "id": "gamerpower-2204",
@@ -463,7 +506,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "giveawayType": "game"
     }
   ]
 }

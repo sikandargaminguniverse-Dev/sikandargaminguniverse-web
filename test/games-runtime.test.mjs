@@ -25,6 +25,15 @@ const files = {
       { title: "String discount", url: "https://example.test/one", discountPercent: "", discount: "75% OFF", date: "2099-01-01" },
       { title: "Numeric discount", url: "https://example.test/two", discountPercent: 60, date: "2099-01-02" }
     ]
+  },
+  "giveaways.json": {
+    items: [
+      { title: "Mystery drop", url: "https://example.test/g3", source: "gamerpower", giveawayType: "other", date: "2099-08-10" },
+      { title: "Full game drop", url: "https://example.test/g0", source: "gamerpower", giveawayType: "game", date: "2099-08-01" },
+      { title: "Skin pack drop", url: "https://example.test/g1", source: "gamerpower", giveawayType: "in-game", date: "2099-08-13", endDate: "2099-08-20T00:00:00Z" },
+      { title: "Theme song drop", url: "https://example.test/g2", source: "gamerpower", giveawayType: "song-theme", date: "2099-08-12" },
+      { title: "Expired giveaway", url: "https://example.test/g4", source: "gamerpower", giveawayType: "game", date: "2020-01-01", endDate: "2020-02-01" }
+    ]
   }
 };
 
@@ -71,15 +80,18 @@ test("public dates use English (India) and Asia/Kolkata", () => {
   assert.equal(window.GamesUtils.formatDate("2026-08-13T20:00:00Z"), "14 Aug 2026");
 });
 
-test("verified USD source prices receive a clearly labelled approximate INR value", () => {
+test("USD prices are converted to rupees for display (Steam India ₹ passes through)", () => {
   const item = { priceCurrency: "USD", originalPrice: "59.99", salePrice: "11.99" };
   const approximate = window.GamesUtils.approximateInr(item);
-  assert.equal(window.GamesUtils.formatMoney(item.salePrice, item.priceCurrency), "$11.99");
-  assert.equal(approximate.text, "Approx. sale price ₹1,143");
+  assert.equal(Math.round(approximate.originalAmount), 5720); // 59.99 × 95.35
+  assert.equal(Math.round(approximate.saleAmount), 1143); // 11.99 × 95.35
   assert.equal(approximate.date, "2026-08-13");
 
   const freeValue = window.GamesUtils.approximateInr({ priceCurrency: "USD", discount: "Worth $24.99" });
-  assert.equal(freeValue.text, "Approx. value ₹2,383");
+  assert.equal(Math.round(freeValue.originalAmount), 2383);
+
+  // Real ₹ items (Steam India) are never converted — exact as posted.
+  assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "INR", salePrice: "1599.00" }), null);
 });
 
 test("INR conversion is omitted for unsupported or invalid source currencies", () => {
@@ -89,4 +101,140 @@ test("INR conversion is omitted for unsupported or invalid source currencies", (
   assert.equal(window.GamesUtils.approximateInr({ salePrice: "10.00" }), null);
   window.GamesUtils.setCurrencyConversion({ base: "USD", quote: "INR", rate: 0, date: "2026-08-13" });
   assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "USD", salePrice: "10.00" }), null);
+});
+
+test("giveaways.json loads as its own listing type with classified chips", () => {
+  assert.deepEqual(window.GamesUtils.byType("giveaway").map((item) => item.title), [
+    "Mystery drop",
+    "Full game drop",
+    "Skin pack drop",
+    "Theme song drop"
+  ]);
+  const giveaway = window.GamesUtils.byType("giveaway").find((item) => item.title === "Skin pack drop");
+  assert.equal(window.GamesUtils.giveawayTypeOf(giveaway), "in-game");
+  assert.equal(window.GamesUtils.giveawayTypeLabel(giveaway), "In-game");
+  assert.equal(
+    window.GamesUtils.giveawayTypeLabel({ title: "Unknown thing" }),
+    "Other"
+  );
+});
+
+test("relative end dates read gamer-style and mark ended giveaways", () => {
+  const now = new Date("2099-08-15T10:00:00Z").getTime();
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-17T10:00:00Z" }, now), "2 days left");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-16T10:00:00Z" }, now), "ends today");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T12:30:00Z" }, now), "3 hr left");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T09:00:00Z" }, now), "expired");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "" }, now), "");
+});
+
+test("expiring-soon and store sorting work alongside the classic orders", () => {
+  const giveaways = window.GamesUtils.byType("giveaway");
+  const soonest = window.GamesUtils.sortByExpiring(giveaways)[0];
+  assert.equal(soonest.endDate, "2099-08-20T00:00:00Z");
+  const byStore = window.GamesUtils.sortByStore(giveaways).map((item) => window.GamesUtils.normalizeStore(item));
+  assert.deepEqual(byStore, [...byStore].sort((a, b) => a.localeCompare(b)));
+});
+
+test("store chip list is ordered by the trusted starter set", () => {
+  const stores = window.GamesUtils.allStores(
+    window.GamesUtils.byType("free").concat(window.GamesUtils.byType("giveaway"))
+  );
+  assert.deepEqual(stores, ["Epic Games Store", "Steam", "Gaming offer", "PC"]);
+});
+
+test("games-first sorting puts full games above in-game, songs and other", () => {
+  const sorted = window.GamesUtils.sortByGamesFirst(window.GamesUtils.byType("giveaway"))
+    .map((item) => item.title);
+  assert.deepEqual(sorted, [
+    "Full game drop",
+    "Skin pack drop",
+    "Theme song drop",
+    "Mystery drop"
+  ]);
+  // And it is wired into sortItems for the dropdown.
+  assert.deepEqual(
+    window.GamesUtils.sortItems(window.GamesUtils.byType("giveaway"), "games")[0].title,
+    "Full game drop"
+  );
+});
+
+test("urgent flag fires for drops ending within 48 hours", () => {
+  const now = new Date("2099-08-15T10:00:00Z").getTime();
+  assert.equal(window.GamesUtils.endsInUrgent({ endDate: "2099-08-16T10:00:00Z" }, now), true);
+  assert.equal(window.GamesUtils.endsInUrgent({ endDate: "2099-08-25T10:00:00Z" }, now), false);
+  assert.equal(window.GamesUtils.endsInUrgent({ endDate: "" }, now), false);
+});
+
+test("store app deep links: Steam, Epic and GOG map to their desktop apps", () => {
+  assert.equal(
+    window.GamesUtils.storeAppUrl({ url: "https://store.steampowered.com/app/570/Dota_2/", store: "Steam" }),
+    "steam://openurl/https://store.steampowered.com/app/570/Dota_2/"
+  );
+  assert.equal(
+    window.GamesUtils.storeAppUrl({ url: "https://store.epicgames.com/en-US/p/rival-stars-horse-racing-dd09de", store: "Epic Games Store" }),
+    "com.epicgames.launcher://store/en-US/p/rival-stars-horse-racing-dd09de"
+  );
+  assert.equal(
+    window.GamesUtils.storeAppUrl({ url: "https://www.gog.com/game/witcher_3", store: "GOG" }),
+    "goggalaxy://openUrl/https://www.gog.com/game/witcher_3"
+  );
+  assert.equal(window.GamesUtils.storeAppUrl({ url: "https://www.amazon.ae/dp/B086ZSLPN1", store: "Amazon" }), "");
+  assert.equal(window.GamesUtils.storeAppUrl({ url: "" }), "");
+});
+
+test("friendlyDescription strips source boilerplate like a friend retelling it", () => {
+  const item = {
+    title: "Rival Stars Horse Racing (Epic Games) Giveaway",
+    description: "Ever wished you could get a horse? Well, you can grab Rival Stars Horse Racing: Desktop Edition for free on the Epic Games Store instead! Rival Stars Horse Racing: Desktop Edition is a 3d relaxing Horse racing game with a breeding system and several gameplay modes.",
+    store: "Epic Games Store",
+    type: "free"
+  };
+  const text = window.GamesUtils.friendlyDescription(item);
+  assert.ok(!/ever wished|well, you can grab/i.test(text), "boilerplate removed");
+  assert.ok(/relaxing Horse racing game/i.test(text), "real game info kept");
+  assert.ok(text.length <= 160, "kept short");
+
+  // CheapShark discount boilerplate is dropped too, and empties get a warm fallback.
+  assert.equal(
+    window.GamesUtils.friendlyDescription({ description: "NoRush is currently 0% off at Epic Games Store.", store: "Epic Games Store", type: "free" }),
+    "Free on Epic Games Store right now — grab it before it's gone!"
+  );
+});
+
+// ---- Trending tracker (localStorage click counts powering the homepage tiles) ----
+globalThis.localStorage = {
+  __store: new Map(),
+  getItem(key) { return this.__store.has(key) ? this.__store.get(key) : null; },
+  setItem(key, value) { this.__store.set(key, String(value)); },
+  removeItem(key) { this.__store.delete(key); }
+};
+
+test("trending tracker counts clicks and respects the 24h window", () => {
+  window.GamesUtils.trackClick("listings", "deal-a");
+  const raw = JSON.parse(localStorage.getItem("sgu-trends-v1"));
+  raw.listings["deal-a"].push(Date.now() - 3 * 24 * 60 * 60 * 1000); // a 3-day-old tap
+  localStorage.setItem("sgu-trends-v1", JSON.stringify(raw));
+
+  const day = 24 * 60 * 60 * 1000;
+  assert.equal(window.GamesUtils.clickCount("listings", "deal-a", day), 1, "old tap falls outside the window");
+  assert.equal(window.GamesUtils.clickCount("listings", "deal-a"), 2, "all-time keeps both");
+
+  const top = window.GamesUtils.mostClicked(
+    [{ id: "deal-a", title: "A" }, { id: "deal-b", title: "B" }], day
+  );
+  assert.equal(top.title, "A");
+  assert.equal(window.GamesUtils.mostClicked([{ id: "never-tapped" }], day), null, "no clicks → null fallback");
+});
+
+test("most-watched videos key on sourceId and need at least one watch", () => {
+  window.GamesUtils.trackClick("videos", "abc12345678");
+  window.GamesUtils.trackClick("videos", "abc12345678");
+
+  const top = window.GamesUtils.mostWatched([
+    { sourceId: "abc12345678", title: "Short A" },
+    { sourceId: "def45678901", title: "Short B" }
+  ]);
+  assert.equal(top.title, "Short A");
+  assert.equal(window.GamesUtils.mostWatched([{ sourceId: "untapped" }]), null);
 });

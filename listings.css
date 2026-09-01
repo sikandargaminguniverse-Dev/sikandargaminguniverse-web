@@ -144,3 +144,858 @@
     -webkit-line-clamp: 2;
   }
 }
+
+/* =========================================================================
+   LISTING TOOLBAR: page tabs, sort dropdown, store + type filter chips
+   ========================================================================= */
+
+/* Filters live behind ONE tidy drop-down button, so the toolbar stays
+   1-2 lines: tabs → sort → [⚙ Filters ▾]. Chips only appear when opened. */
+.filter-dropdown summary{
+  list-style: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 9px 16px; cursor: pointer; transition: border-color .15s, color .15s;
+}
+.filter-dropdown summary::-webkit-details-marker{ display: none; }
+.filter-dropdown summary:hover,
+.filter-dropdown[open] summary{ border-color: var(--amber); color: var(--amber); }
+.filter-dropdown[open] .filter-caret{ display: inline-block; transform: rotate(180deg); }
+.filter-dropdown .filter-row{ margin-top: 10px; }
+
+.listing-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.listing-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.listing-tabs a {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color .15s, border-color .15s;
+}
+
+.listing-tabs a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.listing-tabs a.active {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(255, 177, 0, .08);
+}
+
+.listing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.listing-sort {
+  appearance: none;
+  padding: 8px 32px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel)
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ffb100' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--text);
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.listing-sort:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.filter-chip {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+
+.filter-chip:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.filter-chip.active {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(255, 177, 0, .08);
+}
+
+.filter-row[hidden] {
+  display: none;
+}
+
+/* AAA star chip — blockbusters get the violet treatment */
+.game-aaa-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 9px;
+  border: 1px solid rgba(167, 139, 250, .45);
+  border-radius: 999px;
+  background: rgba(167, 139, 250, .1);
+  color: #c4b5fd;
+  font: 800 10px/1.2 var(--font-mono);
+  letter-spacing: .06em;
+}
+
+/* Giveaway type chip on cards */
+.game-type-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 177, 0, .35);
+  border-radius: 999px;
+  color: var(--amber);
+  font: 700 10px/1.2 var(--font-mono);
+}
+
+.game-type-chip[data-type="game"] {
+  border-color: rgba(52, 211, 153, .35);
+  color: var(--green);
+}
+
+.game-type-chip[data-type="in-game"] {
+  border-color: rgba(0, 229, 255, .35);
+  color: var(--cyan);
+}
+
+.game-type-chip[data-type="song-theme"] {
+  border-color: rgba(255, 61, 129, .35);
+  color: var(--magenta);
+}
+
+/* "How to get" strip on giveaway game cards */
+.how-to-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(255, 177, 0, .3);
+  border-radius: 8px;
+  background: rgba(255, 177, 0, .05);
+}
+
+.how-to-title {
+  color: var(--amber);
+  font: 800 10px/1 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.how-to-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how-to;
+}
+
+.how-to-step {
+  color: var(--muted);
+  font: 500 11px/1.4 var(--font-body);
+  counter-increment: how-to;
+}
+
+.how-to-step::before {
+  content: counter(how-to) ". ";
+  color: var(--amber);
+  font: 700 11px var(--font-mono);
+}
+
+.how-to-watch {
+  margin-left: auto;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+/* "From the channel" tip strip */
+.channel-tips {
+  margin: 26px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.channel-tips-title {
+  margin: 0 0 8px;
+  color: var(--cyan);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.channel-tips ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font: 400 13px/1.6 var(--font-body);
+}
+
+.channel-tips li + li {
+  margin-top: 4px;
+}
+
+/* Linked video titles in the channel tips strip */
+.channel-tips-videos {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.channel-tips-videos li {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.channel-tips-videos a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.channel-tips-videos a:hover {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================================
+   PHONE POLISH: bigger taps, scrollable tabs, calm spacing
+   ========================================================================= */
+@media (max-width: 640px) {
+  .listing-toolbar {
+    gap: 10px;
+  }
+
+  /* Tabs become one clean swipeable row instead of wrapping into a wall */
+  .listing-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .listing-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .listing-tabs a {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  /* Comfortable touch targets */
+  .filter-chip {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .listing-sort {
+    padding: 10px 34px 10px 14px;
+    font-size: 12px;
+    min-height: 40px;
+  }
+
+  .game-open {
+    padding: 10px 14px;
+    font-size: 11px;
+    min-height: 38px;
+  }
+
+  .how-to-strip {
+    gap: 8px;
+  }
+
+  .how-to-watch {
+    margin-left: 0;
+  }
+
+  .channel-tips {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+/* "X live now" energy chips next to titles */
+.live-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  margin-left: 6px;
+  padding: 3px 9px;
+  border: 1px solid rgba(52, 211, 153, .35);
+  border-radius: 999px;
+  background: rgba(52, 211, 153, .08);
+  color: var(--green);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+.games-col-title .live-count {
+  margin-left: auto;
+}
+
+/* =========================================================================
+   CARD GLOW-UP: minimal face, colourful genre chips, hover details
+   ========================================================================= */
+.game-card {
+  position: relative;
+}
+
+/* Colour-coded genre chips — one or two words, instantly readable */
+.game-genre-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 10px/1.2 var(--font-mono);
+  letter-spacing: .04em;
+  border: 1px solid rgba(255, 177, 0, .35);
+  color: var(--amber);
+  background: rgba(255, 177, 0, .08);
+}
+
+.game-genre-chip[data-genre="adventure"]  { border-color: rgba(45, 212, 191, .4);  color: #2dd4bf; background: rgba(45, 212, 191, .08); }
+.game-genre-chip[data-genre="action"]     { border-color: rgba(255, 77, 109, .4);  color: #ff4d6d; background: rgba(255, 77, 109, .08); }
+.game-genre-chip[data-genre="shooter"]    { border-color: rgba(255, 61, 129, .4);  color: #ff3d81; background: rgba(255, 61, 129, .08); }
+.game-genre-chip[data-genre="racing"]     { border-color: rgba(255, 138, 0, .4);   color: #ff8a00; background: rgba(255, 138, 0, .08); }
+.game-genre-chip[data-genre="rpg"]        { border-color: rgba(167, 139, 250, .4); color: #a78bfa; background: rgba(167, 139, 250, .08); }
+.game-genre-chip[data-genre="strategy"]   { border-color: rgba(163, 230, 53, .4);  color: #a3e635; background: rgba(163, 230, 53, .08); }
+.game-genre-chip[data-genre="simulation"] { border-color: rgba(56, 189, 248, .4);  color: #38bdf8; background: rgba(56, 189, 248, .08); }
+.game-genre-chip[data-genre="sports"]     { border-color: rgba(74, 222, 128, .4);  color: #4ade80; background: rgba(74, 222, 128, .08); }
+.game-genre-chip[data-genre="puzzle"]     { border-color: rgba(244, 114, 182, .4); color: #f472b6; background: rgba(244, 114, 182, .08); }
+.game-genre-chip[data-genre="platformer"] { border-color: rgba(250, 204, 21, .4);  color: #facc15; background: rgba(250, 204, 21, .08); }
+.game-genre-chip[data-genre="horror"]     { border-color: rgba(239, 68, 68, .4);   color: #ef4444; background: rgba(239, 68, 68, .08); }
+.game-genre-chip[data-genre="f2p"]        { border-color: rgba(52, 211, 153, .4);  color: #34d399; background: rgba(52, 211, 153, .08); }
+
+/* Juicy card hover: glow grows, image zooms — the card and its buttons
+   never move, so GET IT stays exactly where it is */
+.game-card:hover,
+.game-card:focus-within {
+  border-color: rgba(255, 177, 0, .6);
+  box-shadow: 0 14px 40px -18px rgba(255, 177, 0, .45);
+}
+
+.game-card-media img {
+  transition: transform .35s ease;
+}
+
+.game-card:hover .game-card-media img {
+  transform: scale(1.05);
+}
+
+/* Modern gradient CTA — replaces the flat old button on cards only */
+.game-card .game-open {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffb100, #ff5e3a);
+  color: #1a1206;
+  border: none;
+  box-shadow: 0 6px 18px -6px rgba(255, 94, 58, .55);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+
+.game-card .game-open:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px rgba(255, 94, 58, .7);
+}
+
+/* Small ghost "Details" toggle */
+.game-details-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+
+.game-details-toggle:hover,
+.game-details-toggle[aria-expanded="true"] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+/* Fresh "Ends in…" pill on the face */
+.game-card .game-dates {
+  margin-top: 10px;
+}
+
+.game-card .game-date-end {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 61, 129, .35);
+  background: linear-gradient(135deg, rgba(255, 61, 129, .22), rgba(255, 61, 129, .06));
+  font: 700 10px/1.2 var(--font-mono);
+}
+
+/* ---- Hover / tap details overlay: slides up BEHIND the button bar so
+   GET IT / Details never move ---- */
+.game-card .game-card-footer {
+  position: relative;
+  z-index: 7;
+  background: var(--panel);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card:hover .game-card-media img {
+    transform: none;
+  }
+}
+
+/* =========================================================================
+   GAMER PASS: angular CTAs, HUD spacing, section energy
+   ========================================================================= */
+
+/* Card footer = HUD bar: dashed top rule + breathing room (fixes the
+   "no gap between GET IT and the countdown" problem) */
+.game-card .game-card-footer {
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(38, 45, 58, .9);
+}
+
+.game-card .game-dates {
+  margin: 12px 0 2px;
+}
+
+/* Angular gamer CTA: cut corners, display font, amber→coral energy.
+   GET IT (cards) + See-all (section footers) share the vibe. */
+.game-card .game-open,
+.btn-gamer {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .1em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card .game-open {
+  background: linear-gradient(135deg, #ffb100, #ff5e3a);
+  color: #17110a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .25);
+  box-shadow: 0 0 18px -6px rgba(255, 94, 58, .65);
+}
+
+.game-card .game-open::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg);
+  transition: left .4s ease;
+}
+
+.game-card .game-open:hover::after {
+  left: 130%;
+}
+
+.game-card .game-open:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 0 26px -6px rgba(255, 94, 58, .8);
+}
+
+/* Section-footer "See all …" buttons get the same gamer shape, ghost style */
+.btn-gamer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  background: rgba(255, 177, 0, .06);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: background .15s, color .15s, box-shadow .15s, transform .12s;
+}
+
+.btn-gamer:hover {
+  background: var(--amber);
+  color: #17110a;
+  box-shadow: 0 0 24px -6px rgba(255, 177, 0, .7);
+  transform: translateY(-2px);
+}
+
+/* Urgent countdown = red-alert gamer pill with pulse */
+.game-card .game-date-end.urgent {
+  border-color: rgba(255, 45, 85, .55);
+  background: linear-gradient(135deg, rgba(255, 45, 85, .3), rgba(255, 45, 85, .08));
+  color: #ff5c7a;
+  animation: urgentPulse 1.6s infinite;
+}
+
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 85, .35); }
+  50% { box-shadow: 0 0 14px 2px rgba(255, 45, 85, .35); }
+}
+
+/* FREE NOW badge gets a slow heartbeat so free drops feel alive */
+.game-deal-badge-free {
+  animation: freeHeartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes freeHeartbeat {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+/* Section energy: glowing top rule so listing areas stop feeling dull */
+.games-section,
+.offer-page-section {
+  position: relative;
+}
+
+.games-section::before,
+.offer-page-section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, 86%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  opacity: .55;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card .game-date-end.urgent,
+  .game-deal-badge-free {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   SGU DAILY INTEL — side launcher + slim slide-in panel (never fullscreen)
+   ========================================================================= */
+.sgu-intel-launcher {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1500;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 177, 0, .5);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(18, 22, 29, .96), rgba(9, 12, 16, .96));
+  color: var(--amber);
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(255, 177, 0, .55);
+  transition: transform .25s ease, box-shadow .15s, opacity .25s;
+}
+
+.sgu-intel-launcher:hover,
+.sgu-intel-launcher.active {
+  transform: scale(1.08);
+  box-shadow: 0 14px 36px -10px rgba(255, 177, 0, .75);
+}
+
+/* Tucked away while scrolling down — slides back on scroll up */
+.sgu-intel-launcher.away {
+  transform: translateX(calc(100% + 26px));
+  opacity: .25;
+  pointer-events: none;
+}
+
+.sgu-intel-launcher.away:hover {
+  transform: translateX(calc(100% + 26px));
+}
+
+.sgu-intel-panel {
+  position: fixed;
+  right: 14px;
+  bottom: 74px;
+  z-index: 1500;
+  width: min(320px, calc(100vw - 28px));
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(255, 177, 0, .45);
+  background: linear-gradient(180deg, rgba(9, 12, 16, .97), rgba(14, 18, 24, .99));
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, .8), 0 0 30px -14px rgba(255, 177, 0, .4);
+  transform: translateY(16px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .28s ease, opacity .28s ease, visibility .28s;
+  font-family: var(--font-mono);
+}
+
+.sgu-intel-panel.open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.sgu-intel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--amber);
+  font: 800 11px/1 var(--font-mono);
+  letter-spacing: .14em;
+}
+
+.sgu-intel-close {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: 700 12px/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.sgu-intel-close:hover {
+  color: var(--magenta);
+  border-color: var(--magenta);
+}
+
+.sgu-intel-date {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--green);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.sgu-intel-tip {
+  margin: 0 0 12px;
+  color: var(--text);
+  font: 500 13px/1.6 var(--font-body);
+  transition: opacity .2s;
+}
+
+.sgu-intel-tip.flip {
+  animation: tipFlip .3s ease;
+}
+
+@keyframes tipFlip {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sgu-intel-hint {
+  display: block;
+  margin-top: 10px;
+  color: #4a5266;
+  font: 500 9px/1.4 var(--font-mono);
+}
+
+/* God mode toast */
+.sgu-toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 2000;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border: 1px solid var(--amber);
+  background: rgba(9, 12, 16, .95);
+  color: var(--amber);
+  font: 800 13px/1 var(--font-mono);
+  letter-spacing: .1em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: 0 0 40px -10px rgba(255, 177, 0, .7);
+  animation: toastIn .25s ease;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* =========================================================================
+   COLOURS RELATED TO THE GAME: the CTA picks up the card's genre colour —
+   static, calm, no chameleon cycling. GOD MODE stays the only rainbow.
+   ========================================================================= */
+@keyframes ctaShift {
+  to { background-position: 400% 0; }
+}
+
+.game-card .game-open {
+  background: linear-gradient(135deg, #ffb100, #ff5e3a);
+  box-shadow: 0 6px 18px -6px rgba(255, 94, 58, .55);
+}
+
+.game-card[data-genre="adventure"] .game-open  { background: linear-gradient(135deg, #2dd4bf, #0f766e); box-shadow: 0 6px 18px -6px rgba(45, 212, 191, .55); }
+.game-card[data-genre="action"] .game-open     { background: linear-gradient(135deg, #ff5e3a, #c2410c); box-shadow: 0 6px 18px -6px rgba(255, 94, 58, .55); }
+.game-card[data-genre="shooter"] .game-open    { background: linear-gradient(135deg, #ff3d81, #c31450); box-shadow: 0 6px 18px -6px rgba(255, 61, 129, .55); }
+.game-card[data-genre="racing"] .game-open     { background: linear-gradient(135deg, #ff8a00, #ff3d00); box-shadow: 0 6px 18px -6px rgba(255, 138, 0, .55); }
+.game-card[data-genre="rpg"] .game-open        { background: linear-gradient(135deg, #a78bfa, #6d28d9); box-shadow: 0 6px 18px -6px rgba(167, 139, 250, .55); }
+.game-card[data-genre="strategy"] .game-open   { background: linear-gradient(135deg, #a3e635, #4d7c0f); box-shadow: 0 6px 18px -6px rgba(163, 230, 53, .55); }
+.game-card[data-genre="simulation"] .game-open { background: linear-gradient(135deg, #38bdf8, #0369a1); box-shadow: 0 6px 18px -6px rgba(56, 189, 248, .55); }
+.game-card[data-genre="sports"] .game-open     { background: linear-gradient(135deg, #4ade80, #15803d); box-shadow: 0 6px 18px -6px rgba(74, 222, 128, .55); }
+.game-card[data-genre="puzzle"] .game-open     { background: linear-gradient(135deg, #f472b6, #be185d); box-shadow: 0 6px 18px -6px rgba(244, 114, 182, .55); }
+.game-card[data-genre="platformer"] .game-open { background: linear-gradient(135deg, #facc15, #a16207); box-shadow: 0 6px 18px -6px rgba(250, 204, 21, .55); }
+.game-card[data-genre="horror"] .game-open     { background: linear-gradient(135deg, #ef4444, #7f1d1d); box-shadow: 0 6px 18px -6px rgba(239, 68, 68, .55); }
+.game-card[data-genre="f2p"] .game-open        { background: linear-gradient(135deg, #34d399, #047857); box-shadow: 0 6px 18px -6px rgba(52, 211, 153, .55); }
+
+/* Type "god" anywhere → GOD MODE: full rainbow gamer buttons (easter egg only) */
+.sgu-god-mode .game-card .game-open,
+.sgu-god-mode .btn-gamer {
+  background: linear-gradient(120deg, #ff3d81, #ffb100, #34d399, #00e5ff, #a78bfa, #ff3d81);
+  background-size: 400% 100%;
+  color: #0a0d11;
+  animation: ctaShift 3s linear infinite;
+  box-shadow: 0 0 26px -6px rgba(0, 229, 255, .7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgu-god-mode .game-card .game-open,
+  .sgu-god-mode .btn-gamer {
+    animation: none;
+    background: linear-gradient(120deg, #ffb100, #ff5e3a);
+  }
+}
+
+/* Compact price line on the card face (visible before AND after hover) */
+.face-prices {
+  align-items: baseline;
+  margin: 9px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card .game-open,
+  .sgu-god-mode .game-card .game-open,
+  .sgu-god-mode .btn-gamer {
+    animation: none;
+    background: linear-gradient(120deg, #ffb100, #ff5e3a);
+  }
+}
+
+/* =========================================================================
+   DETAILS ACCORDION — calm slide-open section under the buttons.
+   No overlay, no hover flicker, nothing sticks; buttons never move.
+   ========================================================================= */
+.game-details {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  transition: max-height .3s ease, opacity .22s ease, margin-top .3s ease;
+}
+
+.game-details.open {
+  max-height: 460px;
+  opacity: 1;
+  margin-top: 12px;
+}
+
+.game-details .game-card-description {
+  margin: 0 0 4px;
+  -webkit-line-clamp: 6;
+  font-size: 13px;
+}
+
+.game-details .game-prices {
+  margin-top: 2px;
+}
+
+.game-details .game-dates {
+  margin-top: 8px;
+}
+
+.game-details .how-to-strip {
+  margin-bottom: 2px;
+}
+
+@media (max-width: 640px) {
+  .game-details-toggle {
+    padding: 11px 16px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================================================
+   SATISFYING CARD BORDERS — warm amber-tinted edges, silky glow on hover,
+   rounder corners. Calm on purpose: no lifts, no jumps, just a soft glow.
+   Loads after page styles so it applies to every page at once, and it only
+   feeds the --radius/--corner-glow variables day themes play with.
+   ========================================================================= */
+:root{
+  --radius: 14px;
+  --card-edge: rgba(255, 177, 0, .15);
+  --card-edge-hover: rgba(255, 177, 0, .5);
+}
+
+.game-card{
+  border-color: var(--card-edge);
+  background: linear-gradient(180deg, #151a24 0%, #10141c 100%);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.game-card:hover,
+.game-card:focus-within{
+  transform: none;
+  border-color: var(--card-edge-hover);
+  box-shadow: 0 0 0 1px rgba(255, 177, 0, .14), 0 18px 40px -24px rgba(255, 177, 0, .55);
+}
+
+.trend-tile,
+.video-card{
+  border-color: var(--card-edge);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.trend-tile:hover,
+.video-card:hover{
+  transform: none;
+  border-color: var(--card-edge-hover);
+  box-shadow: 0 0 0 1px rgba(255, 177, 0, .14), 0 18px 40px -24px rgba(255, 177, 0, .55);
+}

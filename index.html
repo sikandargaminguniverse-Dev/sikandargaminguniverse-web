@@ -6,6 +6,9 @@
 <title>Sikandar Gaming Universe</title>
 <script src="theme-init.js"></script>
 <link rel="icon" href="assets/logo.png" type="image/png">
+<meta name="theme-color" content="#090c10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <meta name="description" content="Sikandar Gaming Universe — gameplay, gear, and the latest drops.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -73,8 +76,9 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .nav-inner{
   max-width: var(--container); margin: 0 auto; padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
+.nav-links{ border-left: 1px solid var(--line); padding-left: 20px; }
 .nav-logo{
   font-family: var(--font-display); font-weight: 700; font-size: 20px;
   color: var(--text); text-decoration: none; letter-spacing: 0.04em;
@@ -88,11 +92,13 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .nav-links a:hover{ color: var(--amber); }
 @media (max-width: 760px){
-  .nav-inner{ padding-inline: 16px; gap: 18px; }
+  .nav-inner{ padding-inline: 14px; gap: 12px; }
   .nav-logo{ flex: 0 0 auto; }
-  .nav-links{ gap: 16px; }
-  .nav-links a{ font-size: 11px; }
+  .nav-links{ gap: clamp(12px, 3.5vw, 18px); padding-left: 12px; }
+  .nav-links a{ font-size: 10.5px; letter-spacing: 0.05em; }
 }
+/* anchor jumps never hide headings under the sticky nav */
+section[id]{ scroll-margin-top: 84px; }
 
 /* =========================================================================
    HERO
@@ -185,33 +191,51 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 
 /* =========================================================================
-   QUEST / OFFER TICKER
+   TRENDING RIGHT NOW — four small tiles, side by side:
+   top free game + top deal on row one, top short + top video below.
+   Small by design: nothing takes over the page.
    ========================================================================= */
-.quest-section{ padding: 48px 24px; max-width: var(--container); margin: 0 auto; }
-.quest-card{
-  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber);
-  border-radius: var(--radius); padding: 28px 28px 26px;
-  position: relative; overflow: hidden;
+.trending-section{ padding: 48px 24px; max-width: var(--container); margin: 0 auto; }
+.trending-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.trend-tile{
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px; text-decoration: none; color: var(--text); overflow: hidden;
+  transition: border-color .15s ease;
 }
-.quest-card::before{
-  content:""; position:absolute; top:0; left:0; right:0; height:1px;
-  background: linear-gradient(to right, var(--amber), transparent);
+.trend-tile:hover{ border-color: var(--amber); }
+.trend-chip{
+  align-self: flex-start;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
+  white-space: nowrap;
 }
-.quest-head{ display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.quest-label{
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--amber);
+.trend-chip-free{ color: #4ade80; border-color: rgba(74, 222, 128, .4); }
+.trend-chip-offer{ color: var(--amber); border-color: rgba(255, 177, 0, .4); }
+.trend-chip-short{ color: var(--magenta); border-color: rgba(255, 59, 59, .35); }
+.trend-chip-long{ color: var(--cyan); border-color: rgba(0, 229, 255, .35); }
+.trend-thumb{
+  aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: var(--panel-2);
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
 }
-.quest-blink{ color: var(--magenta); font-size: 10px; animation: pulse 1s infinite; }
-.quest-title{ font-size: clamp(20px, 3vw, 26px); margin-bottom: 10px; }
-.quest-desc{ color: var(--muted); margin-bottom: 20px; max-width: 620px; }
-.quest-layout{ display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 26px; align-items: center; }
-.quest-layout.quest-text-only{ grid-template-columns: 1fr; }
-.quest-photo{ border-radius: 8px; overflow: hidden; aspect-ratio: 16/10; background: var(--panel-2); }
-.quest-photo[hidden]{ display: none; }
-.quest-photo img{ width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 620px){
-  .quest-card{ padding: 20px; }
-  .quest-layout{ grid-template-columns: 1fr; }
+.trend-thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.trend-title{
+  font-weight: 700; font-size: 13px; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.trend-meta{ font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.trend-empty{
+  grid-column: 1 / -1; color: var(--muted); font-size: 13px;
+  background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px;
+}
+/* Phones: tiles stay side by side — same 2x2 as desktop, just tighter */
+@media (max-width: 640px){
+  .trending-grid{ gap: 10px; }
+  .trend-tile{ padding: 10px; gap: 6px; }
+  .trend-chip{ font-size: 8.5px; padding: 3px 7px; }
+  .trend-thumb{ border-radius: 6px; font-size: 20px; }
+  .trend-title{ font-size: 11.5px; }
+  .trend-meta{ font-size: 9.5px; }
 }
 
 /* =========================================================================
@@ -303,7 +327,10 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 @media (max-width: 840px){ .videos-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px){
-  .videos-grid{ grid-template-columns: 1fr; }
+  .videos-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .video-body{ padding: 10px 12px; }
+  .video-title{ font-size: 12.5px; }
+  .video-footer .btn{ padding: 7px 10px; font-size: 10px; }
   .video-preview-actions{ width: 100%; }
   .video-preview-actions .btn{ flex: 1 1 150px; justify-content: center; }
 }
@@ -314,7 +341,17 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .games-columns{
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
 }
-@media (max-width: 720px){ .games-columns{ grid-template-columns: 1fr; } }
+@media (max-width: 720px){
+  .games-columns{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .games-col-title{ font-size: 13px; gap: 7px; margin-bottom: 10px; }
+  .games-col .btn-gamer{ width: 100%; text-align: center; }
+  .games-list{ gap: 10px; }
+  .game-card-body{ padding: 10px 12px 12px; }
+  .game-card-title{ font-size: 13.5px; }
+  .game-card-footer{ flex-wrap: wrap; gap: 8px; }
+  .game-card-footer .game-open,
+  .game-card-footer .game-details-toggle{ flex: 1 1 100%; }
+}
 
 .games-col-title{
   display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 14px;
@@ -455,18 +492,14 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .achievement-badge.unlocked{ opacity: 1; filter: none; border-style: solid; border-color: var(--amber); background: rgba(255,177,0,0.06); box-shadow: 0 4px 16px rgba(255,177,0,0.12); }
 .achievement-badge::after{
-  content: "🍪"; position: absolute; top: -9px; right: -9px; font-size: 13px; background: var(--panel);
+  content: "🔒"; position: absolute; top: -9px; right: -9px; font-size: 12px; background: var(--panel);
   border: 1px solid var(--line); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
 }
-.achievement-badge.unlocked::after{ border-color: var(--amber); background: var(--amber); }
-.achievement-icon{ font-size: 22px; margin-bottom: 4px; }
+.achievement-badge.unlocked::after{ content: "✦"; color: #17110a; border-color: var(--amber); background: var(--amber); font-weight: 800; }
+.achievement-icon{ font-size: 24px; margin-bottom: 4px; }
+.achievement-badge:not(.unlocked) .achievement-icon{ filter: blur(1px); }
 .achievement-name{ font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text); }
 .achievement-description{ font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-top: 2px; }
-.achievement-status{
-  display: inline-block; margin-top: 4px; padding: 2px 6px;
-  border: 1px dashed var(--amber); border-radius: 999px;
-  color: var(--amber); font-family: var(--font-mono); font-size: 9px;
-}
 .hud-row{ display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .hp-bar{ height: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .hp-fill{ height: 100%; width: 100%; background: linear-gradient(to right, var(--magenta), var(--amber)); transition: width 0.15s ease-out; }
@@ -529,7 +562,6 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .save-controls{ margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .save-controls .btn{ font-size: 11px; padding: 8px 12px; }
-.save-note{ font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-top: 8px; }
 .achievement-gallery-wrap{ margin-top: 20px; }
 .achievement-gallery-title{
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
@@ -584,12 +616,13 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 </style>
 
-<link rel="stylesheet" href="listings.css">
+<link rel="stylesheet" href="listings.css?v=14">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
+<script src="daytheme.js?v=1" defer></script>
 <script src="content.js"></script>
-<script src="games.js"></script>
-<script src="videos.js"></script>
+<script src="games.js?v=14"></script>
+<script src="videos.js?v=2"></script>
 </head>
 <body>
 
@@ -602,7 +635,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <a href="#top" class="nav-logo">SGU</a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#videos">Videos</a>
-      <a href="#quest">Quest</a>
+      <a href="#quest">Trending</a>
       <a href="free-games.html">Free Games</a>
       <a href="offers.html">Offers</a>
       <a href="#loadout">Loadout</a>
@@ -629,17 +662,16 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     </div>
     <p class="eyebrow" id="handleText">@SikandarGamingUniverse</p>
     <h1 class="hero-title" id="nameText">SIKANDAR GAMING UNIVERSE</h1>
-    <p class="hero-tagline" id="taglineText">Full send, every match.</p>
+    <p class="hero-tagline" id="taglineText">Free games, honest deals and daily drops — welcome to the squad. 🎮</p>
     <div class="hero-cta" id="heroSocials"><!-- social icons injected --></div>
   </div>
 </section>
 
 <!-- ============ VIDEOS ============ -->
 <section id="videos" class="videos-section">
-  <h2 class="section-title"><span class="section-index">01</span> Videos</h2>
-  <p class="section-sub">Long videos and quick Shorts from my channel — newest first.</p>
+  <h2 class="section-title"><span class="section-index">01</span> Latest Videos &amp; Shorts</h2>
+  <p class="section-sub">Fresh from my channel — the newest stuff first. Come watch! 📺</p>
   <div class="video-toolbar">
-    <span class="video-preview-note">My 2 newest long videos + 5 latest Shorts, straight from YouTube.</span>
     <div class="video-preview-actions">
       <a class="btn btn-ghost" href="videos.html">View all videos →</a>
       <a class="btn btn-primary" href="https://www.youtube.com/@SikandarGamingUniverse" target="_blank" rel="noopener">Visit YouTube ↗</a>
@@ -647,60 +679,49 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   </div>
 
   <div class="videos-block">
-    <h3 class="videos-block-title"><span class="videos-block-badge">LONG FORM</span> Latest long videos</h3>
+    <h3 class="videos-block-title"><span class="videos-block-badge">LONG FORM</span> My long videos</h3>
     <div class="videos-grid videos-grid-long" id="videosLongGrid" aria-live="polite"></div>
   </div>
 
   <div class="videos-block">
-    <h3 class="videos-block-title"><span class="videos-block-badge videos-block-badge-shorts">SHORTS</span> Latest Shorts <span class="videos-block-note">— auto-scrolling, hover to pause</span></h3>
+    <h3 class="videos-block-title"><span class="videos-block-badge videos-block-badge-shorts">SHORTS</span> My Shorts</h3>
     <div class="shorts-scroller" id="shortsScroller" tabindex="0" aria-label="Latest Shorts carousel"></div>
   </div>
 </section>
 
-<!-- ============ QUEST / OFFER TICKER ============ -->
-<section id="quest" class="quest-section">
-  <div class="quest-card">
-    <div class="quest-layout quest-text-only" id="questLayout">
-      <div class="quest-photo" id="questPhoto" hidden>
-        <img id="questPhotoImg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
-      </div>
-      <div class="quest-content">
-        <div class="quest-head">
-          <span class="quest-label" id="questLabel">CURRENT QUEST</span>
-          <span class="quest-blink">●</span>
-        </div>
-        <h2 class="quest-title" id="questTitle">—</h2>
-        <p class="quest-desc" id="questDesc">—</p>
-        <a href="#" id="questBtn" class="btn btn-primary" target="_blank" rel="noopener">Claim It</a>
-      </div>
-    </div>
-  </div>
+<!-- ============ TRENDING RIGHT NOW ============ -->
+<section id="quest" class="trending-section">
+  <h2 class="section-title">Trending right now 🔥</h2>
+  <p class="section-sub">The free game and the deal people tap the most in 24 hours — side by side, with my most-watched videos below. Updated live.</p>
+  <div class="trending-grid" id="trendingGrid"></div>
 </section>
 
 <!-- ============ FREE GAMES & OFFERS (preview) ============ -->
 <section id="games" class="games-section">
-  <h2 class="section-title"><span class="section-index">02</span> Free Games &amp; Offers</h2>
-  <p class="section-sub">Free games and hot deals, refreshed every day.</p>
+  <h2 class="section-title"><span class="section-index">02</span> Free Games &amp; Hot Deals</h2>
+  <p class="section-sub">Real free games and big discounts — checked fresh every single day. Grab them before they are gone! 🔥</p>
 
   <div class="games-columns">
     <div class="games-col">
-      <h3 class="games-col-title"><span class="tag tag-free">FREE</span> Free Games</h3>
+      <h3 class="games-col-title"><span class="tag tag-free">FREE</span> Free Games <span class="live-count" id="freeLiveCount"></span></h3>
       <div class="games-list" id="freeGamesPreview"></div>
-      <a href="free-games.html" class="btn btn-ghost btn-small">See all free games →</a>
+      <a href="free-games.html" class="btn-gamer btn-small">▸ See all free games</a>
     </div>
     <div class="games-col">
-      <h3 class="games-col-title"><span class="tag tag-offer">OFFER</span> Special Offers</h3>
+      <h3 class="games-col-title"><span class="tag tag-offer">OFFER</span> Special Offers <span class="live-count" id="offerLiveCount"></span></h3>
       <div class="games-list" id="offerGamesPreview"></div>
-      <a href="offers.html" class="btn btn-ghost btn-small">See all offers →</a>
+      <a href="offers.html" class="btn-gamer btn-small">▸ See all hot deals</a>
     </div>
   </div>
-  <p class="data-credit">Free games &amp; deals info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>. ₹ prices are estimates.</p>
+  <a href="giveaways.html" class="btn-gamer btn-small" style="margin-top:14px;">🎁 Enter the giveaways vault</a>
+  <a href="always-free.html" class="btn-gamer btn-small" style="margin-top:14px;">♾️ Always-free arcade</a>
+  <p class="data-credit">New drops added every day · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> &amp; <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a></p>
 </section>
 
 <!-- ============ LOADOUT / AFFILIATE ============ -->
 <section id="loadout" class="loadout-section">
-  <h2 class="section-title"><span class="section-index">03</span> My Gaming Setup Gear</h2>
-  <p class="section-sub">Gear tested in-game, linked below. Buying through these helps the channel at no extra cost to you.</p>
+  <h2 class="section-title"><span class="section-index">03</span> The Gear I Actually Use</h2>
+  <p class="section-sub">Tested in real matches. Buying through these links supports the channel — costs you nothing extra. 💪</p>
 
   <!-- AMAZON SEARCH — auto affiliate link -->
   <div id="amazonSearch" class="amazon-search" hidden>
@@ -725,15 +746,15 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ SOCIALS ============ -->
 <section id="socials" class="socials-section">
-  <h2 class="section-title"><span class="section-index">04</span> Party Up</h2>
-  <p class="section-sub">Every platform, one squad.</p>
+  <h2 class="section-title"><span class="section-index">04</span> Party Up With Me</h2>
+  <p class="section-sub">Every platform, one squad — come say hi! 👋</p>
   <div class="socials-grid" id="socialsGrid"></div>
 </section>
 
 <!-- ============ BOSS FIGHT / COOKIE GAME ============ -->
 <section id="boss" class="boss-section">
   <h2 class="section-title"><span class="section-index">05</span> Boss Fight: The Cookie Golem</h2>
-  <p class="section-sub">Nothing else interesting today? Take it out on the golem.</p>
+  <p class="section-sub">Nothing free to claim today? Take it out on the golem. 🍪</p>
 
   <div class="boss-arena">
     <div class="boss-hud">
@@ -771,7 +792,6 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <label for="importSaveInput" class="btn btn-ghost">⬆️ Import Save</label>
       <input type="file" id="importSaveInput" accept="application/json,.json" hidden>
     </div>
-    <p class="save-note">Your progress saves in this browser — no account needed.</p>
   </div>
 
   <div class="achievement-gallery-wrap">
@@ -782,8 +802,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <p>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
-  <p class="footer-sub">Built for the squad.</p>
+  <p><span id="dayThemeTag"></span>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
 </footer>
 
 <!-- ============ ACHIEVEMENT POPUP (fullscreen) ============ -->
@@ -808,7 +827,7 @@ window.SITE_CONFIG = {
   profile: {
     name: "Sikandar Gaming Universe",
     handle: "@SikandarGamingUniverse",
-    tagline: "Full send, every match. Gameplay, gear reviews & the loot drops worth grabbing.",
+    tagline: "Free games, honest deals and daily drops — welcome to the squad. 🎮",
     avatar: "assets/logo.png"
   }
 };
@@ -825,8 +844,7 @@ window.SITE_CONFIG = {
   document.getElementById("yearText").textContent = new Date().getFullYear();
 
   const loader = window.SGUContent;
-  const [quest, videosData, productsData, socialsData, gameSettingsData, amazonSearchData] = await Promise.all([
-    loader.get("current-quest.json", {}),
+  const [videosData, productsData, socialsData, gameSettingsData, amazonSearchData] = await Promise.all([
     loader.get("videos.json", { items: [] }),
     loader.get("products.json", { items: [] }),
     loader.get("socials.json", { items: [] }),
@@ -841,7 +859,6 @@ window.SITE_CONFIG = {
   const galleryWrap = document.querySelector(".achievement-gallery-wrap");
   if (galleryWrap) galleryWrap.hidden = !window.SGU_ACHIEVEMENTS_ON;
 
-  renderQuest(quest || {});
   renderVideos(Array.isArray(videosData.items) ? videosData.items : []);
   renderSocials(Array.isArray(socialsData.items) ? socialsData.items : []);
   renderLoadout(Array.isArray(productsData.items) ? productsData.items : []);
@@ -851,42 +868,163 @@ window.SITE_CONFIG = {
     await window.GamesUtils.ready;
     const freeGames = window.GamesUtils.trustedHomepage("free", 2);
     const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
+    const freeCount = document.getElementById("freeLiveCount");
+    const offerCount = document.getElementById("offerLiveCount");
+    if (freeCount) freeCount.textContent = `${window.GamesUtils.byType("free").length} live now`;
+    if (offerCount) offerCount.textContent = `${window.GamesUtils.byType("offer").length} live now`;
     window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games right now — new drops show up here automatically.");
     window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers right now — fresh deals show up here automatically.");
+    renderTrending(Array.isArray(videosData.items) ? videosData.items : []);
   }
 
-  function renderQuest(item) {
-    const section = document.getElementById("quest");
-    if (item.active === false) {
-      section.hidden = true;
+  /* Trending tiles: most-clicked free game + deal (last 24h on this device),
+     most-watched short + video. Falls back to today's top pick / latest
+     uploads until visitors start tapping around. */
+  function renderTrending(videoItems) {
+    const grid = document.getElementById("trendingGrid");
+    if (!grid) return;
+    grid.textContent = "";
+
+    if (!window.GamesUtils) {
+      grid.appendChild(spanEl("trend-empty", "Trending picks show up in a moment — still loading. ⏳"));
       return;
     }
 
-    setText("questLabel", item.label || "CURRENT QUEST");
-    setText("questTitle", item.title || "Check back soon");
-    setText("questDesc", item.description || "");
+    const GU = window.GamesUtils;
+    const dayMs = 24 * 60 * 60 * 1000;
+    const freePool = GU.byType("free");
+    const offerPool = GU.byType("offer").slice().sort(function (a, b) {
+      return (Number(b.order || 0) - Number(a.order || 0))
+        || (Number(b.discountPercent || 0) - Number(a.discountPercent || 0));
+    });
 
-    const layout = document.getElementById("questLayout");
-    const photo = document.getElementById("questPhoto");
-    const image = document.getElementById("questPhotoImg");
-    if (item.photo) {
-      photo.hidden = false;
-      image.src = item.photo;
-      image.alt = item.title ? `${item.title} artwork` : "Current quest artwork";
-      layout.classList.remove("quest-text-only");
-      image.addEventListener("error", function () {
-        photo.hidden = true;
-        layout.classList.add("quest-text-only");
-      }, { once: true });
+    const videos = window.SGUVideos ? window.SGUVideos.visibleItems(videoItems || []) : [];
+    const shorts = videos.filter(function (video) { return video.type === "short"; });
+    const longs = videos.filter(function (video) { return video.type === "long"; });
+
+    const free = GU.mostClicked(freePool, dayMs) || freePool[0];
+    const offer = GU.mostClicked(offerPool, dayMs) || offerPool[0];
+    const short = GU.mostWatched(shorts) || shorts[0];
+    const long = GU.mostWatched(longs) || longs[0];
+
+    if (free) {
+      const clicked = GU.clickCount("listings", free.id || free.url, dayMs) > 0;
+      grid.appendChild(listingTile(free, {
+        chip: clicked ? "🔥 MOST CLICKED · 24H" : "TODAY'S TOP FREE GAME",
+        chipClass: "trend-chip-free",
+        meta: free.endDate ? `Free · ends ${trendDate(free.endDate)}` : "Free to grab 🎁"
+      }));
+    }
+    if (offer) {
+      const clicked = GU.clickCount("listings", offer.id || offer.url, dayMs) > 0;
+      const store = offer.platform || offer.store || "Hot deal";
+      grid.appendChild(listingTile(offer, {
+        chip: clicked ? "🔥 MOST CLICKED · 24H" : "HOTTEST DEAL TODAY",
+        chipClass: "trend-chip-offer",
+        meta: offer.discountPercent ? `-${offer.discountPercent}% · ${store}` : store
+      }));
+    }
+    if (short) {
+      const watched = GU.clickCount("videos", short.sourceId || short.url) > 0;
+      grid.appendChild(videoTile(short, {
+        chip: watched ? "▶ MOST-WATCHED SHORT" : "LATEST SHORT",
+        chipClass: "trend-chip-short"
+      }));
+    }
+    if (long) {
+      const watched = GU.clickCount("videos", long.sourceId || long.url) > 0;
+      grid.appendChild(videoTile(long, {
+        chip: watched ? "🎬 MOST-WATCHED VIDEO" : "LATEST VIDEO",
+        chipClass: "trend-chip-long"
+      }));
     }
 
-    const button = document.getElementById("questBtn");
-    button.textContent = item.buttonText || "Open";
-    if (item.buttonUrl) {
-      button.href = item.buttonUrl;
+    if (!grid.childNodes.length) {
+      grid.appendChild(spanEl("trend-empty", "Nothing trending yet — open a game or a video and it lands here. 🎮"));
+    }
+  }
+
+  function listingTile(item, opts) {
+    const tile = document.createElement("a");
+    tile.className = "trend-tile";
+    tile.href = item.url;
+    tile.target = "_blank";
+    tile.rel = "noopener";
+    tile.addEventListener("click", function () {
+      if (window.GamesUtils) window.GamesUtils.trackClick("listings", item.id || item.url);
+    });
+
+    tile.appendChild(spanEl(`trend-chip ${opts.chipClass}`, opts.chip));
+
+    const thumb = document.createElement("span");
+    thumb.className = "trend-thumb";
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", function () {
+        img.remove();
+        thumb.textContent = "🎮";
+      });
+      thumb.appendChild(img);
     } else {
-      button.hidden = true;
+      thumb.textContent = "🎮";
     }
+    tile.appendChild(thumb);
+
+    tile.appendChild(spanEl("trend-title", item.title || "Untitled drop"));
+    if (opts.meta) tile.appendChild(spanEl("trend-meta", opts.meta));
+    return tile;
+  }
+
+  function videoTile(item, opts) {
+    const tile = document.createElement("a");
+    tile.className = "trend-tile";
+    tile.href = item.url;
+    tile.target = "_blank";
+    tile.rel = "noopener";
+    tile.addEventListener("click", function () {
+      if (window.GamesUtils) window.GamesUtils.trackClick("videos", item.sourceId || item.url);
+    });
+
+    tile.appendChild(spanEl(`trend-chip ${opts.chipClass}`, opts.chip));
+
+    const thumb = document.createElement("span");
+    thumb.className = "trend-thumb";
+    const image = item.thumbnail
+      || (window.SGUVideos ? window.SGUVideos.youtubeThumbnail(item.url) : "");
+    if (image) {
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", function () {
+        img.remove();
+        thumb.textContent = "▶";
+      });
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = "▶";
+    }
+    tile.appendChild(thumb);
+
+    tile.appendChild(spanEl("trend-title", item.title || "Untitled video"));
+    tile.appendChild(spanEl("trend-meta", "Watch on YouTube ↗"));
+    return tile;
+  }
+
+  function spanEl(className, text) {
+    const el = document.createElement("span");
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  function trendDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toLocaleDateString(undefined, { day: "numeric", month: "short" });
   }
 
   function renderVideos(items) {
@@ -1422,7 +1560,7 @@ window.SITE_CONFIG = {
   function requirementText(achievement) {
     const requirements = [];
     if (achievement.damage > 0) requirements.push(`${achievement.damage.toLocaleString("en-IN")} DMG`);
-    if (achievement.kills > 0) requirements.push(`${achievement.kills.toLocaleString("en-IN")} kills`);
+    if (achievement.kills > 0) requirements.push(`${achievement.kills.toLocaleString("en-IN")} ${achievement.kills === 1 ? "kill" : "kills"}`);
     if (achievement.power > 0) requirements.push(`${achievement.power.toLocaleString("en-IN")} Power`);
     return requirements.length ? requirements.join(" • ") : "Open achievement";
   }
@@ -1444,11 +1582,7 @@ window.SITE_CONFIG = {
       const description = document.createElement("div");
       description.className = "achievement-description";
       description.textContent = unlocked ? achievement.description : requirementText(achievement);
-      const status = document.createElement("div");
-      status.className = "achievement-status";
-      status.textContent = unlocked ? "Unlocked" : "Locked";
-
-      badge.append(icon, name, description, status);
+      badge.append(icon, name, description);
       els.gallery.appendChild(badge);
     });
   }
@@ -1641,5 +1775,6 @@ window.SITE_CONFIG = {
   }
 })();
 </script>
+<script src="intel.js?v=6" defer></script>
 </body>
 </html>

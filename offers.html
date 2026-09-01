@@ -6,6 +6,9 @@
 <title>Special Offers — Sikandar Gaming Universe</title>
 <script src="theme-init.js"></script>
 <link rel="icon" href="assets/logo.png" type="image/png">
+<meta name="theme-color" content="#090c10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <meta name="description" content="Active gaming loot, DLC, beta access, and special giveaways, refreshed daily.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -267,8 +270,12 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .data-credit{ color: var(--muted); font: 10px var(--font-mono); margin: 24px 0 0; }
 .data-credit a{ color: var(--cyan); text-underline-offset: 3px; }
 @media (max-width: 600px){
-  .games-list{ grid-template-columns: 1fr; }
-  .game-card-footer{ align-items: flex-end; }
+  .games-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .game-card-body{ padding: 10px 12px 12px; }
+  .game-card-title{ font-size: 13.5px; }
+  .game-card-footer{ flex-wrap: wrap; gap: 8px; }
+  .game-card-footer .game-open,
+  .game-card-footer .game-details-toggle{ flex: 1 1 100%; }
 }
 
 .sort-toggle{
@@ -389,11 +396,12 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css">
+<link rel="stylesheet" href="listings.css?v=14">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
+<script src="daytheme.js?v=1" defer></script>
 
-<script src="games.js"></script>
+<script src="games.js?v=14"></script>
 </head>
 <body>
 
@@ -408,6 +416,8 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="videos.html">Videos</a>
       <a href="free-games.html">Free Games</a>
       <a href="offers.html" aria-current="page">Offers</a>
+      <a href="giveaways.html">Giveaways</a>
+      <a href="always-free.html">Always Free</a>
     </nav>
   </div>
 </header>
@@ -416,50 +426,131 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Special Offers</h1>
-  <p class="offers-page-sub">Big discounts, free loot, DLC and more — fresh deals added daily.</p>
+  <p class="offers-page-sub">Huge discounts (50%+ off), verified daily — deal like a pro. 💰</p>
 </div>
 
 <!-- ============ LIST ============ -->
 <section id="offer" class="offer-page-section">
-  <h2 class="section-title"><span class="tag tag-offer">OFFER</span> Gaming Offers</h2>
-  <div class="sort-toggle" data-target="gamesFull" data-type="offer">
-    <button class="sort-btn active" type="button" data-order="newest">Newest first</button>
-    <button class="sort-btn" type="button" data-order="oldest">Oldest first</button>
-    <button class="sort-btn" type="button" data-order="priority">Priority</button>
-    <button class="sort-btn" type="button" data-order="discount">Highest discount</button>
+  <h2 class="section-title" id="listTitle"><span class="tag tag-offer">OFFER</span> Gaming Offers <span class="live-count" id="liveCount"></span></h2>
+
+  <div class="listing-toolbar">
+    <nav class="listing-tabs" aria-label="Listing pages" id="listingTabs">
+      <a href="free-games.html" data-tab="free">Free</a>
+      <a href="offers.html" data-tab="offer">Offers</a>
+      <a href="giveaways.html" data-tab="giveaway">Giveaways</a>
+      <a href="always-free.html" data-tab="f2p">Always Free</a>
+      <a href="offers.html?view=all" data-tab="all">All</a>
+    </nav>
+    <div class="listing-controls">
+      <label for="sortSelect" style="position:absolute;left:-9999px;">Sort offers</label>
+      <select class="listing-sort" id="sortSelect" aria-label="Sort offers">
+        <option value="games">Games first</option>
+        <option value="priority" selected>Sort: Best first ▾</option>
+        <option value="discount">Highest discount</option>
+        <option value="expiring">Expiring soon</option>
+        <option value="priority">Priority</option>
+        <option value="oldest">Oldest</option>
+        <option value="store">Store A–Z</option>
+      </select>
+    </div>
+    <details class="filter-dropdown">
+      <summary>⚙ Filters <span class="filter-caret">▾</span></summary>
+      <div class="listing-controls filter-row" id="storeChips" role="group" aria-label="Filter by store"></div>
+    </details>
   </div>
+
   <div class="games-list" id="gamesFull"></div>
-  <p class="data-credit">Deal info from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>. ₹ prices are estimates.</p>
+  <p class="data-credit">Steam deals in real ₹ (India store) · global-store prices in USD with live ₹ estimate · fresh deals every day · data via <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> &amp; <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
 </section>
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <p>© <span id="yearText"></span> Sikandar Gaming Universe. All rights reserved.</p>
-  <p class="footer-sub"><a href="index.html" class="inline-link">← Back to home</a> · <a href="free-games.html" class="inline-link">See free games →</a></p>
+  <p><span id="dayThemeTag"></span>© <span id="yearText"></span> Sikandar Gaming Universe. All rights reserved.</p>
+  <p class="footer-sub"><a href="index.html" class="inline-link">← Back to home</a> · <a href="free-games.html" class="inline-link">See free games →</a> · <a href="giveaways.html" class="inline-link">All giveaways →</a></p>
 </footer>
 
 <script>
 document.getElementById("yearText").textContent = new Date().getFullYear();
 
-async function renderSection(order) {
-  await window.GamesUtils.ready;
-  var items = window.GamesUtils.sortItems(window.GamesUtils.byType("offer"), order);
-  window.GamesUtils.renderList(
-    document.getElementById("gamesFull"),
-    items,
-    "offer" === "free" ? "No free games right now — check back soon!" : "No offers right now — check back soon!"
-  );
-}
+(function () {
+  var view = new URLSearchParams(window.location.search).get("view") === "all" ? "all" : "offer";
+  var state = { store: "", order: view === "all" ? "games" : "priority" };
 
-renderSection("newest");
+  var listTitle = document.getElementById("listTitle");
+  var tabs = document.getElementById("listingTabs");
+  var sortSelect = document.getElementById("sortSelect");
+  var storeChips = document.getElementById("storeChips");
+  var list = document.getElementById("gamesFull");
 
-document.querySelectorAll(".sort-btn").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    document.querySelectorAll(".sort-btn").forEach(function (b) { b.classList.remove("active"); });
-    btn.classList.add("active");
-    renderSection(btn.getAttribute("data-order"));
+  if (view === "all") {
+    sortSelect.value = "games";
+    listTitle.innerHTML = '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways';
+  }
+  Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (tab) {
+    if (tab.getAttribute("data-tab") === view) {
+      tab.classList.add("active");
+      tab.setAttribute("aria-current", "page");
+    }
   });
-});
+
+  function baseItems() {
+    if (view === "all") {
+      return window.GamesUtils.byType("free").concat(window.GamesUtils.byType("offer"), window.GamesUtils.byType("giveaway"), window.GamesUtils.byType("f2p"));
+    }
+    return window.GamesUtils.byType("offer");
+  }
+
+  function apply() {
+    var items = window.GamesUtils.sortItems(baseItems(), state.order);
+    if (state.store) {
+      items = items.filter(function (item) {
+        return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
+      });
+    }
+    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing here right now — new deals land every day." : "No offers right now — check back soon!");
+  }
+
+  window.GamesUtils.ready.then(function () {
+    var liveCount = document.getElementById("liveCount");
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("offer").length + " live right now";
+    var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("offer"));
+    var allButton = document.createElement("button");
+    allButton.className = "filter-chip active";
+    allButton.type = "button";
+    allButton.setAttribute("data-store", "");
+    allButton.textContent = "All stores";
+    storeChips.appendChild(allButton);
+    stores.forEach(function (store) {
+      var chip = document.createElement("button");
+      chip.className = "filter-chip";
+      chip.type = "button";
+      chip.setAttribute("data-store", store);
+      chip.textContent = store;
+      storeChips.appendChild(chip);
+    });
+
+    storeChips.addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-store]");
+      if (!chip) return;
+      Array.prototype.forEach.call(storeChips.querySelectorAll(".filter-chip"), function (button) {
+        button.classList.remove("active");
+      });
+      chip.classList.add("active");
+      state.store = chip.getAttribute("data-store");
+      apply();
+    });
+
+    sortSelect.addEventListener("change", function () {
+      state.order = sortSelect.value;
+      apply();
+    });
+
+    apply();
+
+    window.GamesUtils.renderChannelVideos(document.getElementById("sguLatestVideos"), 2);
+  });
+})();
 </script>
+<script src="intel.js?v=6" defer></script>
 </body>
 </html>
