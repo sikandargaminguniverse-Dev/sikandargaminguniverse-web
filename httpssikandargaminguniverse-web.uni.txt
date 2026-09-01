@@ -48588,5 +48588,295 @@ Then Actions → "Update game listings" → Run workflow → the two NaN cards h
 Your bot is now genuinely hard to break: 4 sources → filters → 3-layer price resolution → daily auto-commit. 🚀
 
 
+this file or the repo httpssikandargaminguniverse-web.uni.txt this file see the last 1000 lines and do the given task in the last by your friend
+
+
+
+Ran commands
+18
+
+Edit
+scripts/update-gamerpower.mjs
++235
+−52
+
+Edited files
++139
+−20
+
+Edit
+content/offers.json
++4
+−4
+×2
+
+Ran commands
+4
+
+Edited files
++36
+−21
+
+Edit
+scripts/update-gamerpower.mjs
++2
+−2
+
+Ran commands
+9
+I reviewed the last 1,000 lines of httpssikandargaminguniverse-web.uni.txt and completed the final task.
+
+Implemented
+Steam prices now parse safely from:
+Normal paisa values
+Comma-formatted values such as 1,249.75
+Invalid or missing feed values
+If either Steam price cannot be read:
+Fetches the game’s own Steam store page for India.
+Reads both original and sale prices.
+Falls back to the US Steam page if needed.
+Drops the listing if both prices still cannot be verified.
+Sale price is calculated from the discount percentage when only that value is malformed.
+NaN, N/A, and invalid prices are hidden by the frontend.
+Fixed the existing cards:
+Red Dead Redemption 2: ₹4,999.00 → ₹1,249.75
+Sons Of The Forest: ₹1,300.00 → ₹390.00
+Added comprehensive tests for future Steam games and page fallback behavior.
+Verification
+npm test: 69 passing
+npm run check: passing
+git diff --check: passing
+GitHub
+Commit: d772516
+Pull request opened: PR #11
+Cloudflare deployment check is currently in progress.
+The fix will become live after PR #11 is merged.
+
+
+and like in the homepage if any game is like around 0-500 rupees with heavy discount just add that with the home page and only famous games not others like any game that have more than like majority people love
+
+
+
+Ran commands
+7
+
+Edit
+games.js
++72
+−19
+×3
+
+Edited files
++63
+−26
+
+Ran commands
+4
+Done. I updated the homepage deal selection.
+
+New homepage rule
+A paid game is promoted to the homepage when:
+
+Sale price is between ₹1 and ₹500
+Discount is at least 60%
+It is a recognised popular/famous game, such as:
+Red Dead Redemption
+Elden Ring
+Sons of the Forest
+GTA
+Cyberpunk
+The Witcher
+Resident Evil
+Skyrim
+Battlefield
+Call of Duty
+Forza
+Minecraft
+Hades
+and other major franchises
+Unknown cheap indie games will not be promoted just because they have a huge discount. USD deals are converted using the verified USD-to-INR rate before checking the ₹500 limit.
+
+The homepage preview and “Trending right now” section now use this rule.
+
+Verification
+71 tests passing
+Syntax checks passing
+Changes pushed to the existing branch
+PR updated: PR #11
+
+there is nothing in always free games like valo roblox and many others are free forever
+
+
+
+Ran commands
+5
+
+Edit
+scripts/update-gamerpower.mjs
++85
+−7
+×3
+
+Edit
+test/listing-update.test.mjs
++20
+−7
+×2
+
+Ran commands
+2
+
+Edited files
++2
+−2
+
+Ran commands
+3
+
+Edit
+admin/config.yml
++1
+−1
+
+Ran commands
+4
+Fixed. The Always Free Games page now includes a curated catalog of 22 popular free-forever games, including:
+
+VALORANT
+Roblox
+Fortnite
+League of Legends
+Dota 2
+Counter-Strike 2
+Apex Legends
+Warframe
+PUBG
+Destiny 2
+Rocket League
+Overwatch 2
+Genshin Impact
+Honkai: Star Rail
+Call of Duty: Warzone
+Path of Exile
+THE FINALS
+Marvel Rivals
+Brawlhalla
+Paladins
+eFootball
+Halo Infinite Multiplayer
+The daily updater also preserves this catalog and still adds verified free-to-play games from CheapShark when available.
+
+Verification
+72 tests passing
+Syntax checks passing
+Changes pushed to the branch
+PR updated: PR #11
+The games will appear on the live site after the PR is merged.
+
+
+Please merge the pull request.
+
+
+
+Ran commands
+3
+Pull request #11 has been successfully merged into main.
+
+Merge commit: b42d40b
+Status: MERGED
+View PR #11
+
+its like in phone the hotizontal slide is there its like the website is big so it gives the option of sliding right and left please help me with that and in phone just the title for games and videos in the up of the tile it is written long form short free 75% off please make it little smaller and
+
+
+Stopped
+its like in phone the hotizontal slide is there its like the website is big so it gives the option of sliding right and left please help me with that and in phone just the title for games and videos in the up of the tile it is written long form short free 75% off please make it little smaller and
+
+for the text i said humanize and give
+
+
+
+Ran commands
+10
+
+Edited files
++79
+−16
+
+Edit
+scripts/update-gamerpower.mjs
++1
+−1
+
+Ran commands
+3
+Done.
+
+Mobile fixes
+Removed unwanted left/right horizontal scrolling from the website.
+The mobile navigation now wraps into two compact rows instead of making the page wider.
+Long game/video titles now wrap safely inside their cards.
+Kept the Shorts carousel’s own small swipe area working.
+Smaller mobile labels
+On phones, these labels are now smaller:
+
+LONG FORM
+SHORT
+FREE
+75% OFF
+OFFER
+Other card badges
+Humanized text
+The Always Free descriptions now sound more natural, for example:
+
+“VALORANT is free forever on Riot Games. There is no expiry — jump in whenever you want. Optional in-game purchases may be available.”
+
+Verification
+72 tests passing
+Syntax checks passing
+Local commit created: 693fd19
+The previous GitHub session is already closed after the merge, so this latest mobile update is saved locally but has not been pushed to GitHub.
+
+
+and like text is collapsing in phone please solve amny are colliding and many text are not shown just adjust and like make it liittle smaller or do something good that looks good also and doesnt make the website for the mobile too long
+
+
+
+Ran commands
+4
+
+Edit
+experience.css
++154
+−9
+
+Ran commands
+5
+Fixed the mobile layout.
+
+Changes made
+Removed page-wide left/right horizontal scrolling.
+Mobile navigation now wraps neatly instead of making the website wider.
+Fixed text collisions inside game and video cards.
+Reduced mobile font sizes and spacing for:
+Game titles
+Video titles
+FREE
+75% OFF
+LONG FORM
+SHORT
+Store and genre labels
+Buttons and dates
+Long titles now wrap cleanly with an ellipsis instead of overlapping.
+Card buttons now fit side-by-side on narrow screens.
+Kept the layout compact so the mobile page does not become unnecessarily long.
+The Shorts section keeps its own small swipe area; the rest of the website no longer slides sideways.
+Verification
+72 tests passing
+Syntax checks passing
+Local commit: dca8f15
+The update is saved locally. Since the previous GitHub session was already closed after merging, it has not been pushed live yet.
+
+
 
 
