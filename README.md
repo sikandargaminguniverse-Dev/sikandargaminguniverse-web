@@ -69,8 +69,8 @@ The bot never scrapes store pages — it uses official APIs and feeds only, so i
 
 1. **GamerPower API** — aggregates limited-time giveaways from **Epic, Steam, GOG, Ubisoft Connect, itch.io, Prime Gaming, PlayStation, Xbox, Android and iOS**. Every active entry is classified (Game / In-game / Song-Theme / Other) into `content/giveaways.json`.
 2. **Epic Games Store promotions API (direct)** — checked on top of GamerPower so Epic drops the aggregator misses still land. Only live 100%-off promotions count.
-3. **CheapShark API** — genuine paid-game discounts, now with a **60%+ bar** (two savings-sorted pages scanned for a wider pool).
-4. **Steam storefront specials API** — Steam's own deep-discount feed (60%+ off only), pulled directly from the store the Steam client uses.
+3. **CheapShark API** — genuine paid-game discounts, now with a **60%+ bar** (two savings-sorted pages scanned for a wider pool). US prices in USD; the site shows a live ₹ estimate beside them.
+4. **Steam storefront specials API — Indian storefront (`cc=in`)** — Steam's own deep-discount feed (60%+ off only) with REAL Indian rupee prices (Steam India regional pricing), pulled directly from the store the Steam client uses.
 
 ### Offer prioritisation (Offers page)
 

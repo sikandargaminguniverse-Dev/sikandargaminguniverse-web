@@ -8,7 +8,10 @@ import { extractChannelId, parseAtomFeed } from "./update-youtube-videos.mjs";
 export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
 export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
 export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=30";
-export const STEAM_SPECIALS_URL = process.env.STEAM_SPECIALS_URL || "https://store.steampowered.com/api/featuredcategories/?cc=us";
+// cc=in → Steam's INDIAN storefront: prices come in paisa and are real ₹
+// deals Indian gamers actually see (regional pricing differs from the US).
+export const STEAM_SPECIALS_URL = process.env.STEAM_SPECIALS_URL || "https://store.steampowered.com/api/featuredcategories/?cc=in&l=english";
+export const STEAM_SPECIALS_CURRENCY = process.env.STEAM_SPECIALS_CURRENCY || "INR";
 export const EPIC_PROMOTIONS_URL = process.env.EPIC_PROMOTIONS_URL || "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=IN&allowCountries=IN";
 export const CHEAPSHARK_F2P_DEALS_URL = process.env.CHEAPSHARK_F2P_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?priceRange=0,0&sortBy=Popularity&pageSize=24";
 export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
@@ -400,7 +403,9 @@ export function isAAAItem(item) {
   const title = String(item.title || "");
   if (AAA_TITLE_PATTERN.test(title)) return true;
   const price = Number(item.originalPrice);
-  return Number.isFinite(price) && price >= 29.99;
+  // $30+ or (for Steam India rupee prices) ₹2499+ counts as blockbuster budget.
+  const threshold = String(item.priceCurrency || "").toUpperCase() === "INR" ? 2499 : 29.99;
+  return Number.isFinite(price) && price >= threshold;
 }
 
 /* Steam's own storefront specials feed (the same JSON the Steam client
@@ -427,7 +432,7 @@ export function normalizeSteamSpecials(payload, options = {}) {
         sourceType: "Steam store special",
         image: String(entry.header_image || entry.large_capsule_image || ""),
         title,
-        description: `${title} is ${percent}% off on Steam right now. Deal availability and pricing can change.`,
+        description: `${title} is ${percent}% off on Steam (India) right now. Prices are Steam India's own ₹ pricing. Deals can change.`,
         url: `https://store.steampowered.com/app/${appId}/`,
         platform: "PC",
         store: "Steam",
@@ -436,7 +441,7 @@ export function normalizeSteamSpecials(payload, options = {}) {
         endDate: "",
         originalPrice,
         salePrice,
-        priceCurrency: "USD",
+        priceCurrency: STEAM_SPECIALS_CURRENCY,
         discountPercent: Math.min(100, Math.max(60, Math.round(percent))),
         discount: `${percent}% OFF`,
         order: 0,
@@ -820,7 +825,7 @@ export async function main() {
     : "Duplicate check: no same-game duplicates across sources.");
   console.log(`Always-free 60-day rule: ${f2pProven} of ${f2pIncoming.length} zero-price games launched 60+ days ago — the rest wait (launch date unknown or too recent).`);
   console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
-  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} loot/in-game giveaways on the Giveaways page + ${freeIncoming.length} full free games on the Free Games page (kept different on purpose), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
+  console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} loot/in-game giveaways on the Giveaways page + ${freeIncoming.length} full free games on the Free Games page (kept different on purpose), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam (India ₹) specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
