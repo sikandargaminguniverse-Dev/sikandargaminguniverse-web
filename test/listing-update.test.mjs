@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   dedupeByTitle,
-  applyFreeStreakGate,
+  applyLaunchGate,
   stripAutomatedFullGamesFromGiveaways,
   normalizeTitleKey,
   buildCollectionOutput,
@@ -375,26 +375,22 @@ test("full-game giveaways are stripped from the giveaways collection, loot kept"
   ], "only automated full games are removed; loot + editor picks stay");
 });
 
-// ---- Always-free 60-day rule ----
-test("always-free: proven by launch age or 60-day watched streak, hidden while waiting", () => {
+// ---- Always-free 60-day rule (launch-date based) ----
+test("always-free: proven purely by the game's own launch date", () => {
   const now = Date.parse("2026-09-01T00:00:00Z");
   const day = 24 * 60 * 60 * 1000;
-  const gated = applyFreeStreakGate([
-    { sourceId: "old-launch", title: "Launched long ago", releasedMs: now - 90 * day },
-    { sourceId: "new-launch", title: "Brand new game", releasedMs: now - 10 * day },
-    { sourceId: "no-date", title: "No release data" },
-    { sourceId: "streak", title: "Watched for ages" }
-  ], [
-    { sourceId: "no-date", firstSeen: "2026-07-02" }, // 61 days of tracked streak
-    { sourceId: "streak" } // record from before this rule → counts as vetted
+  const gated = applyLaunchGate([
+    { sourceId: "old-launch", title: "Launched 90 days ago", releasedMs: now - 90 * day },
+    { sourceId: "exactly-60", title: "Launched exactly 60 days ago", releasedMs: now - 60 * day },
+    { sourceId: "new-launch", title: "Launched last week", releasedMs: now - 7 * day },
+    { sourceId: "no-date", title: "No release date known", releasedMs: "" }
   ], now);
 
   const by = Object.fromEntries(gated.map((item) => [item.sourceId, item]));
-  assert.equal(by["old-launch"].provenFree, true, "free 90 days since launch → shown");
-  assert.equal(by["new-launch"].provenFree, false, "free only 10 days since launch → waits");
-  assert.equal(by["new-launch"].firstSeen, "2026-09-01", "streak clock starts today");
-  assert.equal(by["no-date"].provenFree, true, "61-day tracked streak → shown");
-  assert.equal(by["streak"].provenFree, true, "pre-rule records are grandfathered");
+  assert.equal(by["old-launch"].provenFree, true);
+  assert.equal(by["exactly-60"].provenFree, true, "60 days is the bar");
+  assert.equal(by["new-launch"].provenFree, false, "too recent — waits");
+  assert.equal(by["no-date"].provenFree, false, "unknown launch — waits");
 });
 
 test("always-free: a game that stops being free is deleted by the merge", () => {

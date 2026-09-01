@@ -372,33 +372,19 @@ export function normalizeCheapSharkFreeGames(deals, stores, options = {}) {
 }
 
 /* ---------------------------------------------------------------------
-   THE ALWAYS-FREE 60-DAY RULE
-   A game earns its spot on the Always-Free page only when it has been
-   free for a long time — either it LAUNCHED 60+ days ago and costs 0
-   right now, or we watched it stay free across checks for 60+ days
-   (firstSeen). Records carry firstSeen + provenFree; unproven games wait
-   in the file but the site hides them. The moment a game stops being
-   free it drops out of the zero-price feed and the merge deletes it.
+   THE ALWAYS-FREE 60-DAY RULE (launch-date based)
+   The clock is the GAME's OWN LAUNCH DATE — never this website.
+   A zero-price game is only PROVEN free when its release date is known
+   AND it launched 60+ days ago. Games without a known launch date stay
+   hidden until a date exists. The moment a game stops being free it
+   drops out of the zero-price feed and the merge deletes it.
    ------------------------------------------------------------------ */
-export function applyFreeStreakGate(incomingItems, existingItems, nowMs = Date.now()) {
+export function applyLaunchGate(incomingItems, nowMs = Date.now()) {
   const DAY = 24 * 60 * 60 * 1000;
-  const previousBySourceId = new Map(
-    (Array.isArray(existingItems) ? existingItems : [])
-      .filter((item) => item && item.sourceId)
-      .map((item) => [String(item.sourceId), item])
-  );
-  const today = new Date(nowMs).toISOString().slice(0, 10);
-  const vettedBeforeRule = new Date(nowMs - 90 * DAY).toISOString().slice(0, 10);
-
   return (Array.isArray(incomingItems) ? incomingItems : []).map((item) => {
-    const previous = previousBySourceId.get(String(item?.sourceId || ""));
-    // Records that predate this rule were already hand-vetted as F2P —
-    // grandfathed so the page never empties on the first run.
-    const firstSeen = previous?.firstSeen || (previous ? vettedBeforeRule : today);
     const launchedMs = Number(item?.releasedMs);
-    const freeSinceLaunch = Number.isFinite(launchedMs) && launchedMs > 0 && nowMs - launchedMs >= 60 * DAY;
-    const freeSinceTracked = nowMs - new Date(firstSeen).getTime() >= 60 * DAY;
-    return { ...item, firstSeen, provenFree: freeSinceLaunch || freeSinceTracked };
+    const provenFree = Number.isFinite(launchedMs) && launchedMs > 0 && nowMs - launchedMs >= 60 * DAY;
+    return { ...item, provenFree };
   });
 }
 
@@ -769,7 +755,7 @@ export async function main() {
     return item;
   });
   const steamSpecialsIncoming = normalizeSteamSpecials(steamSpecials);
-  const f2pIncoming = applyFreeStreakGate(normalizeCheapSharkFreeGames(f2pDeals, stores), freeToPlay.items);
+  const f2pIncoming = applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals, stores));
   const f2pProven = f2pIncoming.filter((item) => item.provenFree).length;
   const knownTitles = new Set(giveawayIncoming.map((item) => item.title.trim().toLowerCase()));
   const epicIncoming = normalizeEpicFreeGames(epicPayload, { now: Date.now() })
@@ -832,7 +818,7 @@ export async function main() {
   console.log(duplicateCount > 0
     ? `Duplicate check: ${duplicateCount} same-game listing(s) appeared on more than one source — the single best deal was kept.`
     : "Duplicate check: no same-game duplicates across sources.");
-  console.log(`Always-free 60-day rule: ${f2pProven} of ${f2pIncoming.length} zero-price games are proven free (launched 60+ days ago or watched free 60+ days) — the rest wait.`);
+  console.log(`Always-free 60-day rule: ${f2pProven} of ${f2pIncoming.length} zero-price games launched 60+ days ago — the rest wait (launch date unknown or too recent).`);
   console.log(`Always-free sync: ${f2pIncoming.length} free-to-play games. Expired listings older than ${EXPIRED_RETENTION_DAYS} days were purged.`);
   console.log(`Listing sync complete: ${mergedGiveawaysWithEpic.length} loot/in-game giveaways on the Giveaways page + ${freeIncoming.length} full free games on the Free Games page (kept different on purpose), ${cheapSharkIncoming.length} CheapShark 60%+ deals, ${steamSpecialsIncoming.length} Steam specials, ${researchVideos.length} YouTube research videos.${rateSummary}`);
 }

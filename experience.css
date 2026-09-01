@@ -350,3 +350,22 @@ body::after{
   .quest-card,.video-card,.game-card,.loadout-card,.social-card,.boss-arena,.achievement-card,.social-pill,
   .sgu-experience-button,.not-found-card{background:var(--panel)!important}
 }
+
+/* =========================================================================
+   DAY THEMES — corners + a faint glow change on special days.
+   daytheme.js sets data-day + the --radius/--corner-glow values; this just
+   consumes them. Default days: untouched, exactly as designed.
+   ========================================================================= */
+:root{ --corner-glow: transparent; }
+
+[data-day] .game-card,
+[data-day] .trend-tile,
+[data-day] .video-card{
+  box-shadow: 0 0 16px -8px var(--corner-glow);
+}
+
+[data-day] .nav-logo{
+  text-shadow: 0 0 12px var(--corner-glow);
+}
+
+#dayThemeTag{ color: var(--amber); font-family: var(--font-mono); }

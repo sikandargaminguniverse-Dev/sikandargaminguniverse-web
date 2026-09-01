@@ -76,8 +76,9 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .nav-inner{
   max-width: var(--container); margin: 0 auto; padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
+.nav-links{ border-left: 1px solid var(--line); padding-left: 20px; }
 .nav-logo{
   font-family: var(--font-display); font-weight: 700; font-size: 20px;
   color: var(--text); text-decoration: none; letter-spacing: 0.04em;
@@ -91,11 +92,13 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 }
 .nav-links a:hover{ color: var(--amber); }
 @media (max-width: 760px){
-  .nav-inner{ padding-inline: 16px; gap: 18px; }
+  .nav-inner{ padding-inline: 14px; gap: 12px; }
   .nav-logo{ flex: 0 0 auto; }
-  .nav-links{ gap: 16px; }
-  .nav-links a{ font-size: 11px; }
+  .nav-links{ gap: clamp(12px, 3.5vw, 18px); padding-left: 12px; }
+  .nav-links a{ font-size: 10.5px; letter-spacing: 0.05em; }
 }
+/* anchor jumps never hide headings under the sticky nav */
+section[id]{ scroll-margin-top: 84px; }
 
 /* =========================================================================
    HERO
@@ -616,6 +619,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <link rel="stylesheet" href="listings.css?v=13">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
+<script src="daytheme.js?v=1" defer></script>
 <script src="content.js"></script>
 <script src="games.js?v=13"></script>
 <script src="videos.js?v=2"></script>
@@ -634,8 +638,6 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="#quest">Trending</a>
       <a href="free-games.html">Free Games</a>
       <a href="offers.html">Offers</a>
-      <a href="giveaways.html">Giveaways</a>
-      <a href="always-free.html">Always Free</a>
       <a href="#loadout">Loadout</a>
       <a href="#socials">Socials</a>
       <a href="#boss">Boss Fight</a>
@@ -800,7 +802,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <p>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
+  <p><span id="dayThemeTag"></span>© <span id="yearText"></span> <span id="footerName">Sikandar Gaming Universe</span>. All rights reserved.</p>
 </footer>
 
 <!-- ============ ACHIEVEMENT POPUP (fullscreen) ============ -->
