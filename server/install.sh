@@ -18,7 +18,7 @@ set -euo pipefail
 
 VOICE_HOST="${1:-}"
 EMAIL="${2:-}"
-SITE_ORIGIN="${SITE_ORIGIN:-https://sikandargaminguniverse-web.universesikandargaming.workers.dev}"
+SITE_ORIGIN="${SITE_ORIGIN:-https://sikandar.in,https://www.sikandar.in,https://sikandargaminguniverse-web.universesikandargaming.workers.dev,http://localhost:8000}"
 
 say() { printf '\n\033[1;36m▶ %s\033[0m\n' "$1"; }
 ok()  { printf '\033[1;32m  ✓ %s\033[0m\n' "$1"; }
@@ -59,6 +59,35 @@ else
 fi
 cd "$REPO_DIR/server"
 ok "server files in $(pwd)"
+
+say "Checking DNS before we ask for a certificate"
+PUBLIC_IP="$(curl -fsS --max-time 6 https://api.ipify.org 2>/dev/null || true)"
+[ -n "$PUBLIC_IP" ] && ok "this VM's public IP is ${PUBLIC_IP}"
+DNS_OK=1
+for host in "$VOICE_HOST" "$TURN_HOST" "$TOKENS_HOST"; do
+  resolved="$(getent hosts "$host" 2>/dev/null | awk '{print $1}' | head -n1 || true)"
+  if [ -z "$resolved" ]; then
+    bad "$host does not resolve yet — add its A record and wait a minute"
+    DNS_OK=0
+  elif [ -n "$PUBLIC_IP" ] && [ "$resolved" != "$PUBLIC_IP" ]; then
+    bad "$host points to $resolved, but this VM is $PUBLIC_IP"
+    DNS_OK=0
+  else
+    ok "$host → $resolved"
+  fi
+done
+if [ "$DNS_OK" = 0 ]; then
+  printf '\n'
+  bad "DNS is not ready. Fix the A records, then run this script again."
+  bad "Using Cloudflare? Set these three records to DNS-only (grey cloud) —"
+  bad "the orange proxy only handles HTTP/HTTPS and will break WebRTC + TURN."
+  if [ -t 0 ]; then
+    read -r -p "Continue anyway? [y/N] " reply
+    case "$reply" in [yY]*) ;; *) exit 1;; esac
+  else
+    exit 1
+  fi
+fi
 
 say "3/6 Getting a TLS certificate"
 # Stop anything that might be holding port 80 (fresh VMs are usually clean).

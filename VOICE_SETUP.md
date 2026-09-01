@@ -1,5 +1,22 @@
 # SGU Voice — free server setup (Oracle Cloud Always Free)
 
+> ### Your setup: `sikandar.in`
+>
+> | Hostname | Type | Value | Use |
+> |---|---|---|---|
+> | `voice.sikandar.in` | A | `<VM public IP>` | media (LiveKit) |
+> | `turn.sikandar.in` | A | `<VM public IP>` | TURN relay for strict networks |
+> | `tokens.sikandar.in` | A | `<VM public IP>` | room passwords |
+>
+> **If your DNS is on Cloudflare, set all three to "DNS only" (grey cloud).**
+> The orange proxy only speaks HTTP/HTTPS — it will break WebRTC and TURN.
+> Verify before installing: `dig +short voice.sikandar.in` must print your VM IP.
+>
+> Install command:
+> ```bash
+> sudo bash install.sh voice.sikandar.in you@sikandar.in
+> ```
+
 Run your own Discord-style voice/video/screen-share rooms for **₹0/month**.
 This is the whole stack:
 
@@ -17,7 +34,7 @@ Nothing is recorded. The token server never touches media.
 ## 0. What you need
 
 - A domain you control (a ₹300 `.in`/`.com` is fine) — you need two subdomains, e.g.
-  `voice.yourdomain.com` (media) and `tokens.yourdomain.com` (passwords).
+  `voice.sikandar.in` (media) and `tokens.sikandar.in` (passwords).
 - An **Oracle Cloud** account (free tier, card required for identity check, not charged).
 - 45 minutes the first time.
 
@@ -67,9 +84,9 @@ sudo apt install -y iptables-persistent && sudo netfilter-persistent save
 Add **A records** for both names → the VM's public IP:
 
 ```
-voice.yourdomain.com    A   <public ip>
-turn.yourdomain.com     A   <public ip>
-tokens.yourdomain.com   A   <public ip>
+voice.sikandar.in       A   <public ip>
+turn.sikandar.in        A   <public ip>
+tokens.sikandar.in      A   <public ip>
 ```
 
 ---
@@ -77,7 +94,7 @@ tokens.yourdomain.com   A   <public ip>
 ## 3. Install everything (one command)
 
 ```bash
-sudo bash install.sh voice.yourdomain.com you@example.com
+sudo bash install.sh voice.sikandar.in you@sikandar.in
 ```
 
 That script installs Docker + certbot, gets the certificate, generates the
