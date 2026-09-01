@@ -1,14 +1,118 @@
 {
-  "lastUpdated": "2026-08-30T17:40:43.808Z",
+  "lastUpdated": "2026-09-01T04:14:25.602Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.47,
-    "date": "2026-08-29",
+    "rate": 95.34,
+    "date": "2026-09-01",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "items": [
+    {
+      "id": "steam-specials-1174180",
+      "source": "steam",
+      "sourceId": "steam-specials-1174180",
+      "sourceDealId": "1174180",
+      "sourceType": "Steam store special",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+      "title": "Red Dead Redemption 2",
+      "description": "Red Dead Redemption 2 is 75% off on Steam (India) right now. Prices are Steam India's own ₹ pricing. Deals can change.",
+      "url": "https://store.steampowered.com/app/1174180/",
+      "platform": "PC",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-09-01T04:14:25.600Z",
+      "endDate": "",
+      "originalPrice": "4999.00",
+      "salePrice": "NaN",
+      "priceCurrency": "INR",
+      "discountPercent": 75,
+      "discount": "75% OFF",
+      "order": 50,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "isAAA": true
+    },
+    {
+      "id": "steam-specials-1326470",
+      "source": "steam",
+      "sourceId": "steam-specials-1326470",
+      "sourceDealId": "1326470",
+      "sourceType": "Steam store special",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+      "title": "Sons Of The Forest",
+      "description": "Sons Of The Forest is 70% off on Steam (India) right now. Prices are Steam India's own ₹ pricing. Deals can change.",
+      "url": "https://store.steampowered.com/app/1326470/",
+      "platform": "PC",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-09-01T04:14:25.600Z",
+      "endDate": "",
+      "originalPrice": "1300.00",
+      "salePrice": "NaN",
+      "priceCurrency": "INR",
+      "discountPercent": 70,
+      "discount": "70% OFF",
+      "order": 50,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "isAAA": true
+    },
+    {
+      "id": "cheapshark-311725-25",
+      "source": "cheapshark",
+      "sourceId": "311725:25",
+      "sourceDealId": "QadkP738Zny1jVNy6DqvJHRoAHDfUi0SCjwSLspRHaA%3D",
+      "sourceType": "Paid game discount",
+      "image": "https://cdn1.epicgames.com/spt-assets/615e7ed9fb8d49b395cf6b0524a42d39/ummoyoun-14u58.png",
+      "title": "Umm Oyoun",
+      "description": "Umm Oyoun is currently 95% off at Epic Games Store. Deal availability and pricing can change.",
+      "url": "https://store.epicgames.com/en-US/browse?q=Umm%20Oyoun",
+      "platform": "PC",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-08-28T21:25:19.000Z",
+      "endDate": "",
+      "originalPrice": "2.49",
+      "salePrice": "0.12",
+      "priceCurrency": "USD",
+      "discountPercent": 95,
+      "discount": "95% OFF",
+      "order": 19,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "isAAA": false
+    },
+    {
+      "id": "cheapshark-231642-7",
+      "source": "cheapshark",
+      "sourceId": "231642:7",
+      "sourceDealId": "8lLt%2B72yQTYqstJO41peBAFexOYOkPlBmYVV211Pwrs%3D",
+      "sourceType": "Paid game discount",
+      "image": "https://images.greenmangaming.com/0df7e81e8fb84e46a6ef5b097d5f3e73/d6ce7f7f97304259a17fd7b109dbdc0e.jpg",
+      "title": "Curved Space Official Soundtrack",
+      "description": "Curved Space Official Soundtrack is currently 95% off at GOG. Deal availability and pricing can change.",
+      "url": "https://www.gog.com/en/games?query=Curved%20Space%20Official%20Soundtrack",
+      "platform": "PC",
+      "store": "GOG",
+      "sourceStore": "GOG",
+      "date": "2026-08-25T12:59:29.000Z",
+      "endDate": "",
+      "originalPrice": "5.99",
+      "salePrice": "0.29",
+      "priceCurrency": "USD",
+      "discountPercent": 95,
+      "discount": "95% OFF",
+      "order": 9,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "isAAA": false
+    },
     {
       "id": "cheapshark-315523-11",
       "source": "cheapshark",
@@ -32,32 +136,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
-    },
-    {
-      "id": "cheapshark-287469-11",
-      "source": "cheapshark",
-      "sourceId": "287469:11",
-      "sourceDealId": "mvIusXluS%2FFOwQgIGAEQTWNytAnNG01xIAa61Nu4sQ8%3D",
-      "sourceType": "Paid game discount",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2372870/capsule_231x87.jpg?t=1770196960",
-      "title": "The Black Within",
-      "description": "The Black Within is currently 96% off at Humble Store. Deal availability and pricing can change.",
-      "url": "https://www.humblebundle.com/store/search?search=The%20Black%20Within",
-      "platform": "PC",
-      "store": "Humble Store",
-      "sourceStore": "Humble Store",
-      "date": "2026-08-26T19:16:59.000Z",
-      "endDate": "",
-      "originalPrice": "12.75",
-      "salePrice": "0.51",
-      "priceCurrency": "USD",
-      "discountPercent": 96,
-      "discount": "96% OFF",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-278533-30",
@@ -82,7 +162,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-273928-30",
@@ -107,7 +188,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-236996-23",
@@ -132,7 +214,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-247356-23",
@@ -157,7 +240,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-219387-23",
@@ -182,57 +266,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
-    },
-    {
-      "id": "cheapshark-273928-23",
-      "source": "cheapshark",
-      "sourceId": "273928:23",
-      "sourceDealId": "m%2FsKq5YJtafrqXCHu2VvhFiT76qQsq8SFeS4CsVQzjg%3D",
-      "sourceType": "Paid game discount",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-      "title": "Suicide Squad: Kill the Justice League",
-      "description": "Suicide Squad: Kill the Justice League is currently 96% off at GameBillet. Deal availability and pricing can change.",
-      "url": "https://duckduckgo.com/?q=Suicide%20Squad%3A%20Kill%20the%20Justice%20League%20GameBillet",
-      "platform": "PC",
-      "store": "GameBillet",
-      "sourceStore": "GameBillet",
-      "date": "2026-08-21T07:16:33.000Z",
-      "endDate": "",
-      "originalPrice": "69.99",
-      "salePrice": "3.04",
-      "priceCurrency": "USD",
-      "discountPercent": 96,
-      "discount": "96% OFF",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
-    },
-    {
-      "id": "cheapshark-144473-23",
-      "source": "cheapshark",
-      "sourceId": "144473:23",
-      "sourceDealId": "kzcN5MBFN9iTuuluZgXypW3kCudDFukGY8S4FAZKZQg%3D",
-      "sourceType": "Paid game discount",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/55062/capsule_231x87.jpg?t=1447457405",
-      "title": "The Daedalic Armageddon Bundle",
-      "description": "The Daedalic Armageddon Bundle is currently 96% off at GameBillet. Deal availability and pricing can change.",
-      "url": "https://duckduckgo.com/?q=The%20Daedalic%20Armageddon%20Bundle%20GameBillet",
-      "platform": "PC",
-      "store": "GameBillet",
-      "sourceStore": "GameBillet",
-      "date": "2026-08-21T07:15:22.000Z",
-      "endDate": "",
-      "originalPrice": "99.99",
-      "salePrice": "4.06",
-      "priceCurrency": "USD",
-      "discountPercent": 96,
-      "discount": "96% OFF",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-254080-11",
@@ -257,7 +292,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-287469-3",
@@ -282,7 +318,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-185150-21",
@@ -307,7 +344,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-197886-21",
@@ -332,7 +370,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-87751-21",
@@ -357,7 +396,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-150176-21",
@@ -382,7 +422,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-157475-21",
@@ -407,7 +448,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-167643-21",
@@ -432,7 +474,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-153168-21",
@@ -457,7 +500,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-278985-11",
@@ -482,7 +526,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-2378-11",
@@ -507,7 +552,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-106360-11",
@@ -532,7 +578,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-2277-11",
@@ -557,7 +604,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": true
     },
     {
       "id": "cheapshark-159375-21",
@@ -582,7 +630,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     },
     {
       "id": "cheapshark-171524-21",
@@ -607,59 +656,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
-    },
-    {
-      "id": "steam-specials-1245620",
-      "source": "steam",
-      "sourceId": "steam-specials-1245620",
-      "sourceDealId": "1245620",
-      "sourceType": "Steam store special",
-      "isAAA": true,
-      "image": "",
-      "title": "ELDEN RING",
-      "description": "ELDEN RING is 60% off on Steam (India) right now. Prices are Steam India's own \u20b9 pricing. Deals can change.",
-      "url": "https://store.steampowered.com/app/1245620/",
-      "platform": "PC",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-08-31T06:34:46.817Z",
-      "endDate": "",
-      "originalPrice": "3999.00",
-      "salePrice": "1599.00",
-      "priceCurrency": "INR",
-      "discountPercent": 60,
-      "discount": "60% OFF",
-      "order": 50,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
-    },
-    {
-      "id": "steam-specials-1174180",
-      "source": "steam",
-      "sourceId": "steam-specials-1174180",
-      "sourceDealId": "1174180",
-      "sourceType": "Steam store special",
-      "isAAA": true,
-      "image": "",
-      "title": "Red Dead Redemption 2",
-      "description": "Red Dead Redemption 2 is 67% off on Steam (India) right now. Prices are Steam India's own \u20b9 pricing. Deals can change.",
-      "url": "https://store.steampowered.com/app/1174180/",
-      "platform": "PC",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-08-31T06:34:46.817Z",
-      "endDate": "",
-      "originalPrice": "2899.00",
-      "salePrice": "959.00",
-      "priceCurrency": "INR",
-      "discountPercent": 67,
-      "discount": "67% OFF",
-      "order": 50,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "isAAA": false
     }
   ]
 }
