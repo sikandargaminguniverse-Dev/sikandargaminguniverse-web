@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-01T12:35:44.611Z",
+  "lastUpdated": "2026-09-01T14:30:42.763Z",
   "items": [
+    {
+      "id": "youtube-rS5Hjxy7O-o",
+      "source": "youtube",
+      "sourceId": "rS5Hjxy7O-o",
+      "title": "I Finally Got a PAID Brand Collaboration… Then THIS Happened 💀 | Part 2",
+      "url": "https://www.youtube.com/shorts/rS5Hjxy7O-o",
+      "type": "short",
+      "date": "2026-09-01T13:30:45+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/rS5Hjxy7O-o/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-f2NRFKEGloY",
       "source": "youtube",
