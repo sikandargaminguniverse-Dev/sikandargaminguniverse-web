@@ -97,7 +97,7 @@ collections:
               - { label: Show on website, name: active, widget: boolean, default: true, hint: "Off = keep it saved, but not on the site." }
               - { label: Hide from website, name: hidden, widget: boolean, default: false }
               - { label: Keep my edits (don't let the daily update change this), name: manualOverride, widget: boolean, default: false, hint: "Turn on after you change anything on an auto-added card." }
-              - { label: Auto source info, name: source, widget: string, default: manual, required: false, hint: "manual, gamerpower, or cheapshark. No need to touch." }
+              - { label: Auto source info, name: source, widget: string, default: manual, required: false, hint: "manual, curated-f2p, gamerpower, or cheapshark. No need to touch." }
               - { label: Auto source info, name: sourceId, widget: string, required: false }
               - { label: Auto source info, name: sourceDealId, widget: string, required: false }
               - { label: Auto source info, name: sourceType, widget: string, required: false }

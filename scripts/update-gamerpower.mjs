@@ -307,6 +307,74 @@ export function directStoreUrl(storeID, storeName, title) {
   return `https://duckduckgo.com/?q=${encodeURIComponent(searchQuery)}`;
 }
 
+/* CheapShark's zero-price deals feed is useful, but it does not contain
+   every permanent free-to-play game (for example VALORANT and Roblox are not
+   sold through CheapShark). Keep a small, explicit catalog of well-known
+   evergreen games so the Always Free page is useful even when that feed is
+   empty. These are not limited-time promotions and are refreshed only when
+   their official links change. */
+const CURATED_ALWAYS_FREE_GAMES = [
+  ["valorant", "VALORANT", "https://playvalorant.com/", "Riot Games", "PC"],
+  ["roblox", "Roblox", "https://www.roblox.com/", "Roblox", "PC, Mobile, Console"],
+  ["fortnite", "Fortnite", "https://store.epicgames.com/en-US/p/fortnite", "Epic Games Store", "PC, Console, Mobile"],
+  ["league-of-legends", "League of Legends", "https://www.leagueoflegends.com/", "Riot Games", "PC"],
+  ["dota-2", "Dota 2", "https://store.steampowered.com/app/570/", "Steam", "PC"],
+  ["counter-strike-2", "Counter-Strike 2", "https://store.steampowered.com/app/730/", "Steam", "PC"],
+  ["apex-legends", "Apex Legends", "https://store.steampowered.com/app/1172470/", "Steam", "PC, Console"],
+  ["warframe", "Warframe", "https://store.steampowered.com/app/230410/", "Steam", "PC, Console"],
+  ["pubg-battlegrounds", "PUBG: BATTLEGROUNDS", "https://store.steampowered.com/app/578080/", "Steam", "PC, Console"],
+  ["destiny-2", "Destiny 2", "https://store.steampowered.com/app/1085660/", "Steam", "PC, Console"],
+  ["rocket-league", "Rocket League", "https://store.epicgames.com/en-US/p/rocket-league", "Epic Games Store", "PC, Console"],
+  ["overwatch-2", "Overwatch 2", "https://overwatch.blizzard.com/", "Battle.net", "PC, Console"],
+  ["genshin-impact", "Genshin Impact", "https://genshin.hoyoverse.com/en/", "HoYoverse", "PC, Console, Mobile"],
+  ["honkai-star-rail", "Honkai: Star Rail", "https://hsr.hoyoverse.com/en-us/", "HoYoverse", "PC, Console, Mobile"],
+  ["call-of-duty-warzone", "Call of Duty: Warzone", "https://www.callofduty.com/warzone", "Activision", "PC, Console"],
+  ["path-of-exile", "Path of Exile", "https://store.steampowered.com/app/238960/", "Steam", "PC, Console"],
+  ["the-finals", "THE FINALS", "https://store.steampowered.com/app/2073850/", "Steam", "PC, Console"],
+  ["marvel-rivals", "Marvel Rivals", "https://store.steampowered.com/app/2767030/", "Steam", "PC, Console"],
+  ["brawlhalla", "Brawlhalla", "https://store.steampowered.com/app/291550/", "Steam", "PC, Console, Mobile"],
+  ["paladins", "Paladins", "https://store.steampowered.com/app/444090/", "Steam", "PC, Console"],
+  ["efootball", "eFootball", "https://store.steampowered.com/app/1665460/", "Steam", "PC, Console, Mobile"],
+  ["halo-infinite", "Halo Infinite Multiplayer", "https://www.xbox.com/en-US/games/halo-infinite", "Xbox", "PC, Console"]
+];
+
+const CURATED_ALWAYS_FREE_RELEASED_MS = Date.UTC(2020, 0, 1);
+
+export function curatedAlwaysFreeGames() {
+  return CURATED_ALWAYS_FREE_GAMES.map(([id, title, url, store, platform]) => {
+    const steamMatch = url.match(/store\.steampowered\.com\/app\/(\d+)/);
+    const image = steamMatch
+      ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${steamMatch[1]}/header.jpg`
+      : "";
+    return {
+      id: `curated-f2p-${id}`,
+      source: "curated-f2p",
+      sourceId: `curated-f2p-${id}`,
+      sourceType: "Curated evergreen free-to-play",
+      giveawayType: "game",
+      image,
+      title,
+      description: `${title} is free to play forever on ${store}. Optional purchases may be available, but there is no claim deadline.`,
+      url,
+      platform,
+      store,
+      sourceStore: store,
+      date: "2026-09-01T00:00:00.000Z",
+      endDate: "",
+      releasedMs: CURATED_ALWAYS_FREE_RELEASED_MS,
+      originalPrice: "",
+      salePrice: "0.00",
+      priceCurrency: "",
+      discountPercent: "",
+      discount: "Free to play",
+      order: 0,
+      hidden: false,
+      active: true,
+      manualOverride: false
+    };
+  });
+}
+
 /* Free-to-play ("always free") games from CheapShark. These are permanently
    free titles — a different thing from limited-time giveaways — so they live
    in their own file and on their own page. */
@@ -956,7 +1024,11 @@ export async function main() {
     steamSpecialsIncoming = normalizedSteamSpecials.filter((item) => !item.needsPagePrice);
     console.warn(`Steam page-copy fallback skipped: ${error.message}`);
   }
-  const f2pIncoming = applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals, stores));
+  const curatedF2pIncoming = applyLaunchGate(curatedAlwaysFreeGames());
+  const curatedTitles = new Set(curatedF2pIncoming.map((item) => normalizeTitleKey(item.title)));
+  const cheapSharkF2pIncoming = applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals, stores))
+    .filter((item) => !curatedTitles.has(normalizeTitleKey(item.title)));
+  const f2pIncoming = cheapSharkF2pIncoming.concat(curatedF2pIncoming);
   const f2pProven = f2pIncoming.filter((item) => item.provenFree).length;
   const knownTitles = new Set(giveawayIncoming.map((item) => item.title.trim().toLowerCase()));
   const epicIncoming = normalizeEpicFreeGames(epicPayload, { now: Date.now() })
@@ -984,7 +1056,13 @@ export async function main() {
   // Same game on CheapShark AND Steam specials? Visitors see it once — best deal kept.
   const mergedOffers = sortCollection(dedupeByTitle(mergedOffersUnfiltered));
   const duplicateCount = mergedOffersUnfiltered.length - mergedOffers.length;
-  const mergedFreeToPlay = sortCollection(mergeSource(freeToPlay.items, f2pIncoming, "cheapshark"));
+  const mergedFreeToPlay = sortCollection(
+    mergeSource(
+      mergeSource(freeToPlay.items, cheapSharkF2pIncoming, "cheapshark"),
+      curatedF2pIncoming,
+      "curated-f2p"
+    )
+  );
   const lastUpdated = new Date().toISOString();
   const currencyConversion = [
     normalizeCurrencyConversion(ratePayload),

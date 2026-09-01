@@ -17,6 +17,7 @@ import {
   stripAutomatedGamerPowerOffers,
   directStoreUrl,
   generatedGamerPowerItem,
+  curatedAlwaysFreeGames,
   mergeSource,
   normalizeCheapSharkDeals,
   normalizeCurrencyConversion,
@@ -279,6 +280,18 @@ test("CheapShark free-to-play: only real $0 games, best-rated per store", () => 
   assert.equal(items[0].giveawayType, "game");
   assert.equal(items[0].endDate, "");
   assert.equal(items[0].store, "Steam");
+});
+
+test("curated evergreen catalog keeps popular free-to-play games available", () => {
+  const items = curatedAlwaysFreeGames();
+  const titles = items.map((item) => item.title);
+  assert.ok(titles.includes("VALORANT"));
+  assert.ok(titles.includes("Roblox"));
+  assert.ok(titles.includes("Fortnite"));
+  assert.ok(titles.includes("Counter-Strike 2"));
+  assert.ok(items.length >= 20, "the catalog covers more than just one or two games");
+  assert.ok(items.every((item) => item.source === "curated-f2p"));
+  assert.ok(items.every((item) => item.endDate === "" && item.salePrice === "0.00"));
 });
 
 test("deletion rule: expired listings are purged after the retention window", () => {
