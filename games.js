@@ -363,20 +363,25 @@ window.GamesUtils = (function () {
     };
   }
 
+  /* Indian gamer mode: EVERY price is shown in rupees. Steam India items are
+     already ₹ and pass through exactly; USD items (global stores) are
+     converted with the daily reference rate and marked "≈". Without a rate
+     the USD price falls back to its original display. */
   function approximateInr(item, details) {
     const conversion = currencyConversion;
-    if (!conversion || itemCurrency(item) !== conversion.base) return null;
+    if (!conversion || conversion.base !== "USD" || itemCurrency(item) !== "USD") return null;
     const prices = details || priceDetails(item);
-    const saleIsPaid = Number.isFinite(prices.saleAmount) && prices.saleAmount > 0;
-    const sourceAmount = saleIsPaid ? prices.saleAmount : prices.originalAmount;
-    if (!Number.isFinite(sourceAmount) || sourceAmount <= 0) return null;
-    const converted = sourceAmount * conversion.rate;
-    return {
-      amount: converted,
-      text: `${saleIsPaid ? "Approx. sale price" : "Approx. value"} ${formatMoney(converted, "INR", { approximate: true })}`,
-      date: conversion.date,
-      rate: conversion.rate
-    };
+    const rate = Number(conversion.rate);
+    if (!Number.isFinite(rate) || rate <= 0) return null;
+    const convert = (amount) => (Number.isFinite(amount) ? amount * rate : undefined);
+    const originalAmount = convert(prices.originalAmount);
+    const saleAmount = convert(prices.saleAmount);
+    if (!Number.isFinite(originalAmount) && !Number.isFinite(saleAmount)) return null;
+    return { originalAmount, saleAmount, rate, date: conversion.date };
+  }
+
+  function rupeeText(amount) {
+    return `≈ ${formatMoney(amount, "INR", { approximate: true })}`;
   }
 
   function textElement(tag, className, text) {
@@ -537,14 +542,16 @@ window.GamesUtils = (function () {
     {
       const faceDetails = priceDetails(item);
       const faceCurrency = itemCurrency(item);
-      const faceWorth = formatMoney(faceDetails.originalValue, faceCurrency);
+      const faceInr = approximateInr(item, faceDetails);
+      const faceMoney = (value, amount) => (faceInr && Number.isFinite(amount) ? rupeeText(amount) : formatMoney(value, faceCurrency));
+      const faceWorth = faceMoney(faceDetails.originalValue, faceInr && faceInr.originalAmount);
       const faceWorthFree = faceDetails.valueFromBadge
         || (Number.isFinite(faceDetails.originalAmount) && faceDetails.originalAmount > 0 && faceDetails.saleAmount === 0);
       const facePrices = document.createElement("div");
       facePrices.className = "game-prices face-prices";
       if (item.type === "offer") {
-        const original = formatMoney(faceDetails.originalValue, faceCurrency);
-        const sale = formatMoney(faceDetails.saleValue, faceCurrency);
+        const original = faceMoney(faceDetails.originalValue, faceInr && faceInr.originalAmount);
+        const sale = faceMoney(faceDetails.saleValue, faceInr && faceInr.saleAmount);
         if (original) facePrices.appendChild(textElement("span", "game-price-original", original));
         if (sale) facePrices.appendChild(textElement("span", "game-price-sale", sale));
       } else if (item.type === "f2p") {
@@ -596,10 +603,12 @@ window.GamesUtils = (function () {
 
     const fullDetails = priceDetails(item);
     const fullCurrency = itemCurrency(item);
-    const fullOriginal = formatMoney(fullDetails.originalValue, fullCurrency);
+    const fullInr = approximateInr(item, fullDetails);
+    const fullMoney = (value, amount) => (fullInr && Number.isFinite(amount) ? rupeeText(amount) : formatMoney(value, fullCurrency));
+    const fullOriginal = fullMoney(fullDetails.originalValue, fullInr && fullInr.originalAmount);
     const fullIsFreeValue = fullDetails.valueFromBadge
       || (Number.isFinite(fullDetails.originalAmount) && fullDetails.originalAmount > 0 && fullDetails.saleAmount === 0);
-    const fullSale = fullIsFreeValue ? "Free" : formatMoney(fullDetails.saleValue, fullCurrency);
+    const fullSale = fullIsFreeValue ? "Free" : fullMoney(fullDetails.saleValue, fullInr && fullInr.saleAmount);
     if (fullOriginal || fullSale) {
       const prices = document.createElement("div");
       prices.className = "game-prices";
@@ -609,13 +618,9 @@ window.GamesUtils = (function () {
       }
       if (fullSale) prices.appendChild(textElement("span", "game-price-sale", fullSale));
       details.appendChild(prices);
-    }
-
-    const approximate = approximateInr(item, fullDetails);
-    if (approximate) {
-      const inr = textElement("div", "game-price-inr", approximate.text);
-      inr.title = `Reference conversion using Frankfurter's USD/INR rate dated ${formatDate(`${approximate.date}T00:00:00Z`)}. This is not an Indian regional store or checkout price.`;
-      details.appendChild(inr);
+      if (fullInr) {
+        prices.title = `Converted from USD at ${fullInr.rate} (reference rate dated ${formatDate(`${fullInr.date}T00:00:00Z`)}). Steam India prices need no conversion.`;
+      }
     }
 
     const detailDates = document.createElement("div");

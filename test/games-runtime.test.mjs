@@ -80,15 +80,18 @@ test("public dates use English (India) and Asia/Kolkata", () => {
   assert.equal(window.GamesUtils.formatDate("2026-08-13T20:00:00Z"), "14 Aug 2026");
 });
 
-test("verified USD source prices receive a clearly labelled approximate INR value", () => {
+test("USD prices are converted to rupees for display (Steam India ₹ passes through)", () => {
   const item = { priceCurrency: "USD", originalPrice: "59.99", salePrice: "11.99" };
   const approximate = window.GamesUtils.approximateInr(item);
-  assert.equal(window.GamesUtils.formatMoney(item.salePrice, item.priceCurrency), "$11.99");
-  assert.equal(approximate.text, "Approx. sale price ₹1,143");
+  assert.equal(Math.round(approximate.originalAmount), 5720); // 59.99 × 95.35
+  assert.equal(Math.round(approximate.saleAmount), 1143); // 11.99 × 95.35
   assert.equal(approximate.date, "2026-08-13");
 
   const freeValue = window.GamesUtils.approximateInr({ priceCurrency: "USD", discount: "Worth $24.99" });
-  assert.equal(freeValue.text, "Approx. value ₹2,383");
+  assert.equal(Math.round(freeValue.originalAmount), 2383);
+
+  // Real ₹ items (Steam India) are never converted — exact as posted.
+  assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "INR", salePrice: "1599.00" }), null);
 });
 
 test("INR conversion is omitted for unsupported or invalid source currencies", () => {

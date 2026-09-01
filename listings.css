@@ -961,3 +961,41 @@
     font-size: 11px;
   }
 }
+
+/* =========================================================================
+   SATISFYING CARD BORDERS — warm amber-tinted edges, silky glow on hover,
+   rounder corners. Calm on purpose: no lifts, no jumps, just a soft glow.
+   Loads after page styles so it applies to every page at once, and it only
+   feeds the --radius/--corner-glow variables day themes play with.
+   ========================================================================= */
+:root{
+  --radius: 14px;
+  --card-edge: rgba(255, 177, 0, .15);
+  --card-edge-hover: rgba(255, 177, 0, .5);
+}
+
+.game-card{
+  border-color: var(--card-edge);
+  background: linear-gradient(180deg, #151a24 0%, #10141c 100%);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.game-card:hover,
+.game-card:focus-within{
+  transform: none;
+  border-color: var(--card-edge-hover);
+  box-shadow: 0 0 0 1px rgba(255, 177, 0, .14), 0 18px 40px -24px rgba(255, 177, 0, .55);
+}
+
+.trend-tile,
+.video-card{
+  border-color: var(--card-edge);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.trend-tile:hover,
+.video-card:hover{
+  transform: none;
+  border-color: var(--card-edge-hover);
+  box-shadow: 0 0 0 1px rgba(255, 177, 0, .14), 0 18px 40px -24px rgba(255, 177, 0, .55);
+}
