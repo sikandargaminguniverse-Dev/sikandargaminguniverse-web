@@ -289,9 +289,13 @@ window.GamesUtils = (function () {
 
   function formatMoney(value, currency, options) {
     if (value === undefined || value === null || value === "") return "";
-    if (!currency && typeof value === "string" && /[^\d.,\s-]/.test(value)) return value;
+    // Bad upstream prices must disappear, not be rendered as user-facing
+    // text. The listing updater also filters these before writing content, but
+    // this guard protects visitors from stale or manually edited JSON.
+    if (/^(?:nan|n\/a|null|undefined|[+-]?infinity)$/i.test(String(value).trim())) return "";
     const amount = moneyAmount(value);
-    if (!Number.isFinite(amount)) return String(value);
+    if (!Number.isFinite(amount)) return "";
+    if (!currency && typeof value === "string" && /[^\d.,\s-]/.test(value)) return value;
     const settings = options || {};
     try {
       if (!currency) {

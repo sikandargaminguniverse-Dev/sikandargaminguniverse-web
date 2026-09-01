@@ -20,6 +20,9 @@ import {
   mergeSource,
   normalizeCheapSharkDeals,
   normalizeCurrencyConversion,
+  parseSteamFeedPrice,
+  parsePagePrices,
+  repairSteamPrices,
   sortCollection
 } from "../scripts/update-gamerpower.mjs";
 
@@ -330,6 +333,114 @@ test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority"
   assert.equal(ror.order, 10); // Steam only
   assert.equal(items[2].isAAA, true);
   assert.equal(normalizeSteamSpecials(null).length, 0);
+});
+
+test("Steam price parsing rejects bad feed values without ever creating NaN", () => {
+  assert.equal(parseSteamFeedPrice(499900), 4999);
+  assert.equal(parseSteamFeedPrice("499900"), 4999);
+  assert.equal(parseSteamFeedPrice("1,249.75"), 1249.75);
+  assert.equal(parseSteamFeedPrice("₹ 4,999"), 4999);
+  assert.equal(Number.isNaN(parseSteamFeedPrice(undefined)), true);
+  assert.equal(Number.isNaN(parseSteamFeedPrice("N/A")), true);
+
+  const [item] = normalizeSteamSpecials({
+    specials: {
+      items: [{
+        id: "987654",
+        name: "Future Steam Game",
+        discount_percent: 80,
+        original_price: "N/A",
+        discounted_price: "N/A"
+      }]
+    }
+  });
+  assert.equal(item.originalPrice, "");
+  assert.equal(item.salePrice, "");
+  assert.equal(item.needsPagePrice, true);
+  assert.equal(/nan/i.test(JSON.stringify(item)), false);
+
+  const [derived] = normalizeSteamSpecials({
+    specials: {
+      items: [{
+        id: "112233",
+        name: "Readable Full Price",
+        discount_percent: 75,
+        original_price: "499900",
+        discounted_price: "not available"
+      }]
+    }
+  });
+  assert.equal(derived.originalPrice, "4999.00");
+  assert.equal(derived.salePrice, "1249.75");
+  assert.equal(derived.needsPagePrice, false);
+});
+
+test("Steam page-copy fallback reads both INR prices for any game", async () => {
+  const [item] = normalizeSteamSpecials({
+    specials: {
+      items: [{
+        id: "987654",
+        name: "Future Steam Game",
+        discount_percent: 75,
+        original_price: "N/A",
+        discounted_price: "N/A"
+      }]
+    }
+  });
+  const calls = [];
+  const result = await repairSteamPrices([item], async (appId, country) => {
+    calls.push([appId, country]);
+    return country === "in"
+      ? '<div class="discount_block"><div class="discount_original_price">₹ 4,999</div><div class="discount_final_price">₹ 1,249.75</div></div>'
+      : null;
+  });
+
+  assert.deepEqual(calls, [["987654", "in"]]);
+  assert.equal(result.repaired, 1);
+  assert.equal(result.items[0].originalPrice, "4999.00");
+  assert.equal(result.items[0].salePrice, "1249.75");
+  assert.equal(result.items[0].priceCurrency, "INR");
+  assert.equal(result.items[0].needsPagePrice, false);
+});
+
+test("Steam page-copy fallback tries US and drops a game when both prices remain unreadable", async () => {
+  const [item] = normalizeSteamSpecials({
+    specials: {
+      items: [{
+        id: "246810",
+        name: "Another Future Game",
+        discount_percent: 70,
+        original_price: "N/A",
+        discounted_price: "N/A"
+      }]
+    }
+  });
+  const calls = [];
+  const result = await repairSteamPrices([item], async (appId, country) => {
+    calls.push([appId, country]);
+    if (country === "us") return '<div class="discount_block"><div class="discount_original_price">$59.99</div><div class="discount_final_price">$17.99</div></div>';
+    return null;
+  });
+  assert.deepEqual(calls, [["246810", "in"], ["246810", "us"]]);
+  assert.equal(result.repaired, 1);
+  assert.equal(result.items[0].originalPrice, "59.99");
+  assert.equal(result.items[0].salePrice, "17.99");
+  assert.equal(result.items[0].priceCurrency, "USD");
+
+  const dropped = await repairSteamPrices([item], async () => null);
+  assert.equal(dropped.items.length, 0);
+  assert.equal(dropped.repaired, 0);
+});
+
+test("Steam page parser supports newer paisa attributes and embedded prices", () => {
+  assert.deepEqual(parsePagePrices('<div class="discount_block" data-price-final="499900" data-price-final="124975"></div>'), {
+    original: 4999,
+    sale: 1249.75
+  });
+  assert.deepEqual(parsePagePrices('{"price_overview":{"initial":499900,"final":124975}}'), {
+    original: 4999,
+    sale: 1249.75
+  });
 });
 
 test("AAA price bar is currency-aware: $30+ or ₹2499+", () => {

@@ -94,6 +94,12 @@ test("USD prices are converted to rupees for display (Steam India ₹ passes thr
   assert.equal(window.GamesUtils.approximateInr({ priceCurrency: "INR", salePrice: "1599.00" }), null);
 });
 
+test("invalid price text is hidden instead of rendered as NaN", () => {
+  assert.equal(window.GamesUtils.formatMoney("NaN", "INR"), "");
+  assert.equal(window.GamesUtils.formatMoney("NaN", ""), "");
+  assert.equal(window.GamesUtils.formatMoney("N/A", "USD"), "");
+});
+
 test("INR conversion is omitted for unsupported or invalid source currencies", () => {
   assert.equal(window.GamesUtils.formatMoney("€10.00", ""), "€10.00");
   assert.equal(window.GamesUtils.formatMoney("10.00", ""), "10.00");
