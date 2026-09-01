@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 
 const data = JSON.parse(await readFile(new URL("../content/roblox.json", import.meta.url), "utf8"));
 
@@ -91,4 +92,28 @@ test("experience links fall back to a Roblox search when no URL is stored", () =
   assert.equal(R.searchUrl(""), "https://www.roblox.com/search?keyword=");
   assert.ok(R.activeItems(data, "experiences").every((item) => /^https:\/\/(www\.)?roblox\.com|create\.roblox\.com/.test(item.url || "")),
     "every seeded experience links to Roblox");
+});
+
+/* The Roblox Zone is its own page — free-games.html must stay a pure
+   free-games listing, and every Roblox link must point at roblox.html. */
+test("Roblox Zone lives on its own page, not inside Free Games", async () => {
+  const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
+  const [page, freeGames, index] = await Promise.all([read("roblox.html"), read("free-games.html"), read("index.html")]);
+
+  assert.match(page, /<title>Roblox Zone/, "the page has its own title");
+  assert.match(page, /id="robloxZone"/, "the page renders the zone into its own container");
+  assert.match(page, /src="roblox\.js/, "the page loads roblox.js");
+  assert.match(page, /href="roblox\.html" class="active"/, "the Roblox tab is marked as the current page");
+
+  assert.ok(!/robloxZone|roblox\.js/.test(freeGames), "free-games.html no longer carries the Roblox section");
+  assert.match(freeGames, /href="roblox\.html"/, "free games still links to the Roblox page");
+  assert.ok(!/free-games\.html#roblox/.test(freeGames), "no stale in-page anchor left behind");
+
+  assert.match(index, /href="roblox\.html"/, "the homepage links to the Roblox page");
+  assert.ok(!/free-games\.html#roblox/.test(index));
+});
+
+test("the homepage card links to the standalone Roblox page", () => {
+  const source = readFileSync(new URL("../roblox.js", import.meta.url), "utf8");
+  assert.match(source, /anchor\.href = "roblox\.html"/, "home card button opens roblox.html");
 });

@@ -415,7 +415,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="index.html">Home</a>
       <a href="videos.html">Videos</a>
       <a href="free-games.html" aria-current="page">Free Games</a>
-      <a href="free-games.html#roblox">Roblox</a>
+      <a href="roblox.html">Roblox</a>
       <a href="offers.html">Offers</a>
       <a href="giveaways.html">Giveaways</a>
       <a href="always-free.html">Always Free</a>
@@ -474,13 +474,6 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   </aside>
 
   <p class="data-credit">New free drops added every day · always linked to the official store · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
-</section>
-
-<!-- ============ ROBLOX ZONE (below the free games list) ============ -->
-<section id="roblox" class="roblox-section">
-  <div class="roblox-zone" id="robloxZone">
-    <p class="roblox-loading">Loading the Roblox Zone… 🟥</p>
-  </div>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -568,16 +561,6 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
     apply();
 
     window.GamesUtils.renderChannelVideos(document.getElementById("sguLatestVideos"), 2);
-  });
-})();
-</script>
-<script src="roblox.js?v=1"></script>
-<script>
-(function () {
-  var zone = document.getElementById("robloxZone");
-  if (!zone || !window.SGURoblox) return;
-  window.SGURoblox.ready.then(function (results) {
-    window.SGURoblox.renderZone(zone, results[0], results[1]);
   });
 })();
 </script>

@@ -4,7 +4,7 @@
    • content/*.json + HTML: network-first so fresh deals always win.
    • /admin is never touched (CMS must always be live).
    ========================================================================= */
-const VERSION = "sgu-v1";
+const VERSION = "sgu-v2";
 const CORE = [
   "./",
   "index.html",
@@ -13,10 +13,12 @@ const CORE = [
   "giveaways.html",
   "always-free.html",
   "videos.html",
+  "roblox.html",
   "404.html",
   "theme-init.js",
   "content.js",
   "games.js",
+  "roblox.js",
   "videos.js",
   "intel.js",
   "experience.js",

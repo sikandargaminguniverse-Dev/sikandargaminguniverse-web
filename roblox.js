@@ -471,7 +471,7 @@ window.SGURoblox = (function () {
     head.appendChild(el("span", "roblox-badge", (data && data.label) || "ROBLOX ZONE"));
     head.appendChild(el("a", "roblox-home-link", "Open the zone →"));
     const anchor = head.querySelector("a");
-    if (anchor) { anchor.href = "free-games.html#roblox"; anchor.className = "roblox-home-link"; }
+    if (anchor) { anchor.href = "roblox.html"; anchor.className = "roblox-home-link"; }
     root.appendChild(head);
 
     if (items.length) {
