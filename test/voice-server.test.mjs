@@ -28,7 +28,7 @@ test("password hashing is salted and never stored in plain text", () => {
 
 test("room list publishes names but never password material", () => {
   const config = normaliseConfig({
-    rooms: [{ id: "squad", name: "Squad", locked: true, salt: "abc", hash: "def" }]
+    rooms: [{ id: "og-corner", name: "Squad", locked: true, salt: "abc", hash: "def" }]
   });
   const published = publicRooms(config);
   assert.equal(published.length, 1);
@@ -42,23 +42,23 @@ test("join rules: unknown room, full room, wrong password, right password", () =
   const config = normaliseConfig({
     rooms: [
       { id: "general", name: "General", locked: false, capacity: 3 },
-      { id: "squad", name: "Squad Room", locked: true, capacity: 12, salt: stored.salt, hash: stored.hash }
+      { id: "og-corner", name: "OG Corner", locked: true, capacity: 12, salt: stored.salt, hash: stored.hash }
     ]
   });
 
   assert.equal(validateJoin(config, { room: "nope" }).code, "unknown_room");
   assert.equal(validateJoin(config, { room: "general" }).ok, true);
   assert.equal(validateJoin(config, { room: "general" }, 3).code, "full", "capacity is enforced");
-  assert.equal(validateJoin(config, { room: "squad" }).code, "bad_password", "locked room needs a password");
-  assert.equal(validateJoin(config, { room: "squad", password: "guess" }).code, "bad_password");
-  assert.equal(validateJoin(config, { room: "squad", password: "letmein" }).ok, true);
+  assert.equal(validateJoin(config, { room: "og-corner" }).code, "bad_password", "locked room needs a password");
+  assert.equal(validateJoin(config, { room: "og-corner", password: "guess" }).code, "bad_password");
+  assert.equal(validateJoin(config, { room: "og-corner", password: "letmein" }).ok, true);
 });
 
 test("access token is a signed LiveKit grant for exactly one room", () => {
   const token = createAccessToken({
     apiKey: API_KEY,
     apiSecret: API_SECRET,
-    room: "squad",
+    room: "og-corner",
     identity: "guest-1",
     name: "Sikandar",
     ttlSeconds: 3600
@@ -71,7 +71,7 @@ test("access token is a signed LiveKit grant for exactly one room", () => {
   assert.equal(claims.iss, API_KEY);
   assert.equal(claims.sub, "guest-1");
   assert.equal(claims.name, "Sikandar");
-  assert.equal(claims.video.room, "squad", "the token cannot be reused for another room");
+  assert.equal(claims.video.room, "og-corner", "the token cannot be reused for another room");
   assert.equal(claims.video.roomJoin, true);
   assert.equal(claims.video.canPublish, true, "everyone may publish mic + camera + screen");
   assert.equal(claims.video.canSubscribe, true);
@@ -95,8 +95,8 @@ function startServer(options = {}) {
       rooms: [
         { id: "general", name: "General", locked: false, capacity: 25 },
         {
-          id: "squad",
-          name: "Squad Room",
+          id: "og-corner",
+          name: "OG Corner",
           locked: true,
           capacity: 12,
           ...hashPassword("letmein")
@@ -127,20 +127,20 @@ test("HTTP: room list is public, tokens need the right password", async () => {
     const rooms = await api(base, "/api/rooms");
     assert.equal(rooms.status, 200);
     assert.equal(rooms.body.rooms.length, 2);
-    assert.equal(rooms.body.rooms.find((room) => room.id === "squad").locked, true);
+    assert.equal(rooms.body.rooms.find((room) => room.id === "og-corner").locked, true);
     assert.equal(rooms.body.livekitUrl, "wss://voice.example.test");
 
     const open = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "general", name: "Arjun" }) });
     assert.equal(open.status, 200);
     assert.equal(decodeAccessToken(open.body.token).video.room, "general");
 
-    const denied = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "squad", name: "Rahul", password: "nope" }) });
+    const denied = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "og-corner", name: "Rahul", password: "nope" }) });
     assert.equal(denied.status, 401);
     assert.equal(denied.body.code, "bad_password");
 
-    const allowed = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "squad", name: "Rahul", password: "letmein" }) });
+    const allowed = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "og-corner", name: "Rahul", password: "letmein" }) });
     assert.equal(allowed.status, 200);
-    assert.equal(decodeAccessToken(allowed.body.token).video.room, "squad");
+    assert.equal(decodeAccessToken(allowed.body.token).video.room, "og-corner");
 
     const health = await api(base, "/api/health");
     assert.equal(health.body.ok, true);
@@ -152,39 +152,39 @@ test("HTTP: room list is public, tokens need the right password", async () => {
 test("HTTP: admin key guards password changes and re-hashes the password", async () => {
   const { server, base } = await startServer();
   try {
-    const noKey = await api(base, "/api/admin/password", { method: "POST", body: JSON.stringify({ room: "squad", password: "hacked" }) });
+    const noKey = await api(base, "/api/admin/password", { method: "POST", body: JSON.stringify({ room: "og-corner", password: "hacked" }) });
     assert.equal(noKey.status, 401);
 
     const wrongKey = await api(base, "/api/admin/password", {
       method: "POST",
       headers: { "x-admin-key": "nope" },
-      body: JSON.stringify({ room: "squad", password: "hacked" })
+      body: JSON.stringify({ room: "og-corner", password: "hacked" })
     });
     assert.equal(wrongKey.status, 401);
 
     const short = await api(base, "/api/admin/password", {
       method: "POST",
       headers: { "x-admin-key": "admin-key-123" },
-      body: JSON.stringify({ room: "squad", password: "ab" })
+      body: JSON.stringify({ room: "og-corner", password: "ab" })
     });
     assert.equal(short.status, 400, "passwords must be at least 4 characters");
 
     const changed = await api(base, "/api/admin/password", {
       method: "POST",
       headers: { "x-admin-key": "admin-key-123" },
-      body: JSON.stringify({ room: "squad", password: "newpass" })
+      body: JSON.stringify({ room: "og-corner", password: "newpass" })
     });
     assert.equal(changed.status, 200);
 
-    const oldPassword = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "squad", password: "letmein" }) });
+    const oldPassword = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "og-corner", password: "letmein" }) });
     assert.equal(oldPassword.status, 401, "the old password stops working immediately");
-    const newPassword = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "squad", password: "newpass" }) });
+    const newPassword = await api(base, "/api/token", { method: "POST", body: JSON.stringify({ room: "og-corner", password: "newpass" }) });
     assert.equal(newPassword.status, 200);
 
     const unlocked = await api(base, "/api/admin/password", {
       method: "POST",
       headers: { "x-admin-key": "admin-key-123" },
-      body: JSON.stringify({ room: "squad", locked: false, password: "whatever" })
+      body: JSON.stringify({ room: "og-corner", locked: false, password: "whatever" })
     });
     assert.equal(unlocked.status, 200);
     assert.equal(unlocked.body.room.locked, false);
@@ -213,7 +213,7 @@ test("the seven rooms ship with six open and one locked", () => {
   const config = normaliseConfig(null);
   assert.equal(config.rooms.length, 7);
   assert.equal(config.rooms.filter((room) => room.locked).length, 1);
-  assert.equal(findRoom(config, "squad").locked, true);
+  assert.equal(findRoom(config, "og-corner").locked, true);
   assert.equal(findRoom(config, "general").locked, false);
   assert.ok(DEFAULT_ROOMS.every((room) => /^[a-z0-9-]+$/.test(room.id)));
 });
@@ -225,9 +225,9 @@ test("the shipped rooms file has six open rooms and one locked room", async () =
   assert.equal(config.rooms.length, 7, "the site shows seven rooms");
   const lockedRooms = config.rooms.filter((room) => room.locked);
   assert.equal(lockedRooms.length, 1);
-  assert.equal(lockedRooms[0].id, "squad");
+  assert.equal(lockedRooms[0].id, "og-corner");
   assert.ok(lockedRooms[0].salt && lockedRooms[0].hash, "the locked room must ship with a stored password");
-  assert.equal(validateJoin(config, { room: "squad", password: "wrong" }).code, "bad_password");
+  assert.equal(validateJoin(config, { room: "og-corner", password: "wrong" }).code, "bad_password");
   config.rooms.filter((room) => !room.locked).forEach((room) => {
     assert.equal(validateJoin(config, { room: room.id }).ok, true, `${room.id} is open`);
   });

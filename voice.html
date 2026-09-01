@@ -443,6 +443,15 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <input id="voiceName" class="voice-name-input" type="text" maxlength="24" placeholder="Your name" autocomplete="off">
     </div>
     <nav class="voice-rooms" id="voiceRooms" aria-label="Voice rooms"></nav>
+    <form class="voice-keybox stacked" id="voiceKeySide" hidden>
+      <span class="voice-keybox-label">👑 OG Corner key</span>
+      <div class="voice-keybox-row">
+        <input type="password" id="voiceKeySideInput" placeholder="Enter key" autocomplete="off" aria-label="OG Corner key">
+        <button type="submit">Unlock</button>
+      </div>
+      <span class="voice-keybox-note" id="voiceKeySideNote">Only this room is locked — the site and the other six rooms need nothing.</span>
+    </form>
+
     <div class="voice-sidebar-foot">
       <div class="voice-server-state" id="voiceServerState">Checking server…</div>
       <a class="voice-admin-link" href="voice-admin.html">⚙ Admin: change room password</a>
@@ -453,6 +462,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <header class="voice-topbar">
       <button id="voiceSidebarToggle" class="voice-icon-btn" aria-label="Show rooms">☰</button>
       <div class="voice-room-title" id="voiceRoomTitle">Pick a room</div>
+      <form class="voice-keybox" id="voiceKeyTop" hidden>
+        <span class="voice-keybox-label">👑 OG Corner key</span>
+        <input type="password" id="voiceKeyTopInput" placeholder="Enter key" autocomplete="off" aria-label="OG Corner key">
+        <button type="submit">Unlock</button>
+      </form>
       <div class="voice-status" id="voiceStatus"></div>
       <button id="voiceLeave" class="voice-leave" hidden>Leave</button>
     </header>

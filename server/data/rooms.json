@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-01T15:51:48.419Z",
+  "updatedAt": "2026-09-01T16:09:19.842Z",
   "rooms": [
     {
       "id": "general",
@@ -56,13 +56,13 @@
       "hash": ""
     },
     {
-      "id": "squad",
-      "name": "Squad Room",
-      "emoji": "🔒",
+      "id": "og-corner",
+      "name": "OG Corner",
+      "emoji": "👑",
       "locked": true,
       "capacity": 12,
-      "salt": "58dde46390b108a870d2710a69590d01",
-      "hash": "125c862432d5495abdca32de0f47ce8aae90259a25a0e01de58b9ac9d7032e95"
+      "salt": "1568200b4b89dca1f3421929bed42b30",
+      "hash": "b9c2792eff28155fd95916e10e82e8172da8f54773e182c58631a17aae0a4fbe"
     }
   ]
 }

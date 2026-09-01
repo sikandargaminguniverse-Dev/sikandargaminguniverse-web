@@ -177,18 +177,18 @@ Commit and push — Cloudflare publishes it in a minute.
 
 - **Anywhere, any device:** `voice-admin.html` → enter server + admin key → set password.
 - **Or over SSH:** `cd server && node set-password.mjs squad yourNewPassword`
-- Unlock it completely: `node set-password.mjs squad unlock`
+- Unlock it completely: `node set-password.mjs og-corner unlock`
 
-Default password out of the box: **`sgu2026`** — change it before you share the link.
+Default key out of the box: **`sikandar_gaming_universe`** — change it before you share the link.
 
 ---
 
-## 7. Rooms
+## 7. Rooms (only one is locked)
 
 | Room | Access |
 |---|---|
 | General, BGMI Squad, Roblox, GTA V, FPS Night, Chill & Chat | open to anyone with the link |
-| 🔒 Squad Room | password (you control it) |
+| 👑 OG Corner | key — `sikandar_gaming_universe` until you change it |
 
 Everyone in a room can run **mic + camera + screen share at the same time**, and
 several people can share their screen at once (tabs appear at the top of the stage).

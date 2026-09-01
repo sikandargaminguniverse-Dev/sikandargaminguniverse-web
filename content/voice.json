@@ -3,12 +3,54 @@
   "livekitUrl": "",
   "note": "Leave serverUrl empty to run the page in preview mode (your own camera + screen share only). After the Oracle VM is live, set serverUrl to https://tokens.YOURDOMAIN.com and livekitUrl to wss://voice.YOURDOMAIN.com.",
   "rooms": [
-    { "id": "general", "name": "General", "emoji": "🎧", "locked": false, "capacity": 25 },
-    { "id": "bgmi", "name": "BGMI Squad", "emoji": "🎯", "locked": false, "capacity": 25 },
-    { "id": "roblox", "name": "Roblox", "emoji": "🟥", "locked": false, "capacity": 25 },
-    { "id": "gta", "name": "GTA V", "emoji": "🚗", "locked": false, "capacity": 25 },
-    { "id": "fps", "name": "FPS Night", "emoji": "🔫", "locked": false, "capacity": 25 },
-    { "id": "chill", "name": "Chill & Chat", "emoji": "☕", "locked": false, "capacity": 25 },
-    { "id": "squad", "name": "Squad Room", "emoji": "🔒", "locked": true, "capacity": 12 }
+    {
+      "id": "general",
+      "name": "General",
+      "emoji": "\ud83c\udfa7",
+      "locked": false,
+      "capacity": 25
+    },
+    {
+      "id": "bgmi",
+      "name": "BGMI Squad",
+      "emoji": "\ud83c\udfaf",
+      "locked": false,
+      "capacity": 25
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "emoji": "\ud83d\udfe5",
+      "locked": false,
+      "capacity": 25
+    },
+    {
+      "id": "gta",
+      "name": "GTA V",
+      "emoji": "\ud83d\ude97",
+      "locked": false,
+      "capacity": 25
+    },
+    {
+      "id": "fps",
+      "name": "FPS Night",
+      "emoji": "\ud83d\udd2b",
+      "locked": false,
+      "capacity": 25
+    },
+    {
+      "id": "chill",
+      "name": "Chill & Chat",
+      "emoji": "\u2615",
+      "locked": false,
+      "capacity": 25
+    },
+    {
+      "id": "og-corner",
+      "name": "OG Corner",
+      "emoji": "\ud83d\udc51",
+      "locked": true,
+      "capacity": 12
+    }
   ]
 }

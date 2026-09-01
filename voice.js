@@ -102,6 +102,7 @@ async function init() {
 
   wireUi();
   renderRooms();
+  renderKeyBoxes();
   renderSettingsPanel();
   await refreshRoomsFromServer();
   paintEmpty("Pick a room on the left — mic, camera and screen share all work at once.");
@@ -123,6 +124,7 @@ async function refreshRoomsFromServer() {
       state.rooms = data.rooms;
       state.config.livekitUrl = data.livekitUrl || state.config.livekitUrl;
       renderRooms();
+      renderKeyBoxes();
     }
     if (node) node.textContent = "Server online";
     status("Ready — pick a room.");
@@ -176,6 +178,21 @@ function wireUi() {
     el("voiceChatInput").value = "";
   });
 
+  ["voiceKeyTop", "voiceKeySide"].forEach((formId) => {
+    const form = el(formId);
+    if (!form) return;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = form.querySelector("input");
+      const key = (input?.value || "").trim();
+      if (!key) return status("Type the room key first.", "warn");
+      const locked = state.rooms.find((room) => room.locked);
+      if (!locked) return status("No locked room on this server.", "warn");
+      state.unlockSource = "keybox";
+      joinRoom(locked.id, key);
+    });
+  });
+
   el("voicePasswordForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const roomId = el("voicePasswordRoom").value;
@@ -210,6 +227,26 @@ function showPanel(name) {
 }
 
 /* ------------------------------------------------------------------- rooms UI */
+/* The locked room gets its own key box in the sidebar and in the top bar.
+   Everything else on the site stays open. */
+function renderKeyBoxes() {
+  const locked = state.rooms.filter((room) => room.locked);
+  const box = locked[0];
+  ["voiceKeyTop", "voiceKeySide"].forEach((id) => { if (el(id)) el(id).hidden = !box; });
+  if (!box) return;
+  document.querySelectorAll(".voice-keybox-label").forEach((node) => {
+    node.textContent = `${box.emoji || "👑"} ${box.name} key`;
+  });
+  ["voiceKeyTopInput", "voiceKeySideInput"].forEach((id) => {
+    const input = el(id);
+    if (input) input.placeholder = `${box.name} key`;
+  });
+  const note = el("voiceKeySideNote");
+  if (note) {
+    note.textContent = `Only ${box.name} is locked — the site and the other ${Math.max(0, state.rooms.length - 1)} rooms need no key.`;
+  }
+}
+
 function renderRooms() {
   const list = el("voiceRooms");
   list.textContent = "";
@@ -237,6 +274,26 @@ function renderRooms() {
       button.appendChild(lock);
     }
     list.appendChild(button);
+  });
+}
+
+function flagKeyBoxes(message) {
+  ["voiceKeyTop", "voiceKeySide"].forEach((id) => { if (el(id)) el(id).classList.add("bad"); });
+  const note = el("voiceKeySideNote");
+  if (note) note.textContent = message || "Wrong key.";
+  setTimeout(() => {
+    ["voiceKeyTop", "voiceKeySide"].forEach((id) => { if (el(id)) el(id).classList.remove("bad"); });
+    renderKeyBoxes();
+  }, 2600);
+}
+
+function clearKeyBoxes() {
+  ["voiceKeyTop", "voiceKeySide"].forEach((id) => {
+    const node = el(id);
+    if (!node) return;
+    node.classList.remove("bad");
+    const input = node.querySelector("input");
+    if (input) input.value = "";
   });
 }
 
@@ -300,6 +357,7 @@ async function joinRoom(roomId, password) {
 
     el("voiceLeave").hidden = false;
     status(`Live in ${room.name}`, "ok");
+    clearKeyBoxes();
     renderRooms();
     addChatMessage({ name: "system", text: `You joined ${room.name}. Hold V to talk if push-to-talk is on.`, at: Date.now() });
 
@@ -309,10 +367,18 @@ async function joinRoom(roomId, password) {
     renderMembers();
   } catch (error) {
     console.warn(error);
+    const fromKeyBox = state.unlockSource === "keybox";
+    state.unlockSource = null;
     status(error.message || "Could not join.", "bad");
     if (state.joined?.id === roomId) state.joined = null;
     paintEmpty(error.message || "Could not join that room.");
-    if (/password/i.test(error.message || "")) openPasswordModal(room, error.message);
+    if (/password/i.test(error.message || "")) {
+      if (fromKeyBox) {
+        flagKeyBoxes(error.message);
+        return;
+      }
+      openPasswordModal(room, error.message);
+    }
   }
 }
 

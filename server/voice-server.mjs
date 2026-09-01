@@ -36,7 +36,8 @@ export const DEFAULT_ROOMS = [
   { id: "gta", name: "GTA V", emoji: "🚗", locked: false, capacity: 25 },
   { id: "fps", name: "FPS Night", emoji: "🔫", locked: false, capacity: 25 },
   { id: "chill", name: "Chill & Chat", emoji: "☕", locked: false, capacity: 25 },
-  { id: "squad", name: "Squad Room", emoji: "🔒", locked: true, capacity: 12 }
+  // The one room behind a key. Everything else — and the site itself — is open.
+  { id: "og-corner", name: "OG Corner", emoji: "👑", locked: true, capacity: 12 }
 ];
 
 const ROOM_ID_PATTERN = /^[a-z0-9-]{1,32}$/;
