@@ -198,3 +198,40 @@ test("friendlyDescription strips source boilerplate like a friend retelling it",
     "Free on Epic Games Store right now — grab it before it's gone!"
   );
 });
+
+// ---- Trending tracker (localStorage click counts powering the homepage tiles) ----
+globalThis.localStorage = {
+  __store: new Map(),
+  getItem(key) { return this.__store.has(key) ? this.__store.get(key) : null; },
+  setItem(key, value) { this.__store.set(key, String(value)); },
+  removeItem(key) { this.__store.delete(key); }
+};
+
+test("trending tracker counts clicks and respects the 24h window", () => {
+  window.GamesUtils.trackClick("listings", "deal-a");
+  const raw = JSON.parse(localStorage.getItem("sgu-trends-v1"));
+  raw.listings["deal-a"].push(Date.now() - 3 * 24 * 60 * 60 * 1000); // a 3-day-old tap
+  localStorage.setItem("sgu-trends-v1", JSON.stringify(raw));
+
+  const day = 24 * 60 * 60 * 1000;
+  assert.equal(window.GamesUtils.clickCount("listings", "deal-a", day), 1, "old tap falls outside the window");
+  assert.equal(window.GamesUtils.clickCount("listings", "deal-a"), 2, "all-time keeps both");
+
+  const top = window.GamesUtils.mostClicked(
+    [{ id: "deal-a", title: "A" }, { id: "deal-b", title: "B" }], day
+  );
+  assert.equal(top.title, "A");
+  assert.equal(window.GamesUtils.mostClicked([{ id: "never-tapped" }], day), null, "no clicks → null fallback");
+});
+
+test("most-watched videos key on sourceId and need at least one watch", () => {
+  window.GamesUtils.trackClick("videos", "abc12345678");
+  window.GamesUtils.trackClick("videos", "abc12345678");
+
+  const top = window.GamesUtils.mostWatched([
+    { sourceId: "abc12345678", title: "Short A" },
+    { sourceId: "def45678901", title: "Short B" }
+  ]);
+  assert.equal(top.title, "Short A");
+  assert.equal(window.GamesUtils.mostWatched([{ sourceId: "untapped" }]), null);
+});

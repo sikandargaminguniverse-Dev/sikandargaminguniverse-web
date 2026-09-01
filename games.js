@@ -568,6 +568,7 @@ window.GamesUtils = (function () {
       open.textContent = "GET IT ↗";
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
       open.addEventListener("click", function (event) {
+        trackClick("listings", item.id || item.url); // counts toward trending
         const appUrl = isDesktopBrowser() ? storeAppUrl(item) : "";
         if (!appUrl) return; // no store app on this device → normal website link
         event.preventDefault();
@@ -714,6 +715,66 @@ window.GamesUtils = (function () {
     });
   }
 
+  /* ---- Trending tracker: counts game/video clicks ON THIS DEVICE (there is
+     no backend). Powers the homepage "Trending right now" tiles — the free
+     game and deal you tap most in 24h, plus your most-watched videos. ---- */
+  const TRENDS_KEY = "sgu-trends-v1";
+  const TRENDS_KEEP_MS = 30 * 24 * 60 * 60 * 1000; // keep 30 days of history
+
+  function readTrends() {
+    try {
+      return JSON.parse(localStorage.getItem(TRENDS_KEY) || "{}") || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function writeTrends(data) {
+    try {
+      localStorage.setItem(TRENDS_KEY, JSON.stringify(data));
+    } catch (error) {
+      /* private browsing — trending just stays on today's picks */
+    }
+  }
+
+  function trackClick(kind, key) {
+    if (!kind || !key) return;
+    const data = readTrends();
+    const bucket = data[kind] || (data[kind] = {});
+    const hits = bucket[key] || (bucket[key] = []);
+    hits.push(Date.now());
+    const cutoff = Date.now() - TRENDS_KEEP_MS;
+    bucket[key] = hits.filter(function (ts) { return ts >= cutoff; }).slice(-40);
+    writeTrends(data);
+  }
+
+  function clickCount(kind, key, windowMs) {
+    if (!kind || !key) return 0;
+    const hits = (readTrends()[kind] || {})[key] || [];
+    const since = windowMs ? Date.now() - windowMs : 0;
+    return hits.filter(function (ts) { return ts >= since; }).length;
+  }
+
+  function mostClicked(items, windowMs) {
+    let best = null;
+    let bestCount = 0;
+    (items || []).forEach(function (item) {
+      const count = clickCount("listings", (item && item.id) || (item && item.url), windowMs);
+      if (count > bestCount) { best = item; bestCount = count; }
+    });
+    return bestCount > 0 ? best : null;
+  }
+
+  function mostWatched(items, windowMs) {
+    let best = null;
+    let bestCount = 0;
+    (items || []).forEach(function (item) {
+      const count = clickCount("videos", (item && item.sourceId) || (item && item.url), windowMs);
+      if (count > bestCount) { best = item; bestCount = count; }
+    });
+    return bestCount > 0 ? best : null;
+  }
+
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
       return game && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && !isExpired(game);
@@ -785,6 +846,10 @@ window.GamesUtils = (function () {
     renderList,
     byType,
     trustedHomepage,
+    trackClick,
+    clickCount,
+    mostClicked,
+    mostWatched,
     giveawayTypeOf,
     friendlyDescription,
     storeAppUrl,
