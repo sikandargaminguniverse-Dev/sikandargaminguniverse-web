@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-02T14:30:15.846Z",
+  "lastUpdated": "2026-09-02T16:31:19.025Z",
   "items": [
+    {
+      "id": "youtube-_e7VMX1HIKE",
+      "source": "youtube",
+      "sourceId": "_e7VMX1HIKE",
+      "title": "I Finally Got ICE FRUIT in Blox Fruits!",
+      "url": "https://www.youtube.com/shorts/_e7VMX1HIKE",
+      "type": "short",
+      "date": "2026-09-02T15:45:48+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/_e7VMX1HIKE/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-KVur7mr9q8A",
       "source": "youtube",
