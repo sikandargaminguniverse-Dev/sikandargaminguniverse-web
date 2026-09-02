@@ -1,39 +1,14 @@
 {
-  "lastUpdated": "2026-09-01T04:19:13.725Z",
+  "lastUpdated": "2026-09-02T02:40:00.089Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.34,
+    "rate": 95.1,
     "date": "2026-09-01",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "items": [
-    {
-      "id": "gamerpower-3757",
-      "source": "gamerpower",
-      "sourceId": "3757",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6a8c8ad5c73a9.jpg",
-      "title": "Microsoft Flight Simulator Suite: Themes Reimagined (Steam) Giveaway",
-      "description": "Score Microsoft Flight Simulator Suite: Themes Reimagined (Soundrack) for FREE via Steam!",
-      "url": "https://www.gamerpower.com/open/microsoft-flight-simulator-suite-themes-reimagined-steam-giveaway",
-      "giveawayType": "song-theme",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-08-24T14:17:57.000Z",
-      "endDate": "2026-09-01T23:59:00.000Z",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
-    },
     {
       "id": "gamerpower-3728",
       "source": "gamerpower",
