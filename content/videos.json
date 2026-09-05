@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-05T08:28:22.930Z",
+  "lastUpdated": "2026-09-05T10:27:22.599Z",
   "items": [
+    {
+      "id": "youtube-4CHQIH_QkD4",
+      "source": "youtube",
+      "sourceId": "4CHQIH_QkD4",
+      "title": "Stealing an Egg in Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=4CHQIH_QkD4",
+      "type": "long",
+      "date": "2026-09-05T09:43:43+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/4CHQIH_QkD4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-v5X2FlfEAKY",
+      "source": "youtube",
+      "sourceId": "v5X2FlfEAKY",
+      "title": "Steal an Egg in Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=v5X2FlfEAKY",
+      "type": "long",
+      "date": "2026-09-05T09:36:29+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/v5X2FlfEAKY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-WrajTKNIpsA",
       "source": "youtube",
@@ -12,19 +38,6 @@
       "date": "2026-09-05T04:21:02+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/WrajTKNIpsA/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-4CHQIH_QkD4",
-      "source": "youtube",
-      "sourceId": "4CHQIH_QkD4",
-      "title": "New Magnet Fruit in Roblox!!!",
-      "url": "https://www.youtube.com/watch?v=4CHQIH_QkD4",
-      "type": "long",
-      "date": "2026-09-04T20:04:56+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/4CHQIH_QkD4/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
