@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-05T14:27:11.486Z",
+  "lastUpdated": "2026-09-05T16:28:27.614Z",
   "items": [
+    {
+      "id": "youtube-GvDRSEGVprI",
+      "source": "youtube",
+      "sourceId": "GvDRSEGVprI",
+      "title": "Why is my Spiderman doing this? 😭",
+      "url": "https://www.youtube.com/shorts/GvDRSEGVprI",
+      "type": "short",
+      "date": "2026-09-05T15:48:38+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/GvDRSEGVprI/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-4CHQIH_QkD4",
       "source": "youtube",
