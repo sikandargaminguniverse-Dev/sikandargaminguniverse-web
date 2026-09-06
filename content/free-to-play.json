@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-09-05T02:26:39.712Z",
+  "lastUpdated": "2026-09-06T02:26:57.702Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 94.51,
-    "date": "2026-09-04",
+    "rate": 94.49,
+    "date": "2026-09-05",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
