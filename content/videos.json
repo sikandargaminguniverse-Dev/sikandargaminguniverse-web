@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-06T02:28:55.075Z",
+  "lastUpdated": "2026-09-06T04:29:17.682Z",
   "items": [
+    {
+      "id": "youtube-v5X2FlfEAKY",
+      "source": "youtube",
+      "sourceId": "v5X2FlfEAKY",
+      "title": "NEW MAGNET FRUIT + SEA 1 REWORK LIVE! 🔴 | Blox Fruits Update Reaction & Gameplay",
+      "url": "https://www.youtube.com/watch?v=v5X2FlfEAKY",
+      "type": "long",
+      "date": "2026-09-06T02:55:13+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/v5X2FlfEAKY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-GvDRSEGVprI",
       "source": "youtube",
@@ -25,19 +38,6 @@
       "date": "2026-09-05T09:43:43+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/4CHQIH_QkD4/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-v5X2FlfEAKY",
-      "source": "youtube",
-      "sourceId": "v5X2FlfEAKY",
-      "title": "NEW MAGNET FRUIT + SEA 1 REWORK LIVE! 🔴 | Blox Fruits Update Reaction & Gameplay",
-      "url": "https://www.youtube.com/watch?v=v5X2FlfEAKY",
-      "type": "long",
-      "date": "2026-09-05T09:36:29+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/v5X2FlfEAKY/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
