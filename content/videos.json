@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-06T10:28:36.888Z",
+  "lastUpdated": "2026-09-06T12:33:49.919Z",
   "items": [
+    {
+      "id": "youtube-DwtEnTDIQ7M",
+      "source": "youtube",
+      "sourceId": "DwtEnTDIQ7M",
+      "title": "NEW MAGNET FRUIT + SEA 1 REWORK LIVE! 🔴 | Blox Fruits Update Reaction & Gameplay",
+      "url": "https://www.youtube.com/watch?v=DwtEnTDIQ7M",
+      "type": "long",
+      "date": "2026-09-06T12:26:48+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/DwtEnTDIQ7M/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-v5X2FlfEAKY",
       "source": "youtube",
