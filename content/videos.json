@@ -1,7 +1,46 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-07T16:30:31.652Z",
+  "lastUpdated": "2026-09-07T18:33:46.387Z",
   "items": [
+    {
+      "id": "youtube-fr6cyRZPSLg",
+      "source": "youtube",
+      "sourceId": "fr6cyRZPSLg",
+      "title": "Spider-Man Running till 10 BILLION in Roblox… 😳🔥",
+      "url": "https://www.youtube.com/watch?v=fr6cyRZPSLg",
+      "type": "long",
+      "date": "2026-09-07T18:23:04+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/fr6cyRZPSLg/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-ZTiAKvZ8cgo",
+      "source": "youtube",
+      "sourceId": "ZTiAKvZ8cgo",
+      "title": "Please give me some suggestions🙏🏻",
+      "url": "https://www.youtube.com/shorts/ZTiAKvZ8cgo",
+      "type": "short",
+      "date": "2026-09-07T17:44:56+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/ZTiAKvZ8cgo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube--zHBo47D4_8",
+      "source": "youtube",
+      "sourceId": "-zHBo47D4_8",
+      "title": "Spider-Man Running till 10 BILLION in Roblox… 😳🔥",
+      "url": "https://www.youtube.com/watch?v=-zHBo47D4_8",
+      "type": "long",
+      "date": "2026-09-07T16:32:44+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/-zHBo47D4_8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-AiZ5cBJ5O5M",
       "source": "youtube",
