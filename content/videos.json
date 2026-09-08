@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-08T14:32:58.791Z",
+  "lastUpdated": "2026-09-08T16:33:38.504Z",
   "items": [
+    {
+      "id": "youtube-UQ4b4HXXDr8",
+      "source": "youtube",
+      "sourceId": "UQ4b4HXXDr8",
+      "title": "GTA 6 Limited Edition Controllers Are Here🥳!! - Part2",
+      "url": "https://www.youtube.com/shorts/UQ4b4HXXDr8",
+      "type": "short",
+      "date": "2026-09-08T16:00:12+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/UQ4b4HXXDr8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-Q-jabA135Bg",
       "source": "youtube",
@@ -9,7 +22,7 @@
       "title": "I Tried the CRAZIEST Keyboard Obby in Roblox! 😳⌨️",
       "url": "https://www.youtube.com/watch?v=Q-jabA135Bg",
       "type": "long",
-      "date": "2026-09-08T11:11:37+00:00",
+      "date": "2026-09-08T15:37:48+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/Q-jabA135Bg/hqdefault.jpg",
       "hidden": false,
