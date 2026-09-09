@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-09T12:37:34.372Z",
+  "lastUpdated": "2026-09-09T17:51:34.571Z",
   "items": [
+    {
+      "id": "youtube-aP0qF8NLc1g",
+      "source": "youtube",
+      "sourceId": "aP0qF8NLc1g",
+      "title": "Join tomorrow’s stream at 4 PM👍🏻",
+      "url": "https://www.youtube.com/shorts/aP0qF8NLc1g",
+      "type": "short",
+      "date": "2026-09-09T17:41:48+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/aP0qF8NLc1g/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-UQ4b4HXXDr8",
       "source": "youtube",
