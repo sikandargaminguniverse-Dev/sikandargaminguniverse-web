@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-10T16:29:11.589Z",
+  "lastUpdated": "2026-09-10T20:55:45.934Z",
   "items": [
+    {
+      "id": "youtube-MWvSc7Z3ebM",
+      "source": "youtube",
+      "sourceId": "MWvSc7Z3ebM",
+      "title": "GTA 6 Limited Edition Controllers: Everything You Need To Know!",
+      "url": "https://www.youtube.com/shorts/MWvSc7Z3ebM",
+      "type": "short",
+      "date": "2026-09-10T19:00:06+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/MWvSc7Z3ebM/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-aP0qF8NLc1g",
       "source": "youtube",
