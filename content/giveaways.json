@@ -1,39 +1,14 @@
 {
-  "lastUpdated": "2026-09-10T02:28:53.545Z",
+  "lastUpdated": "2026-09-11T07:18:26.727Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 94.89,
-    "date": "2026-09-09",
+    "rate": 95.21,
+    "date": "2026-09-11",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "items": [
-    {
-      "id": "gamerpower-3762",
-      "source": "gamerpower",
-      "sourceId": "3762",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6a984cf60c5fb.jpg",
-      "title": "Idle Champions 9th Anniversary Starter Pack Key Giveaway",
-      "description": "Celebrate the 9th Anniversary of Idle Champions of the Forgotten Realms and kick-start your adventures with a Starter Pack full of in-game items!",
-      "url": "https://www.gamerpower.com/open/idle-champions-9th-anniversary-starter-pack-key-giveaway",
-      "giveawayType": "in-game",
-      "platform": "PC, Playstation 4, Xbox One, Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-09-02T12:21:10.000Z",
-      "endDate": "",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "DLC",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false
-    },
     {
       "id": "gamerpower-3728",
       "source": "gamerpower",
