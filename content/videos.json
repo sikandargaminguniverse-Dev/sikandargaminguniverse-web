@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-11T16:33:43.034Z",
+  "lastUpdated": "2026-09-11T21:01:13.058Z",
   "items": [
+    {
+      "id": "youtube-6pqzlvpuFwY",
+      "source": "youtube",
+      "sourceId": "6pqzlvpuFwY",
+      "title": "Finally playing Detroit: Become Human! What should I know?",
+      "url": "https://www.youtube.com/shorts/6pqzlvpuFwY",
+      "type": "short",
+      "date": "2026-09-11T17:27:21+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/6pqzlvpuFwY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-MWvSc7Z3ebM",
       "source": "youtube",
