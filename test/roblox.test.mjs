@@ -106,11 +106,13 @@ test("Roblox Zone lives on its own page, not inside Free Games", async () => {
   assert.match(page, /href="roblox\.html" class="active"/, "the Roblox tab is marked as the current page");
 
   assert.ok(!/robloxZone|roblox\.js/.test(freeGames), "free-games.html no longer carries the Roblox section");
-  assert.match(freeGames, /href="roblox\.html"/, "free games still links to the Roblox page");
+  // Parked for a future update: the page is kept, but nothing links to it yet.
+  assert.ok(!/href="roblox\.html"/.test(freeGames), "free games does not link to a parked page");
   assert.ok(!/free-games\.html#roblox/.test(freeGames), "no stale in-page anchor left behind");
 
-  assert.match(index, /href="roblox\.html"/, "the homepage links to the Roblox page");
+  assert.ok(!/href="roblox\.html"/.test(index), "the homepage does not link to a parked page");
   assert.ok(!/free-games\.html#roblox/.test(index));
+  assert.ok(!/robloxZone|roblox\.js/.test(index), "the homepage teaser card is gone");
 });
 
 test("the homepage card links to the standalone Roblox page", () => {

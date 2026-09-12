@@ -4,7 +4,7 @@
    • content/*.json + HTML: network-first so fresh deals always win.
    • /admin is never touched (CMS must always be live).
    ========================================================================= */
-const VERSION = "sgu-v4";
+const VERSION = "sgu-v5";
 const CORE = [
   "./",
   "index.html",

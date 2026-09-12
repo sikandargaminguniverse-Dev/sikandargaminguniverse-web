@@ -101,6 +101,23 @@ test("structured data: Person + Organization + WebSite, cross-linked", async () 
   assert.ok(head);
 });
 
+test("Roblox Zone is parked: live pages do not link to it", async () => {
+  // Roblox is a future project — roblox.html stays in the repo, but nothing in
+  // the live navigation points at it until it is switched back on.
+  const live = ["index.html", "videos.html", "free-games.html", "offers.html",
+    "giveaways.html", "always-free.html", "about.html", "404.html"];
+  for (const page of live) {
+    const html = await read(page);
+    assert.ok(!/href="roblox\.html"/.test(html), `${page} must not link to the parked Roblox page`);
+  }
+  const sitemap = await read("sitemap.xml");
+  assert.ok(!sitemap.includes("roblox.html"), "parked page is out of the sitemap");
+
+  const parked = await read("roblox.html");
+  assert.ok(/name="robots" content="noindex/.test(parked), "parked page is noindexed");
+  assert.ok(parked.includes("ON HOLD"), "the file still documents how to relaunch it");
+});
+
 test("the same brand file feeds the sitemap and manifest", async () => {
   const sitemap = await read("sitemap.xml");
   const manifest = JSON.parse(await read("manifest.webmanifest"));

@@ -623,7 +623,6 @@ section[id]{ scroll-margin-top: 84px; }
 <script src="daytheme.js?v=1" defer></script>
 <script src="content.js"></script>
 <script src="games.js?v=15"></script>
-<script src="roblox.js?v=2"></script>
 <script src="videos.js?v=2"></script>
 </head>
 <body>
@@ -640,7 +639,6 @@ section[id]{ scroll-margin-top: 84px; }
       <a href="#videos">Videos</a>
       <a href="free-games.html">Free Games</a>
       <a href="offers.html">Offers</a>
-      <a href="roblox.html">Roblox</a>
       <a href="voice.html">Voice</a>
       <a href="#loadout">Loadout</a>
       <a href="#socials">Socials</a>
@@ -718,9 +716,6 @@ section[id]{ scroll-margin-top: 84px; }
       <a href="offers.html" class="btn-gamer btn-small">▸ See all hot deals</a>
     </div>
   </div>
-
-  <!-- Roblox Zone teaser: top free items + one experience to try this week -->
-  <div class="roblox-home-card" id="robloxHomeCard" hidden></div>
 
   <a href="giveaways.html" class="btn-gamer btn-small" style="margin-top:14px;">🎁 Enter the giveaways vault</a>
   <a href="always-free.html" class="btn-gamer btn-small" style="margin-top:14px;">♾️ Always-free arcade</a>
@@ -1797,17 +1792,6 @@ window.SITE_CONFIG = {
   function rememberCurrentGames() {
     try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (error) {}
   }
-})();
-</script>
-<script>
-(function () {
-  var card = document.getElementById("robloxHomeCard");
-  if (!card || !window.SGURoblox) return;
-  window.SGURoblox.ready.then(function (results) {
-    if (!results[0] || (!results[0].items || []).length) return;
-    card.hidden = false;
-    window.SGURoblox.renderHomeCard(card, results[0]);
-  });
 })();
 </script>
 <script src="intel.js?v=6" defer></script>
