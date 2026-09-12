@@ -1,7 +1,7 @@
 {
   "name": "Sikandar Gaming Universe",
   "short_name": "SGU",
-  "description": "Free games, hot deals, giveaways, gear and the SGU channel — refreshed daily.",
+  "description": "Free games, hot deals, giveaways, gear and videos from Sikandar \u2014 refreshed daily.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

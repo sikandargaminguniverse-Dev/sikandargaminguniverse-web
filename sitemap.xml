@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Updated 2026-09-01. Swap the domain below for yours when the site moves. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sikandar.in/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sikandar.in/about.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sikandar.in/free-games.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sikandar.in/offers.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sikandar.in/giveaways.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sikandar.in/always-free.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://sikandar.in/roblox.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sikandar.in/videos.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+</urlset>

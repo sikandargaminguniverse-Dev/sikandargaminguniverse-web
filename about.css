@@ -1,0 +1,138 @@
+/* =========================================================================
+   About page — profile card, bio, facts, FAQ
+   ========================================================================= */
+.about-section{
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+  display: grid;
+  gap: 18px;
+}
+.about-card{
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 22px;
+}
+.about-card[hidden]{ display: none; }
+
+/* ---- profile ---- */
+.about-profile{
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  background: linear-gradient(135deg, rgba(255, 177, 0, .10), rgba(18, 22, 29, .92));
+}
+.about-avatar{
+  width: 120px; height: 120px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--amber);
+  background: var(--panel-2);
+  display: grid;
+  place-items: center;
+}
+.about-avatar img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-profile-text{ display: grid; gap: 6px; }
+.about-name{ font: 700 28px/1.15 var(--font-display); margin: 0; }
+.about-handle{ margin: 0; color: var(--cyan); font: 500 13px/1.3 var(--font-mono); }
+.about-role{ margin: 0; color: var(--amber); font: 600 12px/1.3 var(--font-mono); letter-spacing: .04em; }
+.about-bio{ margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.about-socials{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.about-social{
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+}
+.about-social:hover{ border-color: var(--amber); color: var(--amber); }
+.about-social-icon{ font-size: 13px; }
+.about-social-name{ font-weight: 700; }
+.about-social-handle{ color: var(--muted); font: 500 11px/1 var(--font-mono); }
+
+/* ---- sections ---- */
+.about-heading{
+  font: 700 18px/1.3 var(--font-display);
+  margin: 0 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.about-paragraph{
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.about-paragraph:last-child{ margin-bottom: 0; }
+.about-note{ margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+
+/* ---- facts ---- */
+.about-facts{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.about-fact{
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 14px;
+  display: grid;
+  gap: 5px;
+}
+.about-fact-label{
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .1em;
+  color: var(--amber);
+}
+.about-fact-value{ font-size: 13px; }
+
+/* ---- creations ---- */
+.about-creations{ display: grid; gap: 12px; }
+.about-creation{
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+.about-creation-title{ font: 700 15px/1.3 var(--font-display); margin: 0; }
+.about-creation-text{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.about-creation-link{ color: var(--cyan); font-size: 13px; text-decoration: none; justify-self: start; }
+.about-creation-link:hover{ text-decoration: underline; }
+
+/* ---- FAQ ---- */
+.about-faq{ display: grid; gap: 8px; }
+.about-faq-item{
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 12px 14px;
+}
+.about-faq-question{
+  cursor: pointer;
+  font: 600 14px/1.4 var(--font-body);
+  color: var(--text);
+  list-style: none;
+}
+.about-faq-question::-webkit-details-marker{ display: none; }
+.about-faq-question::before{ content: "＋ "; color: var(--amber); }
+.about-faq-item[open] .about-faq-question::before{ content: "− "; }
+.about-faq-answer{
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.about-contact-line{ margin: 0 0 6px; font-size: 14px; }
+
+@media (max-width: 640px){
+  .about-section{ padding: 8px 16px 40px; }
+  .about-card{ padding: 18px; }
+  .about-profile{ grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .about-socials{ justify-content: center; }
+  .about-facts{ grid-template-columns: 1fr; }
+}

@@ -618,6 +618,7 @@ section[id]{ scroll-margin-top: 84px; }
 
 <link rel="stylesheet" href="listings.css?v=15">
 <link rel="stylesheet" href="experience.css">
+<script src="brand.js?v=1" defer></script>
 <script src="experience.js" defer></script>
 <script src="daytheme.js?v=1" defer></script>
 <script src="content.js"></script>
@@ -644,6 +645,7 @@ section[id]{ scroll-margin-top: 84px; }
       <a href="#loadout">Loadout</a>
       <a href="#socials">Socials</a>
       <a href="#boss">Boss Fight</a>
+      <a href="about.html">About</a>
     </nav>
   </div>
 </header>
@@ -841,12 +843,22 @@ window.SITE_CONFIG = {
 
 (async function () {
   const cfg = window.SITE_CONFIG || {};
-  const profile = cfg.profile || {};
+  // content/brand.json is the single source of truth — the values baked into
+  // this page are only a fallback so the hero never renders empty.
+  const brand = window.SGUBrand ? await window.SGUBrand.ready : null;
+  const profile = Object.assign({}, cfg.profile || {});
+  if (brand) {
+    if (brand.name) profile.name = brand.name;
+    if (brand.brand) profile.brand = brand.brand;
+    if (brand.handle) profile.handle = brand.handle;
+    if (brand.tagline) profile.tagline = brand.tagline;
+    if (brand.photo) profile.avatar = brand.photo;
+  }
   setText("nameText", profile.name);
   setText("handleText", profile.handle);
   setText("taglineText", profile.tagline);
-  setText("footerName", profile.name);
-  document.title = profile.name || document.title;
+  setText("footerName", profile.brand || profile.name);
+  document.title = profile.brand || profile.name || document.title;
   if (profile.avatar) document.getElementById("avatarImg").src = profile.avatar;
   document.getElementById("yearText").textContent = new Date().getFullYear();
 

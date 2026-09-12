@@ -1,0 +1,77 @@
+{
+  "_note": "Single source of truth for the Sikandar brand. Every page reads this file, so the name, photo, description and links stay identical everywhere. Empty fields are skipped — fill creations[] when the name is decided.",
+  "name": "Sikandar",
+  "brand": "Sikandar Gaming Universe",
+  "handle": "@SikandarGamingUniverse",
+  "alternateName": "Sikandar Gaming Universe",
+  "jobTitle": "Social Media Creator",
+  "role": "Gaming content creator",
+  "tagline": "Free games, honest deals and daily drops — welcome to the squad. 🎮",
+  "shortDescription": "Gaming creator behind Sikandar Gaming Universe — free games, deals, Roblox and daily drops.",
+  "description": "Sikandar is a social media creator and gaming content creator. He posts videos and Shorts about free games, real game deals, Roblox and BGMI, and runs Sikandar Gaming Universe — a site that tracks free games, offers and giveaways and refreshes them every single day.",
+  "photo": "assets/logo.png",
+  "logo": "assets/logo.png",
+  "siteUrl": "",
+  "location": {
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "addressCountry": "IN"
+  },
+  "knowsAbout": [
+    "Free games",
+    "Game deals and discounts",
+    "Roblox",
+    "BGMI",
+    "Steam",
+    "Epic Games Store",
+    "Gaming giveaways",
+    "YouTube Shorts",
+    "Gaming gear"
+  ],
+  "socials": [
+    { "platform": "YouTube", "url": "https://www.youtube.com/@SikandarGamingUniverse" },
+    { "platform": "Instagram", "url": "https://www.instagram.com/sikandargaminguniverse" },
+    { "platform": "Discord", "url": "https://discord.gg/XQ7BvyUQr7" }
+  ],
+  "creations": [],
+  "contact": {
+    "email": "",
+    "business": ""
+  },
+  "facts": [
+    { "label": "Daily drops", "value": "Free games and offers refreshed every morning" },
+    { "label": "Roblox picks", "value": "Three new experiences every Monday" },
+    { "label": "Voice rooms", "value": "Six open rooms plus OG Corner for the squad" },
+    { "label": "Based in", "value": "Bengaluru, India" }
+  ],
+  "about": {
+    "heading": "Who is Sikandar?",
+    "paragraphs": [
+      "Sikandar is a social media creator and gaming content creator. He makes videos and Shorts about the things gamers actually hunt for — free games worth claiming before they expire, real discounts on Steam and Epic, Roblox experiences worth trying, and gameplay that is simply fun to watch.",
+      "Sikandar Gaming Universe is his own corner of the internet: one place where the free games, offers and giveaways are checked and refreshed every single day, instead of scattered across a dozen sites that go stale.",
+      "Everything here is built for players in India — prices in rupees, deals that can actually be redeemed here, and picks that work on a phone as well as a PC."
+    ]
+  },
+  "faq": [
+    {
+      "question": "Who is Sikandar?",
+      "answer": "Sikandar is a social media creator and gaming content creator who makes videos and Shorts about free games, real game deals, Roblox and BGMI."
+    },
+    {
+      "question": "What is Sikandar Gaming Universe?",
+      "answer": "It is Sikandar's website — a daily-updated list of free games, offers and giveaways, plus Roblox picks, gaming gear and the voice rooms where the community plays together."
+    },
+    {
+      "question": "What kind of content does Sikandar make?",
+      "answer": "Short-form and long-form gaming videos: free game claims, deal hunting on Steam and Epic, Roblox experiences, BGMI gameplay, and honest gear picks."
+    },
+    {
+      "question": "How often is the site updated?",
+      "answer": "Free games, offers and giveaways refresh automatically every day. Roblox experiences rotate every Monday, and new videos appear as soon as they are published."
+    },
+    {
+      "question": "Where can I follow Sikandar?",
+      "answer": "YouTube, Instagram and Discord — every official link is listed on this page."
+    }
+  ]
+}
