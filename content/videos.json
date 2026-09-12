@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-12T18:27:06.355Z",
+  "lastUpdated": "2026-09-12T22:21:36.996Z",
   "items": [
+    {
+      "id": "youtube-oWCwr0L7Mn8",
+      "source": "youtube",
+      "sourceId": "oWCwr0L7Mn8",
+      "title": "I Watched Streamers Get DESTROYED by Campers…! 😭💀",
+      "url": "https://www.youtube.com/watch?v=oWCwr0L7Mn8",
+      "type": "long",
+      "date": "2026-09-12T20:42:10+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/oWCwr0L7Mn8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-LnBRdM78jVc",
       "source": "youtube",
