@@ -1,0 +1,29 @@
+# TEMPORARY diagnostic — removed once the listing sources are fixed.
+name: Probe listing sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Probe every candidate storefront endpoint
+        run: |
+          node scripts/probe-sources.mjs 2>&1 | tee tmp-probe-log.txt
+      - name: Commit the probe results
+        run: |
+          git config user.name "arena-agent"
+          git config user.email "arena-agent@users.noreply.github.com"
+          mkdir -p tmp
+          cp tmp-probe-log.txt tmp/probe-log.txt
+          git add tmp/probe.json tmp/probe-log.txt
+          git commit -m "tmp: source probe results" || echo "nothing to commit"
+          git push || echo "nothing to push"
