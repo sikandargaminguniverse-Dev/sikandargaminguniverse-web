@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-13T04:54:36.594Z",
+  "lastUpdated": "2026-09-13T11:58:49.078Z",
   "items": [
+    {
+      "id": "youtube-bwUD9cp_sQ8",
+      "source": "youtube",
+      "sourceId": "bwUD9cp_sQ8",
+      "title": "Blox fruit grinding and enjoying sea 1 rework",
+      "url": "https://www.youtube.com/watch?v=bwUD9cp_sQ8",
+      "type": "long",
+      "date": "2026-09-13T07:26:26+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/bwUD9cp_sQ8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-oWCwr0L7Mn8",
       "source": "youtube",
