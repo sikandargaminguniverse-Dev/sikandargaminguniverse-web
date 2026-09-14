@@ -1,3 +1,5 @@
+> **Release-scope update:** the user approved merging the supported-source version and leaving the rest for later. See `MERGE_READINESS.md` for active/deferred sources. The full-coverage gate and validation counts below are historical.
+
 # Listing checks — problems found
 
 > **Follow-up:** see `PRIORITY_REVIEW.md` for the latest transcript alignment,

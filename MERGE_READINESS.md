@@ -1,6 +1,16 @@
 # Merge readiness — 14 September 2026
 
-The user now authorizes **solve and merge**, superseding the earlier hold. The requested full-source acceptance criteria have not all been met; no merge has been performed.
+## Accepted release scope
+
+The user subsequently approved **“ok now merge and leave it for other”** after the supported-source recommendation. The full-source gate is superseded for this release: Steam/GOG automatic offers and available free-game feeds proceed; CheapShark and direct Epic paid work are deferred, not solved.
+
+- Collector, audit and PR network checks make **no requests** to deferred providers. Adapter code is retained for a future approved integration.
+- CheapShark/direct-Epic-paid saved records are excluded from public lists, rendering and trending picks. The collector preserves those records unchanged, outside expiry cleanup and deduplication; it does not renew their verification times.
+- Reports explicitly show `enabled: false`, `deferred: true`, `complete: false`. Deferred sources are informational exclusions, not falsely successful checks. Failures in active sources remain failures.
+- Automatic offer coverage is disclosed on the Offers page. No promise of every-store coverage.
+- Photo, creator-of details, Roblox, voice and watch-hour additions remain deferred.
+
+Final active-source CI and merge outcome are recorded on PR #14. The sections below retain the investigation evidence and the work intentionally left for later.
 
 ## Fixed this follow-up
 

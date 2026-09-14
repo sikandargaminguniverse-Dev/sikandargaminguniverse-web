@@ -1,5 +1,6 @@
 // Read-only network preflight. A page sample is NOT a catalogue completeness check.
 import { mkdir, writeFile } from 'node:fs/promises';
+import { deferredStatus } from './listing-policy.mjs';
 import { request, parseSteamSearch, parseGogPage } from './store-sources.mjs';
 import { CHEAPSHARK_STORES_URL, STEAM_SPECIALS_URL, EPIC_PROMOTIONS_URL, GAMERPOWER_API_URL } from './update-gamerpower.mjs';
 const query = '{Catalog{searchStore(country:"IN",allowCountries:"IN",locale:"en-US",category:"games/edition/base",onSale:true,count:2,start:0){elements{id namespace title productSlug offerType categories{path} catalogNs{mappings{pageSlug pageType}} keyImages{type url} price(country:"IN"){totalPrice{originalPrice discountPrice currencyCode currencyInfo{decimals}} lineOffers{appliedRules{endDate}}}} paging{count total}}}}';
@@ -17,7 +18,7 @@ const sources = [
 ];
 await mkdir('.listing-audit/preflight', { recursive: true });
 const annotation = (title, value) => console.log(`::notice title=${title}::${JSON.stringify(value).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
-const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
+const reports = await Promise.all(sources.filter(([name]) => !name.startsWith('cheapshark') && !name.startsWith('epic-paid')).map(async ([name, url, valid]) => {
   try {
     const fetchImpl = (url, init) => fetch(name === 'epic-paid-post' ? 'https://store.epicgames.com/graphql' : url, { ...init, ...(name === 'epic-paid-post' ? { method: 'POST', body: JSON.stringify({ query }) } : {}), headers: { ...init.headers, ...(name.startsWith('epic-paid') ? { referer: 'https://store.epicgames.com/', origin: 'https://store.epicgames.com', 'content-type': 'application/json' } : {}) } });
     const { data, headers } = await request(url, fetchImpl, false, { attempts: 2, deadline: Date.now() + 60000, withResponse: true });
@@ -30,7 +31,7 @@ const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
     return { name, ok: true, url };
   } catch (error) { return { name, ok: false, url, error: error.message }; }
 }));
-await writeFile('.listing-audit/preflight/summary.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'Read-only page samples, not full catalogue coverage', reports }, null, 2));
+await writeFile('.listing-audit/preflight/summary.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'Read-only active-source samples, not full catalogue coverage', deferred: ['cheapshark', 'epic-paid-direct'].map(name => ({ name, ...deferredStatus(name) })), reports }, null, 2));
 console.log(JSON.stringify(reports, null, 2));
 annotation('Store preflight', reports.map(({ name, ok, error }) => ({ name, ok, error })));
 if (reports.some(report => !report.ok)) process.exitCode = 1;

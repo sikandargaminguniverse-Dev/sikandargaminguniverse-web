@@ -42,7 +42,7 @@ test('saved-data audit detects invalid paid/free prices, duplicates, stale feeds
 });
 
 test('same game on the same store can match across sources but not across editions or stores', () => {
-  const saved = { offer: collection([{ ...base, source: 'cheapshark', sourceId: 'other', title: 'GAME!' }]) };
+  const saved = { offer: collection([{ ...base, source: 'steam', sourceId: 'other', title: 'GAME!' }]) };
   const result = compareCoverage(saved, [snapshot({ offer: [base, { ...base, sourceId: '2', title: 'Game Deluxe' }, { ...base, sourceId: '3', store: 'GOG', url: 'https://www.gog.com/en/game/game' }] })], ['offer'], now);
   assert.equal(result.matched, 1);
   assert.equal(result.findings.filter(f => f.code === 'missing-listing').length, 2);
@@ -107,7 +107,7 @@ test('site checker catches broken local files without treating external links as
   assert.ok(!JSON.stringify(found).includes('not-a-tag'));
 }));
 
-test('live adapters compare free promotions separately from permanent zero-price rows (offline fixtures)', async () => workspace(async root => {
+test('active adapters complete while CheapShark is deferred without requests (offline fixtures)', async () => workspace(async root => {
   const fixtures = JSON.parse(await readFile(new URL('fixtures/store-catalogues.json', import.meta.url)));
   const urls = [];
   const results = await fetchSnapshots('free', { free: collection([]) }, { root, now, clock: () => now, delayMs: 0, retryDelayMs: 0, fetchImpl: async url => {
@@ -122,11 +122,11 @@ test('live adapters compare free promotions separately from permanent zero-price
     else data = [];
     return { ok: true, json: async () => data, text: async () => '<div class="apphub_AppName">Fixture game, no trial</div>' };
   } });
-  assert.ok(results.every(result => result.complete));
+  assert.ok(results.filter(result => !result.deferred).every(result => result.complete));
   const cheap = results.find(result => result.name === 'cheapshark');
-  assert.deepEqual(cheap.free.map(item => item.title), ['Paid Game Free']);
-  assert.deepEqual(cheap.f2p.map(item => item.title), ['Permanent']);
-  assert.ok(urls.some(url => url.includes('upperPrice=0') && url.includes('pageNumber=0')));
+  assert.equal(cheap.deferred, true);
+  assert.equal(cheap.complete, false);
+  assert.ok(!urls.some(url => url.includes('cheapshark')));
 }));
 
 test('read-only bots retry incomplete comparisons, preserve content, and save every pass', async () => workspace(async root => {
@@ -202,7 +202,7 @@ test('explicit permanent free-to-play records are flagged in limited-time Free G
   assert.ok(codes(result).includes('permanent-in-free-games'));
 });
 
-test('a successful aggregator is never reported as complete direct Epic paid coverage', async () => workspace(async root => {
+test('deferred providers are explicitly excluded, never marked verified', async () => workspace(async root => {
   const snapshots = await fetchSnapshots('offers', { offer: collection([]) }, { root, now, clock: () => now, delayMs: 0, retryDelayMs: 0, fetchImpl: async url => {
     let data = [];
     if (String(url).includes('/stores')) data = [{ storeID: '1', storeName: 'Steam' }];
@@ -211,11 +211,14 @@ test('a successful aggregator is never reported as complete direct Epic paid cov
     else if (String(url).includes('featuredcategories')) data = { specials: { items: [] } };
     return { ok: true, json: async () => data };
   } });
-  assert.equal(snapshots.find(source => source.name === 'cheapshark').complete, true);
+  assert.equal(snapshots.find(source => source.name === 'cheapshark').deferred, true);
   const epic = snapshots.find(source => source.name === 'epic-paid-direct');
   assert.equal(epic.complete, false);
-  assert.equal(epic.scope, 'aggregated-only');
-  assert.equal(statusFor(compareCoverage({ offer: collection([]) }, snapshots, ['offer'], now).findings), 'incomplete');
+  assert.equal(epic.scope, 'deferred');
+  assert.equal(epic.enabled, false);
+  const findings = compareCoverage({ offer: collection([]) }, snapshots, ['offer'], now).findings;
+  assert.equal(statusFor(findings), 'ok', 'active-source checks are scoped to the accepted release');
+  assert.equal(findings.filter(f => f.code === 'source-deferred').length, 2);
 }));
 
 

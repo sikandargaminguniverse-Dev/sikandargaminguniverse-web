@@ -19,7 +19,9 @@ test('full updater writes separate source collections and preserves manual edits
     const module = new URL('../scripts/update-gamerpower.mjs', import.meta.url).href;
     const script = `
       const fixtures = ${JSON.stringify(fixtures)};
+      const requested = [];
       globalThis.fetch = async (url) => {
+        requested.push(String(url));
         let data = [];
         if (String(url).includes('featuredcategories')) data = { specials: { items: [] } };
         else if (String(url).includes('freeGamesPromotions')) data = { data: { Catalog: { searchStore: { elements: [] } } } };
@@ -34,6 +36,7 @@ test('full updater writes separate source collections and preserves manual edits
         return { ok: true, json: async () => data, text: async () => '<html></html>' };
       };
       await (await import(${JSON.stringify(module)})).main();
+      if (requested.some(url => url.includes('cheapshark') || url.includes('/graphql'))) throw new Error('Deferred network request');
     `;
     await exec(process.execPath, ['--input-type=module', '-e', script], { cwd: directory, timeout: 20000 });
     const free = JSON.parse(await readFile(join(directory, 'content/free-games.json')));
@@ -46,12 +49,16 @@ test('full updater writes separate source collections and preserves manual edits
     assert.equal(free.sourceStatus.gog.complete, true);
     assert.equal(free.collectionRun.minimumOfferDiscount, 50);
     assert.equal(free.collectionRun.budgetMinutes, 115);
-    assert.equal(offers.items.some(item => item.title === 'Old popular 25% deal'), false);
+    assert.deepEqual(offers.items.find(item => item.title === 'Old popular 25% deal'), { source: 'cheapshark', sourceId: 'old', title: 'Old popular 25% deal', discountPercent: 25, originalPrice: '100', salePrice: '75' }, 'deferred records stay unchanged for later');
+    assert.equal(offers.sourceStatus.cheapshark.deferred, true);
+    assert.equal(offers.sourceStatus.cheapshark.complete, false);
+    assert.equal(offers.sourceStatus['epic-paid-direct'].deferred, true);
     assert.equal(offers.items.some(item => item.title === 'Editor record' && item.manualOverride), true);
-    assert.ok(offers.items.filter(item => !item.manualOverride).every(item => item.discountPercent >= 50 && item.discountPercent <= 99));
-    assert.ok(free.items.some(item => item.title === 'Discount 100' && item.accessKind === 'free-to-keep'));
+    assert.ok(offers.items.filter(item => !item.manualOverride && item.source !== 'cheapshark').every(item => item.discountPercent >= 50 && item.discountPercent <= 99));
+    assert.equal(free.items.some(item => item.title === 'Discount 100'), false, 'no new deferred-provider items collected');
     const f2p = JSON.parse(await readFile(join(directory, 'content/free-to-play.json')));
-    assert.ok(f2p.items.some(item => item.title === 'Permanent Zero' && item.provenFree));
+    assert.equal(f2p.items.some(item => item.title === 'Permanent Zero'), false);
+    assert.ok(f2p.items.some(item => item.source === 'curated-f2p'));
     assert.equal(f2p.items.some(item => item.title === 'Discount 100'), false);
     assert.ok(free.items.filter(x => x.source !== 'manual').every(x => x.lastVerified));
     assert.equal(new Set(free.items.map(x => x.source + ':' + x.sourceId)).size, free.items.length);

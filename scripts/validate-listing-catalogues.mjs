@@ -1,5 +1,6 @@
 // Read-only full pagination check for integrated Steam/GOG/CheapShark adapters.
 // Does not publish content. Epic direct paid coverage remains a separate gate.
+import { deferredStatus } from './listing-policy.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { request, collectionBudgetMs, fetchCheapSharkPages, fetchSteamSearch, fetchGogPages, steamSearchListings, normalizeGog, STEAM_SEARCH_DELAY_MS } from './store-sources.mjs';
 import { CHEAPSHARK_STORES_URL, CHEAPSHARK_DEALS_URL, normalizeCheapSharkDeals } from './update-gamerpower.mjs';
@@ -25,7 +26,7 @@ const jobs = [
     return { result, offers: normalizeCheapSharkDeals(result.items, stores), free: [] };
   }]
 ];
-const reports = await Promise.all(jobs.map(async ([source, run]) => {
+const reports = await Promise.all(jobs.filter(([source]) => source !== 'cheapshark').map(async ([source, run]) => {
   try {
     const data = await run();
     await writeFile(`${dir}/${source}.json`, JSON.stringify(data));
@@ -34,7 +35,7 @@ const reports = await Promise.all(jobs.map(async ([source, run]) => {
       sample: data.offers.slice(0, 2).map(({ title, salePrice, originalPrice, priceCurrency, discountPercent, url }) => ({ title, salePrice, originalPrice, priceCurrency, discountPercent, url })) };
   } catch (error) { return { source, complete: false, error: error.message }; }
 }));
-const summary = { checkedAt: new Date().toISOString(), scope: 'Full pagination within bounded budget for these three adapters only; not all stores, Epic direct paid, trial pages or end-to-end publication validation.', reports };
+const summary = { checkedAt: new Date().toISOString(), scope: 'Full pagination within bounded budget for active Steam/GOG adapters only; not all stores, trial pages or end-to-end publication validation.', deferred: ['cheapshark', 'epic-paid-direct'].map(name => ({ name, ...deferredStatus(name) })), reports };
 await writeFile(`${dir}/summary.json`, JSON.stringify(summary, null, 2));
 for (const report of reports) console.log(`::notice title=Catalogue validation::${JSON.stringify(report).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
 if (reports.some(report => !report.complete)) process.exitCode = 1;

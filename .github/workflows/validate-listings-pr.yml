@@ -28,7 +28,7 @@ jobs:
       - run: npm test && npm run check
 
   source-preflight:
-    name: Read-only store network preflight
+    name: Active-source network preflight
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -49,7 +49,7 @@ jobs:
           retention-days: 7
 
   catalogue-validation:
-    name: Read-only full catalogue pagination
+    name: Active Steam/GOG catalogue pagination
     needs: regression
     runs-on: ubuntu-latest
     timeout-minutes: 15

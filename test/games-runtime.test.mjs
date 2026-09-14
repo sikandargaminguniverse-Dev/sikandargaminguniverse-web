@@ -316,3 +316,15 @@ test('mixed-type priority sorting is independent of input order and retains non-
     assert.deepEqual(rows, original, 'sorting must not mutate saved data');
   }
 });
+
+
+test('supported-source release holds deferred deals out of public lists without deleting records', () => {
+  const previous = window.GAMES_DATA;
+  try {
+    for (const type of ['offer', 'free', 'f2p', 'giveaway']) {
+      window.GAMES_DATA = ['cheapshark', 'cheapshark-free', 'epic-paid-direct', 'steam-search', 'epic', 'gog', 'manual'].map(source => ({ source, type, title: source, url: 'https://example.test/', discountPercent: 75, manualOverride: true }));
+      assert.deepEqual(window.GamesUtils.byType(type).map(item => item.source), ['steam-search', 'epic', 'gog', 'manual']);
+      assert.equal(window.GAMES_DATA.length, 7);
+    }
+  } finally { window.GAMES_DATA = previous; }
+});

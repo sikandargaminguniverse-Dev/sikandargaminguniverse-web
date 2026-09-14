@@ -1,3 +1,5 @@
+> **Release-scope update:** the user approved merging the supported-source version and leaving the rest for later. See `MERGE_READINESS.md` for active/deferred sources. The full-coverage gate and validation counts below are historical.
+
 # Sikandar — transcript alignment and merge gate
 
 **14 September 2026. Merge gate: BLOCKED.**

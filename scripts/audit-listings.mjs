@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir, readdir, stat } from 'node:fs/promises';
 import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
+import { isDeferredListing, isDeferredSource, deferredStatus } from './listing-policy.mjs';
 import { fileCheckpoint } from './listing-checkpoints.mjs';
 import { request, fetchCheapSharkPages, fetchSteamSearch, fetchGogPages, steamSearchListings, normalizeGog, normalizeSteamFree, checkSteamTrials, eligibleOffer, freeAccessKind, STEAM_SEARCH_DELAY_MS } from './store-sources.mjs';
 import { normalizeCheapSharkDeals, normalizeCheapSharkFreeGames, normalizeSteamSpecials, normalizeEpicFreeGames, generatedGamerPowerItem, applyLaunchGate, isoDate, normalizeTitleKey, CHEAPSHARK_STORES_URL, CHEAPSHARK_DEALS_URL, CHEAPSHARK_F2P_DEALS_URL, STEAM_SPECIALS_URL, EPIC_PROMOTIONS_URL, GAMERPOWER_API_URL, directStoreUrl } from './update-gamerpower.mjs';
@@ -21,6 +22,7 @@ export function discount(item) {
   return number(item.discountPercent) || number(String(item.discount || '').match(/([\d.]+)\s*%/)?.[1]);
 }
 export function visible(item, kind, collection, now) {
+  if (isDeferredListing(item)) return false;
   if (!item?.title || !item.url || item.hidden || item.active === false || item.provenFree === false) return false;
   if (Date.parse(item.endDate) <= now || Date.parse(item.startsAt) > now) return false;
   const verified = Date.parse(item.lastVerified || collection.lastUpdated);
@@ -77,11 +79,13 @@ export function auditSaved(collections, now = Date.now(), kinds = Object.keys(CO
     if (!Number.isFinite(updated) || now - updated > 48 * 3600000 || updated > now + 5 * 60000) findings.push(finding('warning', 'stale-collection', `${COLLECTIONS[kind]}.json has no valid recent refresh (48-hour limit).`, { kind, lastUpdated: collection.lastUpdated || null }));
     if (!collection.sourceStatus || !Object.keys(collection.sourceStatus).length) findings.push(finding('unverified', 'missing-coverage-status', 'The saved file has no source coverage report.', { kind }));
     for (const [source, status] of Object.entries(collection.sourceStatus || {})) {
+      if (isDeferredSource(source)) { findings.push(finding('info', 'source-deferred', deferredStatus(source).reason, { kind, source })); continue; }
       if (status.complete !== true) findings.push(finding('unverified', 'collection-source-incomplete', `${source}: ${status.error || 'collection was incomplete'}`, { kind, source }));
     }
     const seen = new Set();
     let visibleCount = 0;
     for (const item of collection.items) {
+      if (isDeferredListing(item)) continue;
       const detail = { kind, title: item.title || '(untitled)', id: item.id || item.sourceId, url: item.url };
       if (!item.title || !/^https?:\/\//i.test(item.url || '')) findings.push(finding('error', 'invalid-listing', 'Missing title or valid HTTP(S) destination.', detail));
       if (item.id) {
@@ -116,13 +120,14 @@ export function auditSaved(collections, now = Date.now(), kinds = Object.keys(CO
 export function compareCoverage(collections, snapshots, kinds, now = Date.now()) {
   const findings = [], verified = new Set();
   let observed = 0, matched = 0, editorialExclusions = 0;
-  const savedIndexes = Object.fromEntries(kinds.map(kind => [kind, indexRows(collections[kind]?.items || [], kind)]));
+  const savedIndexes = Object.fromEntries(kinds.map(kind => [kind, indexRows((collections[kind]?.items || []).filter(item => !isDeferredListing(item)), kind)]));
   const fresh = (item, snapshot) => {
     const time = Date.parse(item.lastVerified || item.collectedAt || snapshot.checkedAt);
     return Number.isFinite(time) && now - time <= 24 * 3600000 && time <= now + 5 * 60000;
   };
   const observedIndexes = Object.fromEntries(kinds.map(kind => [kind, indexRows(snapshots.flatMap(s => (s[kind] || []).filter(item => fresh(item, s))), kind)]));
   for (const snapshot of snapshots) {
+    if (isDeferredSource(snapshot.name)) { findings.push(finding('info', 'source-deferred', deferredStatus(snapshot.name).reason, { source: snapshot.name })); continue; }
     if (!snapshot.complete) findings.push(finding('unverified', 'audit-source-incomplete', `${snapshot.name}: ${snapshot.error || 'not all available pages were checked'}`, { source: snapshot.name, pagesCollected: snapshot.pagesCollected, count: snapshot.count }));
     for (const kind of kinds) for (const item of snapshot[kind] || []) {
       if (Date.parse(item.endDate) <= now || item.provenFree === false) continue;
@@ -199,7 +204,7 @@ export async function fetchSnapshots(bot, collections, options = {}) {
     trialCandidates.push(...candidates);
     return { offer: candidates.filter(item => !item.needsPagePrice), free: normalizeSteamFree(d, now) };
   });
-  const jobs = [cheap(), steamJob, gog(), featuredJob];
+  const jobs = [Promise.resolve({ name: 'cheapshark', ...deferredStatus('cheapshark') }), steamJob, gog(), featuredJob];
   if (bot === 'free') {
     jobs.push(single('epic', EPIC_PROMOTIONS_URL, d => Array.isArray(d?.data?.Catalog?.searchStore?.elements), d => ({ free: normalizeEpicFreeGames(d, { now }) })));
     jobs.push(single('gamerpower', GAMERPOWER_API_URL, Array.isArray, d => ({ free: d.filter(entry => entry?.id && entry.title && entry.status !== 'Inactive' && (!isoDate(entry.end_date) || Date.parse(isoDate(entry.end_date)) > now)).map(entry => generatedGamerPowerItem(entry)).filter(item => item.giveawayType === 'game') })));
@@ -215,7 +220,7 @@ export async function fetchSnapshots(bot, collections, options = {}) {
     }));
   }
   const results = await Promise.all(jobs.map((job, index) => job.catch(error => ({ name: ['cheapshark', 'steam-search', 'gog', 'steam-featured', 'epic', 'gamerpower', 'steam-trials'][index], complete: false, error: `Adapter failure: ${error.message}` }))));
-  if (bot === 'offers') results.push({ name: 'epic-paid-direct', complete: false, scope: 'aggregated-only', error: 'A complete direct Epic paid catalogue has not been verified. CheapShark matches are not evidence of every Epic offer.' });
+  if (bot === 'offers') results.push({ name: 'epic-paid-direct', ...deferredStatus('epic-paid-direct') });
   return results;
 }
 
@@ -281,6 +286,7 @@ export async function runAudit(bot, options = {}) {
   const base = loaded.findings.filter(f => bot === 'site' || kinds.includes(f.kind));
   const report = { version: 1, bot, startedAt: new Date(started).toISOString(), asOf: new Date(now).toISOString(), budgetMinutes: Math.min(MAX_AUDIT_MS, budget) / 60000, attempts: [], findings: [], limitations: [
     'Checks are against a saved checkout, not proof that Cloudflare has deployed that checkout.',
+    'CheapShark and direct Epic paid offers are deferred, not verified. Saved records are retained but excluded from display and active-source checks.',
     'Only integrated feeds are covered. Their catalogues can change while paging, and shared store parsers may miss changed markup.',
     'Missing from a feed is not proof of expiry. Blocked requests and unchecked listings are reported as unverified.',
     'No checkout/purchase tests, visual browser audit, or guarantee of region eligibility. Manual edits are never overwritten.'

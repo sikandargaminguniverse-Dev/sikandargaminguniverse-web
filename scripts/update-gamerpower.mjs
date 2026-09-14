@@ -4,6 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { isFamousTitle, eligibleOffer, endDate, freeAccessKind, fetchCheapSharkPages, collectionBudgetMs, checkSteamTrials, fetchSteamSearch, steamSearchListings, normalizeSteamFree, fetchGogPages, normalizeGog, request } from "./store-sources.mjs";
+import { isDeferredListing, deferredStatus } from "./listing-policy.mjs";
 import { fileCheckpoint } from "./listing-checkpoints.mjs";
 import { extractChannelId, parseAtomFeed } from "./update-youtube-videos.mjs";
 
@@ -975,25 +976,29 @@ export async function main() {
   const [freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
     FREE_GAMES_FILE, OFFERS_FILE, GIVEAWAYS_FILE, FREE_TO_PLAY_FILE, CHANNELS_FILE
   ].map(readCollection));
+  const held = new Map();
   for (const collection of [freeGames, offers, giveaways, freeToPlay]) {
+    held.set(collection, collection.items.filter(isDeferredListing));
+    collection.items = collection.items.filter(item => !isDeferredListing(item));
     collection.items = collection.items.map(item => item.source && item.source !== "manual" ? { ...item, lastVerified: item.lastVerified || collection.lastUpdated } : item);
   }
   const [entries, stores, steam, epic, rate, f2pDeals, band, search, gog] = await Promise.all([
     source("gamerpower", () => fetchJson(GAMERPOWER_API_URL, "GamerPower", fetch, { deadline }), Array.isArray),
-    source("stores", () => fetchJson(CHEAPSHARK_STORES_URL, "CheapShark stores", fetch, { deadline }), Array.isArray),
+    null, // CheapShark is deferred; retain adapter code without making requests.
     source("steam", () => fetchJson(STEAM_SPECIALS_URL, "Steam", fetch, { deadline }), data => Array.isArray(data?.specials?.items)),
     source("epic", () => fetchJson(EPIC_PROMOTIONS_URL, "Epic", fetch, { deadline }), data => Array.isArray(data?.data?.Catalog?.searchStore?.elements)),
     source("exchange-rate", () => fetchJson(USD_INR_RATE_URL, "Exchange rate", fetch, { deadline })),
-    fetchCheapSharkPages({ url: CHEAPSHARK_F2P_DEALS_URL, stop: () => false, deadline, checkpoint: checkpoint("cheapshark-f2p"), onProgress: progress("cheapshark-f2p") }),
-    fetchCheapSharkPages({ url: CHEAPSHARK_DEALS_URL, deadline, checkpoint: checkpoint("cheapshark"), onProgress: progress("cheapshark") }),
+    { ...deferredStatus("cheapshark-f2p"), items: [] },
+    { ...deferredStatus("cheapshark"), items: [] },
     fetchSteamSearch({ deadline, checkpoint: checkpoint("steam-search"), onProgress: progress("steam-search") }),
     fetchGogPages({ deadline, checkpoint: checkpoint("gog"), onProgress: progress("gog") })
   ]);
-  status.cheapshark = { ...band, items: undefined, complete: band.complete && !!stores, checkedAt, count: band.items.length, error: band.error || (!stores ? "Store directory unavailable" : undefined) };
+  status.cheapshark = deferredStatus("cheapshark");
+  status.stores = deferredStatus("stores");
+  status.f2p = deferredStatus("f2p");
+  status["epic-paid-direct"] = deferredStatus("epic-paid-direct");
   status["steam-search"] = { ...search, items: undefined, count: search.items.length, checkedAt };
   status.gog = { ...gog, items: undefined, count: gog.items.length, checkedAt };
-  status.f2p = { ...f2pDeals, items: undefined, complete: f2pDeals.complete && !!stores, count: f2pDeals.items.length, checkedAt };
-  status["epic-paid-direct"] = { complete: false, checkedAt, scope: "aggregated-only", error: "Epic paid offers currently come through CheapShark. A complete direct Epic paid catalogue has not been verified." };
 
   let freeItems = purgeExpiredListings(freeGames.items), offerItems = stripAutomatedGamerPowerOffers(purgeExpiredListings(offers.items));
   let lootItems = stripAutomatedFullGamesFromGiveaways(purgeExpiredListings(giveaways.items)), f2pItems = freeToPlay.items;
@@ -1054,6 +1059,9 @@ export async function main() {
   offerItems = offerItems.filter(item => item.manualOverride || item.source === "manual" || !item.source || eligibleOffer(item.title, Number(item.discountPercent)));
   for (const [file, previous, items] of [[FREE_GAMES_FILE, freeGames, freeItems], [OFFERS_FILE, offers, offerItems], [GIVEAWAYS_FILE, giveaways, lootItems], [FREE_TO_PLAY_FILE, freeToPlay, f2pItems]]) {
     const result = buildCollectionOutput(previous, sortCollection(dedupeByTitle(items)), checkedAt, conversion);
+    // Archived/deferred records are preserved byte-for-byte as objects, outside
+    // active deduplication and expiry filtering. Public rendering excludes them.
+    result.items.push(...held.get(previous));
     result.sourceStatus = status;
     result.collectionRun = { startedAt: checkedAt, finishedAt: new Date().toISOString(), budgetMinutes: collectionBudgetMs() / 60000, minimumOfferDiscount: 50 };
     await writeFile(file, JSON.stringify(result, null, 2) + "\n");

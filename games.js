@@ -723,7 +723,7 @@ window.GamesUtils = (function () {
   function renderList(containerEl, items, emptyText, options) {
     if (!containerEl) return;
     containerEl.textContent = "";
-    const list = (Array.isArray(items) ? items : []).filter(item => item && item.title && item.url && !isExpired(item));
+    const list = (Array.isArray(items) ? items : []).filter(item => item && !isDeferredListing(item) && item.title && item.url && !isExpired(item));
     if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "games-empty";
@@ -829,7 +829,7 @@ window.GamesUtils = (function () {
     const data = readTrends(); // One storage read per ranking, not one per game.
     let best = null, bestCount = 0;
     (Array.isArray(items) ? items : []).forEach(item => {
-      if (!item || item.hidden || item.active === false || isExpired(item)) return;
+      if (!item || isDeferredListing(item) || item.hidden || item.active === false || isExpired(item)) return;
       const count = countHits(data, kind, (kind === "videos" ? item.sourceId : item.id) || item.url, windowMs);
       if (count > bestCount) { best = item; bestCount = count; }
     });
@@ -844,11 +844,17 @@ window.GamesUtils = (function () {
     return Number.isFinite(verified) && (at ?? Date.now()) - verified > 7 * 86400000;
   }
 
+  // Keep saved data for later, but do not publish deferred-provider deals.
+  // Mirrors scripts/listing-policy.mjs; covered by release-scope regressions.
+  function isDeferredListing(item) {
+    return /^(?:cheapshark(?:-|$)|epic-paid-direct$)/i.test(String(item?.source || ""));
+  }
+
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
       // Always-free 60-day rule: games still inside their 60-day proof window
     // (provenFree === false) wait in the data but never reach the page.
-    return game && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && game.provenFree !== false && !isStale(game) && (!game.startsAt || Date.parse(game.startsAt) <= Date.now()) && !isExpired(game) && (type !== "offer" || (discountPercent(game) >= 50 && discountPercent(game) <= 99));
+    return game && !isDeferredListing(game) && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && game.provenFree !== false && !isStale(game) && (!game.startsAt || Date.parse(game.startsAt) <= Date.now()) && !isExpired(game) && (type !== "offer" || (discountPercent(game) >= 50 && discountPercent(game) <= 99));
     });
   }
 
