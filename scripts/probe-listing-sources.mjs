@@ -14,15 +14,18 @@ const sources = [
   ['epic-paid-direct', epic.href, d => !d?.errors?.length && Array.isArray(d?.data?.Catalog?.searchStore?.elements)]
 ];
 await mkdir('.listing-audit/preflight', { recursive: true });
+const annotation = (title, value) => console.log(`::notice title=${title}::${JSON.stringify(value).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
 const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
   try {
     const fetchImpl = (url, init) => fetch(url, { ...init, headers: { ...init.headers, ...(name === 'epic-paid-direct' ? { referer: 'https://store.epicgames.com/', origin: 'https://store.epicgames.com' } : {}) } });
     const data = await request(url, fetchImpl, false, { attempts: 2, deadline: Date.now() + 60000 });
     await writeFile(`.listing-audit/preflight/${name}.json`, JSON.stringify(data, null, 2));
-    if (!valid(data)) throw new Error('Unexpected response schema; inspect saved response');
+    if (['epic-paid-direct', 'steam-search', 'gog'].includes(name)) annotation(`${name} sample`, data);
+    if (!valid(data)) throw new Error(`Unexpected response schema: ${JSON.stringify(data?.errors || data).slice(0, 1000)}`);
     return { name, ok: true, url };
   } catch (error) { return { name, ok: false, url, error: error.message }; }
 }));
 await writeFile('.listing-audit/preflight/summary.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'Read-only page samples, not full catalogue coverage', reports }, null, 2));
 console.log(JSON.stringify(reports, null, 2));
+for (const report of reports) annotation('Store preflight', report);
 if (reports.some(report => !report.ok)) process.exitCode = 1;
