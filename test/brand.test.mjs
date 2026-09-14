@@ -46,13 +46,13 @@ test('frequent video refreshes have a time limit and handle concurrent game publ
   assert.match(workflow, /for attempt in 1 2 3/);
 });
 
-test('creator-focused About copy is concise, uses confirmed links and adds no watch-hour feed', async () => {
+test('expanded creator-focused About copy stays readable and adds no watch-hour feed', async () => {
   const html = await read('about.html');
   const body = html.match(/<!-- ABOUT CONTENT START -->([\s\S]*?)<!-- ABOUT CONTENT END -->/)[1];
   const prose = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   assert.match(prose, /Hi, I’m Sikandar\./);
   assert.match(prose, /social media and content creator/i);
-  assert.ok(prose.split(' ').length < 180, 'keep the profile short enough to read comfortably');
+  assert.ok(prose.split(' ').length >= 250 && prose.split(' ').length < 500, 'give more detail without turning the page into an essay');
   assert.doesNotMatch(body, /watch.hours|watchHours|liveCount|<iframe|Creator of ___|coming soon|Know what you’re getting/i);
   const socials = JSON.parse(await read('content/socials.json')).items;
   for (const item of socials) assert.ok(body.includes(`href="${item.url}"`));
@@ -73,4 +73,36 @@ test('creator identity, About subject and search description agree across the ge
       assert.ok(html.includes(`<meta name="description" content="${brand.description}">`));
     }
   }
+});
+
+
+test('About describes all three YouTube formats with direct, non-embedded channel links', async () => {
+  const html = await read('about.html');
+  assert.deepEqual(brand.aboutFormats.map(format => format.url), ['videos', 'shorts', 'streams'].map(tab => `https://www.youtube.com/@SikandarGamingUniverse/${tab}`));
+  assert.equal((html.match(/class="about-format"/g) || []).length, 3);
+  for (const format of brand.aboutFormats) {
+    assert.ok(html.includes(format.description));
+    assert.ok(html.includes(`href="${format.url}" target="_blank" rel="noopener noreferrer"`));
+  }
+  assert.doesNotMatch(html, /live now|streaming now|watch.hours|<iframe/i);
+});
+
+test('About renders the researched game examples and conversational creator story', async () => {
+  const html = await read('about.html');
+  const games = html.match(/<ul class="about-games">([\s\S]*?)<\/ul>/)[1];
+  assert.deepEqual(brand.aboutGames, ['GTA 5', 'Blox Fruits', 'Roblox RIVALS', 'Astro’s Playroom', 'We Were Here Together', 'Clash Royale']);
+  for (const game of brand.aboutGames) assert.ok(games.includes(`<li>${game}</li>`));
+  for (const paragraph of brand.aboutStory) assert.ok(html.includes(`<p>${paragraph}</p>`));
+  assert.match(html, /Hindi and English/);
+  assert.doesNotMatch(games, /GTA 6|Witcher/, 'trailer reactions must not be represented as played games');
+});
+
+test('related channels are limited to the two explicitly linked in public video descriptions', async () => {
+  const html = await read('about.html');
+  assert.deepEqual(brand.aboutRelatedChannels.map(channel => channel.url), ['https://www.youtube.com/@gosikandar', 'https://www.youtube.com/@sikandartech.official']);
+  for (const channel of brand.aboutRelatedChannels) {
+    assert.ok(html.includes(`href="${channel.url}" target="_blank" rel="noopener noreferrer">${channel.name}</a>`));
+  }
+  assert.deepEqual(brand.creations, [], 'related channel links do not fill the pending creator-of project brief');
+  assert.doesNotMatch(html, /@sikandarcraft|@sikandarbloxofficial/);
 });

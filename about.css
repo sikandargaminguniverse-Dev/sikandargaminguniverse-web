@@ -25,3 +25,13 @@
 .about-social-link:hover { border-color: var(--amber); color: var(--amber); }
 .about-explore { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
 .about-explore p { font-size: .9rem; }
+
+.about-formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.about-format { display: flex; flex-direction: column; min-width: 0; padding: 20px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.about-format h3 { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.5; }
+.about-page .about-format p { flex: 1; font-size: .9rem; line-height: 1.7; }
+.about-format a { align-self: flex-start; font-size: .9rem; }
+.about-games { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.about-games li { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--panel); font-size: .85rem; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; }
+.about-related { margin-top: 24px; }
+@media (max-width: 640px) { .about-formats { grid-template-columns: 1fr; } .about-format { padding: 16px; } .about-format p { margin-block: 10px 14px; } }

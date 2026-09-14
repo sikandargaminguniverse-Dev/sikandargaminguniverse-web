@@ -34,14 +34,24 @@ for (const page of pages) {
 </div>
 <section aria-labelledby="about-welcome">
   <h2 id="about-welcome">Welcome to ${esc(brand.brand)}</h2>
-  <p>This is my home on the web. It brings my videos and official social links together, with a few game finds along the way.</p>
+  ${brand.aboutStory.map(paragraph => `<p>${esc(paragraph)}</p>`).join('\n  ')}
   <a class="btn btn-primary about-watch" href="videos.html">Explore my videos ↗</a>
+</section>
+<section aria-labelledby="about-formats-title">
+  <h2 id="about-formats-title">Three ways to watch</h2>
+  <div class="about-formats">${brand.aboutFormats.map(format => `<article class="about-format"><h3>${esc(format.name)}</h3><p>${esc(format.description)}</p><a class="inline-link" href="${esc(format.url)}" target="_blank" rel="noopener noreferrer">${esc(format.action)} ↗</a></article>`).join('')}</div>
+</section>
+<section aria-labelledby="about-games-title">
+  <h2 id="about-games-title">Games I’ve shared</h2>
+  <p>A few of the games you’ll find across my videos and Shorts:</p>
+  <ul class="about-games">${brand.aboutGames.map(game => `<li>${esc(game)}</li>`).join('')}</ul>
 </section>
 ${creations}
 <section aria-labelledby="about-socials-title">
   <h2 id="about-socials-title">Let’s stay in touch</h2>
-  <p>Watch a video, catch up on my posts, or come say hello. You can find me here:</p>
+  <p>${esc(brand.aboutCommunity)}</p>
   <div class="about-socials">${socials.filter(item => item.platform && /^https:\/\//.test(item.url)).map(item => `<a class="btn about-social-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.platform)} ↗</a>`).join('')}</div>
+  <p class="about-related">Beyond the main gaming channel, there’s also ${brand.aboutRelatedChannels.map(channel => `<a class="inline-link" href="${esc(channel.url)}" target="_blank" rel="noopener noreferrer">${esc(channel.name)}</a> for ${esc(channel.label)}`).join(' and ')}.</p>
 </section>
 <aside class="about-explore" aria-label="More to explore">
   <p>Looking for something to play? Browse <a class="inline-link" href="free-games.html">free-game finds</a>, <a class="inline-link" href="offers.html">game offers</a> or <a class="inline-link" href="always-free.html">free-to-play games</a>.</p>

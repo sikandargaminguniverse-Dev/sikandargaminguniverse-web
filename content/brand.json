@@ -3,11 +3,56 @@
   "brand": "Sikandar Gaming Universe",
   "siteUrl": "https://sikandar.in",
   "jobTitle": "Social media and content creator",
-  "description": "Sikandar is a social media and content creator sharing gaming videos, Shorts and live streams through Sikandar Gaming Universe.",
+  "description": "Sikandar is a social media and content creator sharing gameplay, co-op sessions, trailer reactions, Shorts and gaming streams through Sikandar Gaming Universe.",
   "shortDescription": "The home of Sikandar — social media, gaming videos and community.",
   "logo": "assets/logo.png",
   "photo": "",
   "creations": [],
-  "note": "Public name only. Profile photo and creator-of project details are still awaiting confirmation. Use only confirmed links from socials.json; do not invent a TikTok profile.",
-  "aboutIntro": "I make gaming videos, Shorts and live streams."
+  "note": "Public name only. Profile photo and creator-of project details are still awaiting confirmation. Primary social links come from socials.json; related YouTube channels are explicitly linked in reviewed gaming-video descriptions (see CREATOR_CONTENT_REVIEW.md). Do not invent a TikTok profile.",
+  "aboutIntro": "I make gaming videos, Shorts and streams, with a mix of gameplay, reactions and conversations along the way.",
+  "aboutStory": [
+    "One day it’s a GTA 5 mission; another, it’s Blox Fruits or figuring out a co-op puzzle in We Were Here Together. I share the gameplay as well as the moments around it—the surprises, wrong turns and conversations with other players.",
+    "You’ll hear Hindi and English in my commentary. Sometimes I’m talking through a mission; other times I’m learning the controls, reacting to a trailer or having a laugh with friends. There’s room for progress and a bit of chaos."
+  ],
+  "aboutFormats": [
+    {
+      "name": "Playthroughs & reactions",
+      "description": "Longer gaming videos, co-op adventures and reactions to trailers, updates and gaming gear. Settle in for more than a quick highlight.",
+      "url": "https://www.youtube.com/@SikandarGamingUniverse/videos",
+      "action": "Watch videos"
+    },
+    {
+      "name": "Shorts",
+      "description": "Quick reactions, gamer jokes, game finds and little updates between the longer videos. A shorter way to catch a bit of the channel.",
+      "url": "https://www.youtube.com/@SikandarGamingUniverse/shorts",
+      "action": "Explore Shorts"
+    },
+    {
+      "name": "Streams",
+      "description": "Longer gameplay sessions and update reactions, including Blox Fruits. Open the stream tab to see the broadcasts listed on YouTube.",
+      "url": "https://www.youtube.com/@SikandarGamingUniverse/streams",
+      "action": "Browse streams"
+    }
+  ],
+  "aboutGames": [
+    "GTA 5",
+    "Blox Fruits",
+    "Roblox RIVALS",
+    "Astro’s Playroom",
+    "We Were Here Together",
+    "Clash Royale"
+  ],
+  "aboutCommunity": "YouTube is where you’ll find my videos, Shorts and streams. You can also follow me on Instagram or join the gaming community on Discord. Have a game in mind? Tell me what I should try next.",
+  "aboutRelatedChannels": [
+    {
+      "name": "Go Sikandar",
+      "url": "https://www.youtube.com/@gosikandar",
+      "label": "vlogs"
+    },
+    {
+      "name": "Sikandar Tech",
+      "url": "https://www.youtube.com/@sikandartech.official",
+      "label": "tech"
+    }
+  ]
 }
