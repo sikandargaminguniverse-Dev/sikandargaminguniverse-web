@@ -304,3 +304,15 @@ test('automated descriptions do not promise that free-to-play services will be f
   assert.doesNotMatch(window.GamesUtils.friendlyDescription({ type: 'f2p', description: 'Game is free forever. There is no expiry.' }), /free forever|no expiry/i);
   assert.match(window.GamesUtils.friendlyDescription({ type: 'f2p', description: 'An editor note.', manualOverride: true }), /editor note/);
 });
+
+
+test('mixed-type priority sorting is independent of input order and retains non-offer slots', () => {
+  const a = { title: 'Trusted offer', type: 'offer', store: 'Steam', discountPercent: 75, order: 0 };
+  const b = { title: 'Free game', type: 'free', order: 50 };
+  const c = { title: 'Other offer', type: 'offer', store: 'Other shop', discountPercent: 90, order: 100 };
+  for (const rows of [[a,b,c], [a,c,b], [b,a,c], [b,c,a], [c,a,b], [c,b,a]]) {
+    const original = [...rows];
+    assert.deepEqual(window.GamesUtils.sortItems(rows, 'priority'), [a,b,c]);
+    assert.deepEqual(rows, original, 'sorting must not mutate saved data');
+  }
+});

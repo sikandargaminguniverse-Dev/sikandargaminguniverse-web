@@ -59,11 +59,17 @@ window.GamesUtils = (function () {
   }
 
   function sortByPriority(list) {
-    return [...list].sort(function (a, b) {
-      // Old stored order values must not bury famous games or deeper discounts.
-      if (a.type === "offer" && b.type === "offer") return offerPriority(a, b);
-      return toPriority(b) - toPriority(a) || toTimestamp(b) - toTimestamp(a);
+    // First establish stable editorial slots across all listing types, then rank
+    // offers within those slots. Switching comparators based on the pair's types
+    // creates cycles (offer A < free B < offer C < A) and input-dependent results.
+    const sorted = [...list].sort(function (a, b) {
+      return toPriority(b) - toPriority(a) || toTimestamp(b) - toTimestamp(a)
+        || String(a.title || "").localeCompare(String(b.title || ""))
+        || String(a.id || "").localeCompare(String(b.id || ""));
     });
+    const offers = sorted.filter(item => item.type === "offer").sort(offerPriority);
+    let nextOffer = 0;
+    return sorted.map(item => item.type === "offer" ? offers[nextOffer++] : item);
   }
 
   function sortByDiscount(list) {

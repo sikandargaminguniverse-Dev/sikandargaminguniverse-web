@@ -1,0 +1,28 @@
+// Read-only network preflight. A page sample is NOT a catalogue completeness check.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { request } from './store-sources.mjs';
+import { CHEAPSHARK_STORES_URL, STEAM_SPECIALS_URL, EPIC_PROMOTIONS_URL, GAMERPOWER_API_URL } from './update-gamerpower.mjs';
+const query = '{Catalog{searchStore(country:"IN",allowCountries:"IN",locale:"en-US",category:"games/edition/base",onSale:true,count:2,start:0){elements{id namespace title productSlug offerType categories{path} catalogNs{mappings{pageSlug pageType}} keyImages{type url} price(country:"IN"){totalPrice{originalPrice discountPrice currencyCode currencyInfo{decimals}} lineOffers{appliedRules{endDate}}}} paging{count total}}}}';
+const epic = new URL('https://store.epicgames.com/graphql'); epic.searchParams.set('query', query);
+const sources = [
+  ['cheapshark-stores', CHEAPSHARK_STORES_URL, Array.isArray],
+  ['steam-featured', STEAM_SPECIALS_URL, d => Array.isArray(d?.specials?.items)],
+  ['epic-free', EPIC_PROMOTIONS_URL, d => Array.isArray(d?.data?.Catalog?.searchStore?.elements)],
+  ['gamerpower', GAMERPOWER_API_URL, Array.isArray],
+  ['gog', 'https://catalog.gog.com/v1/catalog?limit=2&page=1&order=desc:discount&discounted=eq:true&productType=in:game&countryCode=IN&locale=en-US&currencyCode=USD', d => Array.isArray(d?.products)],
+  ['steam-search', 'https://store.steampowered.com/search/results/?specials=1&category1=998&infinite=1&json=1&cc=in&l=english&start=0&count=2', d => typeof d?.results_html === 'string' && Number.isFinite(Number(d.total_count))],
+  ['epic-paid-direct', epic.href, d => !d?.errors?.length && Array.isArray(d?.data?.Catalog?.searchStore?.elements)]
+];
+await mkdir('.listing-audit/preflight', { recursive: true });
+const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
+  try {
+    const fetchImpl = (url, init) => fetch(url, { ...init, headers: { ...init.headers, ...(name === 'epic-paid-direct' ? { referer: 'https://store.epicgames.com/', origin: 'https://store.epicgames.com' } : {}) } });
+    const data = await request(url, fetchImpl, false, { attempts: 2, deadline: Date.now() + 60000 });
+    await writeFile(`.listing-audit/preflight/${name}.json`, JSON.stringify(data, null, 2));
+    if (!valid(data)) throw new Error('Unexpected response schema; inspect saved response');
+    return { name, ok: true, url };
+  } catch (error) { return { name, ok: false, url, error: error.message }; }
+}));
+await writeFile('.listing-audit/preflight/summary.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'Read-only page samples, not full catalogue coverage', reports }, null, 2));
+console.log(JSON.stringify(reports, null, 2));
+if (reports.some(report => !report.ok)) process.exitCode = 1;
