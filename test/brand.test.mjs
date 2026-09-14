@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
+const brand = JSON.parse(await read('content/brand.json'));
+test('every public page has consistent, statically crawlable Person, Organization and WebSite data', async () => {
+  for (const file of ['index.html', 'about.html', 'free-games.html', 'offers.html', 'giveaways.html', 'always-free.html', 'videos.html']) {
+    const html = await read(file);
+    const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(graphs.length, 1);
+    const graph = JSON.parse(graphs[0][1])['@graph'];
+    const person = graph.find(x => x['@type'] === 'Person');
+    assert.equal(person.name, 'Sikandar');
+    assert.equal(person.description, brand.description);
+    assert.equal(person.legalName, undefined);
+    assert.equal(person.image, undefined, 'do not pretend a logo is the pending portrait');
+    assert.ok(person.sameAs.every(url => !url.includes('discord.gg')));
+    assert.equal(graph.find(x => x['@type'] === 'Organization').founder['@id'], person['@id']);
+    assert.match(html, /href="about.html"/);
+    assert.doesNotMatch(html, /href="(?:roblox|voice)\.html"/);
+  }
+});
+test('unconfirmed photo, project description and TikTok are not fabricated', async () => {
+  assert.equal(brand.photo, '');
+  assert.deepEqual(brand.creations, []);
+  const html = await read('about.html');
+  assert.doesNotMatch(html, /tiktok\.com|Creator of ___|Bengaluru/);
+  assert.match(html, /social media creator/i);
+  assert.doesNotMatch(await read('sitemap.xml'), /roblox|voice/);
+});
+
+test('About stays in the existing theme, gives useful paths, and does not revive deferred projects', async () => {
+  const html = await read('about.html');
+  assert.match(html, /Good games\. More time to play\./);
+  assert.match(html, /Know what you’re getting/);
+  for (const target of ['videos.html', 'free-games.html', 'offers.html', 'always-free.html']) assert.ok(html.includes(`href="${target}"`));
+  assert.match(html, /experience\.css/);
+  assert.doesNotMatch(html, /free forever|guaranteed|creator of ___|href="(?:roblox|voice)\.html"/i);
+});
+
+test('frequent video refreshes have a time limit and handle concurrent game publications', async () => {
+  const workflow = await read('.github/workflows/update-youtube-videos.yml');
+  assert.match(workflow, /timeout-minutes: 15/);
+  assert.match(workflow, /group: update-youtube-videos-production/);
+  assert.match(workflow, /git pull --rebase origin/);
+  assert.match(workflow, /for attempt in 1 2 3/);
+});

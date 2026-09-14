@@ -86,6 +86,7 @@ collections:
               - { label: Auto store info, name: sourceStore, widget: string, required: false, hint: "Filled by the daily update." }
               - { label: Auto platform info, name: platform, widget: string, required: false, hint: "Filled by the daily update." }
               - { label: Date added, name: date, widget: datetime, required: false, picker_utc: true, default: "{{now}}" }
+              - { label: Free access type, name: accessKind, widget: select, options: [free-to-keep, free-weekend], required: false, hint: "Free weekend = temporary access. Only choose free-to-keep when the store confirms you keep the game." }
               - { label: Ends on, name: endDate, widget: datetime, required: false, picker_utc: true, hint: "After this date the card hides itself." }
               - { label: Original price, name: originalPrice, widget: string, required: false, hint: "Example: 29.99" }
               - { label: Sale price, name: salePrice, widget: string, required: false, hint: "Example: 0.00 — only when it's really free." }
@@ -228,7 +229,7 @@ collections:
     description: >
       ⭐ Changes: the Videos section on the homepage and the Videos page.
       👀 You see it: homepage Videos section + videos.html.
-      🤖 Auto-updated: every 2 hours from your YouTube channel. You can still fix titles, hide videos, or pick Long/Short.
+      🤖 Auto-updated: every 15 minutes from your YouTube channel (scheduled checks may be delayed). Live streams appear on Home; finished streams join Long Form. You can still edit titles or hide videos.
     files:
       - name: videos
         label: Manage Videos
@@ -254,6 +255,10 @@ collections:
                 options:
                   - { label: Long Form, value: long }
                   - { label: Short, value: short }
+              - { label: Auto broadcast status, name: broadcastStatus, widget: string, required: false, hint: "Detected from YouTube. Do not set this by guessing from a title." }
+              - { label: Auto live check time, name: liveCheckedAt, widget: string, required: false }
+              - { label: Auto stream start, name: liveStartedAt, widget: string, required: false }
+              - { label: Auto stream end, name: liveEndedAt, widget: string, required: false }
               - { label: Upload date, name: date, widget: datetime, required: false, picker_utc: true, default: "{{now}}" }
               - { label: Thumbnail (optional), name: thumbnail, widget: image, required: false, hint: "YouTube's thumbnail is automatic. Drop an image only to replace it." }
               - { label: Sort order, name: order, widget: number, value_type: int, default: 0 }

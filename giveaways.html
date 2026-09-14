@@ -196,12 +196,23 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=14">
+<link rel="stylesheet" href="listings.css?v=17">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 <script src="daytheme.js?v=1" defer></script>
 
-<script src="games.js?v=14"></script>
+<script src="games.js?v=18"></script>
+<!-- SGU BRAND START -->
+<link rel="canonical" href="https://sikandar.in/giveaways.html">
+<meta property="og:site_name" content="Sikandar Gaming Universe">
+<meta property="og:url" content="https://sikandar.in/giveaways.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Giveaways — Sikandar Gaming Universe">
+<meta property="og:description" content="Gaming videos, free-game picks and deals from Sikandar.">
+<meta property="og:image" content="https://sikandar.in/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sikandar.in/#sikandar","name":"Sikandar","url":"https://sikandar.in/about.html","jobTitle":"Gaming and social media creator","description":"Sikandar is a social media creator sharing gaming videos, free-game finds and game deals through Sikandar Gaming Universe.","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"worksFor":{"@id":"https://sikandar.in/#organization"}},{"@type":"Organization","@id":"https://sikandar.in/#organization","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","logo":"https://sikandar.in/assets/logo.png","founder":{"@id":"https://sikandar.in/#sikandar"}},{"@type":"WebSite","@id":"https://sikandar.in/#website","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","publisher":{"@id":"https://sikandar.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://sikandar.in/giveaways.html#webpage","url":"https://sikandar.in/giveaways.html","name":"Giveaways — Sikandar Gaming Universe","isPartOf":{"@id":"https://sikandar.in/#website"}}]}</script>
+<!-- SGU BRAND END -->
 </head>
 <body>
 
@@ -217,6 +228,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="free-games.html">Free Games</a>
       <a href="offers.html">Offers</a>
       <a href="giveaways.html" aria-current="page">Giveaways</a>
+          <a href="about.html">About</a>
     </nav>
   </div>
 </header>
@@ -334,12 +346,12 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
       });
     }
-    window.GamesUtils.renderList(list, items, "Nothing matches these filters right now — try another chip, new drops land every day.", { showHowTo: view === "giveaway" });
+    window.GamesUtils.renderList(list, items, "No matches here. Try another store or clear your filters.", { showHowTo: view === "giveaway" });
   }
 
   window.GamesUtils.ready.then(function () {
     var liveCount = document.getElementById("liveCount");
-    if (liveCount) liveCount.textContent = window.GamesUtils.byType("giveaway").length + " live right now";
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("giveaway").length + " listed";
     // Build store chips from whatever stores are actually present.
     var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("giveaway"));
     var allButton = document.createElement("button");

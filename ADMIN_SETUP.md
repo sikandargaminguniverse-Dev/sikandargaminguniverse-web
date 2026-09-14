@@ -107,7 +107,7 @@ Controls the existing affiliate loadout. Verify the current affiliate URL before
 
 ### Videos
 
-YouTube’s official Atom feed imports new channel uploads every two hours. **Video type** can always be corrected to Long Form or Short, and that correction survives later syncs. A thumbnail is automatic; add an override only when needed.
+YouTube’s official Atom feed imports new channel uploads every 15 minutes (scheduled runs may be delayed). **Video type** can always be corrected to Long Form or Short, and that correction survives later syncs. A thumbnail is automatic; add an override only when needed.
 
 ### Social Links
 
@@ -142,7 +142,7 @@ Expired, hidden, inactive, title-less, or URL-less records are not public. Publi
 
 ### Free Games and Offers
 
-The **Update game listings** Action runs daily at 02:17 UTC / 07:47 IST and can be manually dispatched. It imports GamerPower giveaways, makes one small CheapShark stores request plus one small deals request, and requests Frankfurter’s daily USD/INR reference rate. GamerPower, CheapShark, and Frankfurter require no API keys for these endpoints. If the rate request fails, the run preserves the last validated conversion metadata and logs a warning rather than inventing a rate.
+The **Update game listings** Action runs daily at 02:17 UTC / 07:47 IST and can be manually dispatched. It imports GamerPower and Epic free-game feeds, traverses available Steam search, GOG and CheapShark catalogue pages, and requests Frankfurter’s daily USD/INR reference rate. Each run allows 115 minutes of collection inside a two-hour job; it can finish sooner. Unfinished pages/checks are cached for the next run, and `sourceStatus` reports incomplete coverage. Offers use 50–99% for every title; 100% belongs in Free Games. Popularity affects ranking only. GamerPower, CheapShark, and Frankfurter require no API keys for these endpoints. If the rate request fails, the run preserves the last validated conversion metadata and logs a warning rather than inventing a rate.
 
 Automation always preserves:
 
@@ -159,7 +159,7 @@ GamerPower attribution must remain visible and linked on listing surfaces. Cheap
 
 ### Videos
 
-The **Update YouTube videos** Action runs every two hours and supports manual dispatch. It resolves the official channel ID from channel HTML unless an optional `YOUTUBE_CHANNEL_ID` repository secret is configured, then reads the official Atom feed. It deduplicates uploads and accumulates older imported records as they leave the feed window.
+The **Update YouTube videos** Action runs every 15 minutes (scheduled runs may be delayed) and supports manual dispatch. It resolves the official channel ID from channel HTML unless an optional `YOUTUBE_CHANNEL_ID` repository secret is configured, then reads the official Atom feed. It deduplicates uploads and accumulates older imported records as they leave the feed window.
 
 Visibility, priority, type corrections, and custom thumbnails are preserved automatically. Enable **Preserve every manual edit** after changing an imported title, URL, or date. Manual video entries are retained and are not duplicated when their YouTube URL later appears in the feed.
 
@@ -190,3 +190,17 @@ Scheduled workflow files only run after they exist on the default branch. Use **
 - **Approx. ₹ differs from checkout:** expected—this is a daily reference conversion, not an Indian regional storefront price, tax quote, or guarantee. Trust the store’s checkout.
 - **Frankfurter refresh failed:** inspect the Action warning and endpoint availability. The importer retains the last validated rate; it never fabricates one.
 - **Cloudflare deployment succeeded but old CSS/JS remains:** hard-refresh and verify the deployment used `npx wrangler deploy`, not only `wrangler versions upload`.
+
+### Daily checking bots and problem reports
+
+After collection, the Offers, Free Games, and Site/Data checking jobs run in
+parallel. Each job has a three-hour maximum and stops sooner when finished. They
+retry unresolved comparisons up to three passes and report missing offers,
+unverified free games, stale data and site/test failures. They are read-only:
+manual edits and saved listings are never overwritten by a checker.
+
+Open **Actions → Update game listings** for job summaries and full JSON/Markdown
+artifacts. A single **[Listing bots] Daily health report** issue is updated rather
+than creating daily duplicates. Enable GitHub Issues and allow `issues: write` for
+the reporting job. Failed/missing reports never count as success. See
+`LISTINGS_NOTES.md` for limits, cache behaviour, runner usage and local commands.

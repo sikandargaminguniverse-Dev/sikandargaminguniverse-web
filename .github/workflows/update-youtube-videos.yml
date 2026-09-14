@@ -2,20 +2,21 @@ name: Update YouTube videos
 
 on:
   schedule:
-    # Every two hours.
-    - cron: "23 */2 * * *"
+    # Live-state checks every 15 minutes. GitHub schedules can be delayed.
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-youtube-videos-${{ github.ref }}
+  group: update-youtube-videos-production
   cancel-in-progress: false
 
 jobs:
   update-videos:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out the production branch
         uses: actions/checkout@v4
@@ -27,7 +28,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Import the official YouTube Atom feed
+      - name: Import uploads and check live broadcasts
         env:
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
         run: node scripts/update-youtube-videos.mjs
@@ -44,4 +45,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/videos.json
           git commit -m "chore: refresh YouTube videos"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${{ github.event.repository.default_branch }}"
+            if git push origin "HEAD:${{ github.event.repository.default_branch }}"; then
+              exit 0
+            fi
+          done
+          exit 1

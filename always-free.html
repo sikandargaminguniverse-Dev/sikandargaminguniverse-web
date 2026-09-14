@@ -177,12 +177,23 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=14">
+<link rel="stylesheet" href="listings.css?v=17">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 <script src="daytheme.js?v=1" defer></script>
 
-<script src="games.js?v=14"></script>
+<script src="games.js?v=18"></script>
+<!-- SGU BRAND START -->
+<link rel="canonical" href="https://sikandar.in/always-free.html">
+<meta property="og:site_name" content="Sikandar Gaming Universe">
+<meta property="og:url" content="https://sikandar.in/always-free.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Always Free Games — Sikandar Gaming Universe">
+<meta property="og:description" content="Gaming videos, free-game picks and deals from Sikandar.">
+<meta property="og:image" content="https://sikandar.in/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sikandar.in/#sikandar","name":"Sikandar","url":"https://sikandar.in/about.html","jobTitle":"Gaming and social media creator","description":"Sikandar is a social media creator sharing gaming videos, free-game finds and game deals through Sikandar Gaming Universe.","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"worksFor":{"@id":"https://sikandar.in/#organization"}},{"@type":"Organization","@id":"https://sikandar.in/#organization","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","logo":"https://sikandar.in/assets/logo.png","founder":{"@id":"https://sikandar.in/#sikandar"}},{"@type":"WebSite","@id":"https://sikandar.in/#website","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","publisher":{"@id":"https://sikandar.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://sikandar.in/always-free.html#webpage","url":"https://sikandar.in/always-free.html","name":"Always Free Games — Sikandar Gaming Universe","isPartOf":{"@id":"https://sikandar.in/#website"}}]}</script>
+<!-- SGU BRAND END -->
 </head>
 <body>
 
@@ -199,6 +210,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="offers.html">Offers</a>
       <a href="giveaways.html">Giveaways</a>
       <a href="always-free.html" aria-current="page">Always Free</a>
+          <a href="about.html">About</a>
     </nav>
   </div>
 </header>
@@ -207,7 +219,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Always Free Games</h1>
-  <p class="offers-page-sub">Free forever — no expiry, no rush. Jump in whenever you want. ♾️</p>
+  <p class="offers-page-sub">Free-to-play games, in one place. Optional purchases may apply.</p>
 </div>
 
 <!-- ============ LIST ============ -->
@@ -243,7 +255,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   <aside class="channel-tips" aria-label="Tips from the channel">
     <h3 class="channel-tips-title">From the channel</h3>
     <ul>
-      <li>Free-to-play is free forever — but check what costs money inside.</li>
+      <li>Free-to-play is free to play — but check what costs money inside.</li>
       <li>Limited-time drops live on the <a class="inline-link" href="giveaways.html">Giveaways page</a>.</li>
     </ul>
     <div id="sguLatestVideos" hidden>
@@ -251,7 +263,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     </div>
   </aside>
 
-  <p class="data-credit">Free forever — optional buys can exist inside some games · curated official links + <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> zero-price data</p>
+  <p class="data-credit">Free to play — optional buys can exist inside some games · curated official links + <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a> zero-price data</p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -298,12 +310,12 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
       });
     }
-    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing here right now — new stuff lands every day." : "No free-to-play games listed right now — check back soon!");
+    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing matches right now. Try another filter or check back later." : "No free-to-play games listed right now — check back soon!");
   }
 
   window.GamesUtils.ready.then(function () {
     var liveCount = document.getElementById("liveCount");
-    if (liveCount) liveCount.textContent = window.GamesUtils.byType("f2p").length + " live right now";
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("f2p").length + " listed";
     var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("f2p"));
     var allButton = document.createElement("button");
     allButton.className = "filter-chip active";

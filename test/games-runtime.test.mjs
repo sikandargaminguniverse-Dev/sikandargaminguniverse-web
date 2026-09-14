@@ -81,7 +81,7 @@ test("homepage offers promote only famous games under ₹500 with heavy discount
   assert.equal(window.GamesUtils.isPopularGame(deals[0]), false);
   assert.equal(window.GamesUtils.isPopularGame(deals[1]), true);
   assert.deepEqual(window.GamesUtils.popularBudgetDeals(deals).map((item) => item.title), [
-    "Red Dead Redemption 2"
+    "Red Dead Redemption 2", "Hades"
   ]);
 });
 
@@ -157,7 +157,7 @@ test("giveaways.json loads as its own listing type with classified chips", () =>
 test("relative end dates read gamer-style and mark ended giveaways", () => {
   const now = new Date("2099-08-15T10:00:00Z").getTime();
   assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-17T10:00:00Z" }, now), "2 days left");
-  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-16T10:00:00Z" }, now), "ends today");
+  assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-16T10:00:00Z" }, now), "1 day left");
   assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T12:30:00Z" }, now), "3 hr left");
   assert.equal(window.GamesUtils.endsInText({ endDate: "2099-08-15T09:00:00Z" }, now), "expired");
   assert.equal(window.GamesUtils.endsInText({ endDate: "" }, now), "");
@@ -233,7 +233,7 @@ test("friendlyDescription strips source boilerplate like a friend retelling it",
   // CheapShark discount boilerplate is dropped too, and empties get a warm fallback.
   assert.equal(
     window.GamesUtils.friendlyDescription({ description: "NoRush is currently 0% off at Epic Games Store.", store: "Epic Games Store", type: "free" }),
-    "Free on Epic Games Store right now — grab it before it's gone!"
+    "Check Epic Games Store for the claim details and availability."
   );
 });
 
@@ -272,4 +272,35 @@ test("most-watched videos key on sourceId and need at least one watch", () => {
   ]);
   assert.equal(top.title, "Short A");
   assert.equal(window.GamesUtils.mostWatched([{ sourceId: "untapped" }]), null);
+});
+
+test('offers hide retained old sub-50 cards and 100% cards without deleting editorial data', () => {
+  const previous = window.GAMES_DATA;
+  try {
+    window.GAMES_DATA = [25, 49, 50, 99, 100].map(discountPercent => ({ type: 'offer', title: 'Cyberpunk 2077', discountPercent, url: 'https://example.test/', manualOverride: true }));
+    assert.deepEqual(window.GamesUtils.byType('offer').map(item => item.discountPercent), [50, 99]);
+    assert.equal(window.GAMES_DATA.length, 5);
+  } finally { window.GAMES_DATA = previous; }
+});
+
+test('Best first ranks trusted stores, then fame, then discount instead of stale order/date values', () => {
+  const rows = [
+    { title: 'New indie', type: 'offer', store: 'Steam', discountPercent: 99, order: 9999, date: '2099-01-01' },
+    { title: 'Cyberpunk 2077', type: 'offer', store: 'Steam', discountPercent: 50, order: 999, date: '2099-01-01' },
+    { title: 'Red Dead Redemption 2', type: 'offer', store: 'Steam', discountPercent: 75, order: 0, date: '2026-01-01' },
+    { title: 'ELDEN RING', type: 'offer', store: 'Other shop', discountPercent: 90, order: 9999 },
+    { title: 'Another indie', type: 'offer', store: 'GOG', discountPercent: 60, order: 9999 }
+  ];
+  assert.deepEqual(window.GamesUtils.sortItems(rows, 'priority').map(row => row.title), ['Red Dead Redemption 2', 'Cyberpunk 2077', 'New indie', 'Another indie', 'ELDEN RING']);
+  assert.equal(window.GamesUtils.sortItems(rows, 'discount')[0].title, 'New indie', 'explicit highest-discount choice remains available');
+  const previous = window.GAMES_DATA;
+  try {
+    window.GAMES_DATA = rows.map(row => ({ ...row, url: 'https://example.test/' }));
+    assert.deepEqual(window.GamesUtils.homepageOffers(5).map(row => row.title), window.GamesUtils.sortItems(rows, 'priority').map(row => row.title));
+  } finally { window.GAMES_DATA = previous; }
+});
+
+test('automated descriptions do not promise that free-to-play services will be free forever', () => {
+  assert.doesNotMatch(window.GamesUtils.friendlyDescription({ type: 'f2p', description: 'Game is free forever. There is no expiry.' }), /free forever|no expiry/i);
+  assert.match(window.GamesUtils.friendlyDescription({ type: 'f2p', description: 'An editor note.', manualOverride: true }), /editor note/);
 });

@@ -1,0 +1,18 @@
+{
+  "steam": {
+    "success": 1,
+    "total_count": 3,
+    "results_html": "<a class=\"search_result_row ds_collapse_flag\" data-ds-appid=\"1091500\" href=\"https://store.steampowered.com/app/1091500/\"><img src=\"https://cdn.example/cyberpunk.jpg\"><span class=\"title\">Cyberpunk 2077</span><div class=\"discount_block\" data-price-final=\"174900\"><div class=\"discount_pct\">-50%</div><div class=\"discount_original_price\">₹3,499.00</div><div class=\"discount_final_price\">₹1,749.00</div></div></a><a class=\"search_result_row\" data-ds-appid=\"42\"><span class=\"title\">A &amp; B</span><div class=\"discount_pct\">-100%</div><div class=\"discount_original_price\">₹999</div><div class=\"discount_final_price\" data-price-final=\"0\">₹0</div></a><a class=\"search_result_row\" data-ds-appid=\"570\"><span class=\"title\">Dota 2</span><div class=\"discount_final_price\">Free to Play</div></a>"
+  },
+  "gog": {
+    "productCount": 4,
+    "pages": 1,
+    "products": [
+      {"id":"1","slug":"the_witcher","title":"The Witcher","productType":"game","price":{"final":"$4.99","base":"$9.99","discount":"-50%","finalMoney":{"amount":"4.99","currency":"USD"},"baseMoney":{"amount":"9.99","currency":"USD"}}},
+      {"id":"2","slug":"a_gift","title":"A Gift","productType":"game","price":{"finalMoney":{"amount":"0.00","currency":"USD"},"baseMoney":{"amount":"9.99","currency":"USD"}},"discountEndDate":"2099-09-15T17:30:00Z"},
+      {"id":"3","slug":"always_free","title":"Always Free","productType":"game","price":{"finalMoney":{"amount":"0.00","currency":"USD"},"baseMoney":{"amount":"0.00","currency":"USD"}}},
+      {"id":"4","slug":"extras","title":"Extras","productType":"dlc","price":{"finalMoney":{"amount":"1.00","currency":"USD"},"baseMoney":{"amount":"10.00","currency":"USD"}}}
+    ]
+  },
+  "steamWeekend": "<meta content=\"Free Weekend\"><div class=\"game_area_purchase_game\"><h1>Play Test Game</h1><p>Play for free! Ends in <span data-timestamp=\"4093194600\"></span></p></div><div class=\"game_area_purchase_game\"><h1>Buy Test Game</h1><p data-timestamp=\"4100000000\">Offer ends soon</p></div>"
+}

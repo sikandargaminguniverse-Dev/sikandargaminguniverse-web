@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { discoverStreamEntries, checkBroadcasts, applyBroadcastStatuses } from "./youtube-broadcasts.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -180,6 +181,8 @@ export function mergeVideos(existingData, feedEntries, classifications = new Map
       source: "youtube",
       sourceId,
       title: entry.title,
+      ...Object.fromEntries(["broadcastStatus", "liveCheckedAt", "liveStartedAt", "liveEndedAt"].filter(key => previous?.[key] !== undefined).map(key => [key, previous[key]])),
+      ...(entry.broadcastCandidate && !previous?.broadcastStatus ? { broadcastStatus: "unknown" } : {}),
       url: type === "short" ? `https://www.youtube.com/shorts/${sourceId}` : `https://www.youtube.com/watch?v=${sourceId}`,
       type,
       date: entry.date || entry.updated || "",
@@ -214,6 +217,7 @@ async function fetchText(url, label, fetchImpl = fetch, options = {}) {
     try {
       const response = await fetchImpl(url, {
         redirect: "follow",
+        signal: AbortSignal.timeout(12000),
         headers: { "user-agent": USER_AGENT, accept: options.accept || "text/html,application/xhtml+xml" }
       });
       if (!response.ok) throw new Error(`${label} request failed: HTTP ${response.status}`);
@@ -285,10 +289,19 @@ export async function main() {
   const feedChannelId = elementText(xml, "yt:channelId");
   const canonicalChannelId = CHANNEL_ID_PATTERN.test(feedChannelId) ? feedChannelId : channelId;
 
-  const entries = parseAtomFeed(xml);
+  let entries = parseAtomFeed(xml);
   if (!entries.length) throw new Error("YouTube Atom feed did not contain any valid video entries");
-  const classifications = await classifyNewVideos(entries, existingData);
+  try {
+    const { text: streamsHtml } = await fetchText(`${CHANNEL_HANDLE_URL.replace(/\/$/, "")}/streams`, "YouTube streams page");
+    if (extractChannelId(streamsHtml) !== canonicalChannelId) throw new Error("Streams page channel identity did not match");
+    const knownIds = new Set(entries.map(entry => entry.sourceId));
+    entries = entries.concat(discoverStreamEntries(streamsHtml).filter(entry => !knownIds.has(entry.sourceId)));
+  } catch (error) { console.warn(`Could not discover additional streams: ${error.message}. Checking the feed and saved broadcasts instead.`); }
+  const statuses = await checkBroadcasts(entries, existingData.channelId === canonicalChannelId ? existingData.items : [], canonicalChannelId);
+  const classifications = await classifyNewVideos(entries.filter(entry => !entry.broadcastCandidate && !["live", "upcoming", "ended"].includes(statuses.get(entry.sourceId)?.broadcastStatus)), existingData);
   const merged = mergeVideos(existingData, entries, classifications, canonicalChannelId);
+  merged.items = applyBroadcastStatuses(merged.items, statuses);
+  merged.broadcastCheck = { checkedAt: new Date().toISOString(), checked: statuses.size, unavailable: [...statuses.values()].filter(value => value.broadcastStatus === "unknown").length };
   await writeFile(VIDEOS_FILE, `${JSON.stringify(merged, null, 2)}\n`);
   console.log(`YouTube sync complete: ${entries.length} feed entries, ${merged.items.length} managed videos.`);
 }
