@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-14T16:00:26.920Z",
+  "lastUpdated": "2026-09-14T20:16:49.298Z",
   "items": [
+    {
+      "id": "youtube-6SY98LqP5kE",
+      "source": "youtube",
+      "sourceId": "6SY98LqP5kE",
+      "title": "Gacha in Blox Fruit in Roblox - Part 1",
+      "url": "https://www.youtube.com/shorts/6SY98LqP5kE",
+      "type": "short",
+      "date": "2026-09-14T17:00:26+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/6SY98LqP5kE/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-TrsSQGzDLUE",
       "source": "youtube",
@@ -992,7 +1005,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-14T16:00:26.920Z",
+    "checkedAt": "2026-09-14T20:16:49.299Z",
     "checked": 15,
     "unavailable": 15
   }
