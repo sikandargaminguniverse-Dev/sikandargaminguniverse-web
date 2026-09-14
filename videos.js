@@ -1,6 +1,9 @@
 /* Shared renderer for CMS-managed and automatically imported YouTube videos. */
 window.SGUVideos = (function () {
+  const LIVE_FRESHNESS_MS = 20 * 60 * 1000;
+
   function normalizeType(value) {
+    if (String(value).toLowerCase() === "live") return "live";
     return ["short", "shorts"].includes(String(value || "").toLowerCase()) ? "short" : "long";
   }
 
@@ -9,15 +12,86 @@ window.SGUVideos = (function () {
     return Number.isFinite(value) ? value : 0;
   }
 
-  function visibleItems(items) {
+  function broadcastState(item) {
+    return item.broadcastStatus || (item.type === "live" ? "live" : "none");
+  }
+
+  function visibleItems(items, options) {
+    const seen = new Set();
     return (Array.isArray(items) ? items : [])
       .filter(function (item) {
-        return item && item.title && /^[A-Za-z0-9_-]{11}$/.test(videoId(item.url)) && item.hidden !== true;
+        if (!item || !item.title || item.hidden === true) return false;
+        const id = videoId(item.url);
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id) || seen.has(id)) return false;
+        seen.add(id);
+        return options?.includeBroadcasts || !["live", "upcoming", "unknown"].includes(broadcastState(item));
       })
-      .map(function (item) { return Object.assign({}, item, { type: normalizeType(item.type) }); })
+      .map(function (item) { return Object.assign({}, item, { type: broadcastState(item) === "ended" ? "long" : normalizeType(item.type) }); })
       .sort(function (a, b) {
         return timestamp(b) - timestamp(a) || Number(b.order || 0) - Number(a.order || 0);
       });
+  }
+
+  function liveItems(items, at) {
+    const now = at ?? Date.now();
+    return visibleItems(items, { includeBroadcasts: true }).filter(function (item) {
+      const checked = Date.parse(item.liveCheckedAt || "");
+      const started = Date.parse(item.liveStartedAt || "");
+      return broadcastState(item) === "live" && !item.liveEndedAt
+        && Number.isFinite(checked) && checked <= now && now - checked <= LIVE_FRESHNESS_MS
+        && (!Number.isFinite(started) || started <= now);
+    }).sort(function (a, b) {
+      return (Date.parse(b.liveStartedAt) || timestamp(b)) - (Date.parse(a.liveStartedAt) || timestamp(a));
+    }).slice(0, 2).map(function (item) { return Object.assign({}, item, { type: "live" }); });
+  }
+
+  // Only the homepage supplies this section. Stale/unknown status never means ended.
+  function renderLive(section, items, at) {
+    if (!section) return [];
+    const shown = liveItems(items, at);
+    const grid = section.querySelector("[data-live-grid]");
+    section.hidden = !shown.length;
+    if (!grid) return shown;
+    grid.textContent = "";
+    shown.forEach(function (item) { grid.appendChild(createCard(item)); });
+    const note = section.querySelector("[data-live-checked]");
+    if (note) note.textContent = shown.length ? "Status checked at " + new Date(Math.min(...shown.map(item => Date.parse(item.liveCheckedAt)))).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST. YouTube has the latest status." : "";
+    return shown;
+  }
+
+  // Poll saved same-origin JSON, not YouTube or a private API key in the browser.
+  function watchHomepage(section, initialData, onChange, options) {
+    const settings = options || {};
+    let data = initialData || { items: [] }, busy = false, stopped = false;
+    let signature = JSON.stringify(data.items || []);
+    const paint = function () {
+      const shown = renderLive(section, data.items || []);
+      const indicator = document.getElementById("homeLiveIndicator");
+      if (indicator) indicator.hidden = !shown.length;
+    };
+    async function refresh() {
+      if (stopped || busy || document.hidden) return;
+      busy = true;
+      try {
+        const response = await (settings.fetchImpl || fetch)("content/videos.json", { cache: "no-store", signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const next = await response.json();
+        if (!Array.isArray(next?.items)) throw new Error("Unexpected videos response");
+        if (stopped) return;
+        data = next;
+        const nextSignature = JSON.stringify(data.items);
+        if (signature !== nextSignature) {
+          signature = nextSignature;
+          if (onChange) onChange(data.items);
+        }
+      } catch (error) { console.warn("Could not refresh saved live status", error); }
+      finally { busy = false; if (!stopped) paint(); }
+    }
+    const visible = function () { if (!document.hidden) { paint(); refresh(); } };
+    paint();
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", visible);
+    return { refresh, stop: function () { stopped = true; clearInterval(timer); document.removeEventListener("visibilitychange", visible); } };
   }
 
   function videoId(value) {
@@ -62,7 +136,8 @@ window.SGUVideos = (function () {
     media.className = "video-thumb";
     const badge = document.createElement("span");
     badge.className = "video-type";
-    badge.textContent = item.type === "short" ? "SHORT" : "LONG FORM";
+    badge.textContent = item.type === "live" ? "LIVE NOW" : item.broadcastStatus === "ended" ? "STREAM REPLAY" : item.type === "short" ? "SHORT" : "LONG FORM";
+    if (item.type === "live") { badge.classList.add("video-type-live"); card.classList.add("video-card-live"); }
     media.appendChild(badge);
 
     const thumbnail = item.thumbnail || youtubeThumbnail(item.url);
@@ -93,13 +168,13 @@ window.SGUVideos = (function () {
     const date = document.createElement("time");
     date.className = "video-date";
     date.dateTime = item.date || "";
-    date.textContent = formatDate(item.date);
+    date.textContent = item.type === "live" ? "Streaming now" : formatDate(item.date);
     const open = document.createElement("a");
     open.className = "btn btn-primary game-open";
     open.href = item.url;
     open.target = "_blank";
     open.rel = "noopener";
-    open.textContent = "Open ↗";
+    open.textContent = item.type === "live" ? "Watch live ↗" : item.broadcastStatus === "ended" ? "Watch replay ↗" : "Watch ↗";
     open.setAttribute("aria-label", `Open ${item.title} on YouTube`);
     open.addEventListener("click", function () {
       // counts toward the homepage "most-watched" trending tiles
@@ -123,6 +198,8 @@ window.SGUVideos = (function () {
   // swipeable on phones.
   function renderScroller(container, items, limit) {
     if (!container) return;
+    if (container.__shortsCleanup) container.__shortsCleanup();
+    container.__shortsCleanup = null;
     if (container.__shortsTimer) clearInterval(container.__shortsTimer);
     container.__shortsTimer = null;
 
@@ -162,11 +239,22 @@ window.SGUVideos = (function () {
         container.__shortsTimer = null;
       }
     };
+    let resumeTimer = null;
+    const onTouchEnd = function () { clearTimeout(resumeTimer); resumeTimer = setTimeout(start, 2200); };
+    const onVisibility = function () { if (document.hidden) stop(); else start(); };
     container.addEventListener("pointerenter", stop);
     container.addEventListener("pointerleave", start);
     container.addEventListener("touchstart", stop, { passive: true });
-    container.addEventListener("touchend", function () { window.setTimeout(start, 2200); }, { passive: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    container.addEventListener("touchend", onTouchEnd, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+    container.__shortsCleanup = function () {
+      stop(); clearTimeout(resumeTimer);
+      container.removeEventListener("pointerenter", stop);
+      container.removeEventListener("pointerleave", start);
+      container.removeEventListener("touchstart", stop);
+      container.removeEventListener("touchend", onTouchEnd);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
     start();
   }
 
@@ -230,5 +318,5 @@ window.SGUVideos = (function () {
     }
   }
 
-  return { normalizeType, visibleItems, videoId, youtubeThumbnail, formatDate, createCard, createScrollerCard, render, renderScroller, load };
+  return { LIVE_FRESHNESS_MS, broadcastState, liveItems, renderLive, watchHomepage, normalizeType, visibleItems, videoId, youtubeThumbnail, formatDate, createCard, createScrollerCard, render, renderScroller, load };
 })();

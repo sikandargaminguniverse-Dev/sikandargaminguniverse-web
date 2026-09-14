@@ -49,10 +49,27 @@ window.GamesUtils = (function () {
     return order === "oldest" ? sorted : sorted.reverse();
   }
 
+  function offerPriority(a, b) {
+    return Number(isTrustedStore(b)) - Number(isTrustedStore(a))
+      || Number(isPopularGame(b)) - Number(isPopularGame(a))
+      || discountPercent(b) - discountPercent(a)
+      || toPriority(b) - toPriority(a)
+      || toTimestamp(b) - toTimestamp(a)
+      || String(a.title || "").localeCompare(String(b.title || ""));
+  }
+
   function sortByPriority(list) {
-    return [...list].sort(function (a, b) {
-      return toPriority(b) - toPriority(a) || toTimestamp(b) - toTimestamp(a);
+    // First establish stable editorial slots across all listing types, then rank
+    // offers within those slots. Switching comparators based on the pair's types
+    // creates cycles (offer A < free B < offer C < A) and input-dependent results.
+    const sorted = [...list].sort(function (a, b) {
+      return toPriority(b) - toPriority(a) || toTimestamp(b) - toTimestamp(a)
+        || String(a.title || "").localeCompare(String(b.title || ""))
+        || String(a.id || "").localeCompare(String(b.id || ""));
     });
+    const offers = sorted.filter(item => item.type === "offer").sort(offerPriority);
+    let nextOffer = 0;
+    return sorted.map(item => item.type === "offer" ? offers[nextOffer++] : item);
   }
 
   function sortByDiscount(list) {
@@ -63,8 +80,8 @@ window.GamesUtils = (function () {
 
   function sortByExpiring(list) {
     return [...list].sort(function (a, b) {
-      const endA = a && a.endDate ? new Date(a.endDate).getTime() : Infinity;
-      const endB = b && b.endDate ? new Date(b.endDate).getTime() : Infinity;
+      const endA = listingEnd(a) ? Date.parse(listingEnd(a)) : Infinity;
+      const endB = listingEnd(b) ? Date.parse(listingEnd(b)) : Infinity;
       const validA = Number.isFinite(endA);
       const validB = Number.isFinite(endB);
       if (validA !== validB) return validA ? -1 : 1;
@@ -128,28 +145,40 @@ window.GamesUtils = (function () {
     return "other";
   }
 
+  function listingEnd(item) { return item && (item.endDate || item.endsAt) || ""; }
+
+  function formatDateTime(value) {
+    const time = Date.parse(value);
+    if (!Number.isFinite(time)) return "";
+    return new Date(time).toLocaleString(PUBLIC_LOCALE, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: PUBLIC_TIME_ZONE }) + " IST";
+  }
+
+  function availabilityText(item) {
+    if (isExpired(item)) return "This offer has ended";
+    const date = formatDateTime(listingEnd(item));
+    if (item.type === "f2p") return "Free to play · optional purchases may apply";
+    if (item.type === "offer") return date ? `Offer ends ${date}` : "End date not listed — check the store";
+    if (item.accessKind === "free-weekend") return date ? `Free to play till ${date}` : "Free trial · end date not listed";
+    if (item.accessKind === "free-to-keep") return date ? `Claim by ${date} · keep it afterwards` : "Free to keep · claim deadline not listed";
+    return date ? `Free until ${date} · check the claim terms` : "Free now · check the store for the deadline";
+  }
+
   function endsInText(item, at) {
-    if (!item || !item.endDate) return "";
-    const end = new Date(item.endDate).getTime();
+    const end = Date.parse(listingEnd(item));
     if (!Number.isFinite(end)) return "";
-    const now = at || Date.now();
-    const minutes = Math.round((end - now) / 60000);
-    if (minutes <= 0) return "expired";
-    const hours = Math.round(minutes / 60);
-    if (hours < 1) return `${minutes} min left`;
-    const days = Math.round(hours / 24);
+    const remaining = end - (at ?? Date.now());
+    if (remaining <= 0) return "expired";
+    const minutes = Math.ceil(remaining / 60000);
+    if (minutes < 60) return `${minutes} min left`;
+    const hours = Math.ceil(remaining / 3600000);
     if (hours < 24) return `${hours} hr left`;
-    if (days === 1) return "ends today";
-    if (days <= 30) return `${days} days left`;
-    return "";
+    const days = Math.ceil(remaining / 86400000);
+    return `${days} ${days === 1 ? "day" : "days"} left`;
   }
 
   function endsInUrgent(item, at) {
-    const text = endsInText(item, at);
-    if (!text || text === "expired") return false;
-    if (/min|hr|today/.test(text)) return true;
-    const days = parseInt(text, 10);
-    return Number.isFinite(days) && days <= 2;
+    const remaining = Date.parse(listingEnd(item)) - (at ?? Date.now());
+    return remaining > 0 && remaining <= 48 * 3600000;
   }
 
   /* ---------------------------------------------------------------------
@@ -181,10 +210,13 @@ window.GamesUtils = (function () {
       .join(" ");
 
     let text = keep;
+    // Historic automated F2P copy promised "forever". A service can close or
+    // change its pricing, so don't repeat that promise on today's cards.
+    if (item && item.type === "f2p" && !item.manualOverride && /free forever|no expiry/i.test(text)) text = "Free to play, with optional purchases. Check the store for current availability.";
     if (!text) {
-      if (item && item.type === "f2p") text = "Free to play forever — jump in whenever you feel like it.";
-      else if (item && item.type === "offer") text = `A big discount live on ${store} right now — deal while it lasts.`;
-      else text = `Free on ${store} right now — grab it before it's gone!`;
+      if (item && item.type === "f2p") text = "Free to play. Optional purchases may be available in the game.";
+      else if (item && item.type === "offer") text = `On sale at ${store}. Check the price and region before buying.`;
+      else text = `Check ${store} for the claim details and availability.`;
     }
     if (text.length > 160) text = text.slice(0, 157).replace(/[,;:.!?\s]+$/, "") + "…";
     return text;
@@ -262,9 +294,8 @@ window.GamesUtils = (function () {
   }
 
   function isExpired(item, at) {
-    if (!item || !item.endDate) return false;
-    const end = new Date(item.endDate).getTime();
-    return Number.isFinite(end) && end < (at || Date.now());
+    const end = Date.parse(listingEnd(item));
+    return Number.isFinite(end) && end <= (at ?? Date.now());
   }
 
   function formatDate(value) {
@@ -477,6 +508,7 @@ window.GamesUtils = (function () {
     const settings = options || {};
     const card = document.createElement("article");
     card.className = "game-card";
+    if (listingEnd(item)) card.setAttribute("data-listing-end", listingEnd(item));
 
     const media = document.createElement("div");
     media.className = "game-card-media";
@@ -502,7 +534,7 @@ window.GamesUtils = (function () {
       badge.textContent = "FREE TO PLAY";
       badge.classList.add("game-deal-badge-free");
     } else if (item.type === "free") {
-      badge.textContent = "FREE NOW";
+      badge.textContent = item.accessKind === "free-weekend" ? "FREE TRIAL" : item.accessKind === "free-to-keep" ? "FREE TO KEEP" : "FREE NOW";
       badge.classList.add("game-deal-badge-free");
     } else if (percent) {
       badge.textContent = `${percent}% OFF`;
@@ -524,11 +556,14 @@ window.GamesUtils = (function () {
     metadata.appendChild(textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game"));
     metadata.lastChild.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
+    if (item.type === "offer" && isPopularGame(item)) metadata.appendChild(textElement("span", "game-famous-chip", "Popular pick"));
     if (item.isAAA) metadata.appendChild(textElement("span", "game-aaa-chip", "⭐ AAA"));
     if (item.type === "giveaway") {
       metadata.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
     }
     body.appendChild(metadata);
+
+    body.appendChild(textElement("p", "game-availability", availabilityText(item)));
 
     // Live countdown pill: ticks every second (setInterval ticker below).
     const endsIn = endsInText(item);
@@ -536,7 +571,7 @@ window.GamesUtils = (function () {
       const dates = document.createElement("div");
       dates.className = "game-dates";
       const pill = textElement("span", "game-date-chip game-date-end", (endsInUrgent(item) ? "⚡ " : "⏳ ") + endsIn);
-      pill.setAttribute("data-end", item.endDate);
+      pill.setAttribute("data-end", listingEnd(item));
       if (endsInUrgent(item)) pill.classList.add("urgent");
       dates.appendChild(pill);
       body.appendChild(dates);
@@ -559,7 +594,7 @@ window.GamesUtils = (function () {
         if (original) facePrices.appendChild(textElement("span", "game-price-original", original));
         if (sale) facePrices.appendChild(textElement("span", "game-price-sale", sale));
       } else if (item.type === "f2p") {
-        facePrices.appendChild(textElement("span", "game-price-sale", "Free forever"));
+        facePrices.appendChild(textElement("span", "game-price-sale", "Free to play"));
         if (faceWorth && !faceWorthFree) facePrices.appendChild(textElement("span", "game-price-original", faceWorth));
       } else {
         facePrices.appendChild(textElement("span", "game-price-sale", "Free"));
@@ -576,9 +611,10 @@ window.GamesUtils = (function () {
       open.href = item.url;
       open.target = "_blank";
       open.rel = "noopener";
-      open.textContent = "GET IT ↗";
+      open.textContent = item.type === "offer" ? "See deal ↗" : item.accessKind === "free-weekend" ? "Play free ↗" : "Open store ↗";
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
       open.addEventListener("click", function (event) {
+        if (isExpired(item)) { event.preventDefault(); return; }
         trackClick("listings", item.id || item.url); // counts toward trending
         const appUrl = isDesktopBrowser() ? storeAppUrl(item) : "";
         if (!appUrl) return; // no store app on this device → normal website link
@@ -630,8 +666,8 @@ window.GamesUtils = (function () {
     const detailDates = document.createElement("div");
     detailDates.className = "game-dates";
     if (item.date) detailDates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
-    if (item.endDate) {
-      detailDates.appendChild(textElement("span", "game-date-chip game-date-end", `Ends ${formatDate(item.endDate)}`));
+    if (listingEnd(item)) {
+      detailDates.appendChild(textElement("span", "game-date-chip", `Ends ${formatDateTime(listingEnd(item))}`));
     }
     if (detailDates.childNodes.length) details.appendChild(detailDates);
 
@@ -657,42 +693,68 @@ window.GamesUtils = (function () {
      Starts lazily the first time a list renders — one interval for the page. */
   let tickerStarted = false;
 
+  function tickListings() {
+    document.querySelectorAll(".game-date-end[data-end]").forEach(function (pill) {
+      const item = { endDate: pill.getAttribute("data-end") };
+      const label = endsInText(item);
+      pill.textContent = label === "expired" ? "Ended" : label;
+      pill.classList.toggle("urgent", endsInUrgent(item));
+    });
+    document.querySelectorAll(".game-card[data-listing-end]").forEach(function (card) {
+      if (!isExpired({ endDate: card.getAttribute("data-listing-end") })) return;
+      const link = card.querySelector(".game-open");
+      if (link) { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); link.textContent = "Offer ended"; }
+      const badge = card.querySelector(".game-deal-badge");
+      if (badge) badge.textContent = "ENDED";
+      const availability = card.querySelector(".game-availability");
+      if (availability) availability.textContent = "This offer has ended";
+    });
+  }
+
   function startTicker() {
     if (tickerStarted) return;
     tickerStarted = true;
-    setInterval(function () {
-      document.querySelectorAll(".game-date-end[data-end]").forEach(function (pill) {
-        const end = Date.parse(pill.getAttribute("data-end"));
-        if (!Number.isFinite(end)) return;
-        const diff = end - Date.now();
-        if (diff <= 0) {
-          pill.remove();
-          return;
-        }
-        const seconds = Math.floor(diff / 1000);
-        const days = Math.floor(seconds / 86400);
-        const hours = Math.floor((seconds % 86400) / 3600);
-        const mins = Math.floor((seconds % 3600) / 60);
-        const secs = seconds % 60;
-        const clock = `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-        pill.textContent = days >= 1 ? `⚡ ${days}d ${clock} left` : `⚡ ${clock} left`;
-        pill.classList.add("urgent");
-      });
-    }, 1000);
+    setInterval(function () { if (!document.hidden) tickListings(); }, 15000);
+    document.addEventListener("visibilitychange", tickListings);
   }
 
+  // Render a bounded batch, not thousands of images and event handlers at once.
+  // Replacing a filter discards the old button and its closure completely.
   function renderList(containerEl, items, emptyText, options) {
     if (!containerEl) return;
     containerEl.textContent = "";
-    if (!items.length) {
+    const list = (Array.isArray(items) ? items : []).filter(item => item && !isDeferredListing(item) && item.title && item.url && !isExpired(item));
+    if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "games-empty";
-      empty.appendChild(textElement("strong", "games-empty-title", "No active drops right now"));
-      empty.appendChild(textElement("span", "games-empty-copy", emptyText || "Nothing here right now — new drops land every day."));
+      empty.appendChild(textElement("strong", "games-empty-title", "Nothing to show just now"));
+      empty.appendChild(textElement("span", "games-empty-copy", emptyText || "Try another filter, or come back after the next update."));
       containerEl.appendChild(empty);
       return;
     }
-    items.forEach(function (item) { containerEl.appendChild(renderCard(item, options)); });
+    const batchSize = Math.min(100, Math.max(1, Number(options?.pageSize) || 24));
+    let shown = 0;
+    const controls = document.createElement("div");
+    controls.className = "listing-pagination";
+    const count = textElement("span", "listing-page-count", "");
+    count.setAttribute("role", "status");
+    const more = textElement("button", "btn btn-primary", "Show more games");
+    more.type = "button";
+    controls.append(count, more);
+    function next() {
+      controls.remove();
+      const batch = document.createDocumentFragment();
+      const end = Math.min(list.length, shown + batchSize);
+      for (; shown < end; shown++) {
+        if (!isExpired(list[shown])) batch.appendChild(renderCard(list[shown], options));
+      }
+      containerEl.appendChild(batch);
+      count.textContent = `Showing ${shown} of ${list.length}`;
+      more.hidden = shown >= list.length;
+      if (list.length > batchSize) containerEl.appendChild(controls);
+    }
+    more.addEventListener("click", next);
+    next();
     startTicker();
   }
 
@@ -731,69 +793,73 @@ window.GamesUtils = (function () {
   const TRENDS_KEEP_MS = 30 * 24 * 60 * 60 * 1000; // keep 30 days of history
 
   function readTrends() {
+    const clean = { listings: Object.create(null), videos: Object.create(null) };
     try {
-      return JSON.parse(localStorage.getItem(TRENDS_KEY) || "{}") || {};
-    } catch (error) {
-      return {};
-    }
+      const raw = JSON.parse(localStorage.getItem(TRENDS_KEY) || "{}");
+      for (const kind of ["listings", "videos"]) {
+        if (!raw?.[kind] || typeof raw[kind] !== "object") continue;
+        Object.entries(raw[kind]).slice(-2000).forEach(([key, hits]) => {
+          if (Array.isArray(hits)) clean[kind][key] = hits.filter(ts => Number.isFinite(ts) && ts > 0 && ts <= Date.now()).slice(-40);
+        });
+      }
+    } catch (_) { /* Missing, corrupt or blocked storage must not break listings. */ }
+    return clean;
   }
 
   function writeTrends(data) {
-    try {
-      localStorage.setItem(TRENDS_KEY, JSON.stringify(data));
-    } catch (error) {
-      /* private browsing — trending just stays on today's picks */
-    }
+    try { localStorage.setItem(TRENDS_KEY, JSON.stringify(data)); } catch (_) { /* Private browsing. */ }
   }
 
   function trackClick(kind, key) {
-    if (!kind || !key) return;
-    const data = readTrends();
-    const bucket = data[kind] || (data[kind] = {});
-    const hits = bucket[key] || (bucket[key] = []);
-    hits.push(Date.now());
-    const cutoff = Date.now() - TRENDS_KEEP_MS;
-    bucket[key] = hits.filter(function (ts) { return ts >= cutoff; }).slice(-40);
+    if (!["listings", "videos"].includes(kind) || !key) return;
+    const data = readTrends(), cutoff = Date.now() - TRENDS_KEEP_MS;
+    Object.keys(data[kind]).forEach(id => { data[kind][id] = data[kind][id].filter(ts => ts >= cutoff); if (!data[kind][id].length) delete data[kind][id]; });
+    data[kind][key] = (data[kind][key] || []).concat(Date.now()).slice(-40);
     writeTrends(data);
+    window.dispatchEvent(new CustomEvent("sgu:trends-updated"));
   }
 
-  function clickCount(kind, key, windowMs) {
-    if (!kind || !key) return 0;
-    const hits = (readTrends()[kind] || {})[key] || [];
+  function countHits(data, kind, key, windowMs) {
     const since = windowMs ? Date.now() - windowMs : 0;
-    return hits.filter(function (ts) { return ts >= since; }).length;
+    return (data[kind]?.[key] || []).filter(ts => ts >= since).length;
   }
+  function clickCount(kind, key, windowMs) { return countHits(readTrends(), kind, key, windowMs); }
 
-  function mostClicked(items, windowMs) {
-    let best = null;
-    let bestCount = 0;
-    (items || []).forEach(function (item) {
-      const count = clickCount("listings", (item && item.id) || (item && item.url), windowMs);
+  function mostEngaged(items, kind, windowMs) {
+    const data = readTrends(); // One storage read per ranking, not one per game.
+    let best = null, bestCount = 0;
+    (Array.isArray(items) ? items : []).forEach(item => {
+      if (!item || isDeferredListing(item) || item.hidden || item.active === false || isExpired(item)) return;
+      const count = countHits(data, kind, (kind === "videos" ? item.sourceId : item.id) || item.url, windowMs);
       if (count > bestCount) { best = item; bestCount = count; }
     });
-    return bestCount > 0 ? best : null;
+    return best;
+  }
+  function mostClicked(items, windowMs) { return mostEngaged(items, "listings", windowMs); }
+  function mostWatched(items, windowMs) { return mostEngaged(items, "videos", windowMs); }
+
+  function isStale(item, at) {
+    if (!item || item.manualOverride || !item.source || item.source === "manual" || item.type === "f2p") return false;
+    const verified = Date.parse(item.lastVerified || "");
+    return Number.isFinite(verified) && (at ?? Date.now()) - verified > 7 * 86400000;
   }
 
-  function mostWatched(items, windowMs) {
-    let best = null;
-    let bestCount = 0;
-    (items || []).forEach(function (item) {
-      const count = clickCount("videos", (item && item.sourceId) || (item && item.url), windowMs);
-      if (count > bestCount) { best = item; bestCount = count; }
-    });
-    return bestCount > 0 ? best : null;
+  // Keep saved data for later, but do not publish deferred-provider deals.
+  // Mirrors scripts/listing-policy.mjs; covered by release-scope regressions.
+  function isDeferredListing(item) {
+    return /^(?:cheapshark(?:-|$)|epic-paid-direct$)/i.test(String(item?.source || ""));
   }
 
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
       // Always-free 60-day rule: games still inside their 60-day proof window
     // (provenFree === false) wait in the data but never reach the page.
-    return game && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && game.provenFree !== false && !isExpired(game);
+    return game && !isDeferredListing(game) && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && game.provenFree !== false && !isStale(game) && (!game.startsAt || Date.parse(game.startsAt) <= Date.now()) && !isExpired(game) && (type !== "offer" || (discountPercent(game) >= 50 && discountPercent(game) <= 99));
     });
   }
 
   /* Homepage offer rule: surface a genuinely popular game when it is a
-     serious deal (sale price ₹1–₹500 and at least 60% off). Popularity is
+     serious deal (sale price ₹1–₹500 and 50–99% off). Popularity is
      deliberately conservative — a curated franchise/title list or an
      explicit editor flag — so a cheap unknown game cannot take over the
      homepage just because its discount is large. USD offers are checked
@@ -818,7 +884,8 @@ window.GamesUtils = (function () {
       .filter(function (item) {
         const saleInr = salePriceInr(item);
         return isPopularGame(item)
-          && discountPercent(item) >= 60
+          && discountPercent(item) >= 50
+          && discountPercent(item) <= 99
           && Number.isFinite(saleInr)
           && saleInr > 0
           && saleInr <= 500;
@@ -830,15 +897,12 @@ window.GamesUtils = (function () {
       });
   }
 
+  function famousFirst(items) {
+    return items.filter(isPopularGame).concat(items.filter(item => !isPopularGame(item)));
+  }
+
   function homepageOffers(limit) {
-    const max = Math.max(1, Number(limit) || 2);
-    const pool = byType("offer").filter(isTrustedStore);
-    const featured = popularBudgetDeals(pool);
-    const featuredKeys = new Set(featured.map(function (item) { return item.id || item.url; }));
-    const rest = sortByDateTime(pool, "newest").filter(function (item) {
-      return !featuredKeys.has(item.id || item.url);
-    });
-    return featured.concat(rest).slice(0, max);
+    return byType("offer").sort(offerPriority).slice(0, Math.max(1, Number(limit) || 2));
   }
 
   function trustedHomepage(type, limit) {
@@ -856,9 +920,11 @@ window.GamesUtils = (function () {
             return response.json();
           });
       return {
+        lastUpdated: data.lastUpdated || "",
+        sourceStatus: data.sourceStatus || {},
         currencyConversion: normalizeCurrencyConversion(data.currencyConversion),
         items: (Array.isArray(data.items) ? data.items : []).map(function (item) {
-          return Object.assign({}, item, { type: type });
+          return Object.assign({}, item, { type: type, lastVerified: item.lastVerified || data.lastUpdated || "" });
         })
       };
     } catch (error) {
@@ -867,12 +933,14 @@ window.GamesUtils = (function () {
     }
   }
 
+  const feedStatus = {};
   const ready = Promise.all([
     loadFile("free-games.json", "free"),
     loadFile("offers.json", "offer"),
     loadFile("giveaways.json", "giveaway"),
     loadFile("free-to-play.json", "f2p")
   ]).then(function (lists) {
+    ["free", "offer", "giveaway", "f2p"].forEach((type, index) => { feedStatus[type] = lists[index]; });
     const conversions = lists.map(function (list) { return list.currencyConversion; }).filter(Boolean).sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date));
     });
@@ -884,6 +952,11 @@ window.GamesUtils = (function () {
 
   return {
     ready,
+    feedStatus,
+    famousFirst,
+    formatDateTime,
+    availabilityText,
+    tickListings,
     toTimestamp,
     discountPercent,
     sortByDateTime,
@@ -896,6 +969,7 @@ window.GamesUtils = (function () {
     normalizeStore,
     isTrustedStore,
     isExpired,
+    isStale,
     formatDate,
     formatMoney,
     normalizeCurrencyConversion,

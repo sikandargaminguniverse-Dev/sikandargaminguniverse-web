@@ -10,12 +10,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-gamerpower-${{ github.ref }}
+  group: update-gamerpower-production
   cancel-in-progress: false
 
 jobs:
   update-listings:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out the production branch
         uses: actions/checkout@v4
@@ -27,8 +28,31 @@ jobs:
         with:
           node-version: 22
 
-      - name: Fetch GamerPower giveaways and bounded CheapShark deals
+      - name: Restore unfinished catalogue pages
+        uses: actions/cache/restore@v4
+        with:
+          path: .listing-sync
+          key: listing-sync-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            listing-sync-v2-${{ runner.os }}-
+
+      - name: Refresh Steam, Epic, GOG and aggregated game listings
+        env:
+          SGU_SYNC_BUDGET_MINUTES: "115"
         run: node scripts/update-gamerpower.mjs
+
+      # Save even when the script fails. The marker also saves an empty cache
+      # after completion, preventing restoration of an older unfinished cycle.
+      - name: Mark checkpoint state
+        if: always()
+        run: mkdir -p .listing-sync && touch .listing-sync/state
+
+      - name: Save unfinished catalogue pages
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .listing-sync
+          key: listing-sync-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Commit updated managed content
         shell: bash
@@ -42,4 +66,141 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content
           git commit -m "chore: refresh game listings"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          # The video updater may have published during this longer run.
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${{ github.event.repository.default_branch }}"
+            if git push origin "HEAD:${{ github.event.repository.default_branch }}"; then
+              exit 0
+            fi
+          done
+          exit 1
+
+  check-listings:
+    name: Check ${{ matrix.bot }}
+    needs: update-listings
+    # Failed collection still needs a report about the saved data and coverage.
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        bot: [offers, free, site]
+    steps:
+      - name: Check out the saved production result
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore this bot's unfinished pages
+        if: matrix.bot != 'site'
+        uses: actions/cache/restore@v4
+        with:
+          path: .listing-audit/cache/${{ matrix.bot }}
+          key: listing-audit-v1-${{ runner.os }}-${{ matrix.bot }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            listing-audit-v1-${{ runner.os }}-${{ matrix.bot }}-
+
+      - name: Run the regression suite
+        if: matrix.bot == 'site'
+        timeout-minutes: 10
+        run: npm test
+
+      - name: Check JavaScript and identity data
+        if: ${{ always() && matrix.bot == 'site' }}
+        timeout-minutes: 5
+        run: npm run check
+
+      - name: Check listings and retry unresolved coverage
+        if: ${{ always() }}
+        env:
+          SGU_AUDIT_BUDGET_MINUTES: "175"
+        run: node scripts/audit-listings.mjs "${{ matrix.bot }}"
+
+      - name: Save a human-readable job summary
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [ -f ".listing-audit/reports/${{ matrix.bot }}.md" ]; then
+            cat ".listing-audit/reports/${{ matrix.bot }}.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The ${{ matrix.bot }} bot did not finish a report. Check its logs; this is not a pass." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload all findings
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: listing-audit-${{ matrix.bot }}
+          path: .listing-audit/reports/${{ matrix.bot }}.*
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Mark this bot's checkpoint state
+        if: ${{ always() && matrix.bot != 'site' }}
+        run: mkdir -p .listing-audit/cache/${{ matrix.bot }} && touch .listing-audit/cache/${{ matrix.bot }}/state
+
+      - name: Save this bot's unfinished pages
+        if: ${{ always() && matrix.bot != 'site' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .listing-audit/cache/${{ matrix.bot }}
+          key: listing-audit-v1-${{ runner.os }}-${{ matrix.bot }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  report-listing-problems:
+    name: Report listing problems
+    needs: [update-listings, check-listings]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download available bot reports
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: listing-audit-*
+          path: .listing-audit/reports
+          merge-multiple: true
+      - name: Summarize including failed or missing bots
+        env:
+          COLLECTION_RESULT: ${{ needs.update-listings.result }}
+          CHECKS_RESULT: ${{ needs.check-listings.result }}
+          AUDIT_RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/summarize-listing-audits.mjs
+          cat .listing-audit/reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update one problem issue (no daily issue spam)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const body = fs.readFileSync('.listing-audit/reports/summary.md', 'utf8');
+            const { ok } = JSON.parse(fs.readFileSync('.listing-audit/reports/summary.json', 'utf8'));
+            const title = '[Listing bots] Daily health report';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo, state: 'all', creator: 'github-actions[bot]', per_page: 100
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.title === title && issue.body?.includes('<!-- sgu-listing-audit-report -->'));
+            if (existing) {
+              await github.rest.issues.update({ ...context.repo, issue_number: existing.number, body, state: ok ? 'closed' : 'open' });
+            } else if (!ok) {
+              await github.rest.issues.create({ ...context.repo, title, body });
+            }

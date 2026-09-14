@@ -274,7 +274,7 @@ test("CheapShark free-to-play: only real $0 games, best-rated per store", () => 
     { dealID: "d3", gameID: "g3", title: "Free Dungeon", salePrice: 0, normalPrice: 9.99, storeID: "1", steamRatingPercent: 95, lastChange: 1756500000 }
   ];
   const items = normalizeCheapSharkFreeGames(deals, stores);
-  assert.deepEqual(items.map((item) => item.title), ["Free Dungeon", "War Thunder"]);
+  assert.deepEqual(items.map((item) => item.title), ["War Thunder"]);
   assert.equal(items[0].salePrice, "0.00");
   assert.equal(items[0].discount, "Free to play");
   assert.equal(items[0].giveawayType, "game");
@@ -316,7 +316,7 @@ test("AAA detection: franchises and full-price blockbusters count", () => {
   assert.equal(isAAAItem({ title: "Battlefield V", originalPrice: "19.99" }), true);
 });
 
-test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority", () => {
+test("Steam India specials: paisa → ₹ prices, 50–99% for every title", () => {
   const payload = {
     specials: {
       items: [
@@ -330,7 +330,7 @@ test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority"
   };
 
   const items = normalizeSteamSpecials(payload);
-  assert.deepEqual(items.map((item) => item.title), ["Red Dead Redemption 2", "Risk of Rain 2", "ELDEN RING"]);
+  assert.deepEqual(items.map((item) => item.title), ["Red Dead Redemption 2", "Risk of Rain 2", "ELDEN RING", "Cyberpunk 2077"]);
   const rdr = items[0];
   assert.equal(rdr.source, "steam");
   assert.equal(rdr.store, "Steam");
@@ -340,7 +340,7 @@ test("Steam India specials: paisa → ₹ prices, only 60%+, AAA-first priority"
   assert.equal(rdr.priceCurrency, "INR", "Steam India prices are real ₹");
   assert.equal(rdr.url, "https://store.steampowered.com/app/1174180/");
   assert.equal(rdr.isAAA, true);
-  assert.equal(rdr.order, 50); // AAA (40) + Steam (10)
+  assert.equal(rdr.order, 150); // AAA (40) + Steam (10)
   const ror = items[1];
   assert.equal(ror.isAAA, false, "₹999 is below the ₹2499 AAA bar");
   assert.equal(ror.order, 10); // Steam only
@@ -384,8 +384,8 @@ test("Steam price parsing rejects bad feed values without ever creating NaN", ()
     }
   });
   assert.equal(derived.originalPrice, "4999.00");
-  assert.equal(derived.salePrice, "1249.75");
-  assert.equal(derived.needsPagePrice, false);
+  assert.equal(derived.salePrice, "", "never estimate an exact store price from a rounded discount");
+  assert.equal(derived.needsPagePrice, true);
 });
 
 test("Steam page-copy fallback reads both INR prices for any game", async () => {

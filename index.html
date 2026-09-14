@@ -616,13 +616,24 @@ section[id]{ scroll-margin-top: 84px; }
 
 </style>
 
-<link rel="stylesheet" href="listings.css?v=14">
+<link rel="stylesheet" href="listings.css?v=17">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 <script src="daytheme.js?v=1" defer></script>
 <script src="content.js"></script>
-<script src="games.js?v=14"></script>
-<script src="videos.js?v=2"></script>
+<script src="games.js?v=20"></script>
+<script src="videos.js?v=3"></script>
+<!-- SGU BRAND START -->
+<link rel="canonical" href="https://sikandar.in/">
+<meta property="og:site_name" content="Sikandar Gaming Universe">
+<meta property="og:url" content="https://sikandar.in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sikandar Gaming Universe">
+<meta property="og:description" content="The home of Sikandar — social media, gaming videos and community.">
+<meta property="og:image" content="https://sikandar.in/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sikandar.in/#sikandar","name":"Sikandar","url":"https://sikandar.in/about.html","jobTitle":"Social media and content creator","description":"Sikandar is a social media and content creator sharing gameplay, co-op sessions, trailer reactions, Shorts and gaming streams through Sikandar Gaming Universe.","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"mainEntityOfPage":{"@id":"https://sikandar.in/about.html#webpage"},"worksFor":{"@id":"https://sikandar.in/#organization"}},{"@type":"Organization","@id":"https://sikandar.in/#organization","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"logo":"https://sikandar.in/assets/logo.png","founder":{"@id":"https://sikandar.in/#sikandar"}},{"@type":"WebSite","@id":"https://sikandar.in/#website","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","publisher":{"@id":"https://sikandar.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://sikandar.in/#webpage","url":"https://sikandar.in/","name":"Sikandar Gaming Universe","isPartOf":{"@id":"https://sikandar.in/#website"},"about":{"@id":"https://sikandar.in/#sikandar"}}]}</script>
+<!-- SGU BRAND END -->
 </head>
 <body>
 
@@ -641,6 +652,7 @@ section[id]{ scroll-margin-top: 84px; }
       <a href="#loadout">Loadout</a>
       <a href="#socials">Socials</a>
       <a href="#boss">Boss Fight</a>
+          <a href="about.html">About</a>
     </nav>
   </div>
 </header>
@@ -658,10 +670,10 @@ section[id]{ scroll-margin-top: 84px; }
       <div class="avatar-frame">
         <img id="avatarImg" src="assets/logo.png" alt="Sikandar Gaming Universe profile picture" onerror="this.parentElement.classList.add('img-fallback')">
       </div>
-      <span class="live-chip"><span class="live-dot"></span>ONLINE</span>
+      <a class="live-chip" id="homeLiveIndicator" href="#liveNow" hidden><span class="live-dot"></span>LIVE NOW</a>
     </div>
     <p class="eyebrow" id="handleText">@SikandarGamingUniverse</p>
-    <h1 class="hero-title" id="nameText">SIKANDAR GAMING UNIVERSE</h1>
+    <h1 class="hero-title" id="nameText">Sikandar</h1>
     <p class="hero-tagline" id="taglineText">Free games, honest deals and daily drops — welcome to the squad. 🎮</p>
     <div class="hero-cta" id="heroSocials"><!-- social icons injected --></div>
   </div>
@@ -669,15 +681,23 @@ section[id]{ scroll-margin-top: 84px; }
 
 <!-- ============ TRENDING RIGHT NOW ============ -->
 <section id="quest" class="trending-section">
-  <h2 class="section-title"><span class="section-index">01</span> Trending right now 🔥</h2>
-  <p class="section-sub">The free game and the deal people tap the most in 24 hours — side by side, with my most-watched videos below. Updated live.</p>
+  <h2 class="section-title"><span class="section-index">01</span> Your picks &amp; new finds</h2>
+  <p class="section-sub">A few games and videos to start with. Your clicks on this device help choose what appears here — these aren’t site-wide rankings.</p>
   <div class="trending-grid" id="trendingGrid"></div>
+</section>
+
+<!-- ============ LIVE STREAMS · HOMEPAGE ONLY ============ -->
+<section id="liveNow" class="videos-section home-live-section" hidden aria-labelledby="homeLiveTitle">
+  <div class="home-live-heading"><span class="home-live-label">ON AIR</span><h2 id="homeLiveTitle" class="section-title">Live with Sikandar</h2></div>
+  <p class="section-sub">I’m live — come hang out. When a stream ends, you’ll find its replay with my long videos.</p>
+  <div class="videos-grid home-live-grid" data-live-grid></div>
+  <p class="home-live-checked" data-live-checked></p>
 </section>
 
 <!-- ============ VIDEOS ============ -->
 <section id="videos" class="videos-section">
   <h2 class="section-title"><span class="section-index">02</span> Latest Videos &amp; Shorts</h2>
-  <p class="section-sub">Fresh from my channel — the newest stuff first. Come watch! 📺</p>
+  <p class="section-sub">The latest uploads from my channel, with full videos and quick Shorts.</p>
   <div class="video-toolbar">
     <div class="video-preview-actions">
       <a class="btn btn-ghost" href="videos.html">View all videos →</a>
@@ -699,7 +719,7 @@ section[id]{ scroll-margin-top: 84px; }
 <!-- ============ FREE GAMES & OFFERS (preview) ============ -->
 <section id="games" class="games-section">
   <h2 class="section-title"><span class="section-index">03</span> Free Games &amp; Hot Deals</h2>
-  <p class="section-sub">Real free games and big discounts — checked fresh every single day. Grab them before they are gone! 🔥</p>
+  <p class="section-sub">Find something to play without paying full price. Free trials and claim deadlines are shown on the cards; check the store before you start.</p>
 
   <div class="games-columns">
     <div class="games-col">
@@ -715,13 +735,13 @@ section[id]{ scroll-margin-top: 84px; }
   </div>
   <a href="giveaways.html" class="btn-gamer btn-small" style="margin-top:14px;">🎁 Enter the giveaways vault</a>
   <a href="always-free.html" class="btn-gamer btn-small" style="margin-top:14px;">♾️ Always-free arcade</a>
-  <p class="data-credit">New drops added every day · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> &amp; <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a></p>
+  <p class="data-credit">Checked daily when sources are available · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> &amp; <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a></p>
 </section>
 
 <!-- ============ LOADOUT / AFFILIATE ============ -->
 <section id="loadout" class="loadout-section">
   <h2 class="section-title"><span class="section-index">04</span> The Gear I Actually Use</h2>
-  <p class="section-sub">Tested in real matches. Buying through these links supports the channel — costs you nothing extra. 💪</p>
+  <p class="section-sub">My gear picks. Affiliate links may support the channel at no extra cost to you.</p>
 
   <!-- AMAZON SEARCH — auto affiliate link -->
   <div id="amazonSearch" class="amazon-search" hidden>
@@ -747,7 +767,7 @@ section[id]{ scroll-margin-top: 84px; }
 <!-- ============ SOCIALS ============ -->
 <section id="socials" class="socials-section">
   <h2 class="section-title"><span class="section-index">05</span> Party Up With Me</h2>
-  <p class="section-sub">Every platform, one squad — come say hi! 👋</p>
+  <p class="section-sub">Find me on these platforms, or join the conversation on Discord.</p>
   <div class="socials-grid" id="socialsGrid"></div>
 </section>
 
@@ -825,7 +845,7 @@ section[id]{ scroll-margin-top: 84px; }
    ========================================================================= */
 window.SITE_CONFIG = {
   profile: {
-    name: "Sikandar Gaming Universe",
+    name: "Sikandar",
     handle: "@SikandarGamingUniverse",
     tagline: "Free games, honest deals and daily drops — welcome to the squad. 🎮",
     avatar: "assets/logo.png"
@@ -839,7 +859,7 @@ window.SITE_CONFIG = {
   setText("handleText", profile.handle);
   setText("taglineText", profile.tagline);
   setText("footerName", profile.name);
-  document.title = profile.name || document.title;
+  document.title = "Sikandar — Gaming Creator | Sikandar Gaming Universe";
   if (profile.avatar) document.getElementById("avatarImg").src = profile.avatar;
   document.getElementById("yearText").textContent = new Date().getFullYear();
 
@@ -859,7 +879,13 @@ window.SITE_CONFIG = {
   const galleryWrap = document.querySelector(".achievement-gallery-wrap");
   if (galleryWrap) galleryWrap.hidden = !window.SGU_ACHIEVEMENTS_ON;
 
-  renderVideos(Array.isArray(videosData.items) ? videosData.items : []);
+  let currentVideoItems = Array.isArray(videosData.items) ? videosData.items : [];
+  renderVideos(currentVideoItems);
+  window.SGUVideos.watchHomepage(document.getElementById("liveNow"), videosData, function (items) {
+    currentVideoItems = items;
+    renderVideos(items);
+    renderTrending(items);
+  });
   renderSocials(Array.isArray(socialsData.items) ? socialsData.items : []);
   renderLoadout(Array.isArray(productsData.items) ? productsData.items : []);
   initAmazonSearch(amazonSearchData || {});
@@ -870,11 +896,12 @@ window.SITE_CONFIG = {
     const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
     const freeCount = document.getElementById("freeLiveCount");
     const offerCount = document.getElementById("offerLiveCount");
-    if (freeCount) freeCount.textContent = `${window.GamesUtils.byType("free").length} live now`;
-    if (offerCount) offerCount.textContent = `${window.GamesUtils.byType("offer").length} live now`;
-    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games right now — new drops show up here automatically.");
-    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers right now — fresh deals show up here automatically.");
-    renderTrending(Array.isArray(videosData.items) ? videosData.items : []);
+    if (freeCount) freeCount.textContent = `${window.GamesUtils.byType("free").length} listed`;
+    if (offerCount) offerCount.textContent = `${window.GamesUtils.byType("offer").length} listed`;
+    window.GamesUtils.renderList(document.getElementById("freeGamesPreview"), freeGames, "No free games are listed right now. Check back after the next update.");
+    window.GamesUtils.renderList(document.getElementById("offerGamesPreview"), offerGames, "No offers are listed right now. Check back after the next update.");
+    renderTrending(currentVideoItems);
+    window.addEventListener("sgu:trends-updated", function () { renderTrending(currentVideoItems); });
   }
 
   /* Trending tiles: most-clicked free game + deal (last 24h on this device),
@@ -894,7 +921,7 @@ window.SITE_CONFIG = {
     const dayMs = 24 * 60 * 60 * 1000;
     const freePool = GU.byType("free");
     // Use the same careful homepage rule as the offers preview: a popular
-    // game at ₹500 or less with a 60%+ discount gets first pick, while click
+    // game at ₹500 or less with a 50–99% discount gets first pick, while click
     // history can still promote any currently valid deal.
     const offerPool = typeof GU.homepageOffers === "function"
       ? GU.homepageOffers(GU.byType("offer").length)
@@ -915,16 +942,16 @@ window.SITE_CONFIG = {
     if (free) {
       const clicked = GU.clickCount("listings", free.id || free.url, dayMs) > 0;
       grid.appendChild(listingTile(free, {
-        chip: clicked ? "🔥 MOST CLICKED · 24H" : "TODAY'S TOP FREE GAME",
+        chip: clicked ? "YOUR TOP FREE GAME · 24H" : "FREE GAME TO TRY",
         chipClass: "trend-chip-free",
-        meta: free.endDate ? `Free · ends ${trendDate(free.endDate)}` : "Free to grab 🎁"
+        meta: GU.availabilityText(free)
       }));
     }
     if (offer) {
       const clicked = GU.clickCount("listings", offer.id || offer.url, dayMs) > 0;
       const store = offer.platform || offer.store || "Hot deal";
       grid.appendChild(listingTile(offer, {
-        chip: clicked ? "🔥 MOST CLICKED · 24H" : "HOTTEST DEAL TODAY",
+        chip: clicked ? "YOUR TOP DEAL · 24H" : "DEAL TO CHECK OUT",
         chipClass: "trend-chip-offer",
         meta: offer.discountPercent ? `-${offer.discountPercent}% · ${store}` : store
       }));
@@ -932,14 +959,14 @@ window.SITE_CONFIG = {
     if (short) {
       const watched = GU.clickCount("videos", short.sourceId || short.url) > 0;
       grid.appendChild(videoTile(short, {
-        chip: watched ? "▶ MOST-WATCHED SHORT" : "LATEST SHORT",
+        chip: watched ? "YOUR MOST-OPENED SHORT" : "LATEST SHORT",
         chipClass: "trend-chip-short"
       }));
     }
     if (long) {
       const watched = GU.clickCount("videos", long.sourceId || long.url) > 0;
       grid.appendChild(videoTile(long, {
-        chip: watched ? "🎬 MOST-WATCHED VIDEO" : "LATEST VIDEO",
+        chip: watched ? "YOUR MOST-OPENED VIDEO" : "LATEST VIDEO",
         chipClass: "trend-chip-long"
       }));
     }

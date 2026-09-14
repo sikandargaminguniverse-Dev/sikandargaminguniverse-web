@@ -65,12 +65,18 @@ The **Update game listings** Action runs once daily at **02:17 UTC / 07:47 IST**
 
 ### Sources the daily bot researches
 
-The bot never scrapes store pages — it uses official APIs and feeds only, so it keeps working:
+The bot combines API feeds with Steam search and explicit free-play page checks. Upstream changes or failures are reported, not treated as a complete catalogue:
 
 1. **GamerPower API** — aggregates limited-time giveaways from **Epic, Steam, GOG, Ubisoft Connect, itch.io, Prime Gaming, PlayStation, Xbox, Android and iOS**. Every active entry is classified (Game / In-game / Song-Theme / Other) into `content/giveaways.json`.
 2. **Epic Games Store promotions API (direct)** — checked on top of GamerPower so Epic drops the aggregator misses still land. Only live 100%-off promotions count.
-3. **CheapShark API** — genuine paid-game discounts, now with a **60%+ bar** (two savings-sorted pages scanned for a wider pool). US prices in USD; the site shows a live ₹ estimate beside them.
-4. **Steam storefront specials API — Indian storefront (`cc=in`)** — Steam's own deep-discount feed (60%+ off only) with REAL Indian rupee prices (Steam India regional pricing), pulled directly from the store the Steam client uses.
+3. **CheapShark API** — genuine paid-game discounts, now with a **50–99% band** (all available savings-sorted pages, within the run budget). US prices in USD; the site shows a live ₹ estimate beside them.
+4. **Steam storefront specials API — Indian storefront (`cc=in`)** — Steam's own deep-discount feed (50–99% off only) with REAL Indian rupee prices (Steam India regional pricing), pulled directly from the store the Steam client uses.
+
+The daily **07:47 IST** run can spend up to **115 minutes collecting**, inside a
+**120-minute workflow limit**. Paginated Steam search, GOG and CheapShark feeds have
+no fixed page/item caps. Unfinished work is cached for resumption; source status
+reports partial coverage. 100% discounts go to Free Games, not Offers. See
+[LISTINGS_NOTES.md](LISTINGS_NOTES.md) for recovery and feed limitations.
 
 ### Offer prioritisation (Offers page)
 
@@ -147,7 +153,7 @@ Use **Hide from website** or **Listing is active** when a record should stay in 
 
 ## YouTube automation and video classification
 
-The **Update YouTube videos** Action runs every two hours and can be run manually. It:
+The **Update YouTube videos** Action runs every 15 minutes (scheduled runs may be delayed) and can be run manually. It:
 
 1. uses the optional `YOUTUBE_CHANNEL_ID` repository secret when configured;
 2. otherwise resolves the channel ID at runtime from the official `@SikandarGamingUniverse` channel HTML, preferring the channel page's own RSS link;
@@ -213,3 +219,13 @@ python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
 Then open `http://localhost:8000/`. A direct `file://` URL usually blocks managed JSON loading.
+
+### Automatic checks after collection
+
+The daily collection is followed by three read-only checking bots: **Offers**,
+**Free Games**, and **Site/Data**. Each has a **three-hour job maximum**, retries
+unresolved coverage, and reports problems in GitHub Actions summaries/artifacts
+and one reusable **[Listing bots] Daily health report** issue. They detect observed
+missing listings rather than assuming a successful fetch means complete coverage.
+They do not change your manual edits or remove games merely because a check failed.
+See [LISTINGS_NOTES.md](LISTINGS_NOTES.md) for exact scope and limitations.

@@ -396,12 +396,23 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 .offer-page-section .games-list{ gap: 18px; }
 
 </style>
-<link rel="stylesheet" href="listings.css?v=14">
+<link rel="stylesheet" href="listings.css?v=17">
 <link rel="stylesheet" href="experience.css">
 <script src="experience.js" defer></script>
 <script src="daytheme.js?v=1" defer></script>
 
-<script src="games.js?v=14"></script>
+<script src="games.js?v=20"></script>
+<!-- SGU BRAND START -->
+<link rel="canonical" href="https://sikandar.in/free-games.html">
+<meta property="og:site_name" content="Sikandar Gaming Universe">
+<meta property="og:url" content="https://sikandar.in/free-games.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Games — Sikandar Gaming Universe">
+<meta property="og:description" content="The home of Sikandar — social media, gaming videos and community.">
+<meta property="og:image" content="https://sikandar.in/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sikandar.in/#sikandar","name":"Sikandar","url":"https://sikandar.in/about.html","jobTitle":"Social media and content creator","description":"Sikandar is a social media and content creator sharing gameplay, co-op sessions, trailer reactions, Shorts and gaming streams through Sikandar Gaming Universe.","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"mainEntityOfPage":{"@id":"https://sikandar.in/about.html#webpage"},"worksFor":{"@id":"https://sikandar.in/#organization"}},{"@type":"Organization","@id":"https://sikandar.in/#organization","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"logo":"https://sikandar.in/assets/logo.png","founder":{"@id":"https://sikandar.in/#sikandar"}},{"@type":"WebSite","@id":"https://sikandar.in/#website","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","publisher":{"@id":"https://sikandar.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://sikandar.in/free-games.html#webpage","url":"https://sikandar.in/free-games.html","name":"Free Games — Sikandar Gaming Universe","isPartOf":{"@id":"https://sikandar.in/#website"}}]}</script>
+<!-- SGU BRAND END -->
 </head>
 <body>
 
@@ -418,6 +429,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="offers.html">Offers</a>
       <a href="giveaways.html">Giveaways</a>
       <a href="always-free.html">Always Free</a>
+          <a href="about.html">About</a>
     </nav>
   </div>
 </header>
@@ -426,7 +438,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
 <div class="offers-header">
   <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
   <h1 class="offers-page-title">Free Games</h1>
-  <p class="offers-page-sub">100% free to claim, checked every single day — grab them before they are gone! 🎁</p>
+  <p class="offers-page-sub">Free games to keep and limited-time trials. Check each card for the deadline — all times are in India Standard Time (IST).</p>
 </div>
 
 <!-- ============ LIST ============ -->
@@ -442,7 +454,11 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
       <a href="free-games.html?view=all" data-tab="all">All</a>
     </nav>
     <div class="listing-controls">
+      <label for="listingSearch" class="sr-only">Find a game</label>
+      <input class="listing-search" id="listingSearch" type="search" placeholder="Find a game…" autocomplete="off">
       <label for="sortSelect" style="position:absolute;left:-9999px;">Sort free games</label>
+      <label for="accessSelect" class="sr-only">Free access</label>
+      <select id="accessSelect" class="listing-sort"><option value="">All free games</option><option value="free-weekend">Free trials &amp; weekends</option><option value="free-to-keep">Free to keep</option></select>
       <select class="listing-sort" id="sortSelect" aria-label="Sort free games">
         <option value="games">Games first</option>
         <option value="newest" selected>Sort: Newest ▾</option>
@@ -458,6 +474,7 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     </details>
   </div>
 
+  <p class="listing-status" id="listingStatus" role="status">Loading the latest saved listings…</p>
   <div class="games-list" id="gamesFull"></div>
 
   <aside class="channel-tips" aria-label="Tips from the channel">
@@ -465,14 +482,14 @@ h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
     <ul>
       <li>Claim early — limited-time free games often disappear.</li>
       <li>Check expiry before spending time on a giveaway.</li>
-      <li>Free-to-play isn't a limited-time giveaway — those live on the <a class="inline-link" href="always-free.html">Always Free page</a>.</li>
+      <li>Looking for games with no scheduled end date? Try the <a class="inline-link" href="always-free.html">Always Free page</a>.</li>
     </ul>
     <div id="sguLatestVideos" hidden>
       <h3 class="channel-tips-title" style="margin-top:12px;">From SGU's latest videos</h3>
     </div>
   </aside>
 
-  <p class="data-credit">New free drops added every day · always linked to the official store · data via <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
+  <p class="data-credit">Listings from Steam, Epic, GOG and deal feeds. Some claim links go through a giveaway provider. Check regional availability and the terms before claiming. Also sourced from <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a></p>
 </section>
 
 <!-- ============ FOOTER ============ -->
@@ -519,12 +536,19 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
         return window.GamesUtils.normalizeStore(item).toLowerCase() === state.store.toLowerCase();
       });
     }
-    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing here right now — new drops land every day." : "No free games right now — check back soon!");
+    var query = document.getElementById("listingSearch").value.trim().toLowerCase();
+    if (query) items = items.filter(function (item) { return item.title.toLowerCase().includes(query); });
+    var access = document.getElementById("accessSelect");
+    if (access && access.value) items = items.filter(function (item) { return item.accessKind === access.value; });
+    if (view === "offer" && state.order === "priority") items = window.GamesUtils.famousFirst(items);
+    var count = document.getElementById("liveCount");
+    if (count) count.textContent = items.length + " matches";
+    window.GamesUtils.renderList(list, items, view === "all" ? "Nothing matches right now. Try another filter or check back later." : "No games match this filter. Try all stores or clear your search.");
   }
 
   window.GamesUtils.ready.then(function () {
     var liveCount = document.getElementById("liveCount");
-    if (liveCount) liveCount.textContent = window.GamesUtils.byType("free").length + " live right now";
+    if (liveCount) liveCount.textContent = window.GamesUtils.byType("free").length + " listed";
     var stores = window.GamesUtils.allStores(view === "all" ? baseItems() : window.GamesUtils.byType("free"));
     var allButton = document.createElement("button");
     allButton.className = "filter-chip active";
@@ -557,6 +581,14 @@ document.getElementById("yearText").textContent = new Date().getFullYear();
       apply();
     });
 
+    document.getElementById("listingSearch").addEventListener("input", apply);
+    var access = document.getElementById("accessSelect");
+    if (access) access.addEventListener("change", apply);
+    var status = window.GamesUtils.feedStatus[view === "offer" ? "offer" : "free"] || {};
+    var updated = window.GamesUtils.formatDateTime(status.lastUpdated);
+    var stale = !updated || Date.now() - Date.parse(status.lastUpdated) > 48 * 3600000;
+    var partial = Object.values(status.sourceStatus || {}).some(function (source) { return source.complete === false; });
+    document.getElementById("listingStatus").textContent = (updated ? "Last update: " + updated + ". " : "Update time unavailable. ") + (stale ? "These saved listings may be out of date. Please check the store." : partial ? "Some sources were incomplete. Previous listings may still appear." : "Availability can change between updates.");
     apply();
 
     window.GamesUtils.renderChannelVideos(document.getElementById("sguLatestVideos"), 2);

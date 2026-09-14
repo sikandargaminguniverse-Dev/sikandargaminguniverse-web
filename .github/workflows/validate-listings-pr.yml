@@ -1,0 +1,77 @@
+name: Validate listings PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - '**.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: listings-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test && npm run check
+
+  source-preflight:
+    name: Active-source network preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/probe-listing-sources.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: listing-source-preflight
+          path: .listing-audit/preflight/
+          include-hidden-files: true
+          retention-days: 7
+
+  catalogue-validation:
+    name: Active Steam/GOG catalogue pagination
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enumerate integrated catalogues without publishing
+        env:
+          SGU_VALIDATION_BUDGET_MINUTES: '10'
+        run: node scripts/validate-listing-catalogues.mjs
+      - name: Confirm content was not modified
+        if: always()
+        run: git diff --exit-code -- content
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: listing-catalogue-validation
+          path: .listing-audit/catalogue-validation/
+          include-hidden-files: true
+          retention-days: 7
