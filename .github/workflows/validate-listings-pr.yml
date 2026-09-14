@@ -47,3 +47,31 @@ jobs:
           path: .listing-audit/preflight/
           include-hidden-files: true
           retention-days: 7
+
+  catalogue-validation:
+    name: Read-only full catalogue pagination
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enumerate integrated catalogues without publishing
+        env:
+          SGU_VALIDATION_BUDGET_MINUTES: '10'
+        run: node scripts/validate-listing-catalogues.mjs
+      - name: Confirm content was not modified
+        if: always()
+        run: git diff --exit-code -- content
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: listing-catalogue-validation
+          path: .listing-audit/catalogue-validation/
+          include-hidden-files: true
+          retention-days: 7
