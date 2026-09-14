@@ -25,14 +25,14 @@ test('unconfirmed photo, project description and TikTok are not fabricated', asy
   assert.deepEqual(brand.creations, []);
   const html = await read('about.html');
   assert.doesNotMatch(html, /tiktok\.com|Creator of ___|Bengaluru/);
-  assert.match(html, /social media creator/i);
+  assert.match(html, /social media (?:and content )?creator/i);
   assert.doesNotMatch(await read('sitemap.xml'), /roblox|voice/);
 });
 
 test('About stays in the existing theme, gives useful paths, and does not revive deferred projects', async () => {
   const html = await read('about.html');
-  assert.match(html, /Good games\. More time to play\./);
-  assert.match(html, /Know what you’re getting/);
+  assert.match(html, /Welcome to Sikandar Gaming Universe/);
+  assert.match(html, /Let’s stay in touch/);
   for (const target of ['videos.html', 'free-games.html', 'offers.html', 'always-free.html']) assert.ok(html.includes(`href="${target}"`));
   assert.match(html, /experience\.css/);
   assert.doesNotMatch(html, /free forever|guaranteed|creator of ___|href="(?:roblox|voice)\.html"/i);
@@ -44,4 +44,33 @@ test('frequent video refreshes have a time limit and handle concurrent game publ
   assert.match(workflow, /group: update-youtube-videos-production/);
   assert.match(workflow, /git pull --rebase origin/);
   assert.match(workflow, /for attempt in 1 2 3/);
+});
+
+test('creator-focused About copy is concise, uses confirmed links and adds no watch-hour feed', async () => {
+  const html = await read('about.html');
+  const body = html.match(/<!-- ABOUT CONTENT START -->([\s\S]*?)<!-- ABOUT CONTENT END -->/)[1];
+  const prose = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.match(prose, /Hi, I’m Sikandar\./);
+  assert.match(prose, /social media and content creator/i);
+  assert.ok(prose.split(' ').length < 180, 'keep the profile short enough to read comfortably');
+  assert.doesNotMatch(body, /watch.hours|watchHours|liveCount|<iframe|Creator of ___|coming soon|Know what you’re getting/i);
+  const socials = JSON.parse(await read('content/socials.json')).items;
+  for (const item of socials) assert.ok(body.includes(`href="${item.url}"`));
+  assert.doesNotMatch(body, /tiktok\.com/);
+});
+
+test('creator identity, About subject and search description agree across the generated pages', async () => {
+  for (const file of ['index.html', 'about.html', 'free-games.html', 'offers.html', 'giveaways.html', 'always-free.html', 'videos.html']) {
+    const html = await read(file);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const person = graph.find(node => node['@type'] === 'Person');
+    const organization = graph.find(node => node['@type'] === 'Organization');
+    assert.equal(person.jobTitle, brand.jobTitle);
+    assert.equal(person.mainEntityOfPage['@id'], `${brand.siteUrl}/about.html#webpage`);
+    assert.deepEqual(organization.sameAs, person.sameAs);
+    if (file === 'about.html') {
+      assert.equal(graph.find(node => node['@type'] === 'AboutPage').mainEntity['@id'], person['@id']);
+      assert.ok(html.includes(`<meta name="description" content="${brand.description}">`));
+    }
+  }
 });

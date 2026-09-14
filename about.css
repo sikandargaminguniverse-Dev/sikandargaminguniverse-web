@@ -1,4 +1,4 @@
-.about-page { max-width: 900px; padding: 64px 24px; margin: auto; }
+.about-page { width: calc(100% - 32px); max-width: 900px; padding: 48px 32px; margin: 32px auto; background: var(--section-glass, var(--panel)); border: 1px solid var(--line); border-radius: 20px; }
 .about-profile { display: flex; gap: 32px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .about-profile h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.1; margin: 12px 0 24px; }
 .about-photo { width: 200px; height: 200px; object-fit: cover; border-radius: 24px; }
@@ -8,14 +8,9 @@
 .about-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 @media (max-width: 600px) { .about-profile { flex-direction: column; align-items: flex-start; } }
 
-.about-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
-.about-start a { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
-.about-start a:hover { border-color: var(--amber); }
-.about-start strong { color: var(--amber); font-size: 1rem; }
-.about-start span { color: var(--muted); font-size: .9rem; line-height: 1.6; }
 .about-profile > div { min-width: 0; }
 .about-page a { overflow-wrap: anywhere; }
-@media (max-width: 600px) { .about-page { padding: 40px 18px; } .about-start { grid-template-columns: 1fr; } .about-page section { margin-top: 30px; } }
+@media (max-width: 600px) { .about-page { width: calc(100% - 24px); padding: 32px 20px; margin-block: 20px; } .about-page section { margin-top: 30px; } }
 
 .nav-links a[aria-current="page"] { color: var(--amber); }
 /* This text-led page has no mobile Intel widget. Put controls after the footer
@@ -23,3 +18,10 @@
 @media (max-width: 760px) {
   .sgu-experience-controls { position: static; inset: auto; transform: none; flex-direction: row; width: max-content; margin: 0 auto 24px; }
 }
+
+.about-intro { font-size: clamp(1.05rem, 2.4vw, 1.2rem); }
+.about-watch { margin-top: 12px; }
+.about-social-link { border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.about-social-link:hover { border-color: var(--amber); color: var(--amber); }
+.about-explore { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+.about-explore p { font-size: .9rem; }
