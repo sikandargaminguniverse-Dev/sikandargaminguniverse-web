@@ -958,7 +958,7 @@ export async function main() {
   const deadline = now + collectionBudgetMs();
   console.log(`Collecting available catalogue pages with a ${collectionBudgetMs() / 60000}-minute budget (50–99% offers; 100% free).`);
   const progress = name => state => console.log(`${name}: ${JSON.stringify(state)}`);
-  const checkpoint = name => fileCheckpoint(resolve(`.listing-sync/${name}.json`), `${name}:50-99-v2:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`);
+  const checkpoint = name => fileCheckpoint(resolve(`.listing-sync/${name}.json`), `${name}:50-99-v3:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`);
   const status = {};
   async function source(name, fn, validate = () => true) {
     try {

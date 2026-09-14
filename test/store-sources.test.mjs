@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { paginate, fetchCheapSharkPages, parseSteamSearch, steamSearchListings, normalizeSteamFree, parseSteamFreeWeekend, parseGogPage, normalizeGog, eligibleOffer, endDate } from '../scripts/store-sources.mjs';
+import { paginate, fetchCheapSharkPages, fetchSteamSearch, parseSteamSearch, steamSearchListings, normalizeSteamFree, parseSteamFreeWeekend, parseGogPage, normalizeGog, eligibleOffer, endDate } from '../scripts/store-sources.mjs';
 import { mergeRefresh, dedupeByTitle, normalizeCheapSharkDeals, normalizeSteamSpecials, normalizeEpicFreeGames } from '../scripts/update-gamerpower.mjs';
 const fixtures = JSON.parse(await readFile(new URL('fixtures/store-catalogues.json', import.meta.url)));
 const now = Date.parse('2099-09-12T00:00:00Z');
@@ -134,4 +134,44 @@ test('Epic handles later promotion windows and catalogue mapping links without l
   assert.equal(result[0].priceCurrency, 'INR');
   assert.equal(result[0].url, 'https://store.epicgames.com/en-US/p/gift');
   assert.equal(result[0].accessKind, 'free-to-keep');
+});
+
+
+test('CheapShark stops at its advertised last page even when that page is full', async () => {
+  const requested = [];
+  const result = await fetchCheapSharkPages({ pageSize: 2, delayMs: 0, fetchImpl: async url => {
+    const page = Number(new URL(url).searchParams.get('pageNumber')); requested.push(page);
+    assert.ok(page <= 1, 'must not request the out-of-range page that returns 400');
+    return { ...response([{ dealID: `${page}-a`, savings: 90 }, { dealID: `${page}-b`, savings: 80 }]), headers: { get: name => name === 'x-total-page-count' ? '1' : null } };
+  } });
+  assert.deepEqual(requested, [0, 1]);
+  assert.equal(result.complete, true);
+  assert.equal(result.items.length, 4);
+  assert.equal(result.lastPage, 1);
+});
+
+test('CheapShark malformed page limits cannot produce a false complete result', async () => {
+  const result = await fetchCheapSharkPages({ delayMs: 0, fetchImpl: async () => ({ ...response([]), headers: { get: () => '-1' } }) });
+  assert.equal(result.complete, false);
+  assert.match(result.error, /Invalid CheapShark page boundary/);
+});
+
+
+test('advertised page boundaries survive server-clamped page sizes', async () => {
+  const result = await fetchCheapSharkPages({ pageSize: 60, delayMs: 0, fetchImpl: async url => {
+    const page = Number(new URL(url).searchParams.get('pageNumber'));
+    return { ...response([{ dealID: String(page), savings: 80 }]), headers: { get: () => '2' } };
+  } });
+  assert.equal(result.complete, true);
+  assert.equal(result.pagesFetched, 3);
+  assert.equal(result.count, undefined);
+  assert.equal(result.items.length, 3);
+});
+
+
+test('Steam parsing does not mistake HTTP headers for its date argument', async () => {
+  const result = await fetchSteamSearch({ delayMs: 0, fetchImpl: async () => ({ ...response(fixtures.steam), headers: new Headers({ 'content-type': 'application/json' }) }) });
+  assert.equal(result.complete, true);
+  assert.ok(result.items.some(item => item.title === 'Cyberpunk 2077'));
+  assert.ok(Number.isFinite(Date.parse(result.items[0].date)));
 });

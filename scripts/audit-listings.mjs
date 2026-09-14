@@ -160,7 +160,7 @@ export async function fetchSnapshots(bot, collections, options = {}) {
   const now = options.now ?? clock();
   const fetchImpl = options.fetchImpl || fetch;
   const settings = name => ({ deadline, clock, fetchImpl, retryDelayMs: options.retryDelayMs ?? 1000, delayMs: options.delayMs ?? (name === 'steam-search' ? STEAM_SEARCH_DELAY_MS : 500),
-    checkpoint: fileCheckpoint(join(root, '.listing-audit', 'cache', bot, name + '.json'), `audit-v1:${bot}:${name}:50-99:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`),
+    checkpoint: fileCheckpoint(join(root, '.listing-audit', 'cache', bot, name + '.json'), `audit-v2:${bot}:${name}:50-99:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`),
     onProgress: state => options.onProgress?.(name, state) });
   async function single(name, url, validate, normalize) {
     try {

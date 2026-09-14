@@ -70,15 +70,15 @@ export async function paginate({ url, parse, pageSize = 60, maxPages = Infinity,
   const saved = await checkpoint?.load();
   const items = Array.isArray(saved?.items) ? [...saved.items] : [];
   const seen = new Set(items.map(item => String(item.dealID || item.id || item.sourceId || "")));
-  let received = saved?.received || 0, page = saved?.nextPage || 0, pagesThisRun = 0, total = saved?.total;
+  let received = saved?.received || 0, page = saved?.nextPage || 0, pagesThisRun = 0, total = saved?.total, lastPage = saved?.lastPage;
   const startedAt = saved?.startedAt || new Date(clock()).toISOString();
   async function finish(complete, error) {
-    const progress = { items, nextPage: page, received, startedAt, ...(Number.isFinite(total) ? { total } : {}) };
+    const progress = { items, nextPage: page, received, startedAt, ...(Number.isFinite(total) ? { total } : {}), ...(Number.isSafeInteger(lastPage) ? { lastPage } : {}) };
     try {
       if (complete) await checkpoint?.clear();
       else await checkpoint?.save(progress);
     } catch (cacheError) { console.warn(`Checkpoint could not be saved: ${cacheError.message}`); }
-    return { items, complete, error, pagesFetched: pagesThisRun, pagesCollected: page, received, total, resumed: !!saved, cycleStartedAt: startedAt, ...(complete ? {} : { nextPage: page, nextOffset: received }) };
+    return { items, complete, error, pagesFetched: pagesThisRun, pagesCollected: page, received, total, ...(Number.isSafeInteger(lastPage) ? { lastPage } : {}), resumed: !!saved, cycleStartedAt: startedAt, ...(complete ? {} : { nextPage: page, nextOffset: received }) };
   }
   try {
     while (pagesThisRun < maxPages) {
@@ -86,8 +86,11 @@ export async function paginate({ url, parse, pageSize = 60, maxPages = Infinity,
       const next = new URL(url);
       if (offset) { next.searchParams.set("start", received); next.searchParams.set("count", pageSize); }
       else { next.searchParams.set(next.hostname.includes("gog.com") ? "page" : "pageNumber", next.hostname.includes("gog.com") ? page + 1 : page); next.searchParams.set(next.hostname.includes("gog.com") ? "limit" : "pageSize", pageSize); }
-      const result = parse(await request(next, fetchImpl, false, { deadline, clock, retryDelayMs, sleepImpl }));
+      const { data, headers } = await request(next, fetchImpl, false, { deadline, clock, retryDelayMs, sleepImpl, withResponse: true });
+      const result = parse(data, headers);
       if (!Array.isArray(result.items)) throw new Error("Unexpected source response");
+      const boundary = result.lastPage ?? lastPage;
+      if (!result.items.length && Number.isSafeInteger(boundary) && page < boundary) return await finish(false, "Source returned an empty page before its advertised last page");
       if (!result.items.length && Number.isFinite(result.total) && received < result.total) return await finish(false, "Source returned an empty page before its reported total");
       let added = 0;
       const collectedAt = new Date(clock()).toISOString();
@@ -98,11 +101,12 @@ export async function paginate({ url, parse, pageSize = 60, maxPages = Infinity,
       if (result.items.length && !added) return await finish(false, "Source repeated a page");
       received += result.items.length;
       if (Number.isFinite(result.total)) total = result.total;
+      if (Number.isSafeInteger(result.lastPage)) lastPage = result.lastPage;
       page++; pagesThisRun++;
-      if (!result.items.length || (!Number.isFinite(total) && result.items.length < pageSize) || (Number.isFinite(total) && received >= total) || stop?.(result.items)) return await finish(true);
+      if ((Number.isSafeInteger(lastPage) && page > lastPage) || !result.items.length || (!Number.isFinite(total) && !Number.isSafeInteger(lastPage) && result.items.length < pageSize) || (Number.isFinite(total) && received >= total) || stop?.(result.items)) return await finish(true);
       if (pagesThisRun % 10 === 0) {
         onProgress?.({ pagesCollected: page, received, total });
-        try { await checkpoint?.save({ items, nextPage: page, received, startedAt, total }); }
+        try { await checkpoint?.save({ items, nextPage: page, received, startedAt, total, lastPage }); }
         catch (error) { console.warn(`Checkpoint: ${error.message}`); }
       }
       if (clock() + delayMs >= deadline) return await finish(false, collectionDeadlineError().message);
@@ -111,11 +115,20 @@ export async function paginate({ url, parse, pageSize = 60, maxPages = Infinity,
     return await finish(false, `Explicit test/operator limit of ${maxPages} pages reached`);
   } catch (error) { return await finish(false, error.message); }
 }
-export function fetchCheapSharkPages(options = {}) {
+export async function fetchCheapSharkPages(options = {}) {
   const url = options.url || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings";
   const query = new URL(url).searchParams;
   const sortedBySavings = query.get("sortBy")?.toLowerCase() === "savings" && query.get("desc") !== "1";
-  return paginate({ url, parse: payload => { if (!Array.isArray(payload)) throw new Error("Expected a deals array"); return { items: payload }; }, stop: rows => sortedBySavings && rows.every(row => Number.isFinite(Number(row.savings)) && Number(row.savings) < MIN_OFFER_DISCOUNT), ...options });
+  const result = await paginate({ url, parse: (payload, headers) => {
+    if (!Array.isArray(payload)) throw new Error("Expected a deals array");
+    // CheapShark documents this header as the maximum 0-indexed pageNumber.
+    // A full final page need not be followed by an empty page (it returns 400).
+    const raw = headers?.get?.("x-total-page-count");
+    const lastPage = raw !== undefined && raw !== null && raw !== "" ? Number(raw) : undefined;
+    if (lastPage !== undefined && (!Number.isSafeInteger(lastPage) || lastPage < 0)) throw new Error("Invalid CheapShark page boundary");
+    return { items: payload, lastPage };
+  }, stop: rows => sortedBySavings && rows.every(row => Number.isFinite(Number(row.savings)) && Number(row.savings) < MIN_OFFER_DISCOUNT), ...options });
+  return { ...result, scope: "advertised-api-page-range" };
 }
 
 export function text(value) {
@@ -154,7 +167,7 @@ export function parseSteamSearch(payload, now = Date.now()) {
   return { items, total: Number(payload.total_count) };
 }
 export function fetchSteamSearch(options = {}) {
-  return paginate({ url: "https://store.steampowered.com/search/results/?specials=1&category1=998&infinite=1&json=1&cc=in&l=english", parse: parseSteamSearch, offset: true, pageSize: 50, delayMs: STEAM_SEARCH_DELAY_MS, ...options });
+  return paginate({ url: "https://store.steampowered.com/search/results/?specials=1&category1=998&infinite=1&json=1&cc=in&l=english", parse: payload => parseSteamSearch(payload), offset: true, pageSize: 50, delayMs: STEAM_SEARCH_DELAY_MS, ...options });
 }
 export function steamSearchListings(rows, now = Date.now()) {
   const offers = [], free = [];
