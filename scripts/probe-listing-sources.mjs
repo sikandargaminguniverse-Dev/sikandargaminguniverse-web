@@ -1,6 +1,6 @@
 // Read-only network preflight. A page sample is NOT a catalogue completeness check.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { request } from './store-sources.mjs';
+import { request, parseSteamSearch, parseGogPage } from './store-sources.mjs';
 import { CHEAPSHARK_STORES_URL, STEAM_SPECIALS_URL, EPIC_PROMOTIONS_URL, GAMERPOWER_API_URL } from './update-gamerpower.mjs';
 const query = '{Catalog{searchStore(country:"IN",allowCountries:"IN",locale:"en-US",category:"games/edition/base",onSale:true,count:2,start:0){elements{id namespace title productSlug offerType categories{path} catalogNs{mappings{pageSlug pageType}} keyImages{type url} price(country:"IN"){totalPrice{originalPrice discountPrice currencyCode currencyInfo{decimals}} lineOffers{appliedRules{endDate}}}} paging{count total}}}}';
 const epic = new URL('https://store.epicgames.com/graphql'); epic.searchParams.set('query', query);
@@ -11,16 +11,19 @@ const sources = [
   ['gamerpower', GAMERPOWER_API_URL, Array.isArray],
   ['gog', 'https://catalog.gog.com/v1/catalog?limit=2&page=1&order=desc:discount&discounted=eq:true&productType=in:game&countryCode=IN&locale=en-US&currencyCode=USD', d => Array.isArray(d?.products)],
   ['steam-search', 'https://store.steampowered.com/search/results/?specials=1&category1=998&infinite=1&json=1&cc=in&l=english&start=0&count=2', d => typeof d?.results_html === 'string' && Number.isFinite(Number(d.total_count))],
+  ['epic-paid-post', epic.href, d => !d?.errors?.length && Array.isArray(d?.data?.Catalog?.searchStore?.elements)],
   ['epic-paid-direct', epic.href, d => !d?.errors?.length && Array.isArray(d?.data?.Catalog?.searchStore?.elements)]
 ];
 await mkdir('.listing-audit/preflight', { recursive: true });
 const annotation = (title, value) => console.log(`::notice title=${title}::${JSON.stringify(value).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
 const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
   try {
-    const fetchImpl = (url, init) => fetch(url, { ...init, headers: { ...init.headers, ...(name === 'epic-paid-direct' ? { referer: 'https://store.epicgames.com/', origin: 'https://store.epicgames.com' } : {}) } });
+    const fetchImpl = (url, init) => fetch(name === 'epic-paid-post' ? 'https://store.epicgames.com/graphql' : url, { ...init, ...(name === 'epic-paid-post' ? { method: 'POST', body: JSON.stringify({ query }) } : {}), headers: { ...init.headers, ...(name.startsWith('epic-paid') ? { referer: 'https://store.epicgames.com/', origin: 'https://store.epicgames.com', 'content-type': 'application/json' } : {}) } });
     const data = await request(url, fetchImpl, false, { attempts: 2, deadline: Date.now() + 60000 });
     await writeFile(`.listing-audit/preflight/${name}.json`, JSON.stringify(data, null, 2));
-    if (['epic-paid-direct', 'steam-search', 'gog'].includes(name)) annotation(`${name} sample`, data);
+    if (name === 'steam-search') annotation('Steam parsed sample', parseSteamSearch(data));
+    if (name === 'gog') annotation('GOG parsed sample', parseGogPage(data));
+    if (name.startsWith('epic-paid')) annotation('Epic response', data);
     if (!valid(data)) throw new Error(`Unexpected response schema: ${JSON.stringify(data?.errors || data).slice(0, 1000)}`);
     return { name, ok: true, url };
   } catch (error) { return { name, ok: false, url, error: error.message }; }

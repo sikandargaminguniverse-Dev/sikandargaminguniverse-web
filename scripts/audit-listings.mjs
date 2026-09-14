@@ -181,8 +181,10 @@ export async function fetchSnapshots(bot, collections, options = {}) {
       f2p: applyLaunchGate(normalizeCheapSharkFreeGames(pages.items, stores), now),
       free: pages.items.filter(d => d?.dealID && d.title && number(d.salePrice) === 0 && number(d.normalPrice) > 0 && names.has(String(d.storeID))).map(d => ({ title: d.title, source: 'cheapshark-free', sourceId: `${d.gameID || d.title}:${d.storeID}`, store: names.get(String(d.storeID)), url: directStoreUrl(d.storeID, names.get(String(d.storeID)), d.title), accessKind: 'free-to-keep', salePrice: '0.00', lastVerified: d.collectedAt })) };
   };
+  const trialCandidates = [];
   const steam = async () => {
     const pages = await fetchSteamSearch(settings('steam-search'));
+    trialCandidates.push(...pages.items.filter(item => !item.unsupported));
     const rows = steamSearchListings(pages.items, now);
     return { ...pages, items: undefined, name: 'steam-search', count: pages.items.length, offer: rows.offers, free: rows.free };
   };
@@ -191,12 +193,26 @@ export async function fetchSnapshots(bot, collections, options = {}) {
     const rows = normalizeGog(pages.items, now);
     return { ...pages, items: undefined, name: 'gog', count: pages.items.length, offer: rows.offers, free: rows.free };
   };
-  const jobs = [cheap(), steam(), gog(), single('steam-featured', STEAM_SPECIALS_URL, d => Array.isArray(d?.specials?.items), d => ({ offer: normalizeSteamSpecials(d).filter(item => !item.needsPagePrice), free: normalizeSteamFree(d, now) }))];
+  const steamJob = steam();
+  const featuredJob = single('steam-featured', STEAM_SPECIALS_URL, d => Array.isArray(d?.specials?.items), d => {
+    const candidates = normalizeSteamSpecials(d);
+    trialCandidates.push(...candidates);
+    return { offer: candidates.filter(item => !item.needsPagePrice), free: normalizeSteamFree(d, now) };
+  });
+  const jobs = [cheap(), steamJob, gog(), featuredJob];
   if (bot === 'free') {
     jobs.push(single('epic', EPIC_PROMOTIONS_URL, d => Array.isArray(d?.data?.Catalog?.searchStore?.elements), d => ({ free: normalizeEpicFreeGames(d, { now }) })));
     jobs.push(single('gamerpower', GAMERPOWER_API_URL, Array.isArray, d => ({ free: d.filter(entry => entry?.id && entry.title && entry.status !== 'Inactive' && (!isoDate(entry.end_date) || Date.parse(isoDate(entry.end_date)) > now)).map(entry => generatedGamerPowerItem(entry)).filter(item => item.giveawayType === 'game') })));
-    // Recheck every saved Steam trial, independently of whether it is still on sale.
-    jobs.push(checkSteamTrials((collections.free?.items || []).filter(item => access(item, 'free') === 'free-weekend'), settings('steam-trials')).then(result => ({ ...result, items: undefined, checkedIds: undefined, name: 'steam-trials', free: result.items })));
+    // Discover trials among ALL fetched Steam candidates, not just trials already
+    // saved by the collector. Keep checking saved trials no longer in sale search.
+    jobs.push(Promise.all([steamJob, featuredJob]).then(async ([search, featured]) => {
+      const saved = (collections.free?.items || []).filter(item => access(item, 'free') === 'free-weekend');
+      const result = await checkSteamTrials([...trialCandidates, ...saved], settings('steam-trials'));
+      return { ...result, items: undefined, checkedIds: undefined, name: 'steam-trials', free: result.items,
+        complete: result.complete && search.complete && featured.complete,
+        error: result.error || (!search.complete || !featured.complete ? 'Trial candidate discovery was incomplete' : undefined),
+        scope: 'All discovered Steam apps plus saved trials; not an exhaustive official trial feed' };
+    }));
   }
   const results = await Promise.all(jobs.map((job, index) => job.catch(error => ({ name: ['cheapshark', 'steam-search', 'gog', 'steam-featured', 'epic', 'gamerpower', 'steam-trials'][index], complete: false, error: `Adapter failure: ${error.message}` }))));
   if (bot === 'offers') results.push({ name: 'epic-paid-direct', complete: false, scope: 'aggregated-only', error: 'A complete direct Epic paid catalogue has not been verified. CheapShark matches are not evidence of every Epic offer.' });

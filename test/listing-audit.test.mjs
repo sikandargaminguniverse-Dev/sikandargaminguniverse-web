@@ -120,7 +120,7 @@ test('live adapters compare free promotions separately from permanent zero-price
     else if (String(url).includes('featuredcategories')) data = { specials: { items: [] } };
     else if (String(url).includes('freeGamesPromotions')) data = { data: { Catalog: { searchStore: { elements: [] } } } };
     else data = [];
-    return { ok: true, json: async () => data };
+    return { ok: true, json: async () => data, text: async () => '<div class="apphub_AppName">Fixture game, no trial</div>' };
   } });
   assert.ok(results.every(result => result.complete));
   const cheap = results.find(result => result.name === 'cheapshark');
@@ -217,3 +217,49 @@ test('a successful aggregator is never reported as complete direct Epic paid cov
   assert.equal(epic.scope, 'aggregated-only');
   assert.equal(statusFor(compareCoverage({ offer: collection([]) }, snapshots, ['offer'], now).findings), 'incomplete');
 }));
+
+
+test('free checker discovers new Steam trials and does not restrict itself to saved ones', async () => workspace(async root => {
+  const visited = [];
+  const saved = { ...base, sourceId: '22', url: 'https://store.steampowered.com/app/22/', accessKind: 'free-weekend' };
+  const results = await fetchSnapshots('free', { free: collection([saved]) }, { root, now, clock: () => now, delayMs: 0, retryDelayMs: 0, fetchImpl: async url => {
+    const path = String(url); visited.push(path);
+    let data = [];
+    if (path.includes('/stores')) data = [{ storeID: '1', storeName: 'Steam' }];
+    else if (path.includes('/search/results')) data = { results_html: '<a class="search_result_row" data-ds-appid="11" data-price-original="20000" data-price-final="10000" data-discount="50"><span class="title">New trial</span></a>', total_count: 1 };
+    else if (path.includes('catalog.gog')) data = { products: [], productCount: 0 };
+    else if (path.includes('featuredcategories')) data = { specials: { items: [] } };
+    else if (path.includes('freeGamesPromotions')) data = { data: { Catalog: { searchStore: { elements: [] } } } };
+    return { ok: true, json: async () => data, text: async () => '<div class="game_area_purchase_game"><p>Play for free!</p><span data-timestamp="4093194600">Free weekend ends</span></div>' };
+  } });
+  const trials = results.find(result => result.name === 'steam-trials');
+  assert.equal(trials.complete, true);
+  assert.equal(trials.candidates, 2);
+  assert.deepEqual(trials.free.map(item => item.sourceId).sort(), ['11', '22']);
+  assert.ok(visited.some(url => url.includes('/app/11/')));
+  assert.ok(visited.some(url => url.includes('/app/22/')));
+}));
+
+test('failed Steam candidate discovery cannot yield a complete trial check', async () => workspace(async root => {
+  const results = await fetchSnapshots('free', { free: collection([]) }, { root, now, clock: () => now, delayMs: 0, retryDelayMs: 0, fetchImpl: async url => {
+    let data = [];
+    if (String(url).includes('/stores')) data = [{ storeID: '1', storeName: 'Steam' }];
+    else if (String(url).includes('/search/results')) data = { error: 'changed schema' };
+    else if (String(url).includes('catalog.gog')) data = { products: [], productCount: 0 };
+    else if (String(url).includes('featuredcategories')) data = { specials: { items: [] } };
+    else if (String(url).includes('freeGamesPromotions')) data = { data: { Catalog: { searchStore: { elements: [] } } } };
+    return { ok: true, json: async () => data };
+  } });
+  const trials = results.find(result => result.name === 'steam-trials');
+  assert.equal(trials.complete, false);
+  assert.match(trials.error, /candidate discovery was incomplete/);
+}));
+
+test('PR validation checks the proposed SHA with no publishing credentials or production writes', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/validate-listings-pr.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /pull_request:/);
+  assert.match(workflow, /contents: read/);
+  assert.match(workflow, /ref: \$\{\{ github.event.pull_request.head.sha \}\}/);
+  assert.match(workflow, /persist-credentials: false/);
+  assert.doesNotMatch(workflow, /contents: write|issues: write|git push|git commit|default_branch|pull_request_target/);
+});
