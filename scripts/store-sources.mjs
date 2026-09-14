@@ -5,6 +5,7 @@ export function isFamousTitle(title) {
   return FAMOUS_TITLES.some(name => (` ${key} `).includes(` ${name.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `));
 }
 export const MIN_OFFER_DISCOUNT = 50;
+export const STEAM_SEARCH_DELAY_MS = 2500; // Stay below the observed search request-rate ceiling.
 export const MAX_COLLECTION_MS = 115 * 60 * 1000; // Leave five minutes for publication in a two-hour job.
 export function eligibleOffer(title, percent, floor = MIN_OFFER_DISCOUNT) {
   return Number.isFinite(percent) && percent <= 99 && percent >= Math.max(MIN_OFFER_DISCOUNT, floor);
@@ -43,12 +44,13 @@ export async function request(url, fetchImpl = fetch, asText = false, options = 
       });
       if (!response.ok) {
         const header = response.headers?.get?.("retry-after");
-        retryAfter = header ? (/^\d+$/.test(header) ? Number(header) * 1000 : Math.max(0, Date.parse(header) - clock())) : 0;
+        retryAfter = header ? (/^\d+$/.test(header) ? Number(header) * 1000 : Math.max(0, Date.parse(header) - clock())) : (response.status === 429 ? 60000 : 0);
         const error = new Error(`HTTP ${response.status} from ${new URL(url).hostname}`);
         error.noRetry = response.status >= 400 && response.status < 500 && ![408, 429].includes(response.status);
         throw error;
       }
-      return await (asText ? response.text() : response.json());
+      const data = await (asText ? response.text() : response.json());
+      return options.withResponse ? { data, headers: response.headers } : data;
     } catch (error) {
       lastError = error;
       if (error.noRetry || attempt + 1 >= attempts) throw error;
@@ -152,7 +154,7 @@ export function parseSteamSearch(payload, now = Date.now()) {
   return { items, total: Number(payload.total_count) };
 }
 export function fetchSteamSearch(options = {}) {
-  return paginate({ url: "https://store.steampowered.com/search/results/?specials=1&category1=998&infinite=1&json=1&cc=in&l=english", parse: parseSteamSearch, offset: true, pageSize: 50, ...options });
+  return paginate({ url: "https://store.steampowered.com/search/results/?specials=1&category1=998&infinite=1&json=1&cc=in&l=english", parse: parseSteamSearch, offset: true, pageSize: 50, delayMs: STEAM_SEARCH_DELAY_MS, ...options });
 }
 export function steamSearchListings(rows, now = Date.now()) {
   const offers = [], free = [];

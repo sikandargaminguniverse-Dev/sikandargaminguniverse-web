@@ -5,7 +5,7 @@ import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { fileCheckpoint } from './listing-checkpoints.mjs';
-import { request, fetchCheapSharkPages, fetchSteamSearch, fetchGogPages, steamSearchListings, normalizeGog, normalizeSteamFree, checkSteamTrials, eligibleOffer, freeAccessKind } from './store-sources.mjs';
+import { request, fetchCheapSharkPages, fetchSteamSearch, fetchGogPages, steamSearchListings, normalizeGog, normalizeSteamFree, checkSteamTrials, eligibleOffer, freeAccessKind, STEAM_SEARCH_DELAY_MS } from './store-sources.mjs';
 import { normalizeCheapSharkDeals, normalizeCheapSharkFreeGames, normalizeSteamSpecials, normalizeEpicFreeGames, generatedGamerPowerItem, applyLaunchGate, isoDate, normalizeTitleKey, CHEAPSHARK_STORES_URL, CHEAPSHARK_DEALS_URL, CHEAPSHARK_F2P_DEALS_URL, STEAM_SPECIALS_URL, EPIC_PROMOTIONS_URL, GAMERPOWER_API_URL, directStoreUrl } from './update-gamerpower.mjs';
 
 export const MAX_AUDIT_MS = 175 * 60000; // 180-minute job, including report/cache upload margin.
@@ -159,7 +159,7 @@ export async function fetchSnapshots(bot, collections, options = {}) {
   const deadline = options.deadline ?? clock() + auditBudgetMs();
   const now = options.now ?? clock();
   const fetchImpl = options.fetchImpl || fetch;
-  const settings = name => ({ deadline, clock, fetchImpl, retryDelayMs: options.retryDelayMs ?? 1000, delayMs: options.delayMs ?? 200,
+  const settings = name => ({ deadline, clock, fetchImpl, retryDelayMs: options.retryDelayMs ?? 1000, delayMs: options.delayMs ?? (name === 'steam-search' ? STEAM_SEARCH_DELAY_MS : 500),
     checkpoint: fileCheckpoint(join(root, '.listing-audit', 'cache', bot, name + '.json'), `audit-v1:${bot}:${name}:50-99:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`),
     onProgress: state => options.onProgress?.(name, state) });
   async function single(name, url, validate, normalize) {

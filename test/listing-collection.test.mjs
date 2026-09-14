@@ -221,3 +221,14 @@ test('Steam price rechecks enforce the new band if a deal changes during a long 
   assert.equal(result.items[0].discount, '50% OFF');
   assert.equal(normalizeSteamSpecials({ specials: { items: [{ id: 1, name: item.title, original_price: 10000, final_price: 7500, discount_percent: 75 }] } }).length, 0);
 });
+
+
+test('rate limiting without Retry-After waits a full minute instead of rapid retries', async () => {
+  let calls = 0, clock = epoch;
+  const delays = [];
+  await request('https://example.test/', async () => ++calls === 1 ? { ok: false, status: 429 } : response([]), false, {
+    clock: () => clock, deadline: epoch + 120000,
+    sleepImpl: async ms => { delays.push(ms); clock += ms; }
+  });
+  assert.deepEqual(delays, [60000]);
+});

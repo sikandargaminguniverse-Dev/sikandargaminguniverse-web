@@ -5,6 +5,7 @@ import { CHEAPSHARK_STORES_URL, STEAM_SPECIALS_URL, EPIC_PROMOTIONS_URL, GAMERPO
 const query = '{Catalog{searchStore(country:"IN",allowCountries:"IN",locale:"en-US",category:"games/edition/base",onSale:true,count:2,start:0){elements{id namespace title productSlug offerType categories{path} catalogNs{mappings{pageSlug pageType}} keyImages{type url} price(country:"IN"){totalPrice{originalPrice discountPrice currencyCode currencyInfo{decimals}} lineOffers{appliedRules{endDate}}}} paging{count total}}}}';
 const epic = new URL('https://store.epicgames.com/graphql'); epic.searchParams.set('query', query);
 const sources = [
+  ['cheapshark-page', 'https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageNumber=0&pageSize=60', Array.isArray],
   ['cheapshark-stores', CHEAPSHARK_STORES_URL, Array.isArray],
   ['steam-featured', STEAM_SPECIALS_URL, d => Array.isArray(d?.specials?.items)],
   ['epic-free', EPIC_PROMOTIONS_URL, d => Array.isArray(d?.data?.Catalog?.searchStore?.elements)],
@@ -19,9 +20,10 @@ const annotation = (title, value) => console.log(`::notice title=${title}::${JSO
 const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
   try {
     const fetchImpl = (url, init) => fetch(name === 'epic-paid-post' ? 'https://store.epicgames.com/graphql' : url, { ...init, ...(name === 'epic-paid-post' ? { method: 'POST', body: JSON.stringify({ query }) } : {}), headers: { ...init.headers, ...(name.startsWith('epic-paid') ? { referer: 'https://store.epicgames.com/', origin: 'https://store.epicgames.com', 'content-type': 'application/json' } : {}) } });
-    const data = await request(url, fetchImpl, false, { attempts: 2, deadline: Date.now() + 60000 });
+    const { data, headers } = await request(url, fetchImpl, false, { attempts: 2, deadline: Date.now() + 60000, withResponse: true });
+    if (name === 'cheapshark-page') annotation('CheapShark paging header', { maxPage: headers?.get('x-total-page-count'), count: data?.length, lastSavings: data?.at?.(-1)?.savings });
     await writeFile(`.listing-audit/preflight/${name}.json`, JSON.stringify(data, null, 2));
-    if (name === 'steam-search') annotation('Steam parsed sample', parseSteamSearch(data));
+    if (name === 'steam-search') { const parsed = parseSteamSearch(data); annotation('Steam parsed sample', { total: parsed.total, returned: parsed.items.length, items: parsed.items.slice(0, 2) }); }
     if (name === 'gog') annotation('GOG parsed sample', parseGogPage(data));
     if (name.startsWith('epic-paid')) annotation('Epic response', data);
     if (!valid(data)) throw new Error(`Unexpected response schema: ${JSON.stringify(data?.errors || data).slice(0, 1000)}`);
@@ -30,5 +32,5 @@ const reports = await Promise.all(sources.map(async ([name, url, valid]) => {
 }));
 await writeFile('.listing-audit/preflight/summary.json', JSON.stringify({ checkedAt: new Date().toISOString(), scope: 'Read-only page samples, not full catalogue coverage', reports }, null, 2));
 console.log(JSON.stringify(reports, null, 2));
-for (const report of reports) annotation('Store preflight', report);
+annotation('Store preflight', reports.map(({ name, ok, error }) => ({ name, ok, error })));
 if (reports.some(report => !report.ok)) process.exitCode = 1;

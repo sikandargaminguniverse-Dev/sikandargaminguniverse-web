@@ -1,10 +1,10 @@
 // Read-only full pagination check for integrated Steam/GOG/CheapShark adapters.
 // Does not publish content. Epic direct paid coverage remains a separate gate.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { request, collectionBudgetMs, fetchCheapSharkPages, fetchSteamSearch, fetchGogPages, steamSearchListings, normalizeGog } from './store-sources.mjs';
+import { request, collectionBudgetMs, fetchCheapSharkPages, fetchSteamSearch, fetchGogPages, steamSearchListings, normalizeGog, STEAM_SEARCH_DELAY_MS } from './store-sources.mjs';
 import { CHEAPSHARK_STORES_URL, CHEAPSHARK_DEALS_URL, normalizeCheapSharkDeals } from './update-gamerpower.mjs';
 const deadline = Date.now() + collectionBudgetMs(process.env.SGU_VALIDATION_BUDGET_MINUTES || '10');
-const settings = name => ({ deadline, delayMs: 500, onProgress: state => console.log(name, JSON.stringify(state)) });
+const settings = name => ({ deadline, delayMs: name === 'steam-search' ? STEAM_SEARCH_DELAY_MS : 500, onProgress: state => console.log(name, JSON.stringify(state)) });
 const dir = '.listing-audit/catalogue-validation';
 await mkdir(dir, { recursive: true });
 const jobs = [
