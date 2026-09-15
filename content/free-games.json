@@ -1,19 +1,74 @@
 {
-  "lastUpdated": "2026-09-14T07:55:07.593Z",
+  "lastUpdated": "2026-09-15T07:46:53.436Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.51,
-    "date": "2026-09-14",
+    "rate": 95.56,
+    "date": "2026-09-15",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "items": [
     {
+      "id": "steam-search-447700",
+      "source": "steam-search",
+      "sourceId": "447700",
+      "title": "Crystal Crisis",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "url": "https://store.steampowered.com/app/447700/",
+      "platform": "PC",
+      "date": "2026-09-15T07:48:54.980Z",
+      "endDate": "",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447700/capsule_231x87.jpg?t=1789325105",
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "popular": false,
+      "order": 25,
+      "originalPrice": "529.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": 100,
+      "accessKind": "free-to-keep",
+      "collectedAt": "2026-09-15T07:48:54.982Z",
+      "lastVerified": "2026-09-15T07:48:54.982Z",
+      "giveawayType": "game",
+      "discount": "Free now"
+    },
+    {
+      "id": "gamerpower-3776",
+      "source": "gamerpower",
+      "sourceId": "3776",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aa7d795dadd3.jpg",
+      "title": "Crystal Crisis (Steam) Giveaway",
+      "description": "Score Crystal Crisis for free via Steam! Crystal Crisis is a fun puzzle game with an all-star cast of heroes! Don´t miss this amazing game!",
+      "url": "https://www.gamerpower.com/open/crystal-crisis-steam-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-09-14T07:16:37.000Z",
+      "endDate": "2026-09-22T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "19.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $19.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
+    },
+    {
       "id": "epic-c76046dddcdb43619c33ce0395941033",
       "source": "epic",
       "sourceId": "c76046dddcdb43619c33ce0395941033",
       "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
       "giveawayType": "game",
       "image": "https://cdn1.epicgames.com/spt-assets/85ddeeec9d4243b3a2d78aab87bfae7f/luftrausers-1mxb1.png",
       "title": "Luftrausers",
@@ -24,21 +79,23 @@
       "sourceStore": "Epic Games Store",
       "date": "2026-09-10T15:00:00.000Z",
       "endDate": "2026-09-17T15:00:00.000Z",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "",
+      "originalPrice": "359.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
       "discountPercent": "",
       "discount": "Free on Epic",
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "epic-e9bb092228f544c582e2c9395fae96f3",
       "source": "epic",
       "sourceId": "e9bb092228f544c582e2c9395fae96f3",
       "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
       "giveawayType": "game",
       "image": "https://cdn1.epicgames.com/spt-assets/974c8a587d714d8d9e0c3b0fefe61a35/astral-ascent-b0gcm.png",
       "title": "Astral Ascent",
@@ -49,15 +106,16 @@
       "sourceStore": "Epic Games Store",
       "date": "2026-09-10T15:00:00.000Z",
       "endDate": "2026-09-17T15:00:00.000Z",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "",
+      "originalPrice": "850.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
       "discountPercent": "",
       "discount": "Free on Epic",
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3775",
@@ -74,6 +132,7 @@
       "sourceStore": "",
       "date": "2026-09-10T11:19:31.000Z",
       "endDate": "2026-09-17T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "4.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -82,7 +141,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3774",
@@ -99,6 +159,7 @@
       "sourceStore": "Epic Games Store",
       "date": "2026-09-10T11:09:39.000Z",
       "endDate": "2026-09-17T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "24.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -107,7 +168,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3773",
@@ -124,6 +186,7 @@
       "sourceStore": "Epic Games Store",
       "date": "2026-09-10T11:01:07.000Z",
       "endDate": "2026-09-17T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "9.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -132,7 +195,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3324",
@@ -149,6 +213,7 @@
       "sourceStore": "",
       "date": "2026-09-02T09:51:31.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "29.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -157,7 +222,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3316",
@@ -174,6 +240,7 @@
       "sourceStore": "",
       "date": "2026-08-26T07:55:48.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "4.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -182,7 +249,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3313",
@@ -199,6 +267,7 @@
       "sourceStore": "",
       "date": "2026-08-16T16:54:08.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "29.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -207,7 +276,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3301",
@@ -224,6 +294,7 @@
       "sourceStore": "",
       "date": "2026-07-23T15:46:39.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "2.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -232,7 +303,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3716",
@@ -249,6 +321,7 @@
       "sourceStore": "Steam",
       "date": "2026-07-16T13:15:06.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "9.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -257,7 +330,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3306",
@@ -274,6 +348,7 @@
       "sourceStore": "",
       "date": "2026-07-03T08:46:33.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "5.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -282,7 +357,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3697",
@@ -299,6 +375,7 @@
       "sourceStore": "",
       "date": "2026-07-01T15:49:40.000Z",
       "endDate": "2026-09-30T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "3.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -307,7 +384,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3676",
@@ -324,6 +402,7 @@
       "sourceStore": "",
       "date": "2026-07-01T14:53:19.000Z",
       "endDate": "2026-09-30T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "5.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -332,7 +411,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3421",
@@ -349,6 +429,7 @@
       "sourceStore": "",
       "date": "2026-02-16T09:50:41.000Z",
       "endDate": "2026-09-18T23:59:35.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "1.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -357,7 +438,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3496",
@@ -374,6 +456,7 @@
       "sourceStore": "",
       "date": "2026-02-13T17:35:34.000Z",
       "endDate": "2026-09-18T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "1.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -382,7 +465,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3446",
@@ -399,6 +483,7 @@
       "sourceStore": "",
       "date": "2026-01-01T08:53:18.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "24.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -407,7 +492,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3422",
@@ -424,6 +510,7 @@
       "sourceStore": "",
       "date": "2025-12-20T09:55:00.000Z",
       "endDate": "2026-09-18T23:59:00.000Z",
+      "accessKind": "free-to-keep",
       "originalPrice": "2.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -432,7 +519,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-3251",
@@ -449,6 +537,7 @@
       "sourceStore": "",
       "date": "2025-08-12T03:27:37.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "1.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -457,7 +546,8 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     },
     {
       "id": "gamerpower-2204",
@@ -474,6 +564,7 @@
       "sourceStore": "",
       "date": "2023-01-17T20:26:51.000Z",
       "endDate": "",
+      "accessKind": "free-to-keep",
       "originalPrice": "2.00",
       "salePrice": "0.00",
       "priceCurrency": "USD",
@@ -482,7 +573,106 @@
       "order": 0,
       "hidden": false,
       "active": true,
-      "manualOverride": false
+      "manualOverride": false,
+      "lastVerified": "2026-09-15T07:46:53.436Z"
     }
-  ]
+  ],
+  "sourceStatus": {
+    "steam": {
+      "complete": true,
+      "checkedAt": "2026-09-15T07:46:53.436Z",
+      "unresolvedPrices": 0
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-09-15T07:46:53.436Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-09-15T07:46:53.436Z"
+    },
+    "epic": {
+      "complete": true,
+      "checkedAt": "2026-09-15T07:46:53.436Z"
+    },
+    "cheapshark": {
+      "complete": false,
+      "enabled": false,
+      "deferred": true,
+      "scope": "deferred",
+      "reason": "CheapShark collection and display are paused pending source-use approval and compliant deal links."
+    },
+    "stores": {
+      "complete": false,
+      "enabled": false,
+      "deferred": true,
+      "scope": "deferred",
+      "reason": "CheapShark collection and display are paused pending source-use approval and compliant deal links."
+    },
+    "f2p": {
+      "complete": false,
+      "enabled": false,
+      "deferred": true,
+      "scope": "deferred",
+      "reason": "CheapShark collection and display are paused pending source-use approval and compliant deal links."
+    },
+    "epic-paid-direct": {
+      "complete": false,
+      "enabled": false,
+      "deferred": true,
+      "scope": "deferred",
+      "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
+    },
+    "steam-search": {
+      "complete": true,
+      "pagesFetched": 187,
+      "pagesCollected": 187,
+      "received": 9330,
+      "total": 9330,
+      "resumed": false,
+      "cycleStartedAt": "2026-09-15T07:46:53.503Z",
+      "count": 9086,
+      "checkedAt": "2026-09-15T07:46:53.436Z"
+    },
+    "gog": {
+      "complete": true,
+      "pagesFetched": 50,
+      "pagesCollected": 50,
+      "received": 2387,
+      "total": 2387,
+      "resumed": false,
+      "cycleStartedAt": "2026-09-15T07:46:53.504Z",
+      "count": 2387,
+      "checkedAt": "2026-09-15T07:46:53.436Z"
+    },
+    "steam-weekend": {
+      "complete": false,
+      "candidates": 9062,
+      "inspectedThisRun": 8922,
+      "remaining": 140,
+      "resumed": false,
+      "cycleStartedAt": "2026-09-15T07:55:11.576Z",
+      "errors": [
+        "3240220: Steam app page could not be verified",
+        "2344520: Steam app page could not be verified",
+        "1627720: Steam app page could not be verified",
+        "1086940: Steam app page could not be verified",
+        "1285190: Steam app page could not be verified",
+        "311210: Steam app page could not be verified",
+        "2050650: Steam app page could not be verified",
+        "3764200: Steam app page could not be verified",
+        "1903340: Steam app page could not be verified",
+        "3768760: Steam app page could not be verified"
+      ],
+      "count": 0,
+      "checkedAt": "2026-09-15T07:46:53.436Z",
+      "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
+    }
+  },
+  "collectionRun": {
+    "startedAt": "2026-09-15T07:46:53.436Z",
+    "finishedAt": "2026-09-15T08:15:37.758Z",
+    "budgetMinutes": 115,
+    "minimumOfferDiscount": 50
+  }
 }
