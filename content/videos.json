@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-15T12:14:07.142Z",
+  "lastUpdated": "2026-09-15T17:07:38.765Z",
   "items": [
+    {
+      "id": "youtube-yM0J4s4spBM",
+      "source": "youtube",
+      "sourceId": "yM0J4s4spBM",
+      "title": "MARVEL’S WOLVERINE JUST DROPPED! 🐺🔥",
+      "url": "https://www.youtube.com/shorts/yM0J4s4spBM",
+      "type": "short",
+      "date": "2026-09-15T14:38:59+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/yM0J4s4spBM/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-DFNgbfrSS-A",
       "source": "youtube",
@@ -9,9 +22,22 @@
       "title": "Blox Fruit in Roblox… 🔥🚂",
       "url": "https://www.youtube.com/watch?v=DFNgbfrSS-A",
       "type": "long",
-      "date": "2026-09-15T10:40:35+00:00",
+      "date": "2026-09-15T14:06:46+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/DFNgbfrSS-A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-2UYGB-rZuKM",
+      "source": "youtube",
+      "sourceId": "2UYGB-rZuKM",
+      "title": "Marvel’s Wolverine PS5 Collection Is INSANE! 🤯",
+      "url": "https://www.youtube.com/watch?v=2UYGB-rZuKM",
+      "type": "long",
+      "date": "2026-09-15T13:30:10+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/2UYGB-rZuKM/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1018,7 +1044,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-15T12:14:07.143Z",
+    "checkedAt": "2026-09-15T17:07:38.765Z",
     "checked": 15,
     "unavailable": 15
   }
