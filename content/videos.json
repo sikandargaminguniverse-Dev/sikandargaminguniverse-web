@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-15T20:13:14.016Z",
+  "lastUpdated": "2026-09-15T22:57:18.546Z",
   "items": [
     {
       "id": "youtube-3iyQhjf4iGs",
@@ -20,15 +20,15 @@
       "source": "youtube",
       "sourceId": "jNk1q3NDcfE",
       "title": "Blox Fruit in Roblox… 🔥🚂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-15T22:57:13.603Z",
       "url": "https://www.youtube.com/watch?v=jNk1q3NDcfE",
       "type": "long",
       "date": "2026-09-15T18:25:32+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/jNk1q3NDcfE/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-15T20:13:08.719Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-yM0J4s4spBM",
@@ -1072,7 +1072,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-15T20:13:14.016Z",
+    "checkedAt": "2026-09-15T22:57:18.546Z",
     "checked": 15,
     "unavailable": 14
   }
