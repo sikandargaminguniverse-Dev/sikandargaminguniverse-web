@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-16T19:03:26.101Z",
+  "lastUpdated": "2026-09-16T22:04:27.948Z",
   "items": [
+    {
+      "id": "youtube-S9YHMoyEOuE",
+      "source": "youtube",
+      "sourceId": "S9YHMoyEOuE",
+      "title": "Is this the worst Gacha pull in Blox Fruits? 💀 - Part 2",
+      "url": "https://www.youtube.com/shorts/S9YHMoyEOuE",
+      "type": "short",
+      "date": "2026-09-16T19:35:11+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/S9YHMoyEOuE/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-fgmxuV2I6PY",
       "source": "youtube",
@@ -112,7 +125,7 @@
       "id": "youtube-6SY98LqP5kE",
       "source": "youtube",
       "sourceId": "6SY98LqP5kE",
-      "title": "Gacha in Blox Fruit in Roblox - Part 1",
+      "title": "Is this the worst Gacha pull in Blox Fruits? 💀 - Part 1",
       "url": "https://www.youtube.com/shorts/6SY98LqP5kE",
       "type": "short",
       "date": "2026-09-14T17:00:26+00:00",
@@ -1100,7 +1113,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-16T19:03:26.101Z",
+    "checkedAt": "2026-09-16T22:04:27.948Z",
     "checked": 15,
     "unavailable": 15
   }
