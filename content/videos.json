@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-16T22:04:27.948Z",
+  "lastUpdated": "2026-09-17T00:23:44.848Z",
   "items": [
+    {
+      "id": "youtube-pX70wYTuePY",
+      "source": "youtube",
+      "sourceId": "pX70wYTuePY",
+      "title": "SEA 2 today in Blox Fruit in Roblox!?",
+      "url": "https://www.youtube.com/watch?v=pX70wYTuePY",
+      "type": "long",
+      "date": "2026-09-16T23:34:49+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/pX70wYTuePY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-S9YHMoyEOuE",
       "source": "youtube",
@@ -25,19 +38,6 @@
       "date": "2026-09-16T15:03:00+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/fgmxuV2I6PY/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-pX70wYTuePY",
-      "source": "youtube",
-      "sourceId": "pX70wYTuePY",
-      "title": "SEA 2 today in Blox Fruit in Roblox!?",
-      "url": "https://www.youtube.com/watch?v=pX70wYTuePY",
-      "type": "long",
-      "date": "2026-09-16T10:47:23+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/pX70wYTuePY/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1113,7 +1113,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-16T22:04:27.948Z",
+    "checkedAt": "2026-09-17T00:23:44.848Z",
     "checked": 15,
     "unavailable": 15
   }
