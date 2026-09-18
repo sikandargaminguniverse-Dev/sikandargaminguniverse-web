@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-18T00:11:35.755Z",
+  "lastUpdated": "2026-09-18T09:38:08.108Z",
   "items": [
     {
       "id": "youtube-87ekbMUDAqA",
@@ -34,7 +34,7 @@
       "sourceId": "OmYaAOs79mo",
       "title": "Let's Play Blox Fruits in Roblox!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-18T00:11:29.969Z",
+      "liveCheckedAt": "2026-09-18T09:38:05.152Z",
       "url": "https://www.youtube.com/watch?v=OmYaAOs79mo",
       "type": "long",
       "date": "2026-09-17T14:36:07+00:00",
@@ -1193,7 +1193,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-18T00:11:35.755Z",
+    "checkedAt": "2026-09-18T09:38:08.108Z",
     "checked": 15,
     "unavailable": 14
   }
