@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-18T09:38:08.108Z",
+  "lastUpdated": "2026-09-18T13:48:53.405Z",
   "items": [
     {
       "id": "youtube-87ekbMUDAqA",
@@ -32,7 +32,7 @@
       "id": "youtube-OmYaAOs79mo",
       "source": "youtube",
       "sourceId": "OmYaAOs79mo",
-      "title": "Let's Play Blox Fruits in Roblox!!",
+      "title": "Exploring Sea 2 in Blox Fruits in Roblox!!",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-09-18T09:38:05.152Z",
       "url": "https://www.youtube.com/watch?v=OmYaAOs79mo",
@@ -1193,8 +1193,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-18T09:38:08.108Z",
+    "checkedAt": "2026-09-18T13:48:53.405Z",
     "checked": 15,
-    "unavailable": 14
+    "unavailable": 15
   }
 }
