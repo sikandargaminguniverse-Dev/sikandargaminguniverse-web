@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-18T13:48:53.405Z",
+  "lastUpdated": "2026-09-18T17:17:06.239Z",
   "items": [
+    {
+      "id": "youtube-aLL5tBXkzfA",
+      "source": "youtube",
+      "sourceId": "aLL5tBXkzfA",
+      "title": "Is this the worst Gacha pull in Blox Fruits? 💀 - Part 4",
+      "url": "https://www.youtube.com/shorts/aLL5tBXkzfA",
+      "type": "short",
+      "date": "2026-09-18T16:42:26+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/aLL5tBXkzfA/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-OmYaAOs79mo",
+      "source": "youtube",
+      "sourceId": "OmYaAOs79mo",
+      "title": "Exploring Sea 2 in Blox Fruits in Roblox!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-18T09:38:05.152Z",
+      "url": "https://www.youtube.com/watch?v=OmYaAOs79mo",
+      "type": "long",
+      "date": "2026-09-18T15:00:48+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/OmYaAOs79mo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-87ekbMUDAqA",
       "source": "youtube",
@@ -25,21 +53,6 @@
       "date": "2026-09-17T16:37:12+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/Y6vlLNn7Z8A/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-OmYaAOs79mo",
-      "source": "youtube",
-      "sourceId": "OmYaAOs79mo",
-      "title": "Exploring Sea 2 in Blox Fruits in Roblox!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-18T09:38:05.152Z",
-      "url": "https://www.youtube.com/watch?v=OmYaAOs79mo",
-      "type": "long",
-      "date": "2026-09-17T14:36:07+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/OmYaAOs79mo/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1193,7 +1206,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-18T13:48:53.405Z",
+    "checkedAt": "2026-09-18T17:17:06.239Z",
     "checked": 15,
     "unavailable": 15
   }
