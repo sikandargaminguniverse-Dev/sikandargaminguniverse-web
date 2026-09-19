@@ -1,31 +1,30 @@
 {
-  "lastUpdated": "2026-09-18T07:25:27.983Z",
+  "lastUpdated": "2026-09-19T07:21:23.059Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.89,
-    "date": "2026-09-18",
+    "rate": 95.85,
+    "date": "2026-09-20",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
+    "epic": {
+      "complete": true,
+      "checkedAt": "2026-09-19T07:21:23.059Z"
+    },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-09-18T07:25:27.983Z",
+      "checkedAt": "2026-09-19T07:21:23.059Z",
       "unresolvedPrices": 0
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-09-19T07:21:23.059Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-09-18T07:25:27.983Z"
-    },
-    "epic": {
-      "complete": true,
-      "checkedAt": "2026-09-18T07:25:27.983Z"
-    },
-    "gamerpower": {
-      "complete": false,
-      "checkedAt": "2026-09-18T07:25:27.983Z",
-      "error": "The operation was aborted due to timeout"
+      "checkedAt": "2026-09-19T07:21:23.059Z"
     },
     "cheapshark": {
       "complete": false,
@@ -57,14 +56,14 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 200,
-      "pagesCollected": 200,
-      "received": 9995,
-      "total": 9995,
+      "pagesFetched": 202,
+      "pagesCollected": 202,
+      "received": 10062,
+      "total": 10062,
       "resumed": false,
-      "cycleStartedAt": "2026-09-18T07:25:28.121Z",
-      "count": 9705,
-      "checkedAt": "2026-09-18T07:25:27.983Z"
+      "cycleStartedAt": "2026-09-19T07:21:23.626Z",
+      "count": 9860,
+      "checkedAt": "2026-09-19T07:21:23.059Z"
     },
     "gog": {
       "complete": true,
@@ -73,37 +72,37 @@
       "received": 3539,
       "total": 3539,
       "resumed": false,
-      "cycleStartedAt": "2026-09-18T07:25:28.125Z",
+      "cycleStartedAt": "2026-09-19T07:21:23.627Z",
       "count": 3539,
-      "checkedAt": "2026-09-18T07:25:27.983Z"
+      "checkedAt": "2026-09-19T07:21:23.059Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 9680,
-      "inspectedThisRun": 1048,
-      "remaining": 160,
+      "candidates": 9834,
+      "inspectedThisRun": 486,
+      "remaining": 186,
       "resumed": true,
       "cycleStartedAt": "2026-09-15T07:55:11.576Z",
       "errors": [
-        "1172710: Steam app page could not be verified",
         "2369390: Steam app page could not be verified",
-        "1086940: Steam app page could not be verified",
-        "2344520: Steam app page could not be verified",
+        "2909400: Steam app page could not be verified",
         "3240220: Steam app page could not be verified",
-        "3764200: Steam app page could not be verified",
-        "2050650: Steam app page could not be verified",
         "1285190: Steam app page could not be verified",
-        "1547000: Steam app page could not be verified",
-        "1627720: Steam app page could not be verified"
+        "2344520: Steam app page could not be verified",
+        "1172710: Steam app page could not be verified",
+        "1086940: Steam app page could not be verified",
+        "2050650: Steam app page could not be verified",
+        "2221490: Steam app page could not be verified",
+        "3764200: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-09-18T07:25:27.983Z",
+      "checkedAt": "2026-09-19T07:21:23.059Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-09-18T07:25:27.983Z",
-    "finishedAt": "2026-09-18T07:37:02.648Z",
+    "startedAt": "2026-09-19T07:21:23.059Z",
+    "finishedAt": "2026-09-19T07:31:51.538Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -117,7 +116,7 @@
       "sourceStore": "Steam",
       "url": "https://store.steampowered.com/app/2000040/",
       "platform": "PC",
-      "date": "2026-09-18T07:28:36.127Z",
+      "date": "2026-09-19T07:24:29.986Z",
       "endDate": "",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2000040/capsule_231x87.jpg?t=1789577223",
       "hidden": false,
@@ -130,8 +129,35 @@
       "priceCurrency": "INR",
       "discountPercent": 100,
       "accessKind": "free-to-keep",
-      "collectedAt": "2026-09-18T07:28:36.129Z",
-      "lastVerified": "2026-09-18T07:28:36.129Z",
+      "collectedAt": "2026-09-19T07:24:29.988Z",
+      "lastVerified": "2026-09-19T07:24:29.988Z",
+      "giveawayType": "game",
+      "discount": "Free now"
+    },
+    {
+      "id": "steam-search-2484180",
+      "source": "steam-search",
+      "sourceId": "2484180",
+      "title": "Deadshot",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "url": "https://store.steampowered.com/app/2484180/",
+      "platform": "PC",
+      "date": "2026-09-19T07:23:51.827Z",
+      "endDate": "",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2484180/capsule_231x87.jpg?t=1789750382",
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "popular": false,
+      "order": 25,
+      "originalPrice": "259.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": 100,
+      "accessKind": "free-to-keep",
+      "collectedAt": "2026-09-19T07:23:51.829Z",
+      "lastVerified": "2026-09-19T07:23:51.829Z",
       "giveawayType": "game",
       "discount": "Free now"
     },
@@ -144,7 +170,7 @@
       "sourceStore": "Steam",
       "url": "https://store.steampowered.com/app/447700/",
       "platform": "PC",
-      "date": "2026-09-18T07:27:45.465Z",
+      "date": "2026-09-19T07:23:22.252Z",
       "endDate": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447700/capsule_231x87.jpg?t=1789325105",
       "hidden": false,
@@ -157,10 +183,37 @@
       "priceCurrency": "INR",
       "discountPercent": 100,
       "accessKind": "free-to-keep",
-      "collectedAt": "2026-09-18T07:27:45.468Z",
-      "lastVerified": "2026-09-18T07:27:45.468Z",
+      "collectedAt": "2026-09-19T07:23:22.254Z",
+      "lastVerified": "2026-09-19T07:23:22.254Z",
       "giveawayType": "game",
       "discount": "Free now"
+    },
+    {
+      "id": "gamerpower-3784",
+      "source": "gamerpower",
+      "sourceId": "3784",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/bbb.jpg",
+      "title": "Deadshot (Steam) Giveaway",
+      "description": "Score Deadshot for free via Steam! Deadshot is a 3d retro styled first-person shooter game inspired from classics like Doom and Quake.",
+      "url": "https://www.gamerpower.com/open/deadshot-steam-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-09-18T13:04:56.000Z",
+      "endDate": "2026-09-23T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "4.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $4.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "epic-8a20c6c8d5b5417e800c687e9d72013e",
@@ -187,7 +240,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-18T07:25:27.983Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "epic-b9ff3f98367a45cdac289dff6683a2bc",
@@ -214,7 +267,61 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-18T07:25:27.983Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
+    },
+    {
+      "id": "gamerpower-3782",
+      "source": "gamerpower",
+      "sourceId": "3782",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aac02328ba2e.jpg",
+      "title": "Shogun Showdown (Epic Games) Giveaway",
+      "description": "Looking for a new rogue-like game? Grab Shogun Showdown for free via Epic Games Store Shogun Showdown is a cool turn-based combat game with rogue-like and deck-building elements.",
+      "url": "https://www.gamerpower.com/open/shogun-showdown-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-09-17T11:07:30.000Z",
+      "endDate": "2026-09-24T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "14.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $14.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-19T07:21:23.059Z"
+    },
+    {
+      "id": "gamerpower-3781",
+      "source": "gamerpower",
+      "sourceId": "3781",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aac007c3171a.jpg",
+      "title": "Mindcop (Epic Games) Giveaway",
+      "description": "Score Mindcop without any cost via Epic Games Store! Mindcop is a stylish 2d non-linear detective game with real-time puzzle gaming. Don´t miss it!\r\n\r\n*Please note this game is also available via Epic Games App!",
+      "url": "https://www.gamerpower.com/open/mindcop-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Android, iOS, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-09-17T11:00:12.000Z",
+      "endDate": "2026-09-24T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "14.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $14.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3779",
@@ -241,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3778",
@@ -268,7 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3776",
@@ -295,88 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
-    },
-    {
-      "id": "gamerpower-3775",
-      "source": "gamerpower",
-      "sourceId": "3775",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aa2ca834a5a1.jpg",
-      "title": "Alone With You (Mobile) Giveaway",
-      "description": "Alone With You (Mobile version) is free until September 17 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions",
-      "url": "https://www.gamerpower.com/open/alone-with-you-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-09-10T11:19:31.000Z",
-      "endDate": "2026-09-17T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
-    },
-    {
-      "id": "gamerpower-3774",
-      "source": "gamerpower",
-      "sourceId": "3774",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aa2c8331c791.jpg",
-      "title": "Astral Ascent (Epic Games) Giveaway",
-      "description": "Claim Astral Ascent for free via Epic Games Store! Astral Ascent is a fun 2D platformer roguelite game with addicting gameplay and great combat.",
-      "url": "https://www.gamerpower.com/open/astral-ascent-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-10T11:09:39.000Z",
-      "endDate": "2026-09-17T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "24.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $24.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
-    },
-    {
-      "id": "gamerpower-3773",
-      "source": "gamerpower",
-      "sourceId": "3773",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aa2c633c21e7.jpg",
-      "title": "Luftrausers (Epic Games) Giveaway",
-      "description": "Score Luftrausers for free via Epic Games Store! Luftrausers is a stylish arcade shooter with unique weapons, ridiculous combos, and challenging missions. Don´t miss it!",
-      "url": "https://www.gamerpower.com/open/luftrausers-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-10T11:01:07.000Z",
-      "endDate": "2026-09-17T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3324",
@@ -403,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3316",
@@ -430,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3313",
@@ -457,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3301",
@@ -484,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3716",
@@ -511,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3306",
@@ -538,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3697",
@@ -565,7 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3676",
@@ -592,7 +618,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3421",
@@ -608,7 +634,7 @@
       "store": "",
       "sourceStore": "",
       "date": "2026-02-16T09:50:41.000Z",
-      "endDate": "2026-09-18T23:59:35.000Z",
+      "endDate": "2026-09-25T23:59:35.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "1.99",
       "salePrice": "0.00",
@@ -619,7 +645,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3496",
@@ -635,7 +661,7 @@
       "store": "",
       "sourceStore": "",
       "date": "2026-02-13T17:35:34.000Z",
-      "endDate": "2026-09-18T23:59:00.000Z",
+      "endDate": "2026-09-25T23:59:00.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "1.99",
       "salePrice": "0.00",
@@ -646,7 +672,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3446",
@@ -673,7 +699,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3422",
@@ -689,7 +715,7 @@
       "store": "",
       "sourceStore": "",
       "date": "2025-12-20T09:55:00.000Z",
-      "endDate": "2026-09-18T23:59:00.000Z",
+      "endDate": "2026-09-25T23:59:00.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "2.99",
       "salePrice": "0.00",
@@ -700,7 +726,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-3251",
@@ -727,7 +753,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     },
     {
       "id": "gamerpower-2204",
@@ -754,7 +780,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-17T07:41:58.934Z"
+      "lastVerified": "2026-09-19T07:21:23.059Z"
     }
   ]
 }
