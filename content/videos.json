@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-20T11:15:36.845Z",
+  "lastUpdated": "2026-09-20T14:43:54.955Z",
   "items": [
+    {
+      "id": "youtube-vPtIf7UsaQw",
+      "source": "youtube",
+      "sourceId": "vPtIf7UsaQw",
+      "title": "5000 Subs Special Donation Stream!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-20T00:59:59.528Z",
+      "url": "https://www.youtube.com/watch?v=vPtIf7UsaQw",
+      "type": "long",
+      "date": "2026-09-20T14:43:18+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/vPtIf7UsaQw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-Z7rQQzSb7uY",
       "source": "youtube",
@@ -40,21 +55,6 @@
       "date": "2026-09-19T15:58:32+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/_d_TUNA-wBI/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-vPtIf7UsaQw",
-      "source": "youtube",
-      "sourceId": "vPtIf7UsaQw",
-      "title": "5000 Subs Special Donation Stream!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-20T00:59:59.528Z",
-      "url": "https://www.youtube.com/watch?v=vPtIf7UsaQw",
-      "type": "long",
-      "date": "2026-09-19T15:52:06+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/vPtIf7UsaQw/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1262,7 +1262,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-20T11:15:36.846Z",
+    "checkedAt": "2026-09-20T14:43:54.955Z",
     "checked": 15,
     "unavailable": 15
   }
