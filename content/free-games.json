@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-09-19T07:21:23.059Z",
+  "lastUpdated": "2026-09-20T07:45:38.800Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
@@ -9,22 +9,22 @@
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "epic": {
-      "complete": true,
-      "checkedAt": "2026-09-19T07:21:23.059Z"
-    },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-09-19T07:21:23.059Z",
+      "checkedAt": "2026-09-20T07:45:38.800Z",
       "unresolvedPrices": 0
     },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-09-19T07:21:23.059Z"
+      "checkedAt": "2026-09-20T07:45:38.800Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-09-19T07:21:23.059Z"
+      "checkedAt": "2026-09-20T07:45:38.800Z"
+    },
+    "epic": {
+      "complete": true,
+      "checkedAt": "2026-09-20T07:45:38.800Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,14 +56,14 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 202,
-      "pagesCollected": 202,
-      "received": 10062,
-      "total": 10062,
+      "pagesFetched": 196,
+      "pagesCollected": 196,
+      "received": 9754,
+      "total": 9754,
       "resumed": false,
-      "cycleStartedAt": "2026-09-19T07:21:23.626Z",
-      "count": 9860,
-      "checkedAt": "2026-09-19T07:21:23.059Z"
+      "cycleStartedAt": "2026-09-20T07:45:39.095Z",
+      "count": 9541,
+      "checkedAt": "2026-09-20T07:45:38.800Z"
     },
     "gog": {
       "complete": true,
@@ -72,37 +72,37 @@
       "received": 3539,
       "total": 3539,
       "resumed": false,
-      "cycleStartedAt": "2026-09-19T07:21:23.627Z",
+      "cycleStartedAt": "2026-09-20T07:45:39.106Z",
       "count": 3539,
-      "checkedAt": "2026-09-19T07:21:23.059Z"
+      "checkedAt": "2026-09-20T07:45:38.800Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 9834,
-      "inspectedThisRun": 486,
-      "remaining": 186,
+      "candidates": 9516,
+      "inspectedThisRun": 207,
+      "remaining": 187,
       "resumed": true,
       "cycleStartedAt": "2026-09-15T07:55:11.576Z",
       "errors": [
-        "2369390: Steam app page could not be verified",
-        "2909400: Steam app page could not be verified",
         "3240220: Steam app page could not be verified",
-        "1285190: Steam app page could not be verified",
+        "2909400: Steam app page could not be verified",
+        "2369390: Steam app page could not be verified",
         "2344520: Steam app page could not be verified",
-        "1172710: Steam app page could not be verified",
         "1086940: Steam app page could not be verified",
+        "1285190: Steam app page could not be verified",
         "2050650: Steam app page could not be verified",
+        "1172710: Steam app page could not be verified",
         "2221490: Steam app page could not be verified",
         "3764200: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-09-19T07:21:23.059Z",
+      "checkedAt": "2026-09-20T07:45:38.800Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-09-19T07:21:23.059Z",
-    "finishedAt": "2026-09-19T07:31:51.538Z",
+    "startedAt": "2026-09-20T07:45:38.800Z",
+    "finishedAt": "2026-09-20T07:55:25.398Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -116,7 +116,7 @@
       "sourceStore": "Steam",
       "url": "https://store.steampowered.com/app/2000040/",
       "platform": "PC",
-      "date": "2026-09-19T07:24:29.986Z",
+      "date": "2026-09-20T07:48:37.096Z",
       "endDate": "",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2000040/capsule_231x87.jpg?t=1789577223",
       "hidden": false,
@@ -129,8 +129,8 @@
       "priceCurrency": "INR",
       "discountPercent": 100,
       "accessKind": "free-to-keep",
-      "collectedAt": "2026-09-19T07:24:29.988Z",
-      "lastVerified": "2026-09-19T07:24:29.988Z",
+      "collectedAt": "2026-09-20T07:48:37.098Z",
+      "lastVerified": "2026-09-20T07:48:37.098Z",
       "giveawayType": "game",
       "discount": "Free now"
     },
@@ -143,7 +143,7 @@
       "sourceStore": "Steam",
       "url": "https://store.steampowered.com/app/2484180/",
       "platform": "PC",
-      "date": "2026-09-19T07:23:51.827Z",
+      "date": "2026-09-20T07:48:01.703Z",
       "endDate": "",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2484180/capsule_231x87.jpg?t=1789750382",
       "hidden": false,
@@ -156,8 +156,8 @@
       "priceCurrency": "INR",
       "discountPercent": 100,
       "accessKind": "free-to-keep",
-      "collectedAt": "2026-09-19T07:23:51.829Z",
-      "lastVerified": "2026-09-19T07:23:51.829Z",
+      "collectedAt": "2026-09-20T07:48:01.706Z",
+      "lastVerified": "2026-09-20T07:48:01.706Z",
       "giveawayType": "game",
       "discount": "Free now"
     },
@@ -170,7 +170,7 @@
       "sourceStore": "Steam",
       "url": "https://store.steampowered.com/app/447700/",
       "platform": "PC",
-      "date": "2026-09-19T07:23:22.252Z",
+      "date": "2026-09-20T07:47:50.988Z",
       "endDate": "",
       "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447700/capsule_231x87.jpg?t=1789325105",
       "hidden": false,
@@ -183,10 +183,37 @@
       "priceCurrency": "INR",
       "discountPercent": 100,
       "accessKind": "free-to-keep",
-      "collectedAt": "2026-09-19T07:23:22.254Z",
-      "lastVerified": "2026-09-19T07:23:22.254Z",
+      "collectedAt": "2026-09-20T07:47:50.990Z",
+      "lastVerified": "2026-09-20T07:47:50.990Z",
       "giveawayType": "game",
       "discount": "Free now"
+    },
+    {
+      "id": "gamerpower-3322",
+      "source": "gamerpower",
+      "sourceId": "3322",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/68eadb2d6f0c4.jpg",
+      "title": "Sausage Hunter (Indiegala) Giveaway",
+      "description": "The hunt for the magic sausage starts now! Download Sausage Hunter for free on IndieGala. Sausage Hunter is a 2D platformer with hand-drawn graphics and intriguing puzzles... plus a kitten and sausages, for some reason.",
+      "url": "https://www.gamerpower.com/open/sausage-hunter-pc-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, DRM-Free",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-09-19T09:15:50.000Z",
+      "endDate": "",
+      "accessKind": "free-to-keep",
+      "originalPrice": "29.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $29.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3784",
@@ -213,7 +240,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "epic-8a20c6c8d5b5417e800c687e9d72013e",
@@ -240,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "epic-b9ff3f98367a45cdac289dff6683a2bc",
@@ -267,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3782",
@@ -294,7 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3781",
@@ -321,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3779",
@@ -348,7 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3778",
@@ -375,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3776",
@@ -402,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3324",
@@ -429,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3316",
@@ -456,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3313",
@@ -483,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3301",
@@ -510,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3716",
@@ -537,34 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
-    },
-    {
-      "id": "gamerpower-3306",
-      "source": "gamerpower",
-      "sourceId": "3306",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/68dd2161c3088.jpg",
-      "title": "Whiskey Mafia: Frank's Story (IndieGala) Giveaway",
-      "description": "Download Whiskey Mafia: Frank's Story for free on IndieGala! Whiskey Mafia: Frank's Story is a 2D adventure game where you experience life in the mafia.",
-      "url": "https://www.gamerpower.com/open/whiskey-mafia-frank-s-story",
-      "giveawayType": "game",
-      "platform": "PC, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-07-03T08:46:33.000Z",
-      "endDate": "",
-      "accessKind": "free-to-keep",
-      "originalPrice": "5.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $5.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3697",
@@ -591,7 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3676",
@@ -618,7 +618,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3421",
@@ -645,7 +645,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3496",
@@ -672,7 +672,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3446",
@@ -699,7 +699,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3422",
@@ -726,7 +726,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-3251",
@@ -753,7 +753,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     },
     {
       "id": "gamerpower-2204",
@@ -780,7 +780,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-19T07:21:23.059Z"
+      "lastVerified": "2026-09-20T07:45:38.800Z"
     }
   ]
 }
