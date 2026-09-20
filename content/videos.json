@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-19T22:57:37.343Z",
+  "lastUpdated": "2026-09-20T01:00:02.835Z",
   "items": [
     {
       "id": "youtube-VnVKoSzgmfM",
@@ -36,7 +36,7 @@
       "sourceId": "vPtIf7UsaQw",
       "title": "Admin Abuse in Steal an egg in Roblox!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-19T21:06:36.386Z",
+      "liveCheckedAt": "2026-09-20T00:59:59.528Z",
       "url": "https://www.youtube.com/watch?v=vPtIf7UsaQw",
       "type": "long",
       "date": "2026-09-19T15:52:06+00:00",
@@ -1249,8 +1249,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-19T22:57:37.343Z",
+    "checkedAt": "2026-09-20T01:00:02.835Z",
     "checked": 15,
-    "unavailable": 15
+    "unavailable": 14
   }
 }
