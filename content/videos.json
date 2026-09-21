@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-21T10:38:56.883Z",
+  "lastUpdated": "2026-09-21T16:38:43.519Z",
   "items": [
     {
       "id": "youtube-wM1JCvFr5So",
@@ -9,9 +9,22 @@
       "title": "20 Years of Roblox!!!",
       "url": "https://www.youtube.com/watch?v=wM1JCvFr5So",
       "type": "long",
-      "date": "2026-09-21T08:47:52+00:00",
+      "date": "2026-09-21T14:35:21+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/wM1JCvFr5So/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-5hLMswKffdk",
+      "source": "youtube",
+      "sourceId": "5hLMswKffdk",
+      "title": "I HAD ONE CHANCE… | Detroit Become Human - Part 1",
+      "url": "https://www.youtube.com/watch?v=5hLMswKffdk",
+      "type": "long",
+      "date": "2026-09-21T13:30:32+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/5hLMswKffdk/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1288,7 +1301,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-21T10:38:56.883Z",
+    "checkedAt": "2026-09-21T16:38:43.520Z",
     "checked": 16,
     "unavailable": 16
   }
