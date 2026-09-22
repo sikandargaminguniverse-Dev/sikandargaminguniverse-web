@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-22T12:51:12.689Z",
+  "lastUpdated": "2026-09-22T17:21:46.881Z",
   "items": [
     {
       "id": "youtube-OxRctJdEzA4",
@@ -9,11 +9,26 @@
       "title": "Growing My Own Restaurant in Roblox!!!",
       "url": "https://www.youtube.com/watch?v=OxRctJdEzA4",
       "type": "long",
-      "date": "2026-09-22T10:23:42+00:00",
+      "date": "2026-09-22T14:33:51+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/OxRctJdEzA4/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
+    },
+    {
+      "id": "youtube-ZPDUeoWMHi8",
+      "source": "youtube",
+      "sourceId": "ZPDUeoWMHi8",
+      "title": "Growing My Own Restaurant in Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=ZPDUeoWMHi8",
+      "type": "long",
+      "date": "2026-09-22T14:18:45+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/ZPDUeoWMHi8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-22T17:21:44.041Z"
     },
     {
       "id": "youtube-wM1JCvFr5So",
@@ -1314,8 +1329,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-22T12:51:12.689Z",
+    "checkedAt": "2026-09-22T17:21:46.881Z",
     "checked": 16,
-    "unavailable": 16
+    "unavailable": 15
   }
 }
