@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-22T17:21:46.881Z",
+  "lastUpdated": "2026-09-22T20:16:16.160Z",
   "items": [
+    {
+      "id": "youtube-jdkXE5J4imY",
+      "source": "youtube",
+      "sourceId": "jdkXE5J4imY",
+      "title": "Is this the worst Gacha pull in Blox Fruits? 💀 - Part 5",
+      "url": "https://www.youtube.com/shorts/jdkXE5J4imY",
+      "type": "short",
+      "date": "2026-09-22T18:13:35+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/jdkXE5J4imY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-OxRctJdEzA4",
       "source": "youtube",
@@ -20,15 +33,15 @@
       "source": "youtube",
       "sourceId": "ZPDUeoWMHi8",
       "title": "Growing My Own Restaurant in Roblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-22T20:16:11.033Z",
       "url": "https://www.youtube.com/watch?v=ZPDUeoWMHi8",
       "type": "long",
       "date": "2026-09-22T14:18:45+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/ZPDUeoWMHi8/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-22T17:21:44.041Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-wM1JCvFr5So",
@@ -1329,7 +1342,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-22T17:21:46.881Z",
+    "checkedAt": "2026-09-22T20:16:16.160Z",
     "checked": 16,
     "unavailable": 15
   }
