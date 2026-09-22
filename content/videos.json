@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-22T20:16:16.160Z",
+  "lastUpdated": "2026-09-22T23:01:30.346Z",
   "items": [
     {
       "id": "youtube-jdkXE5J4imY",
@@ -34,7 +34,7 @@
       "sourceId": "ZPDUeoWMHi8",
       "title": "Growing My Own Restaurant in Roblox!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-22T20:16:11.033Z",
+      "liveCheckedAt": "2026-09-22T23:01:27.209Z",
       "url": "https://www.youtube.com/watch?v=ZPDUeoWMHi8",
       "type": "long",
       "date": "2026-09-22T14:18:45+00:00",
@@ -1342,7 +1342,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-22T20:16:16.160Z",
+    "checkedAt": "2026-09-22T23:01:30.347Z",
     "checked": 16,
     "unavailable": 15
   }
