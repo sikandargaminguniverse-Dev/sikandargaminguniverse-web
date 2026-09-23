@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-23T12:05:27.684Z",
+  "lastUpdated": "2026-09-23T16:50:48.603Z",
   "items": [
+    {
+      "id": "youtube-tcwoEjpoUME",
+      "source": "youtube",
+      "sourceId": "tcwoEjpoUME",
+      "title": "what do I do?😭",
+      "url": "https://www.youtube.com/shorts/tcwoEjpoUME",
+      "type": "short",
+      "date": "2026-09-23T16:45:09+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/tcwoEjpoUME/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-ZPDUeoWMHi8",
+      "source": "youtube",
+      "sourceId": "ZPDUeoWMHi8",
+      "title": "Let's Play Roblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-23T01:25:55.327Z",
+      "url": "https://www.youtube.com/watch?v=ZPDUeoWMHi8",
+      "type": "long",
+      "date": "2026-09-23T14:37:34+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/ZPDUeoWMHi8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-VsurSdjUZjc",
+      "source": "youtube",
+      "sourceId": "VsurSdjUZjc",
+      "title": "Let's Play Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=VsurSdjUZjc",
+      "type": "long",
+      "date": "2026-09-23T14:37:04+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/VsurSdjUZjc/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-23T16:50:37.407Z"
+    },
     {
       "id": "youtube-jdkXE5J4imY",
       "source": "youtube",
@@ -25,21 +68,6 @@
       "date": "2026-09-22T14:33:51+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/OxRctJdEzA4/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-ZPDUeoWMHi8",
-      "source": "youtube",
-      "sourceId": "ZPDUeoWMHi8",
-      "title": "Let's Play Roblox!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-23T01:25:55.327Z",
-      "url": "https://www.youtube.com/watch?v=ZPDUeoWMHi8",
-      "type": "long",
-      "date": "2026-09-22T14:18:45+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/ZPDUeoWMHi8/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1342,8 +1370,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-23T12:05:27.684Z",
+    "checkedAt": "2026-09-23T16:50:48.603Z",
     "checked": 16,
-    "unavailable": 16
+    "unavailable": 15
   }
 }
