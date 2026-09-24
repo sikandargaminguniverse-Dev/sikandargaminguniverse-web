@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-24T17:03:28.578Z",
+  "lastUpdated": "2026-09-24T20:23:56.337Z",
   "items": [
+    {
+      "id": "youtube-FF1PTaktwaI",
+      "source": "youtube",
+      "sourceId": "FF1PTaktwaI",
+      "title": "Is this the worst Gacha pull in Blox Fruits? 💀 - Part 6",
+      "url": "https://www.youtube.com/shorts/FF1PTaktwaI",
+      "type": "short",
+      "date": "2026-09-24T19:40:53+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/FF1PTaktwaI/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-VsurSdjUZjc",
+      "source": "youtube",
+      "sourceId": "VsurSdjUZjc",
+      "title": "Let's Play Roblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-24T11:57:15.585Z",
+      "url": "https://www.youtube.com/watch?v=VsurSdjUZjc",
+      "type": "long",
+      "date": "2026-09-24T17:08:57+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/VsurSdjUZjc/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-OBAQWYePYPs",
+      "source": "youtube",
+      "sourceId": "OBAQWYePYPs",
+      "title": "Let's Play Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=OBAQWYePYPs",
+      "type": "long",
+      "date": "2026-09-24T17:06:56+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/OBAQWYePYPs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-24T20:23:50.888Z"
+    },
     {
       "id": "youtube-tcwoEjpoUME",
       "source": "youtube",
@@ -27,21 +70,6 @@
       "date": "2026-09-23T14:37:34+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/ZPDUeoWMHi8/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-VsurSdjUZjc",
-      "source": "youtube",
-      "sourceId": "VsurSdjUZjc",
-      "title": "Let's Play Roblox!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-24T11:57:15.585Z",
-      "url": "https://www.youtube.com/watch?v=VsurSdjUZjc",
-      "type": "long",
-      "date": "2026-09-23T14:37:04+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/VsurSdjUZjc/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1370,8 +1398,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-24T17:03:28.579Z",
-    "checked": 16,
+    "checkedAt": "2026-09-24T20:23:56.337Z",
+    "checked": 17,
     "unavailable": 16
   }
 }
