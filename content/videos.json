@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-25T20:34:07.174Z",
+  "lastUpdated": "2026-09-25T23:29:43.251Z",
   "items": [
     {
       "id": "youtube-3LqjxYfRzCU",
@@ -36,7 +36,7 @@
       "sourceId": "cERS6Jq_zJU",
       "title": "Let's Play Roblox!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-25T20:34:01.216Z",
+      "liveCheckedAt": "2026-09-25T23:29:39.438Z",
       "url": "https://www.youtube.com/watch?v=cERS6Jq_zJU",
       "type": "long",
       "date": "2026-09-25T15:10:47+00:00",
@@ -199,15 +199,15 @@
       "source": "youtube",
       "sourceId": "Z7rQQzSb7uY",
       "title": "Join the Special Live Stream now ♥️",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-09-25T20:34:01.216Z",
       "url": "https://www.youtube.com/shorts/Z7rQQzSb7uY",
       "type": "short",
       "date": "2026-09-20T11:06:01+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/Z7rQQzSb7uY/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-09-25T20:34:01.216Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-VnVKoSzgmfM",
@@ -1441,8 +1441,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-25T20:34:07.174Z",
+    "checkedAt": "2026-09-25T23:29:43.251Z",
     "checked": 18,
-    "unavailable": 16
+    "unavailable": 17
   }
 }
