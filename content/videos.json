@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-25T01:51:34.802Z",
+  "lastUpdated": "2026-09-25T12:21:00.296Z",
   "items": [
     {
       "id": "youtube-FF1PTaktwaI",
@@ -36,7 +36,7 @@
       "sourceId": "OBAQWYePYPs",
       "title": "Let's Play Roblox!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-25T01:51:30.270Z",
+      "liveCheckedAt": "2026-09-25T12:20:56.269Z",
       "url": "https://www.youtube.com/watch?v=OBAQWYePYPs",
       "type": "long",
       "date": "2026-09-24T17:06:56+00:00",
@@ -1398,7 +1398,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-25T01:51:34.802Z",
+    "checkedAt": "2026-09-25T12:21:00.296Z",
     "checked": 17,
     "unavailable": 16
   }
