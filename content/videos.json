@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-25T17:20:56.086Z",
+  "lastUpdated": "2026-09-25T20:34:07.174Z",
   "items": [
+    {
+      "id": "youtube-3LqjxYfRzCU",
+      "source": "youtube",
+      "sourceId": "3LqjxYfRzCU",
+      "title": "Is this the worst Gacha pull in Blox Fruits? 💀 - Part 7",
+      "url": "https://www.youtube.com/shorts/3LqjxYfRzCU",
+      "type": "short",
+      "date": "2026-09-25T19:37:17+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/3LqjxYfRzCU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-OBAQWYePYPs",
       "source": "youtube",
@@ -22,15 +35,15 @@
       "source": "youtube",
       "sourceId": "cERS6Jq_zJU",
       "title": "Let's Play Roblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-25T20:34:01.216Z",
       "url": "https://www.youtube.com/watch?v=cERS6Jq_zJU",
       "type": "long",
       "date": "2026-09-25T15:10:47+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/cERS6Jq_zJU/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-25T17:20:51.072Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-aSYEQxPrAIM",
@@ -192,7 +205,9 @@
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/Z7rQQzSb7uY/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-09-25T20:34:01.216Z"
     },
     {
       "id": "youtube-VnVKoSzgmfM",
@@ -1426,8 +1441,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-25T17:20:56.086Z",
+    "checkedAt": "2026-09-25T20:34:07.174Z",
     "checked": 18,
-    "unavailable": 17
+    "unavailable": 16
   }
 }
