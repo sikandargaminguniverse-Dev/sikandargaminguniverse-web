@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-09-24T07:37:11.030Z",
+  "lastUpdated": "2026-09-25T07:51:17.499Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.68,
-    "date": "2026-09-24",
+    "rate": 95.84,
+    "date": "2026-09-25",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-09-24T07:37:11.030Z"
+      "checkedAt": "2026-09-25T07:51:17.499Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-09-25T07:51:17.499Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-09-24T07:37:11.030Z",
+      "checkedAt": "2026-09-25T07:51:17.499Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-09-24T07:37:11.030Z"
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-09-24T07:37:11.030Z"
+      "checkedAt": "2026-09-25T07:51:17.499Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,57 +56,192 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 128,
-      "pagesCollected": 128,
-      "received": 6358,
-      "total": 6358,
+      "pagesFetched": 126,
+      "pagesCollected": 126,
+      "received": 6282,
+      "total": 6282,
       "resumed": false,
-      "cycleStartedAt": "2026-09-24T07:37:11.142Z",
-      "count": 6249,
-      "checkedAt": "2026-09-24T07:37:11.030Z"
+      "cycleStartedAt": "2026-09-25T07:51:17.601Z",
+      "count": 6186,
+      "checkedAt": "2026-09-25T07:51:17.499Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 30,
-      "pagesCollected": 30,
-      "received": 1409,
-      "total": 1409,
+      "pagesFetched": 90,
+      "pagesCollected": 90,
+      "received": 4293,
+      "total": 4293,
       "resumed": false,
-      "cycleStartedAt": "2026-09-24T07:37:11.144Z",
-      "count": 1409,
-      "checkedAt": "2026-09-24T07:37:11.030Z"
+      "cycleStartedAt": "2026-09-25T07:51:17.603Z",
+      "count": 4293,
+      "checkedAt": "2026-09-25T07:51:17.499Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 6230,
-      "inspectedThisRun": 451,
-      "remaining": 141,
+      "candidates": 6160,
+      "inspectedThisRun": 597,
+      "remaining": 149,
       "resumed": true,
       "cycleStartedAt": "2026-09-23T07:52:40.319Z",
       "errors": [
-        "1172710: Steam app page could not be verified",
-        "2909400: Steam app page could not be verified",
-        "2344520: Steam app page could not be verified",
+        "1771300: Steam app page could not be verified",
+        "335300: Steam app page could not be verified",
+        "94174: Steam app page could not be verified",
+        "1888930: Steam app page could not be verified",
+        "2531310: Steam app page could not be verified",
         "1282100: Steam app page could not be verified",
-        "1285190: Steam app page could not be verified",
+        "1172710: Steam app page could not be verified",
         "2369390: Steam app page could not be verified",
-        "1222140: Steam app page could not be verified",
-        "617290: Steam app page could not be verified",
-        "1903340: Steam app page could not be verified",
-        "1547000: Steam app page could not be verified"
+        "2221490: Steam app page could not be verified",
+        "2909400: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-09-24T07:37:11.030Z",
+      "checkedAt": "2026-09-25T07:51:17.499Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-09-24T07:37:11.030Z",
-    "finishedAt": "2026-09-24T07:43:46.560Z",
+    "startedAt": "2026-09-25T07:51:17.499Z",
+    "finishedAt": "2026-09-25T07:58:13.052Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "epic-7c14bf0cffdd43be968fdcf28e5af653",
+      "source": "epic",
+      "sourceId": "7c14bf0cffdd43be968fdcf28e5af653",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/4515173972ae4444a2582bc690c150bd/astrea-six-sided-oracles-offer-bvy0n.png",
+      "title": "Astrea Six Sided Oracles",
+      "description": "An all new dice-deck-building roguelike, Astrea, has you chart a path through the ruins of a lost civilization as one of six brave Oracles. Using an ever-changing deck of dice and enchanted Sentinels, Purify waves of Corrupted foes and a decayed goddess to save the Star System.",
+      "url": "https://store.epicgames.com/en-US/p/astrea-six-sided-oracles-33c949",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-09-24T15:00:00.000Z",
+      "endDate": "2026-10-01T15:00:00.000Z",
+      "originalPrice": "899.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-25T07:51:17.499Z"
+    },
+    {
+      "id": "epic-6d99eae44d724baf84d6261a7a0f05d2",
+      "source": "epic",
+      "sourceId": "6d99eae44d724baf84d6261a7a0f05d2",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/131adc2288294d74aaff6a2f02b51d59/mechabellum-95319.jpg",
+      "title": "Mechabellum",
+      "description": "Command massive armies in this epic mech auto-battler. Draft your troops, customize your units, master your formations, and crush enemies in spectacular 3D battles. All strategy, no clickfest. Outsmart opponents in 1v1, 2v2, free-for-all, or Survival Mode.",
+      "url": "https://store.epicgames.com/en-US/p/mechabellum-88a843",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-09-24T15:00:00.000Z",
+      "endDate": "2026-10-01T15:00:00.000Z",
+      "originalPrice": "690.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-25T07:51:17.499Z"
+    },
+    {
+      "id": "gamerpower-3791",
+      "source": "gamerpower",
+      "sourceId": "3791",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6ab53eb170f20.jpg",
+      "title": "Cardpocalypse (Mobile) Giveaway",
+      "description": "Cardpocalypse is free until October 1 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions",
+      "url": "https://www.gamerpower.com/open/cardpocalypse-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Android, iOS",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-09-24T11:16:01.000Z",
+      "endDate": "2026-10-01T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "4.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $4.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-25T07:51:17.499Z"
+    },
+    {
+      "id": "gamerpower-3790",
+      "source": "gamerpower",
+      "sourceId": "3790",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6ab53cef0ee78.jpg",
+      "title": "Mechabellum (Epic Games) Giveaway",
+      "description": "This giveaway is for all the RTS fans out there! Score Mechabellum for free via Epic Games Store! Mechabellum is a fun action strategy game with colossal titans and spectacular 3D battles! Don´t miss this one.",
+      "url": "https://www.gamerpower.com/open/mechabellum-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-09-24T11:08:31.000Z",
+      "endDate": "2026-10-01T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "14.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $14.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-25T07:51:17.499Z"
+    },
+    {
+      "id": "gamerpower-3029",
+      "source": "gamerpower",
+      "sourceId": "3029",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6765967d0be6d.jpg",
+      "title": "Astrea: Six Sided Oracles (Epic Games) Giveaway",
+      "description": "Take a chance and roll the DICE on this epic giveaway! Grab Astrea: Six Sided Oracles for free on Epic Games Store! Astrea is a dice-deck-building roguelike with a unique dual 'damage' system, swapping out traditional cards for dice to shake up the gameplay.",
+      "url": "https://www.gamerpower.com/open/astrea-six-sided-oracles-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-09-24T10:59:23.000Z",
+      "endDate": "2026-10-01T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "24.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $24.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-25T07:51:17.499Z"
+    },
     {
       "id": "gamerpower-3788",
       "source": "gamerpower",
@@ -132,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3787",
@@ -159,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3322",
@@ -186,115 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
-    },
-    {
-      "id": "epic-8a20c6c8d5b5417e800c687e9d72013e",
-      "source": "epic",
-      "sourceId": "8a20c6c8d5b5417e800c687e9d72013e",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/984cdc148ea6423e866ca6e04a1b429f/mindcop-kplp1.jpg",
-      "title": "Mindcop",
-      "description": "Mindcop is a non-linear „whodunnit“ detective game. It mixes a story driven adventure with real-time match-3 puzzle. As the infamous Mindcop, you can dive into the minds of your suspects to uncover their secrets and unravel their lies.​",
-      "url": "https://store.epicgames.com/en-US/p/mindcop-78e6c1",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-17T15:00:00.000Z",
-      "endDate": "2026-09-24T15:00:00.000Z",
-      "originalPrice": "650.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
-    },
-    {
-      "id": "epic-b9ff3f98367a45cdac289dff6683a2bc",
-      "source": "epic",
-      "sourceId": "b9ff3f98367a45cdac289dff6683a2bc",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/450bcfdb9c00453394d7ccc2948ba5db/shogun-showdown-hz1yh.jpg",
-      "title": "Shogun Showdown",
-      "description": "Shogun Showdown is a turn-based combat game with rogue-like and deck-building elements. Position yourself and attack at the right time, upgrade your tiles and combo them to get ready to face the Shogun!",
-      "url": "https://store.epicgames.com/en-US/p/shogun-showdown-61832d",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-17T15:00:00.000Z",
-      "endDate": "2026-09-24T15:00:00.000Z",
-      "originalPrice": "539.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
-    },
-    {
-      "id": "gamerpower-3782",
-      "source": "gamerpower",
-      "sourceId": "3782",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aac02328ba2e.jpg",
-      "title": "Shogun Showdown (Epic Games) Giveaway",
-      "description": "Looking for a new rogue-like game? Grab Shogun Showdown for free via Epic Games Store Shogun Showdown is a cool turn-based combat game with rogue-like and deck-building elements.",
-      "url": "https://www.gamerpower.com/open/shogun-showdown-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-17T11:07:30.000Z",
-      "endDate": "2026-09-24T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "14.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $14.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
-    },
-    {
-      "id": "gamerpower-3781",
-      "source": "gamerpower",
-      "sourceId": "3781",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aac007c3171a.jpg",
-      "title": "Mindcop (Epic Games) Giveaway",
-      "description": "Score Mindcop without any cost via Epic Games Store! Mindcop is a stylish 2d non-linear detective game with real-time puzzle gaming. Don´t miss it!\r\n\r\n*Please note this game is also available via Epic Games App!",
-      "url": "https://www.gamerpower.com/open/mindcop-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Android, iOS, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-17T11:00:12.000Z",
-      "endDate": "2026-09-24T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "14.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $14.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3778",
@@ -321,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3324",
@@ -348,7 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3316",
@@ -375,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3313",
@@ -402,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3301",
@@ -429,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3716",
@@ -456,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3697",
@@ -483,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3676",
@@ -510,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3421",
@@ -537,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3496",
@@ -564,7 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3446",
@@ -591,7 +618,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3422",
@@ -618,7 +645,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-3251",
@@ -645,7 +672,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     },
     {
       "id": "gamerpower-2204",
@@ -672,7 +699,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-24T07:37:11.030Z"
+      "lastVerified": "2026-09-25T07:51:17.499Z"
     }
   ]
 }
