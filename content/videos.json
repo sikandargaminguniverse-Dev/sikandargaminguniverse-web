@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-25T12:21:00.296Z",
+  "lastUpdated": "2026-09-25T17:20:56.086Z",
   "items": [
+    {
+      "id": "youtube-OBAQWYePYPs",
+      "source": "youtube",
+      "sourceId": "OBAQWYePYPs",
+      "title": "Let's Play Roblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-25T12:20:56.269Z",
+      "url": "https://www.youtube.com/watch?v=OBAQWYePYPs",
+      "type": "long",
+      "date": "2026-09-25T15:18:47+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/OBAQWYePYPs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-cERS6Jq_zJU",
+      "source": "youtube",
+      "sourceId": "cERS6Jq_zJU",
+      "title": "Let's Play Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=cERS6Jq_zJU",
+      "type": "long",
+      "date": "2026-09-25T15:10:47+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/cERS6Jq_zJU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-25T17:20:51.072Z"
+    },
+    {
+      "id": "youtube-aSYEQxPrAIM",
+      "source": "youtube",
+      "sourceId": "aSYEQxPrAIM",
+      "title": "I Built My Wild Tribe in the Wild West💀...",
+      "url": "https://www.youtube.com/watch?v=aSYEQxPrAIM",
+      "type": "long",
+      "date": "2026-09-25T13:30:00+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/aSYEQxPrAIM/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-FF1PTaktwaI",
       "source": "youtube",
@@ -27,21 +70,6 @@
       "date": "2026-09-24T17:08:57+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/VsurSdjUZjc/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-OBAQWYePYPs",
-      "source": "youtube",
-      "sourceId": "OBAQWYePYPs",
-      "title": "Let's Play Roblox!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-25T12:20:56.269Z",
-      "url": "https://www.youtube.com/watch?v=OBAQWYePYPs",
-      "type": "long",
-      "date": "2026-09-24T17:06:56+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/OBAQWYePYPs/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1398,8 +1426,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-25T12:21:00.296Z",
-    "checked": 17,
-    "unavailable": 16
+    "checkedAt": "2026-09-25T17:20:56.086Z",
+    "checked": 18,
+    "unavailable": 17
   }
 }
