@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-09-25T07:51:17.499Z",
+  "lastUpdated": "2026-09-26T07:44:46.838Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.84,
-    "date": "2026-09-25",
+    "rate": 95.87,
+    "date": "2026-09-26",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
+    "steam": {
+      "complete": true,
+      "checkedAt": "2026-09-26T07:44:46.838Z",
+      "unresolvedPrices": 0
+    },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-09-25T07:51:17.499Z"
+      "checkedAt": "2026-09-26T07:44:46.838Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-09-25T07:51:17.499Z"
-    },
-    "steam": {
-      "complete": true,
-      "checkedAt": "2026-09-25T07:51:17.499Z",
-      "unresolvedPrices": 0
+      "checkedAt": "2026-09-26T07:44:46.838Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-09-25T07:51:17.499Z"
+      "checkedAt": "2026-09-26T07:44:46.838Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,14 +56,14 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 126,
-      "pagesCollected": 126,
-      "received": 6282,
-      "total": 6282,
+      "pagesFetched": 127,
+      "pagesCollected": 127,
+      "received": 6325,
+      "total": 6325,
       "resumed": false,
-      "cycleStartedAt": "2026-09-25T07:51:17.601Z",
-      "count": 6186,
-      "checkedAt": "2026-09-25T07:51:17.499Z"
+      "cycleStartedAt": "2026-09-26T07:44:46.999Z",
+      "count": 6230,
+      "checkedAt": "2026-09-26T07:44:46.838Z"
     },
     "gog": {
       "complete": true,
@@ -72,41 +72,95 @@
       "received": 4293,
       "total": 4293,
       "resumed": false,
-      "cycleStartedAt": "2026-09-25T07:51:17.603Z",
+      "cycleStartedAt": "2026-09-26T07:44:47.005Z",
       "count": 4293,
-      "checkedAt": "2026-09-25T07:51:17.499Z"
+      "checkedAt": "2026-09-26T07:44:46.838Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 6160,
-      "inspectedThisRun": 597,
-      "remaining": 149,
+      "candidates": 6204,
+      "inspectedThisRun": 341,
+      "remaining": 151,
       "resumed": true,
       "cycleStartedAt": "2026-09-23T07:52:40.319Z",
       "errors": [
-        "1771300: Steam app page could not be verified",
+        "292030: Steam app page could not be verified",
         "335300: Steam app page could not be verified",
         "94174: Steam app page could not be verified",
         "1888930: Steam app page could not be verified",
         "2531310: Steam app page could not be verified",
-        "1282100: Steam app page could not be verified",
+        "1771300: Steam app page could not be verified",
         "1172710: Steam app page could not be verified",
+        "1282100: Steam app page could not be verified",
         "2369390: Steam app page could not be verified",
-        "2221490: Steam app page could not be verified",
-        "2909400: Steam app page could not be verified"
+        "524220: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-09-25T07:51:17.499Z",
+      "checkedAt": "2026-09-26T07:44:46.838Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-09-25T07:51:17.499Z",
-    "finishedAt": "2026-09-25T07:58:13.052Z",
+    "startedAt": "2026-09-26T07:44:46.838Z",
+    "finishedAt": "2026-09-26T07:51:14.190Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "gamerpower-3328",
+      "source": "gamerpower",
+      "sourceId": "3328",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/68f40b259de93.jpg",
+      "title": "Best Plumber (IndieGala) Giveaway",
+      "description": "Ever dreamed of being a plumber? Probably not... but now’s your chance! Grab Best Plumber for free on IndieGala and step into the boots of a young plumber!",
+      "url": "https://www.gamerpower.com/open/best-plumber-pc-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, DRM-Free",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-09-25T13:41:01.000Z",
+      "endDate": "",
+      "accessKind": "free-to-keep",
+      "originalPrice": "29.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $29.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-26T07:44:46.838Z"
+    },
+    {
+      "id": "gamerpower-3792",
+      "source": "gamerpower",
+      "sourceId": "3792",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6ab6470a4ddf0.jpg",
+      "title": "Castlevania: 40th Anniversary (Mobile) Giveaway",
+      "description": "Celebrate Castlevania’s 40th Anniversary and claim the original NES classic for free on the App Store and Google Play until October 24.",
+      "url": "https://www.gamerpower.com/open/castlevania-40th-anniversary-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Android, iOS",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-09-25T06:03:54.000Z",
+      "endDate": "2026-10-24T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "",
+      "salePrice": "",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Game",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-09-26T07:44:46.838Z"
+    },
     {
       "id": "epic-7c14bf0cffdd43be968fdcf28e5af653",
       "source": "epic",
@@ -132,7 +186,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "epic-6d99eae44d724baf84d6261a7a0f05d2",
@@ -159,7 +213,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3791",
@@ -186,7 +240,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3790",
@@ -213,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3029",
@@ -240,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3788",
@@ -267,7 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3787",
@@ -294,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3322",
@@ -321,7 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3778",
@@ -348,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3324",
@@ -375,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3316",
@@ -402,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3313",
@@ -429,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3301",
@@ -456,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3716",
@@ -483,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3697",
@@ -510,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3676",
@@ -537,61 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
-    },
-    {
-      "id": "gamerpower-3421",
-      "source": "gamerpower",
-      "sourceId": "3421",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6946b7c157bca.jpg",
-      "title": "Very Realistic Game Dev Simulator (Itch.io) Giveaway",
-      "description": "Are you planning on getting into game dev? Then this might be for you! Very Realistic Game Dev Simulator is free on Itch.io for a limited time!",
-      "url": "https://www.gamerpower.com/open/very-realistic-game-dev-simulator-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-02-16T09:50:41.000Z",
-      "endDate": "2026-09-25T23:59:35.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
-    },
-    {
-      "id": "gamerpower-3496",
-      "source": "gamerpower",
-      "sourceId": "3496",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/698fa7369c1f5.jpg",
-      "title": "Cherophobia (Itch.io) Giveaway",
-      "description": "Download Cherophobia for free via Itch.io! Cherophobia is a short 3D psychological horror game.",
-      "url": "https://www.gamerpower.com/open/cherophobia-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-02-13T17:35:34.000Z",
-      "endDate": "2026-09-25T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3446",
@@ -618,34 +618,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
-    },
-    {
-      "id": "gamerpower-3422",
-      "source": "gamerpower",
-      "sourceId": "3422",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6946b8c46bc9b.jpg",
-      "title": "Do You Have a Moment to Talk About Our Lord and Savior? (Itch.io) Giveaway",
-      "description": "Grab “Do You Have a Moment to Talk About Our Lord and Savior?” for free on itch.io! A short 3D roguelike deckbuilder with retro PSX-style graphics.",
-      "url": "https://www.gamerpower.com/open/do-you-have-a-moment-to-talk-about-our-lord-and-savior-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2025-12-20T09:55:00.000Z",
-      "endDate": "2026-09-25T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "2.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $2.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-3251",
@@ -672,7 +645,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     },
     {
       "id": "gamerpower-2204",
@@ -699,7 +672,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-25T07:51:17.499Z"
+      "lastVerified": "2026-09-26T07:44:46.838Z"
     }
   ]
 }
