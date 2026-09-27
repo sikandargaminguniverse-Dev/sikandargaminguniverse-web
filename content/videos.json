@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-27T19:15:14.854Z",
+  "lastUpdated": "2026-09-27T22:20:23.410Z",
   "items": [
+    {
+      "id": "youtube-V4JoXz7NGfU",
+      "source": "youtube",
+      "sourceId": "V4JoXz7NGfU",
+      "title": "😇💔",
+      "url": "https://www.youtube.com/shorts/V4JoXz7NGfU",
+      "type": "short",
+      "date": "2026-09-27T19:23:28+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/V4JoXz7NGfU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-yvWbaGnkXCQ",
       "source": "youtube",
@@ -20,15 +33,15 @@
       "source": "youtube",
       "sourceId": "PsDnfF5hUoQ",
       "title": "Sea 3 today in Blox Fruits in Roblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-27T22:20:17.502Z",
       "url": "https://www.youtube.com/watch?v=PsDnfF5hUoQ",
       "type": "long",
       "date": "2026-09-27T14:32:06+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/PsDnfF5hUoQ/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-27T19:15:09.517Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-SoRvCs6J_c8",
@@ -1484,7 +1497,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-27T19:15:14.854Z",
+    "checkedAt": "2026-09-27T22:20:23.410Z",
     "checked": 19,
     "unavailable": 18
   }
