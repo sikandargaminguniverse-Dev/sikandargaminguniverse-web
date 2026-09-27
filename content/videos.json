@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-27T15:37:15.952Z",
+  "lastUpdated": "2026-09-27T19:15:14.854Z",
   "items": [
     {
       "id": "youtube-yvWbaGnkXCQ",
@@ -26,7 +26,9 @@
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/PsDnfF5hUoQ/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-09-27T19:15:09.517Z"
     },
     {
       "id": "youtube-SoRvCs6J_c8",
@@ -1482,8 +1484,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-27T15:37:15.952Z",
+    "checkedAt": "2026-09-27T19:15:14.854Z",
     "checked": 19,
-    "unavailable": 19
+    "unavailable": 18
   }
 }
