@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-28T14:34:31.626Z",
+  "lastUpdated": "2026-09-28T20:45:22.687Z",
   "items": [
+    {
+      "id": "youtube-FwCZwfC5gsw",
+      "source": "youtube",
+      "sourceId": "FwCZwfC5gsw",
+      "title": "Today is the last day😭!!",
+      "url": "https://www.youtube.com/shorts/FwCZwfC5gsw",
+      "type": "short",
+      "date": "2026-09-28T19:43:34+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/FwCZwfC5gsw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-r5W1igcuQt0",
+      "source": "youtube",
+      "sourceId": "r5W1igcuQt0",
+      "title": "Chilling in Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=r5W1igcuQt0",
+      "type": "long",
+      "date": "2026-09-28T18:03:48+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/r5W1igcuQt0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-V4JoXz7NGfU",
       "source": "youtube",
@@ -32,7 +58,7 @@
       "id": "youtube-PsDnfF5hUoQ",
       "source": "youtube",
       "sourceId": "PsDnfF5hUoQ",
-      "title": "Sea 3 today in Blox Fruits in Roblox!!!",
+      "title": "Chilling in Roblox!!!",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-09-28T14:34:27.463Z",
       "url": "https://www.youtube.com/watch?v=PsDnfF5hUoQ",
@@ -1497,8 +1523,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-28T14:34:31.626Z",
+    "checkedAt": "2026-09-28T20:45:22.687Z",
     "checked": 19,
-    "unavailable": 18
+    "unavailable": 19
   }
 }
