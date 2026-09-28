@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-27T22:20:23.410Z",
+  "lastUpdated": "2026-09-28T00:55:06.699Z",
   "items": [
     {
       "id": "youtube-V4JoXz7NGfU",
@@ -34,7 +34,7 @@
       "sourceId": "PsDnfF5hUoQ",
       "title": "Sea 3 today in Blox Fruits in Roblox!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-27T22:20:17.502Z",
+      "liveCheckedAt": "2026-09-28T00:55:02.383Z",
       "url": "https://www.youtube.com/watch?v=PsDnfF5hUoQ",
       "type": "long",
       "date": "2026-09-27T14:32:06+00:00",
@@ -1497,7 +1497,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-27T22:20:23.410Z",
+    "checkedAt": "2026-09-28T00:55:06.699Z",
     "checked": 19,
     "unavailable": 18
   }
