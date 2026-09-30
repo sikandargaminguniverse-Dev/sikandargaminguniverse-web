@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-30T13:55:41.993Z",
+  "lastUpdated": "2026-09-30T19:08:50.567Z",
   "items": [
+    {
+      "id": "youtube-35Lqd8Pm7v0",
+      "source": "youtube",
+      "sourceId": "35Lqd8Pm7v0",
+      "title": "I’m Playing The Witcher 3 for the FIRST TIME! 🤯",
+      "url": "https://www.youtube.com/watch?v=35Lqd8Pm7v0",
+      "type": "long",
+      "date": "2026-09-30T17:28:30+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/35Lqd8Pm7v0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-rh3xLS2k-4A",
+      "source": "youtube",
+      "sourceId": "rh3xLS2k-4A",
+      "title": "I’m Playing The Witcher 3 for the FIRST TIME! 🤯",
+      "url": "https://www.youtube.com/watch?v=rh3xLS2k-4A",
+      "type": "long",
+      "date": "2026-09-30T15:53:30+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/rh3xLS2k-4A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-CJPTHhlKBbw",
       "source": "youtube",
@@ -1549,8 +1575,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-30T13:55:41.994Z",
-    "checked": 20,
-    "unavailable": 20
+    "checkedAt": "2026-09-30T19:08:50.567Z",
+    "checked": 21,
+    "unavailable": 21
   }
 }
