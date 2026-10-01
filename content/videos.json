@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-09-30T23:04:51.863Z",
+  "lastUpdated": "2026-10-01T08:46:51.733Z",
   "items": [
+    {
+      "id": "youtube-mTixoSv0kkI",
+      "source": "youtube",
+      "sourceId": "mTixoSv0kkI",
+      "title": "Can I hit Sea 3 in Blox Fruits Today?",
+      "url": "https://www.youtube.com/watch?v=mTixoSv0kkI",
+      "type": "long",
+      "date": "2026-10-01T08:40:57+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/mTixoSv0kkI/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-35Lqd8Pm7v0",
       "source": "youtube",
@@ -1575,7 +1588,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-09-30T23:04:51.863Z",
+    "checkedAt": "2026-10-01T08:46:51.733Z",
     "checked": 21,
     "unavailable": 21
   }
