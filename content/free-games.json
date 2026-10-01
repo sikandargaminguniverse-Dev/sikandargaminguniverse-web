@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-09-30T08:36:16.303Z",
+  "lastUpdated": "2026-10-01T08:58:53.291Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.92,
-    "date": "2026-09-30",
+    "rate": 95.84,
+    "date": "2026-10-01",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "steam": {
-      "complete": true,
-      "checkedAt": "2026-09-30T08:36:16.303Z",
-      "unresolvedPrices": 0
-    },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-09-30T08:36:16.303Z"
+      "checkedAt": "2026-10-01T08:58:53.291Z"
     },
-    "exchange-rate": {
+    "steam": {
       "complete": true,
-      "checkedAt": "2026-09-30T08:36:16.303Z"
+      "checkedAt": "2026-10-01T08:58:53.291Z",
+      "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-09-30T08:36:16.303Z"
+      "checkedAt": "2026-10-01T08:58:53.291Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-10-01T08:58:53.291Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,53 +56,53 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 80,
-      "pagesCollected": 80,
-      "received": 3984,
-      "total": 3984,
+      "pagesFetched": 67,
+      "pagesCollected": 67,
+      "received": 3350,
+      "total": 3350,
       "resumed": false,
-      "cycleStartedAt": "2026-09-30T08:36:16.408Z",
-      "count": 3941,
-      "checkedAt": "2026-09-30T08:36:16.303Z"
+      "cycleStartedAt": "2026-10-01T08:58:53.403Z",
+      "count": 3340,
+      "checkedAt": "2026-10-01T08:58:53.291Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 90,
       "pagesCollected": 90,
-      "received": 4300,
-      "total": 4300,
+      "received": 4299,
+      "total": 4299,
       "resumed": false,
-      "cycleStartedAt": "2026-09-30T08:36:16.410Z",
-      "count": 4300,
-      "checkedAt": "2026-09-30T08:36:16.303Z"
+      "cycleStartedAt": "2026-10-01T08:58:53.405Z",
+      "count": 4299,
+      "checkedAt": "2026-10-01T08:58:53.291Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 3923,
-      "inspectedThisRun": 3812,
-      "remaining": 111,
-      "resumed": false,
+      "candidates": 3323,
+      "inspectedThisRun": 230,
+      "remaining": 107,
+      "resumed": true,
       "cycleStartedAt": "2026-09-30T08:39:45.791Z",
       "errors": [
-        "94174: Steam app page could not be verified",
+        "2909400: Steam app page could not be verified",
         "335300: Steam app page could not be verified",
         "292030: Steam app page could not be verified",
+        "94174: Steam app page could not be verified",
         "1888930: Steam app page could not be verified",
-        "2531310: Steam app page could not be verified",
         "1771300: Steam app page could not be verified",
-        "1172710: Steam app page could not be verified",
-        "2909400: Steam app page could not be verified",
         "2369390: Steam app page could not be verified",
-        "2221490: Steam app page could not be verified"
+        "2531310: Steam app page could not be verified",
+        "1547000: Steam app page could not be verified",
+        "1172710: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-09-30T08:36:16.303Z",
+      "checkedAt": "2026-10-01T08:58:53.291Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-09-30T08:36:16.303Z",
-    "finishedAt": "2026-09-30T08:47:31.217Z",
+    "startedAt": "2026-10-01T08:58:53.291Z",
+    "finishedAt": "2026-10-01T09:02:23.410Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -132,7 +132,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3328",
@@ -159,7 +159,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3792",
@@ -186,7 +186,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "epic-7c14bf0cffdd43be968fdcf28e5af653",
@@ -213,7 +213,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "epic-6d99eae44d724baf84d6261a7a0f05d2",
@@ -240,7 +240,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3791",
@@ -267,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3790",
@@ -294,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3029",
@@ -321,7 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3787",
@@ -348,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3322",
@@ -375,7 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3324",
@@ -402,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3316",
@@ -429,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3313",
@@ -456,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3301",
@@ -483,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3716",
@@ -510,61 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
-    },
-    {
-      "id": "gamerpower-3697",
-      "source": "gamerpower",
-      "sourceId": "3697",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6a456f543d3c9.jpg",
-      "title": "NIGHTBELL (Itch.io) Giveaway",
-      "description": "Download NIGHTBELL for free on Itch.io until September 30th 2026. NIGHTBELL is a 3d first person game with a creepy atmosphere. Check it out.",
-      "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-07-01T15:49:40.000Z",
-      "endDate": "2026-09-30T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
-    },
-    {
-      "id": "gamerpower-3676",
-      "source": "gamerpower",
-      "sourceId": "3676",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6a27eafa35794.jpg",
-      "title": "Dire Echo (itchio) Giveaway",
-      "description": "Explore deep space with this giveaway. Get Dire Echo for free on itch.io, a 3d sci-fi first-person exploration game featuring impressive visuals.",
-      "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-07-01T14:53:19.000Z",
-      "endDate": "2026-09-30T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "5.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $5.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3446",
@@ -591,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-3251",
@@ -618,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     },
     {
       "id": "gamerpower-2204",
@@ -645,7 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-09-30T08:36:16.303Z"
+      "lastVerified": "2026-10-01T08:58:53.291Z"
     }
   ]
 }
