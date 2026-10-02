@@ -1,17 +1,17 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-02T11:25:01.843Z",
+  "lastUpdated": "2026-10-02T16:48:40.908Z",
   "items": [
     {
-      "id": "youtube-Lif55O7PnLw",
+      "id": "youtube-1mVJJizqbS8",
       "source": "youtube",
-      "sourceId": "Lif55O7PnLw",
-      "title": "Can I hit Sea 3 in Blox Fruits Today?",
-      "url": "https://www.youtube.com/watch?v=Lif55O7PnLw",
+      "sourceId": "1mVJJizqbS8",
+      "title": "I’m Trapped at Sea for 100 Days… 🌊💀- Part 2",
+      "url": "https://www.youtube.com/watch?v=1mVJJizqbS8",
       "type": "long",
-      "date": "2026-10-02T05:40:22+00:00",
+      "date": "2026-10-02T14:16:22+00:00",
       "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/Lif55O7PnLw/hqdefault.jpg",
+      "thumbnail": "https://i2.ytimg.com/vi/1mVJJizqbS8/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -22,9 +22,22 @@
       "title": "Can I hit Sea 3 in Blox Fruits Today?",
       "url": "https://www.youtube.com/watch?v=K3v1vwH-l-4",
       "type": "long",
-      "date": "2026-10-02T05:30:13+00:00",
+      "date": "2026-10-02T14:09:42+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/K3v1vwH-l-4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-Lif55O7PnLw",
+      "source": "youtube",
+      "sourceId": "Lif55O7PnLw",
+      "title": "Can I hit Sea 3 in Blox Fruits Today?",
+      "url": "https://www.youtube.com/watch?v=Lif55O7PnLw",
+      "type": "long",
+      "date": "2026-10-02T05:40:22+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/Lif55O7PnLw/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1627,8 +1640,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-02T11:25:01.843Z",
-    "checked": 22,
-    "unavailable": 22
+    "checkedAt": "2026-10-02T16:48:40.909Z",
+    "checked": 23,
+    "unavailable": 23
   }
 }
