@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-02T16:48:40.908Z",
+  "lastUpdated": "2026-10-02T21:03:25.507Z",
   "items": [
+    {
+      "id": "youtube-DBanefp27HU",
+      "source": "youtube",
+      "sourceId": "DBanefp27HU",
+      "title": "What is this behaviour guyz💀",
+      "url": "https://www.youtube.com/shorts/DBanefp27HU",
+      "type": "short",
+      "date": "2026-10-02T19:01:19+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/DBanefp27HU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-1mVJJizqbS8",
       "source": "youtube",
@@ -1640,7 +1653,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-02T16:48:40.909Z",
+    "checkedAt": "2026-10-02T21:03:25.508Z",
     "checked": 23,
     "unavailable": 23
   }
