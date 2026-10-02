@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-01T20:35:26.768Z",
+  "lastUpdated": "2026-10-02T00:10:24.880Z",
   "items": [
+    {
+      "id": "youtube-XyM_kpeqVDs",
+      "source": "youtube",
+      "sourceId": "XyM_kpeqVDs",
+      "title": "Grown Ass Man Reached Level 1500 in Blox Fruits 💀😂",
+      "url": "https://www.youtube.com/shorts/XyM_kpeqVDs",
+      "type": "short",
+      "date": "2026-10-01T22:13:27+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/XyM_kpeqVDs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-Lif55O7PnLw",
       "source": "youtube",
@@ -1601,8 +1614,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-01T20:35:26.768Z",
-    "checked": 21,
-    "unavailable": 21
+    "checkedAt": "2026-10-02T00:10:24.880Z",
+    "checked": 22,
+    "unavailable": 22
   }
 }
