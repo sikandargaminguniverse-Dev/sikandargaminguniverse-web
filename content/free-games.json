@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-10-01T08:58:53.291Z",
+  "lastUpdated": "2026-10-02T08:34:07.300Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.84,
-    "date": "2026-10-01",
+    "rate": 96.1,
+    "date": "2026-10-02",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-10-01T08:58:53.291Z"
+      "checkedAt": "2026-10-02T08:34:07.300Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-10-01T08:58:53.291Z",
+      "checkedAt": "2026-10-02T08:34:07.300Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-10-01T08:58:53.291Z"
+      "checkedAt": "2026-10-02T08:34:07.300Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-10-01T08:58:53.291Z"
+      "checkedAt": "2026-10-02T08:34:07.300Z"
     },
     "cheapshark": {
       "complete": false,
@@ -55,58 +55,196 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": true,
-      "pagesFetched": 67,
-      "pagesCollected": 67,
-      "received": 3350,
-      "total": 3350,
+      "complete": false,
+      "error": "Source repeated a page",
+      "pagesFetched": 978,
+      "pagesCollected": 978,
+      "received": 48900,
+      "total": 58241,
       "resumed": false,
-      "cycleStartedAt": "2026-10-01T08:58:53.403Z",
-      "count": 3340,
-      "checkedAt": "2026-10-01T08:58:53.291Z"
+      "cycleStartedAt": "2026-10-02T08:34:07.405Z",
+      "nextPage": 978,
+      "nextOffset": 48900,
+      "count": 45860,
+      "checkedAt": "2026-10-02T08:34:07.300Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 90,
-      "pagesCollected": 90,
-      "received": 4299,
-      "total": 4299,
+      "pagesFetched": 92,
+      "pagesCollected": 92,
+      "received": 4406,
+      "total": 4406,
       "resumed": false,
-      "cycleStartedAt": "2026-10-01T08:58:53.405Z",
-      "count": 4299,
-      "checkedAt": "2026-10-01T08:58:53.291Z"
+      "cycleStartedAt": "2026-10-02T08:34:07.407Z",
+      "count": 4406,
+      "checkedAt": "2026-10-02T08:34:07.300Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 3323,
-      "inspectedThisRun": 230,
-      "remaining": 107,
+      "candidates": 45702,
+      "inspectedThisRun": 36640,
+      "remaining": 5926,
       "resumed": true,
       "cycleStartedAt": "2026-09-30T08:39:45.791Z",
       "errors": [
-        "2909400: Steam app page could not be verified",
-        "335300: Steam app page could not be verified",
+        "489830: Steam app page could not be verified",
+        "3240220: Steam app page could not be verified",
+        "1091500: Steam app page could not be verified",
+        "2183900: Steam app page could not be verified",
+        "381210: Steam app page could not be verified",
+        "1086940: Steam app page could not be verified",
+        "814380: Steam app page could not be verified",
+        "553850: Steam app page could not be verified",
         "292030: Steam app page could not be verified",
-        "94174: Steam app page could not be verified",
-        "1888930: Steam app page could not be verified",
-        "1771300: Steam app page could not be verified",
-        "2369390: Steam app page could not be verified",
-        "2531310: Steam app page could not be verified",
-        "1547000: Steam app page could not be verified",
-        "1172710: Steam app page could not be verified"
+        "3764200: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-10-01T08:58:53.291Z",
+      "checkedAt": "2026-10-02T08:34:07.300Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-10-01T08:58:53.291Z",
-    "finishedAt": "2026-10-01T09:02:23.410Z",
+    "startedAt": "2026-10-02T08:34:07.300Z",
+    "finishedAt": "2026-10-02T10:29:07.298Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "epic-7ae00c3e89174012b175cc73b4737723",
+      "source": "epic",
+      "sourceId": "7ae00c3e89174012b175cc73b4737723",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/690ff600d5134d9ab12c96862ed5257a/system-shock-2-25th-anniversary-remaster-1e28j.jpg",
+      "title": "System Shock 2: 25th Anniversary Remaster",
+      "description": "System Shock® 2: 25th Anniversary Remaster is a genre defining experience that established innovative game-play mechanics that are a staple of the FPS and RPG genre today. Survive the wretched corridors of the Von Braun. Your training has prepared you for this.",
+      "url": "https://store.epicgames.com/en-US/p/system-shock-2-25th-anniversary-remaster-cb94d9",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-10-01T15:00:00.000Z",
+      "endDate": "2026-10-08T15:00:00.000Z",
+      "originalPrice": "1069.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-10-02T08:34:07.300Z"
+    },
+    {
+      "id": "epic-af4c34934afe4db0870b8a1d82dceb94",
+      "source": "epic",
+      "sourceId": "af4c34934afe4db0870b8a1d82dceb94",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/e2dc55c2709641a18fc37ef7ce32cfdd/buried-stars-1j9of.jpg",
+      "title": "BURIED STARS",
+      "description": "A mystery adventure set at the collapse site of a live survival audition show.\nTrapped contestants communicate with each other—and the outside world through social media—as they wait for rescue. But trust begins to crack, and survival becomes far more complicated.",
+      "url": "https://store.epicgames.com/en-US/p/buried-stars-d7c88c",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-10-01T15:00:00.000Z",
+      "endDate": "2026-10-08T15:00:00.000Z",
+      "originalPrice": "899.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-10-02T08:34:07.300Z"
+    },
+    {
+      "id": "gamerpower-3799",
+      "source": "gamerpower",
+      "sourceId": "3799",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6abe794335daf.jpg",
+      "title": "Bridge Constructor Studio (Mobile) Giveaway",
+      "description": "Bridge Constructor Studio (Mobile version) is free until October 8 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions",
+      "url": "https://www.gamerpower.com/open/bridge-constructor-studio-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Android, iOS",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-10-01T11:16:19.000Z",
+      "endDate": "2026-10-08T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "5.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $5.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-10-02T08:34:07.300Z"
+    },
+    {
+      "id": "gamerpower-3798",
+      "source": "gamerpower",
+      "sourceId": "3798",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6abe774ebcab0.jpg",
+      "title": "BURIED STARS (Epic Games) Giveaway",
+      "description": "If you like visual novels you should not miss this one! Score BURIED STARS for free via Epic Games Store! Buried Stars is a fun mystery adventure game with 2D and 3D graphics, cinematic environments and cool characters.",
+      "url": "https://www.gamerpower.com/open/buried-stars-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-10-01T11:07:58.000Z",
+      "endDate": "2026-10-08T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "39.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $39.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-10-02T08:34:07.300Z"
+    },
+    {
+      "id": "gamerpower-3797",
+      "source": "gamerpower",
+      "sourceId": "3797",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6abe75902a6dd.jpg",
+      "title": "System Shock 2: 25th Anniversary Remaster (Epic Games) Giveaway",
+      "description": "Epic Games Store is giving away System Shock 2: 25th Anniversary Remaster for free! System Shock 2: 25th Anniversary Remaster is a modernized remaster of the FPS classic. Don´t miss it!",
+      "url": "https://www.gamerpower.com/open/system-shock-2-25th-anniversary-remaster-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-10-01T11:00:32.000Z",
+      "endDate": "2026-10-08T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "29.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $29.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-10-02T08:34:07.300Z"
+    },
     {
       "id": "gamerpower-3794",
       "source": "gamerpower",
@@ -132,7 +270,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3328",
@@ -159,7 +297,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3792",
@@ -186,142 +324,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
-    },
-    {
-      "id": "epic-7c14bf0cffdd43be968fdcf28e5af653",
-      "source": "epic",
-      "sourceId": "7c14bf0cffdd43be968fdcf28e5af653",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/4515173972ae4444a2582bc690c150bd/astrea-six-sided-oracles-offer-bvy0n.png",
-      "title": "Astrea Six Sided Oracles",
-      "description": "An all new dice-deck-building roguelike, Astrea, has you chart a path through the ruins of a lost civilization as one of six brave Oracles. Using an ever-changing deck of dice and enchanted Sentinels, Purify waves of Corrupted foes and a decayed goddess to save the Star System.",
-      "url": "https://store.epicgames.com/en-US/p/astrea-six-sided-oracles-33c949",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-24T15:00:00.000Z",
-      "endDate": "2026-10-01T15:00:00.000Z",
-      "originalPrice": "899.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
-    },
-    {
-      "id": "epic-6d99eae44d724baf84d6261a7a0f05d2",
-      "source": "epic",
-      "sourceId": "6d99eae44d724baf84d6261a7a0f05d2",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/131adc2288294d74aaff6a2f02b51d59/mechabellum-95319.jpg",
-      "title": "Mechabellum",
-      "description": "Command massive armies in this epic mech auto-battler. Draft your troops, customize your units, master your formations, and crush enemies in spectacular 3D battles. All strategy, no clickfest. Outsmart opponents in 1v1, 2v2, free-for-all, or Survival Mode.",
-      "url": "https://store.epicgames.com/en-US/p/mechabellum-88a843",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-24T15:00:00.000Z",
-      "endDate": "2026-10-01T15:00:00.000Z",
-      "originalPrice": "690.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
-    },
-    {
-      "id": "gamerpower-3791",
-      "source": "gamerpower",
-      "sourceId": "3791",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ab53eb170f20.jpg",
-      "title": "Cardpocalypse (Mobile) Giveaway",
-      "description": "Cardpocalypse is free until October 1 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions",
-      "url": "https://www.gamerpower.com/open/cardpocalypse-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-09-24T11:16:01.000Z",
-      "endDate": "2026-10-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
-    },
-    {
-      "id": "gamerpower-3790",
-      "source": "gamerpower",
-      "sourceId": "3790",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ab53cef0ee78.jpg",
-      "title": "Mechabellum (Epic Games) Giveaway",
-      "description": "This giveaway is for all the RTS fans out there! Score Mechabellum for free via Epic Games Store! Mechabellum is a fun action strategy game with colossal titans and spectacular 3D battles! Don´t miss this one.",
-      "url": "https://www.gamerpower.com/open/mechabellum-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-24T11:08:31.000Z",
-      "endDate": "2026-10-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "14.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $14.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
-    },
-    {
-      "id": "gamerpower-3029",
-      "source": "gamerpower",
-      "sourceId": "3029",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6765967d0be6d.jpg",
-      "title": "Astrea: Six Sided Oracles (Epic Games) Giveaway",
-      "description": "Take a chance and roll the DICE on this epic giveaway! Grab Astrea: Six Sided Oracles for free on Epic Games Store! Astrea is a dice-deck-building roguelike with a unique dual 'damage' system, swapping out traditional cards for dice to shake up the gameplay.",
-      "url": "https://www.gamerpower.com/open/astrea-six-sided-oracles-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-09-24T10:59:23.000Z",
-      "endDate": "2026-10-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "24.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $24.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3787",
@@ -348,7 +351,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3322",
@@ -375,7 +378,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3324",
@@ -402,7 +405,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3316",
@@ -429,7 +432,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3313",
@@ -456,7 +459,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3301",
@@ -483,7 +486,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3716",
@@ -510,7 +513,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3446",
@@ -537,7 +540,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-3251",
@@ -564,7 +567,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     },
     {
       "id": "gamerpower-2204",
@@ -591,7 +594,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-01T08:58:53.291Z"
+      "lastVerified": "2026-10-02T08:34:07.300Z"
     }
   ]
 }
