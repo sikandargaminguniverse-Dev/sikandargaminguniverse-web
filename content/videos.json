@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-03T14:57:08.765Z",
+  "lastUpdated": "2026-10-03T18:39:13.624Z",
   "items": [
     {
       "id": "youtube-BsdSxL8bMU0",
@@ -9,11 +9,26 @@
       "title": "Admin Abuse in Roblox!!!",
       "url": "https://www.youtube.com/watch?v=BsdSxL8bMU0",
       "type": "long",
-      "date": "2026-10-03T12:47:36+00:00",
+      "date": "2026-10-03T18:30:37+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/BsdSxL8bMU0/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
+    },
+    {
+      "id": "youtube-rigTekJEA9s",
+      "source": "youtube",
+      "sourceId": "rigTekJEA9s",
+      "title": "Admin Abuse in Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=rigTekJEA9s",
+      "type": "long",
+      "date": "2026-10-03T18:15:41+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/rigTekJEA9s/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-03T18:39:07.942Z"
     },
     {
       "id": "youtube-DBanefp27HU",
@@ -1666,8 +1681,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-03T14:57:08.765Z",
+    "checkedAt": "2026-10-03T18:39:13.624Z",
     "checked": 23,
-    "unavailable": 23
+    "unavailable": 22
   }
 }
