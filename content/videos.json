@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-03T10:40:32.043Z",
+  "lastUpdated": "2026-10-03T14:57:08.765Z",
   "items": [
+    {
+      "id": "youtube-BsdSxL8bMU0",
+      "source": "youtube",
+      "sourceId": "BsdSxL8bMU0",
+      "title": "Admin Abuse in Roblox!!!",
+      "url": "https://www.youtube.com/watch?v=BsdSxL8bMU0",
+      "type": "long",
+      "date": "2026-10-03T12:47:36+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/BsdSxL8bMU0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-DBanefp27HU",
       "source": "youtube",
@@ -1653,7 +1666,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-03T10:40:32.043Z",
+    "checkedAt": "2026-10-03T14:57:08.765Z",
     "checked": 23,
     "unavailable": 23
   }
