@@ -1,7 +1,48 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-04T00:08:30.693Z",
+  "lastUpdated": "2026-10-04T12:14:42.763Z",
   "items": [
+    {
+      "id": "youtube-rigTekJEA9s",
+      "source": "youtube",
+      "sourceId": "rigTekJEA9s",
+      "title": "Sunday Chill Stream!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-04T00:08:25.180Z",
+      "url": "https://www.youtube.com/watch?v=rigTekJEA9s",
+      "type": "long",
+      "date": "2026-10-04T09:14:54+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/rigTekJEA9s/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-Jn7PLWSZZbY",
+      "source": "youtube",
+      "sourceId": "Jn7PLWSZZbY",
+      "title": "Playing with Subscribers!!!",
+      "url": "https://www.youtube.com/watch?v=Jn7PLWSZZbY",
+      "type": "long",
+      "date": "2026-10-04T09:04:11+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/Jn7PLWSZZbY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-wFAFJHhI-fs",
+      "source": "youtube",
+      "sourceId": "wFAFJHhI-fs",
+      "title": "Join now",
+      "url": "https://www.youtube.com/shorts/wFAFJHhI-fs",
+      "type": "short",
+      "date": "2026-10-04T08:51:10+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/wFAFJHhI-fs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-MjzlH-ip7hU",
       "source": "youtube",
@@ -25,21 +66,6 @@
       "date": "2026-10-03T18:30:37+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/BsdSxL8bMU0/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-rigTekJEA9s",
-      "source": "youtube",
-      "sourceId": "rigTekJEA9s",
-      "title": "Admin Abuse in Roblox!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-04T00:08:25.180Z",
-      "url": "https://www.youtube.com/watch?v=rigTekJEA9s",
-      "type": "long",
-      "date": "2026-10-03T18:15:41+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/rigTekJEA9s/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1694,8 +1720,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-04T00:08:30.693Z",
-    "checked": 23,
-    "unavailable": 22
+    "checkedAt": "2026-10-04T12:14:42.763Z",
+    "checked": 24,
+    "unavailable": 24
   }
 }
