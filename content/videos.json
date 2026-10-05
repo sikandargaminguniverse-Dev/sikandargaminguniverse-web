@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-05T07:45:00.568Z",
+  "lastUpdated": "2026-10-05T16:26:37.500Z",
   "items": [
     {
       "id": "youtube-4khQ6JoH6vw",
@@ -32,7 +32,7 @@
       "id": "youtube-E8ZZPfKe7ak",
       "source": "youtube",
       "sourceId": "E8ZZPfKe7ak",
-      "title": "Playing with Subscribers!!!",
+      "title": "Exploring Sea 3 in Blox Fruits!!!",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-10-05T07:44:56.675Z",
       "url": "https://www.youtube.com/watch?v=E8ZZPfKe7ak",
@@ -1761,8 +1761,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-05T07:45:00.568Z",
+    "checkedAt": "2026-10-05T16:26:37.501Z",
     "checked": 24,
-    "unavailable": 23
+    "unavailable": 24
   }
 }
