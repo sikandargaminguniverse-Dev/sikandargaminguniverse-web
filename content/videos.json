@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-04T23:02:18.016Z",
+  "lastUpdated": "2026-10-05T07:45:00.568Z",
   "items": [
     {
       "id": "youtube-4khQ6JoH6vw",
@@ -34,7 +34,7 @@
       "sourceId": "E8ZZPfKe7ak",
       "title": "Playing with Subscribers!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-04T23:02:12.047Z",
+      "liveCheckedAt": "2026-10-05T07:44:56.675Z",
       "url": "https://www.youtube.com/watch?v=E8ZZPfKe7ak",
       "type": "long",
       "date": "2026-10-04T16:12:53+00:00",
@@ -1761,7 +1761,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-04T23:02:18.017Z",
+    "checkedAt": "2026-10-05T07:45:00.568Z",
     "checked": 24,
     "unavailable": 23
   }
