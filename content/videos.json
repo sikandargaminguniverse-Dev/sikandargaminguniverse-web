@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-05T16:26:37.500Z",
+  "lastUpdated": "2026-10-05T22:53:08.524Z",
   "items": [
+    {
+      "id": "youtube-bFTA-XpFlv0",
+      "source": "youtube",
+      "sourceId": "bFTA-XpFlv0",
+      "title": "Playing with Subscribers ❤️!!",
+      "url": "https://www.youtube.com/shorts/bFTA-XpFlv0",
+      "type": "short",
+      "date": "2026-10-05T19:52:43+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/bFTA-XpFlv0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-4khQ6JoH6vw",
       "source": "youtube",
@@ -1761,7 +1774,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-05T16:26:37.501Z",
+    "checkedAt": "2026-10-05T22:53:08.525Z",
     "checked": 24,
     "unavailable": 24
   }
