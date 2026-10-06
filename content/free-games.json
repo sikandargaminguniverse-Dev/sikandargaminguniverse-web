@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-10-05T09:07:03.474Z",
+  "lastUpdated": "2026-10-06T09:00:53.844Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 96.19,
-    "date": "2026-10-05",
+    "rate": 96.22,
+    "date": "2026-10-06",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "gamerpower": {
-      "complete": true,
-      "checkedAt": "2026-10-05T09:07:03.474Z"
-    },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-10-05T09:07:03.474Z",
+      "checkedAt": "2026-10-06T09:00:53.844Z",
       "unresolvedPrices": 0
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-10-05T09:07:03.474Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-10-05T09:07:03.474Z"
+      "checkedAt": "2026-10-06T09:00:53.844Z"
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-10-06T09:00:53.844Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-10-06T09:00:53.844Z"
     },
     "cheapshark": {
       "complete": false,
@@ -55,32 +55,35 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": true,
-      "pagesFetched": 172,
-      "pagesCollected": 1181,
-      "received": 59023,
-      "total": 59023,
-      "resumed": true,
-      "cycleStartedAt": "2026-10-02T08:34:07.405Z",
-      "count": 52570,
-      "checkedAt": "2026-10-05T09:07:03.474Z"
+      "complete": false,
+      "error": "Source repeated a page",
+      "pagesFetched": 1013,
+      "pagesCollected": 1013,
+      "received": 50650,
+      "total": 59090,
+      "resumed": false,
+      "cycleStartedAt": "2026-10-06T09:00:54.219Z",
+      "nextPage": 1013,
+      "nextOffset": 50650,
+      "count": 47008,
+      "checkedAt": "2026-10-06T09:00:53.844Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 92,
       "pagesCollected": 92,
-      "received": 4407,
-      "total": 4407,
+      "received": 4409,
+      "total": 4409,
       "resumed": false,
-      "cycleStartedAt": "2026-10-05T09:07:03.691Z",
-      "count": 4407,
-      "checkedAt": "2026-10-05T09:07:03.474Z"
+      "cycleStartedAt": "2026-10-06T09:00:54.221Z",
+      "count": 4409,
+      "checkedAt": "2026-10-06T09:00:53.844Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 52412,
-      "inspectedThisRun": 5695,
-      "remaining": 575,
+      "candidates": 46850,
+      "inspectedThisRun": 3781,
+      "remaining": 582,
       "resumed": true,
       "cycleStartedAt": "2026-09-30T08:39:45.791Z",
       "errors": [
@@ -88,52 +91,25 @@
         "489830: Steam app page could not be verified",
         "2183900: Steam app page could not be verified",
         "3240220: Steam app page could not be verified",
+        "381210: Steam app page could not be verified",
         "553850: Steam app page could not be verified",
         "1086940: Steam app page could not be verified",
-        "381210: Steam app page could not be verified",
-        "814380: Steam app page could not be verified",
         "2050650: Steam app page could not be verified",
+        "3768760: Steam app page could not be verified",
         "1771300: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-10-05T09:07:03.474Z",
+      "checkedAt": "2026-10-06T09:00:53.844Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-10-05T09:07:03.474Z",
-    "finishedAt": "2026-10-05T09:28:04.205Z",
+    "startedAt": "2026-10-06T09:00:53.844Z",
+    "finishedAt": "2026-10-06T09:54:10.773Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
-    {
-      "id": "gamerpower-3801",
-      "source": "gamerpower",
-      "sourceId": "3801",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6abfb2101ea69.jpg",
-      "title": "Bounty Train (GOG) Giveaway",
-      "description": "Conquer the Wild West on rails! GOG is giving away Bounty Train for free!  Bounty Train is a 2d simulation game about assembling, managing, and controlling locomotives.",
-      "url": "https://www.gamerpower.com/open/bounty-train-gog-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, GOG, DRM-Free",
-      "store": "GOG",
-      "sourceStore": "GOG",
-      "date": "2026-10-02T09:30:56.000Z",
-      "endDate": "2026-10-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
-    },
     {
       "id": "epic-7ae00c3e89174012b175cc73b4737723",
       "source": "epic",
@@ -159,7 +135,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "epic-af4c34934afe4db0870b8a1d82dceb94",
@@ -186,7 +162,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3799",
@@ -213,7 +189,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3798",
@@ -240,7 +216,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3797",
@@ -267,34 +243,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
-    },
-    {
-      "id": "gamerpower-3794",
-      "source": "gamerpower",
-      "sourceId": "3794",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6abbe81be9821.jpg",
-      "title": "Express No. 6 (itch.io) Giveaway",
-      "description": "Download Express No. 6 for free via itch.io! Express No. 6 is a 3d first-person game about trying to survive as a passenger aboard a mysterious train.",
-      "url": "https://www.gamerpower.com/open/express-no-6-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-09-29T12:32:28.000Z",
-      "endDate": "2026-10-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3328",
@@ -321,7 +270,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3792",
@@ -348,7 +297,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3787",
@@ -375,7 +324,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3322",
@@ -402,7 +351,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3324",
@@ -429,7 +378,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3316",
@@ -456,7 +405,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3313",
@@ -483,7 +432,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3301",
@@ -510,7 +459,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3716",
@@ -537,7 +486,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3446",
@@ -564,7 +513,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-3251",
@@ -591,7 +540,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     },
     {
       "id": "gamerpower-2204",
@@ -618,7 +567,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-05T09:07:03.474Z"
+      "lastVerified": "2026-10-06T09:00:53.844Z"
     }
   ]
 }
