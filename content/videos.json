@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-07T23:47:05.637Z",
+  "lastUpdated": "2026-10-08T10:25:36.962Z",
   "items": [
+    {
+      "id": "youtube-P3tRQ6vLDDU",
+      "source": "youtube",
+      "sourceId": "P3tRQ6vLDDU",
+      "title": "Goodbye friends 😭🙏🏻",
+      "url": "https://www.youtube.com/shorts/P3tRQ6vLDDU",
+      "type": "short",
+      "date": "2026-10-08T07:11:24+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/P3tRQ6vLDDU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-W1TnC5bAtB8",
       "source": "youtube",
@@ -34,7 +47,7 @@
       "sourceId": "_LTg3chc5mk",
       "title": "I will not stop till I Max out in Blox Fruits!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-07T23:46:59.698Z",
+      "liveCheckedAt": "2026-10-08T10:25:30.933Z",
       "url": "https://www.youtube.com/watch?v=_LTg3chc5mk",
       "type": "long",
       "date": "2026-10-07T14:05:54+00:00",
@@ -1856,7 +1869,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-07T23:47:05.637Z",
+    "checkedAt": "2026-10-08T10:25:36.962Z",
     "checked": 25,
     "unavailable": 24
   }
