@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-09T09:34:32.877Z",
+  "lastUpdated": "2026-10-09T16:31:33.588Z",
   "items": [
+    {
+      "id": "youtube-_LTg3chc5mk",
+      "source": "youtube",
+      "sourceId": "_LTg3chc5mk",
+      "title": "I will not stop till I Max out in Blox Fruits!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-09T02:31:30.999Z",
+      "url": "https://www.youtube.com/watch?v=_LTg3chc5mk",
+      "type": "long",
+      "date": "2026-10-09T14:28:44+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/_LTg3chc5mk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-P3tRQ6vLDDU",
       "source": "youtube",
@@ -38,21 +53,6 @@
       "date": "2026-10-07T14:46:49+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/zb7eSypI65s/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-_LTg3chc5mk",
-      "source": "youtube",
-      "sourceId": "_LTg3chc5mk",
-      "title": "I will not stop till I Max out in Blox Fruits!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-09T02:31:30.999Z",
-      "url": "https://www.youtube.com/watch?v=_LTg3chc5mk",
-      "type": "long",
-      "date": "2026-10-07T14:05:54+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/_LTg3chc5mk/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1869,7 +1869,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-09T09:34:32.877Z",
+    "checkedAt": "2026-10-09T16:31:33.588Z",
     "checked": 25,
     "unavailable": 25
   }
