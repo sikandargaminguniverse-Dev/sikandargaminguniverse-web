@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-08T22:24:18.074Z",
+  "lastUpdated": "2026-10-09T02:31:36.745Z",
   "items": [
     {
       "id": "youtube-P3tRQ6vLDDU",
@@ -47,7 +47,7 @@
       "sourceId": "_LTg3chc5mk",
       "title": "I will not stop till I Max out in Blox Fruits!!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-08T22:24:11.273Z",
+      "liveCheckedAt": "2026-10-09T02:31:30.999Z",
       "url": "https://www.youtube.com/watch?v=_LTg3chc5mk",
       "type": "long",
       "date": "2026-10-07T14:05:54+00:00",
@@ -1869,7 +1869,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-08T22:24:18.074Z",
+    "checkedAt": "2026-10-09T02:31:36.746Z",
     "checked": 25,
     "unavailable": 24
   }
