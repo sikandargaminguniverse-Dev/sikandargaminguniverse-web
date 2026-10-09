@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-09T02:31:36.745Z",
+  "lastUpdated": "2026-10-09T09:34:32.877Z",
   "items": [
     {
       "id": "youtube-P3tRQ6vLDDU",
@@ -1869,8 +1869,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-09T02:31:36.746Z",
+    "checkedAt": "2026-10-09T09:34:32.877Z",
     "checked": 25,
-    "unavailable": 24
+    "unavailable": 25
   }
 }
