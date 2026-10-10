@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-10-09T09:07:50.073Z",
+  "lastUpdated": "2026-10-10T08:31:42.412Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 96.65,
-    "date": "2026-10-09",
+    "rate": 96.64,
+    "date": "2026-10-10",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-10-09T09:07:50.073Z"
+      "checkedAt": "2026-10-10T08:31:42.412Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-10-09T09:07:50.073Z",
+      "checkedAt": "2026-10-10T08:31:42.412Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-10-09T09:07:50.073Z"
+      "checkedAt": "2026-10-10T08:31:42.412Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-10-09T09:07:50.073Z"
+      "checkedAt": "2026-10-10T08:31:42.412Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,42 +56,42 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 84,
-      "pagesCollected": 84,
-      "received": 4182,
-      "total": 4182,
+      "pagesFetched": 104,
+      "pagesCollected": 104,
+      "received": 5171,
+      "total": 5171,
       "resumed": false,
-      "cycleStartedAt": "2026-10-09T09:07:50.436Z",
-      "count": 4140,
-      "checkedAt": "2026-10-09T09:07:50.073Z"
+      "cycleStartedAt": "2026-10-10T08:31:42.593Z",
+      "count": 5032,
+      "checkedAt": "2026-10-10T08:31:42.412Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 45,
       "pagesCollected": 45,
-      "received": 2137,
-      "total": 2137,
+      "received": 2151,
+      "total": 2151,
       "resumed": false,
-      "cycleStartedAt": "2026-10-09T09:07:50.437Z",
-      "count": 2137,
-      "checkedAt": "2026-10-09T09:07:50.073Z"
+      "cycleStartedAt": "2026-10-10T08:31:42.595Z",
+      "count": 2151,
+      "checkedAt": "2026-10-10T08:31:42.412Z"
     },
     "steam-weekend": {
       "complete": true,
-      "candidates": 4125,
-      "inspectedThisRun": 338,
+      "candidates": 5016,
+      "inspectedThisRun": 5016,
       "remaining": 0,
-      "resumed": true,
-      "cycleStartedAt": "2026-10-07T08:50:01.224Z",
+      "resumed": false,
+      "cycleStartedAt": "2026-10-10T08:36:16.057Z",
       "errors": [],
       "count": 0,
-      "checkedAt": "2026-10-09T09:07:50.073Z",
+      "checkedAt": "2026-10-10T08:31:42.412Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-10-09T09:07:50.073Z",
-    "finishedAt": "2026-10-09T09:12:12.287Z",
+    "startedAt": "2026-10-10T08:31:42.412Z",
+    "finishedAt": "2026-10-10T08:47:33.163Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -105,7 +105,7 @@
       "sourceStore": "Steam",
       "url": "https://store.steampowered.com/app/405640/",
       "platform": "PC",
-      "date": "2026-10-09T09:08:14.524Z",
+      "date": "2026-10-10T08:32:19.744Z",
       "endDate": "",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/405640/capsule_231x87.jpg?t=1791477267",
       "hidden": false,
@@ -118,10 +118,37 @@
       "priceCurrency": "INR",
       "discountPercent": 100,
       "accessKind": "free-to-keep",
-      "collectedAt": "2026-10-09T09:08:14.526Z",
-      "lastVerified": "2026-10-09T09:08:14.526Z",
+      "collectedAt": "2026-10-10T08:32:19.745Z",
+      "lastVerified": "2026-10-10T08:32:19.745Z",
       "giveawayType": "game",
       "discount": "Free now"
+    },
+    {
+      "id": "gamerpower-3810",
+      "source": "gamerpower",
+      "sourceId": "3810",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6ac9213823833.jpg",
+      "title": "Fireside Feelings (Steam) Giveaway",
+      "description": "Grab a blanket and join this Steam giveaway! Fireside Feelings is free on Steam until October 12! Fireside Feelings is a cozy 2d game about social interactions and connections! Don´t miss it!",
+      "url": "https://www.gamerpower.com/open/fireside-feelings-steam-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-10-09T13:15:36.000Z",
+      "endDate": "2026-10-12T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "7.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $7.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "epic-cb733f3432db46bca94965b422c33ede",
@@ -148,7 +175,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "epic-af6b823b8698465f9aedc3bddf2e8686",
@@ -175,7 +202,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3809",
@@ -202,7 +229,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3808",
@@ -229,7 +256,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3807",
@@ -256,7 +283,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3806",
@@ -283,34 +310,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
-    },
-    {
-      "id": "gamerpower-3804",
-      "source": "gamerpower",
-      "sourceId": "3804",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ac6201af0cf6.jpg",
-      "title": "Spooky Cats Steam Key Giveaway",
-      "description": "Fanatical is giving away Spooky Cats Steam keys for free! Grab your Steam key before it's too late!",
-      "url": "https://www.gamerpower.com/open/spooky-cats-steam-key-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-10-07T06:34:03.000Z",
-      "endDate": "2026-10-09T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "2.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $2.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3328",
@@ -337,7 +337,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3792",
@@ -364,34 +364,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
-    },
-    {
-      "id": "gamerpower-3787",
-      "source": "gamerpower",
-      "sourceId": "3787",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ab39de70909c.jpg",
-      "title": "Rush Rush Red Shoes (Stove) Giveaway",
-      "description": "Claim Rush Rush Red Shoes for free via Stove! Rush Rush Red Shoes is a 2d rogue-lite shooting racing game where you attack enemies by increasing your movement speed.",
-      "url": "https://www.gamerpower.com/open/rush-rush-red-shoes-stove-giveaway",
-      "giveawayType": "game",
-      "platform": "PC",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-09-23T05:37:43.000Z",
-      "endDate": "2026-10-09T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "0.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $0.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3322",
@@ -418,7 +391,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3324",
@@ -445,7 +418,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3316",
@@ -472,7 +445,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3313",
@@ -499,7 +472,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3301",
@@ -526,7 +499,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3716",
@@ -553,7 +526,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3498",
@@ -580,7 +553,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3446",
@@ -607,7 +580,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-3251",
@@ -634,7 +607,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     },
     {
       "id": "gamerpower-2204",
@@ -661,7 +634,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-09T09:07:50.073Z"
+      "lastVerified": "2026-10-10T08:31:42.412Z"
     }
   ]
 }
