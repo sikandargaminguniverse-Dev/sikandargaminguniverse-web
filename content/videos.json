@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-10T17:58:33.937Z",
+  "lastUpdated": "2026-10-10T21:34:03.541Z",
   "items": [
+    {
+      "id": "youtube-4sHxvKhNWO0",
+      "source": "youtube",
+      "sourceId": "4sHxvKhNWO0",
+      "title": "Join Tomorrow at 4 PM🔥",
+      "url": "https://www.youtube.com/shorts/4sHxvKhNWO0",
+      "type": "short",
+      "date": "2026-10-10T19:25:45+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/4sHxvKhNWO0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-xtEqYcRmpeA",
       "source": "youtube",
@@ -20,15 +33,15 @@
       "source": "youtube",
       "sourceId": "HjeZHQ0kcGo",
       "title": "Admin Abuse in ROblox!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-10T21:33:56.146Z",
       "url": "https://www.youtube.com/watch?v=HjeZHQ0kcGo",
       "type": "long",
       "date": "2026-10-10T16:07:57+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/HjeZHQ0kcGo/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-10T17:58:27.816Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-BD7djP5-WtI",
@@ -1936,7 +1949,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-10T17:58:33.937Z",
+    "checkedAt": "2026-10-10T21:34:03.541Z",
     "checked": 26,
     "unavailable": 25
   }
