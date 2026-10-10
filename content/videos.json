@@ -1,7 +1,46 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-10T00:59:10.371Z",
+  "lastUpdated": "2026-10-10T13:33:57.181Z",
   "items": [
+    {
+      "id": "youtube-BD7djP5-WtI",
+      "source": "youtube",
+      "sourceId": "BD7djP5-WtI",
+      "title": "I Want To Move On! 🙏",
+      "url": "https://www.youtube.com/watch?v=BD7djP5-WtI",
+      "type": "long",
+      "date": "2026-10-10T12:48:09+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/BD7djP5-WtI/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-xtEqYcRmpeA",
+      "source": "youtube",
+      "sourceId": "xtEqYcRmpeA",
+      "title": "Admin Abuse in ROblox!!!",
+      "url": "https://www.youtube.com/watch?v=xtEqYcRmpeA",
+      "type": "long",
+      "date": "2026-10-10T12:44:42+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/xtEqYcRmpeA/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-RT9UBefr4dk",
+      "source": "youtube",
+      "sourceId": "RT9UBefr4dk",
+      "title": "I will not stop till I Max out in Blox Fruits!!!",
+      "url": "https://www.youtube.com/watch?v=RT9UBefr4dk",
+      "type": "long",
+      "date": "2026-10-10T10:52:26+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/RT9UBefr4dk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-F-K2p34IRWc",
       "source": "youtube",
@@ -1882,8 +1921,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-10T00:59:10.372Z",
-    "checked": 25,
-    "unavailable": 25
+    "checkedAt": "2026-10-10T13:33:57.182Z",
+    "checked": 26,
+    "unavailable": 26
   }
 }
