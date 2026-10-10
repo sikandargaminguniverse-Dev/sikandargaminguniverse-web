@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-10T13:33:57.181Z",
+  "lastUpdated": "2026-10-10T17:58:33.937Z",
   "items": [
+    {
+      "id": "youtube-xtEqYcRmpeA",
+      "source": "youtube",
+      "sourceId": "xtEqYcRmpeA",
+      "title": "Admin Abuse in ROblox!!!",
+      "url": "https://www.youtube.com/watch?v=xtEqYcRmpeA",
+      "type": "long",
+      "date": "2026-10-10T16:30:50+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/xtEqYcRmpeA/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-HjeZHQ0kcGo",
+      "source": "youtube",
+      "sourceId": "HjeZHQ0kcGo",
+      "title": "Admin Abuse in ROblox!!!",
+      "url": "https://www.youtube.com/watch?v=HjeZHQ0kcGo",
+      "type": "long",
+      "date": "2026-10-10T16:07:57+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/HjeZHQ0kcGo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-10T17:58:27.816Z"
+    },
     {
       "id": "youtube-BD7djP5-WtI",
       "source": "youtube",
@@ -12,19 +40,6 @@
       "date": "2026-10-10T12:48:09+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/BD7djP5-WtI/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-xtEqYcRmpeA",
-      "source": "youtube",
-      "sourceId": "xtEqYcRmpeA",
-      "title": "Admin Abuse in ROblox!!!",
-      "url": "https://www.youtube.com/watch?v=xtEqYcRmpeA",
-      "type": "long",
-      "date": "2026-10-10T12:44:42+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/xtEqYcRmpeA/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1921,8 +1936,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-10T13:33:57.182Z",
+    "checkedAt": "2026-10-10T17:58:33.937Z",
     "checked": 26,
-    "unavailable": 26
+    "unavailable": 25
   }
 }
