@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-10T21:34:03.541Z",
+  "lastUpdated": "2026-10-11T13:08:20.731Z",
   "items": [
     {
       "id": "youtube-4sHxvKhNWO0",
@@ -32,7 +32,7 @@
       "id": "youtube-HjeZHQ0kcGo",
       "source": "youtube",
       "sourceId": "HjeZHQ0kcGo",
-      "title": "Admin Abuse in ROblox!!!",
+      "title": "Playing with Subscribers!!!",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-10-10T21:33:56.146Z",
       "url": "https://www.youtube.com/watch?v=HjeZHQ0kcGo",
@@ -1949,8 +1949,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-10T21:34:03.541Z",
+    "checkedAt": "2026-10-11T13:08:20.731Z",
     "checked": 26,
-    "unavailable": 25
+    "unavailable": 26
   }
 }
