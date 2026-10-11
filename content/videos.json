@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-11T18:09:54.778Z",
+  "lastUpdated": "2026-10-11T22:07:41.876Z",
   "items": [
     {
       "id": "youtube-Z-TiG4Xw8Yg",
@@ -35,15 +35,15 @@
       "source": "youtube",
       "sourceId": "S3SS0lh4J4k",
       "title": "Playing with Subscribers!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-11T22:07:36.273Z",
       "url": "https://www.youtube.com/watch?v=S3SS0lh4J4k",
       "type": "long",
       "date": "2026-10-11T14:08:45+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/S3SS0lh4J4k/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-11T18:09:47.219Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-4sHxvKhNWO0",
@@ -1977,7 +1977,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-11T18:09:54.778Z",
+    "checkedAt": "2026-10-11T22:07:41.876Z",
     "checked": 26,
     "unavailable": 25
   }
