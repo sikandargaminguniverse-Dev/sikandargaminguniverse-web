@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-11T13:08:20.731Z",
+  "lastUpdated": "2026-10-11T18:09:54.778Z",
   "items": [
+    {
+      "id": "youtube-Z-TiG4Xw8Yg",
+      "source": "youtube",
+      "sourceId": "Z-TiG4Xw8Yg",
+      "title": "try this new game in roblox 💀",
+      "url": "https://www.youtube.com/shorts/Z-TiG4Xw8Yg",
+      "type": "short",
+      "date": "2026-10-11T17:34:18+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/Z-TiG4Xw8Yg/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-HjeZHQ0kcGo",
+      "source": "youtube",
+      "sourceId": "HjeZHQ0kcGo",
+      "title": "Playing with Subscribers!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-10T21:33:56.146Z",
+      "url": "https://www.youtube.com/watch?v=HjeZHQ0kcGo",
+      "type": "long",
+      "date": "2026-10-11T14:15:36+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/HjeZHQ0kcGo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-S3SS0lh4J4k",
+      "source": "youtube",
+      "sourceId": "S3SS0lh4J4k",
+      "title": "Playing with Subscribers!!!",
+      "url": "https://www.youtube.com/watch?v=S3SS0lh4J4k",
+      "type": "long",
+      "date": "2026-10-11T14:08:45+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/S3SS0lh4J4k/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-10-11T18:09:47.219Z"
+    },
     {
       "id": "youtube-4sHxvKhNWO0",
       "source": "youtube",
@@ -25,21 +68,6 @@
       "date": "2026-10-10T16:30:50+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/xtEqYcRmpeA/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-HjeZHQ0kcGo",
-      "source": "youtube",
-      "sourceId": "HjeZHQ0kcGo",
-      "title": "Playing with Subscribers!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-10-10T21:33:56.146Z",
-      "url": "https://www.youtube.com/watch?v=HjeZHQ0kcGo",
-      "type": "long",
-      "date": "2026-10-10T16:07:57+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/HjeZHQ0kcGo/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -1949,8 +1977,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-11T13:08:20.731Z",
+    "checkedAt": "2026-10-11T18:09:54.778Z",
     "checked": 26,
-    "unavailable": 26
+    "unavailable": 25
   }
 }
