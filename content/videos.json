@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-10-11T22:07:41.876Z",
+  "lastUpdated": "2026-10-12T07:27:46.555Z",
   "items": [
     {
       "id": "youtube-Z-TiG4Xw8Yg",
@@ -34,7 +34,7 @@
       "id": "youtube-S3SS0lh4J4k",
       "source": "youtube",
       "sourceId": "S3SS0lh4J4k",
-      "title": "Playing with Subscribers!!!",
+      "title": "Can I Max out in Blox Fruits Today?",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-10-11T22:07:36.273Z",
       "url": "https://www.youtube.com/watch?v=S3SS0lh4J4k",
@@ -1977,8 +1977,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-10-11T22:07:41.876Z",
+    "checkedAt": "2026-10-12T07:27:46.555Z",
     "checked": 26,
-    "unavailable": 25
+    "unavailable": 26
   }
 }
