@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-10-12T09:15:27.701Z",
+  "lastUpdated": "2026-10-13T09:27:12.858Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 96.54,
-    "date": "2026-10-12",
+    "rate": 95.97,
+    "date": "2026-10-13",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-10-12T09:15:27.701Z"
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-10-12T09:15:27.701Z"
+      "checkedAt": "2026-10-13T09:27:12.858Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-10-12T09:15:27.701Z",
+      "checkedAt": "2026-10-13T09:27:12.858Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-10-12T09:15:27.701Z"
+      "checkedAt": "2026-10-13T09:27:12.858Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-10-13T09:27:12.858Z"
     },
     "cheapshark": {
       "complete": false,
@@ -55,43 +55,48 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": true,
-      "pagesFetched": 118,
-      "pagesCollected": 118,
-      "received": 5878,
-      "total": 5878,
+      "complete": false,
+      "error": "Source repeated a page",
+      "pagesFetched": 205,
+      "pagesCollected": 205,
+      "received": 10250,
+      "total": 10274,
       "resumed": false,
-      "cycleStartedAt": "2026-10-12T09:15:27.804Z",
-      "count": 5798,
-      "checkedAt": "2026-10-12T09:15:27.701Z"
+      "cycleStartedAt": "2026-10-13T09:27:12.975Z",
+      "nextPage": 205,
+      "nextOffset": 10250,
+      "count": 9746,
+      "checkedAt": "2026-10-13T09:27:12.858Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 45,
-      "pagesCollected": 45,
-      "received": 2150,
-      "total": 2150,
+      "pagesFetched": 75,
+      "pagesCollected": 75,
+      "received": 3578,
+      "total": 3578,
       "resumed": false,
-      "cycleStartedAt": "2026-10-12T09:15:27.806Z",
-      "count": 2150,
-      "checkedAt": "2026-10-12T09:15:27.701Z"
+      "cycleStartedAt": "2026-10-13T09:27:12.978Z",
+      "count": 3578,
+      "checkedAt": "2026-10-13T09:27:12.858Z"
     },
     "steam-weekend": {
-      "complete": true,
-      "candidates": 5781,
-      "inspectedThisRun": 5781,
-      "remaining": 0,
+      "complete": false,
+      "candidates": 9717,
+      "inspectedThisRun": 9716,
+      "remaining": 1,
       "resumed": false,
-      "cycleStartedAt": "2026-10-12T09:20:41.848Z",
-      "errors": [],
+      "cycleStartedAt": "2026-10-13T09:36:16.092Z",
+      "errors": [
+        "376282: Steam app page could not be verified"
+      ],
       "count": 0,
-      "checkedAt": "2026-10-12T09:15:27.701Z",
+      "checkedAt": "2026-10-13T09:27:12.858Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-10-12T09:15:27.701Z",
-    "finishedAt": "2026-10-12T09:33:55.577Z",
+    "startedAt": "2026-10-13T09:27:12.858Z",
+    "finishedAt": "2026-10-13T09:56:08.306Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -151,33 +156,6 @@
       "discount": "Free now"
     },
     {
-      "id": "gamerpower-3810",
-      "source": "gamerpower",
-      "sourceId": "3810",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ac9213823833.jpg",
-      "title": "Fireside Feelings (Steam) Giveaway",
-      "description": "Grab a blanket and join this Steam giveaway! Fireside Feelings is free on Steam until October 12! Fireside Feelings is a cozy 2d game about social interactions and connections! Don´t miss it!",
-      "url": "https://www.gamerpower.com/open/fireside-feelings-steam-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-10-09T13:15:36.000Z",
-      "endDate": "2026-10-12T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "7.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $7.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
-    },
-    {
       "id": "epic-cb733f3432db46bca94965b422c33ede",
       "source": "epic",
       "sourceId": "cb733f3432db46bca94965b422c33ede",
@@ -202,7 +180,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "epic-af6b823b8698465f9aedc3bddf2e8686",
@@ -229,34 +207,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
-    },
-    {
-      "id": "gamerpower-3809",
-      "source": "gamerpower",
-      "sourceId": "3809",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ac7d79b50528.jpg",
-      "title": "Pony Island (Steam) Giveaway",
-      "description": "Yes, this is real! You can grab Pony Island for free on Steam! Pony Island is a suspenseful puzzle game disguised as something much more interesting. Definitely worth checking out",
-      "url": "https://www.gamerpower.com/open/pony-island-steam-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-10-08T13:49:15.000Z",
-      "endDate": "2026-10-12T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3808",
@@ -283,7 +234,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3807",
@@ -310,7 +261,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3806",
@@ -337,7 +288,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3328",
@@ -364,7 +315,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3792",
@@ -391,7 +342,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3322",
@@ -418,7 +369,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3324",
@@ -445,7 +396,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3316",
@@ -472,7 +423,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3313",
@@ -499,7 +450,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3301",
@@ -526,7 +477,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3716",
@@ -553,7 +504,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3498",
@@ -580,7 +531,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3446",
@@ -607,7 +558,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-3251",
@@ -634,7 +585,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     },
     {
       "id": "gamerpower-2204",
@@ -661,7 +612,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-12T09:15:27.701Z"
+      "lastVerified": "2026-10-13T09:27:12.858Z"
     }
   ]
 }
