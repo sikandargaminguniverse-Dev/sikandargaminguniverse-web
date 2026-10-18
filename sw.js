@@ -24,19 +24,25 @@ const CORE = [
   "experience.js",
   "experience.css",
   "listings.css",
-  "assets/logo.png"
+  "assets/logo.png",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(VERSION).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(VERSION)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key)))
+      )
       .then(() => self.clients.claim())
   );
 });
@@ -49,32 +55,37 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/admin")) return;
 
-  const isData = url.pathname.startsWith("/content/") || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
+  const isData =
+    url.pathname.startsWith("/content/") ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/");
 
-  event.respondWith((async () => {
-    const cache = await caches.open(VERSION);
-    const network = fetch(request)
-      .then((response) => {
-        if (response && response.status === 200) cache.put(request, response.clone());
-        return response;
-      })
-      .catch(() => null);
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(VERSION);
+      const network = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) cache.put(request, response.clone());
+          return response;
+        })
+        .catch(() => null);
 
-    if (isData) {
-      // Fresh first — deals and pages must always be current.
-      const fresh = await network;
-      if (fresh) return fresh;
+      if (isData) {
+        // Fresh first — deals and pages must always be current.
+        const fresh = await network;
+        if (fresh) return fresh;
+        const cached = await cache.match(request);
+        return cached || Response.error();
+      }
+
+      // Static assets: instant from cache, quietly updated in the background.
       const cached = await cache.match(request);
-      return cached || Response.error();
-    }
-
-    // Static assets: instant from cache, quietly updated in the background.
-    const cached = await cache.match(request);
-    if (cached) {
-      network.catch(() => {});
-      return cached;
-    }
-    const fresh = await network;
-    return fresh || Response.error();
-  })());
+      if (cached) {
+        network.catch(() => {});
+        return cached;
+      }
+      const fresh = await network;
+      return fresh || Response.error();
+    })()
+  );
 });

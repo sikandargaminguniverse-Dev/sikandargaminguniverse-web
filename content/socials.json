@@ -11,6 +11,14 @@
     {
       "platform": "Discord",
       "url": "https://discord.gg/XQ7BvyUQr7"
+    },
+    {
+      "platform": "Kick",
+      "url": "https://kick.com/sikandargaminguniverse"
+    },
+    {
+      "platform": "Twitch",
+      "url": "https://www.twitch.tv/sikandargaminguniverse"
     }
   ]
 }

@@ -11,11 +11,13 @@ function runThemeInit(storedTheme) {
     getItem(key) {
       assert.equal(key, "sgu_theme");
       return storedTheme;
-    }
+    },
   };
   const documentElement = {
     style: {},
-    setAttribute(name, value) { attributes.set(name, value); }
+    setAttribute(name, value) {
+      attributes.set(name, value);
+    },
   };
   vm.runInNewContext(themeInit, { document: { documentElement }, localStorage });
   return { attributes, documentElement };
@@ -55,13 +57,15 @@ test("the sound system is original and does not load an external audio player", 
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {
   const desktop = await stat(new URL("../assets/backgrounds/sgu-open-world.jpg", import.meta.url));
-  const mobile = await stat(new URL("../assets/backgrounds/sgu-open-world-mobile.jpg", import.meta.url));
+  const mobile = await stat(
+    new URL("../assets/backgrounds/sgu-open-world-mobile.jpg", import.meta.url)
+  );
   assert.ok(desktop.size > 50_000 && desktop.size < 320_000);
   assert.ok(mobile.size > 20_000 && mobile.size < 130_000);
 
   const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
-  assert.match(css, /@media \(max-width:760px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
   assert.match(css, /sgu-open-world-mobile\.jpg/);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /pointer:coarse/);
+  assert.match(css, /pointer:\s*coarse/);
 });

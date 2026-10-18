@@ -1,55 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-IN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Videos — Sikandar Gaming Universe</title>
-<script src="theme-init.js"></script>
-<link rel="icon" href="assets/logo.png" type="image/png">
-<meta name="theme-color" content="#090c10">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/logo.png">
-<meta name="description" content="The newest long-form videos and Shorts from Sikandar Gaming Universe on YouTube.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#090c10; --panel:#12161d; --panel-2:#171c25; --line:#262d3a;
-  --text:#e9edf2; --muted:#8a93a6; --amber:#ffb100; --cyan:#00e5ff;
-  --font-display:'Chakra Petch',sans-serif; --font-body:'Inter',sans-serif;
-  --font-mono:'JetBrains Mono',monospace; --radius:10px; --container:1100px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
-a{color:inherit} img{display:block;max-width:100%} h1,h2,h3{margin:0;font-family:var(--font-display)}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.crt-overlay{position:fixed;inset:0;z-index:999;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0,rgba(255,255,255,.018) 1px,transparent 1px,transparent 3px);mix-blend-mode:overlay}
-.nav{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:rgba(9,12,16,.88);backdrop-filter:blur(8px)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--container);margin:auto;padding:14px 24px;gap:22px}
-.nav-logo{font:700 20px var(--font-display);letter-spacing:.04em;text-decoration:none}
-.nav-links{display:flex;gap:24px;min-width:0;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}
-.nav-links a{color:var(--muted);font:11px var(--font-mono);letter-spacing:.07em;text-decoration:none;text-transform:uppercase;white-space:nowrap}.nav-links a:hover{color:var(--amber)}
-.page-header{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:70px 24px 54px;text-align:center}
-.page-header:before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,177,0,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,177,0,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 75% at 50% 20%,black 35%,transparent 90%)}
-.page-header-inner{position:relative;max-width:680px;margin:auto}.eyebrow{margin:0;color:var(--cyan);font:12px var(--font-mono);letter-spacing:.1em}.page-title{margin:8px 0 10px;font-size:clamp(30px,5vw,44px)}.page-sub{max-width:530px;margin:0 auto;color:var(--muted)}
-.page{max-width:var(--container);margin:auto;padding:42px 24px 60px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btn{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;font:700 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}.filter-btn:hover,.filter-btn.active{border-color:var(--amber);background:rgba(255,177,0,.07);color:var(--amber)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid transparent;border-radius:6px;font:700 11px var(--font-mono);letter-spacing:.04em;text-decoration:none;text-transform:uppercase}.btn-primary{background:var(--amber);color:#17110a;box-shadow:0 8px 20px -8px rgba(255,177,0,.6)}.btn-primary:hover{box-shadow:0 0 0 1px var(--amber),0 8px 24px -6px rgba(255,177,0,.7)}
-.videos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.video-card{display:flex;min-width:0;overflow:hidden;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);transition:border-color .15s,transform .15s}.video-card:hover{transform:translateY(-2px);border-color:var(--amber)}
-.video-thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--panel-2)}.video-thumb img{width:100%;height:100%;object-fit:cover}.video-thumb-fallback{display:grid;place-items:center;color:var(--muted);font:12px var(--font-mono)}.video-type{position:absolute;top:10px;left:10px;z-index:1;padding:4px 8px;border-radius:4px;background:var(--amber);color:#090c10;font:700 10px var(--font-mono);letter-spacing:.06em}.video-body{display:flex;flex:1;flex-direction:column;padding:15px 16px 17px}.video-title{margin-bottom:13px;font-size:16px;line-height:1.3}.video-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.video-date{color:var(--muted);font:10px var(--font-mono)}.game-open{flex:0 0 auto;padding:7px 10px;font-size:10px}
-.videos-empty{display:grid;grid-column:1/-1;gap:6px;min-height:150px;place-content:center;padding:26px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center}.videos-empty strong{color:var(--text);font-size:15px}.videos-empty span{max-width:480px;font:11px/1.6 var(--font-mono)}
-.footer{border-top:1px solid var(--line);padding:34px 24px;color:var(--muted);font:10px var(--font-mono);text-align:center}.footer a{color:var(--amber);text-underline-offset:3px}
-@media(max-width:850px){.videos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.nav-inner{padding-inline:16px}.nav-links{gap:15px}.page-header{padding:54px 20px 42px}.page{padding:32px 16px 48px}.toolbar{align-items:stretch;flex-direction:column}.toolbar .btn{width:100%}.videos-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.001ms!important}}
-</style>
-<link rel="stylesheet" href="experience.css">
-<script src="experience.js" defer></script>
-<script src="daytheme.js?v=1" defer></script>
-<script src="content.js"></script>
-<script src="videos.js?v=3"></script>
-<!-- SGU BRAND START -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Videos — Sikandar Gaming Universe</title>
+    <script src="theme-init.js"></script>
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+    <meta name="theme-color" content="#090c10" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <meta
+      name="description"
+      content="The newest long-form videos and Shorts from Sikandar Gaming Universe on YouTube."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #090c10;
+        --panel: #12161d;
+        --panel-2: #171c25;
+        --line: #262d3a;
+        --text: #e9edf2;
+        --muted: #8a93a6;
+        --amber: #ffb100;
+        --cyan: #00e5ff;
+        --font-display: "Chakra Petch", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --radius: 10px;
+        --container: 1100px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--font-display);
+      }
+      :focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 3px;
+      }
+      .crt-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.018) 0,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+        mix-blend-mode: overlay;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--line);
+        background: rgba(9, 12, 16, 0.88);
+        backdrop-filter: blur(8px);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: var(--container);
+        margin: auto;
+        padding: 14px 24px;
+        gap: 22px;
+      }
+      .nav-logo {
+        font: 700 20px var(--font-display);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font: 11px var(--font-mono);
+        letter-spacing: 0.07em;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .nav-links a:hover {
+        color: var(--amber);
+      }
+      .page-header {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        padding: 70px 24px 54px;
+        text-align: center;
+      }
+      .page-header:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 177, 0, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 177, 0, 0.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(ellipse 70% 75% at 50% 20%, black 35%, transparent 90%);
+      }
+      .page-header-inner {
+        position: relative;
+        max-width: 680px;
+        margin: auto;
+      }
+      .eyebrow {
+        margin: 0;
+        color: var(--cyan);
+        font: 12px var(--font-mono);
+        letter-spacing: 0.1em;
+      }
+      .page-title {
+        margin: 8px 0 10px;
+        font-size: clamp(30px, 5vw, 44px);
+      }
+      .page-sub {
+        max-width: 530px;
+        margin: 0 auto;
+        color: var(--muted);
+      }
+      .page {
+        max-width: var(--container);
+        margin: auto;
+        padding: 42px 24px 60px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font: 700 11px var(--font-mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        border-color: var(--amber);
+        background: rgba(255, 177, 0, 0.07);
+        color: var(--amber);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font: 700 11px var(--font-mono);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .btn-primary {
+        background: var(--amber);
+        color: #17110a;
+        box-shadow: 0 8px 20px -8px rgba(255, 177, 0, 0.6);
+      }
+      .btn-primary:hover {
+        box-shadow:
+          0 0 0 1px var(--amber),
+          0 8px 24px -6px rgba(255, 177, 0, 0.7);
+      }
+      .videos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .video-card {
+        display: flex;
+        min-width: 0;
+        overflow: hidden;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+        transition:
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      .video-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--amber);
+      }
+      .video-thumb {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        background: var(--panel-2);
+      }
+      .video-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-thumb-fallback {
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font: 12px var(--font-mono);
+      }
+      .video-type {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 1;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: var(--amber);
+        color: #090c10;
+        font: 700 10px var(--font-mono);
+        letter-spacing: 0.06em;
+      }
+      .video-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 15px 16px 17px;
+      }
+      .video-title {
+        margin-bottom: 13px;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .video-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .video-date {
+        color: var(--muted);
+        font: 10px var(--font-mono);
+      }
+      .game-open {
+        flex: 0 0 auto;
+        padding: 7px 10px;
+        font-size: 10px;
+      }
+      .videos-empty {
+        display: grid;
+        grid-column: 1/-1;
+        gap: 6px;
+        min-height: 150px;
+        place-content: center;
+        padding: 26px;
+        border: 1px dashed var(--line);
+        border-radius: var(--radius);
+        color: var(--muted);
+        text-align: center;
+      }
+      .videos-empty strong {
+        color: var(--text);
+        font-size: 15px;
+      }
+      .videos-empty span {
+        max-width: 480px;
+        font: 11px/1.6 var(--font-mono);
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 34px 24px;
+        color: var(--muted);
+        font: 10px var(--font-mono);
+        text-align: center;
+      }
+      .footer a {
+        color: var(--amber);
+        text-underline-offset: 3px;
+      }
+      @media (max-width: 850px) {
+        .videos-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        .nav-inner {
+          padding-inline: 16px;
+        }
+        .nav-links {
+          gap: 15px;
+        }
+        .page-header {
+          padding: 54px 20px 42px;
+        }
+        .page {
+          padding: 32px 16px 48px;
+        }
+        .toolbar {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .toolbar .btn {
+          width: 100%;
+        }
+        .videos-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="experience.css" />
+    <script src="experience.js" defer></script>
+    <script src="daytheme.js?v=1" defer></script>
+    <script src="content.js"></script>
+    <script src="videos.js?v=3"></script>
+    <!-- SGU BRAND START -->
 <link rel="canonical" href="https://sikandar.in/videos.html">
 <meta property="og:site_name" content="Sikandar Gaming Universe">
 <meta property="og:url" content="https://sikandar.in/videos.html">
@@ -58,52 +373,69 @@ a{color:inherit} img{display:block;max-width:100%} h1,h2,h3{margin:0;font-family
 <meta property="og:description" content="The home of Sikandar — social media, gaming videos and community.">
 <meta property="og:image" content="https://sikandar.in/assets/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sikandar.in/#sikandar","name":"Sikandar","url":"https://sikandar.in/about.html","jobTitle":"Social media and content creator","description":"Sikandar is a social media and content creator sharing gameplay, co-op sessions, trailer reactions, Shorts and gaming streams through Sikandar Gaming Universe.","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"mainEntityOfPage":{"@id":"https://sikandar.in/about.html#webpage"},"worksFor":{"@id":"https://sikandar.in/#organization"}},{"@type":"Organization","@id":"https://sikandar.in/#organization","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse"],"logo":"https://sikandar.in/assets/logo.png","founder":{"@id":"https://sikandar.in/#sikandar"}},{"@type":"WebSite","@id":"https://sikandar.in/#website","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","publisher":{"@id":"https://sikandar.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://sikandar.in/videos.html#webpage","url":"https://sikandar.in/videos.html","name":"Videos — Sikandar Gaming Universe","isPartOf":{"@id":"https://sikandar.in/#website"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sikandar.in/#sikandar","name":"Sikandar","url":"https://sikandar.in/about.html","jobTitle":"Social media and content creator","description":"Sikandar is a social media and content creator sharing gameplay, co-op sessions, trailer reactions, Shorts and gaming streams through Sikandar Gaming Universe.","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse","https://kick.com/sikandargaminguniverse","https://www.twitch.tv/sikandargaminguniverse"],"mainEntityOfPage":{"@id":"https://sikandar.in/about.html#webpage"},"worksFor":{"@id":"https://sikandar.in/#organization"}},{"@type":"Organization","@id":"https://sikandar.in/#organization","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","sameAs":["https://www.youtube.com/@SikandarGamingUniverse","https://www.instagram.com/sikandargaminguniverse","https://kick.com/sikandargaminguniverse","https://www.twitch.tv/sikandargaminguniverse"],"logo":"https://sikandar.in/assets/logo.png","founder":{"@id":"https://sikandar.in/#sikandar"}},{"@type":"WebSite","@id":"https://sikandar.in/#website","name":"Sikandar Gaming Universe","url":"https://sikandar.in/","publisher":{"@id":"https://sikandar.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://sikandar.in/videos.html#webpage","url":"https://sikandar.in/videos.html","name":"Videos — Sikandar Gaming Universe","isPartOf":{"@id":"https://sikandar.in/#website"}}]}</script>
 <!-- SGU BRAND END -->
 </head>
-<body>
-<div class="crt-overlay" aria-hidden="true"></div>
-<header class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">SGU</a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="videos.html" aria-current="page">Videos</a>
-      <a href="free-games.html">Free Games</a>
-      <a href="offers.html">Offers</a>
-      <a href="giveaways.html">Giveaways</a>
-      <a href="always-free.html">Always Free</a>
+  <body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">SGU</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="videos.html" aria-current="page">Videos</a>
+          <a href="free-games.html">Free Games</a>
+          <a href="offers.html">Offers</a>
+          <a href="giveaways.html">Giveaways</a>
+          <a href="always-free.html">Always Free</a>
           <a href="about.html">About</a>
-    </nav>
-  </div>
-</header>
-<header class="page-header">
-  <div class="page-header-inner">
-    <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
-    <h1 class="page-title">Videos</h1>
-    <p class="page-sub">All my long videos and Shorts in one place — come hang out! 📺</p>
-  </div>
-</header>
-<main class="page">
-  <div class="toolbar">
-    <div class="filters" id="videoFilters" role="group" aria-label="Filter videos">
-      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-btn" type="button" data-filter="long" aria-pressed="false">Long Form</button>
-      <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">Shorts</button>
-    </div>
-    <a class="btn btn-primary" href="https://www.youtube.com/@SikandarGamingUniverse" target="_blank" rel="noopener">Open SGU on YouTube ↗</a>
-  </div>
-  <div class="videos-grid" id="videosGrid" aria-live="polite"></div>
-</main>
-<footer class="footer">
-  <p><span id="dayThemeTag"></span>© <span id="yearText"></span> Sikandar Gaming Universe · <a href="index.html">Back to home</a></p>
-</footer>
-<script>
-document.getElementById("yearText").textContent = new Date().getFullYear();
-window.SGUVideos.load().then(function (data) {
-  window.SGUVideos.render(document.getElementById("videosGrid"), data.items, { controls: "#videoFilters .filter-btn" });
-});
-</script>
-<script src="intel.js?v=6" defer></script>
-</body>
+        </nav>
+      </div>
+    </header>
+    <header class="page-header">
+      <div class="page-header-inner">
+        <p class="eyebrow">SIKANDAR GAMING UNIVERSE</p>
+        <h1 class="page-title">Videos</h1>
+        <p class="page-sub">All my long videos and Shorts in one place — come hang out! 📺</p>
+      </div>
+    </header>
+    <main class="page">
+      <div class="toolbar">
+        <div class="filters" id="videoFilters" role="group" aria-label="Filter videos">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button class="filter-btn" type="button" data-filter="long" aria-pressed="false">
+            Long Form
+          </button>
+          <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">
+            Shorts
+          </button>
+        </div>
+        <a
+          class="btn btn-primary"
+          href="https://www.youtube.com/@SikandarGamingUniverse"
+          target="_blank"
+          rel="noopener"
+          >Open SGU on YouTube ↗</a
+        >
+      </div>
+      <div class="videos-grid" id="videosGrid" aria-live="polite"></div>
+    </main>
+    <footer class="footer">
+      <p>
+        <span id="dayThemeTag"></span>© <span id="yearText"></span> Sikandar Gaming Universe ·
+        <a href="index.html">Back to home</a>
+      </p>
+    </footer>
+    <script>
+      document.getElementById("yearText").textContent = new Date().getFullYear();
+      window.SGUVideos.load().then(function (data) {
+        window.SGUVideos.render(document.getElementById("videosGrid"), data.items, {
+          controls: "#videoFilters .filter-btn",
+        });
+      });
+    </script>
+    <script src="intel.js?v=6" defer></script>
+  </body>
 </html>

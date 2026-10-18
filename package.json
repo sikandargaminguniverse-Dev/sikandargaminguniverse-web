@@ -4,10 +4,15 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check games.js && node --check videos.js && node --check content.js && node --check theme-init.js && node --check experience.js && node --check scripts/update-gamerpower.mjs && node --check scripts/update-youtube-videos.mjs && node --check scripts/store-sources.mjs && node --check scripts/listing-checkpoints.mjs && node scripts/sync-brand.mjs --check && node --check scripts/youtube-broadcasts.mjs && node --check scripts/audit-listings.mjs && node --check scripts/summarize-listing-audits.mjs && node --check scripts/probe-listing-sources.mjs && node --check scripts/validate-listing-catalogues.mjs",
+    "check": "node --check games.js && node --check videos.js && node --check content.js && node --check theme-init.js && node --check experience.js && node --check storefront.js && node --check scripts/update-gamerpower.mjs && node --check scripts/update-youtube-videos.mjs && node --check scripts/store-sources.mjs && node --check scripts/listing-checkpoints.mjs && node scripts/sync-brand.mjs --check && node --check scripts/youtube-broadcasts.mjs && node --check scripts/audit-listings.mjs && node --check scripts/summarize-listing-audits.mjs && node --check scripts/probe-listing-sources.mjs && node --check scripts/validate-listing-catalogues.mjs",
     "sync:brand": "node scripts/sync-brand.mjs",
     "audit:site": "node scripts/audit-listings.mjs site",
     "audit:offers": "node scripts/audit-listings.mjs offers",
-    "audit:free": "node scripts/audit-listings.mjs free"
+    "audit:free": "node scripts/audit-listings.mjs free",
+    "format": "prettier --write \"*.js\" \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"*.css\" package.json",
+    "format:check": "prettier --check \"*.js\" \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"*.css\" package.json"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.10"
   }
 }
