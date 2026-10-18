@@ -6,7 +6,7 @@ import {
   mergeVideos,
   parseAtomFeed,
   resolveChannelId,
-  videoIdFromUrl
+  videoIdFromUrl,
 } from "../scripts/update-youtube-videos.mjs";
 
 const CHANNEL_ID = "UCabcdefghijklmnopqrstuv";
@@ -39,7 +39,10 @@ test("channel resolution prefers the official RSS link over embedded JSON IDs", 
 });
 
 test("rejects a channel page whose title does not match the expected channel", async () => {
-  const html = (await fixture("youtube-channel.html")).replaceAll("Sikandar Gaming Universe", "Some Other Channel");
+  const html = (await fixture("youtube-channel.html")).replaceAll(
+    "Sikandar Gaming Universe",
+    "Some Other Channel"
+  );
   const fetchFixture = async () => new Response(html, { status: 200 });
   await assert.rejects(resolveChannelId(fetchFixture), /Channel identity guard failed/);
 });
@@ -48,7 +51,12 @@ test("honors and validates an optional configured channel ID", async () => {
   const original = process.env.YOUTUBE_CHANNEL_ID;
   try {
     process.env.YOUTUBE_CHANNEL_ID = CHANNEL_ID;
-    assert.equal(await resolveChannelId(() => { throw new Error("network must not run"); }), CHANNEL_ID);
+    assert.equal(
+      await resolveChannelId(() => {
+        throw new Error("network must not run");
+      }),
+      CHANNEL_ID
+    );
     process.env.YOUTUBE_CHANNEL_ID = "not-a-channel";
     await assert.rejects(resolveChannelId(), /not a valid YouTube channel ID/);
   } finally {
@@ -87,13 +95,13 @@ test("video merging deduplicates and preserves CMS corrections and custom media"
         thumbnail: "/assets/uploads/custom.jpg",
         hidden: true,
         order: 9,
-        manualOverride: false
+        manualOverride: false,
       },
       {
         title: "Manual copy already managed",
         url: "https://youtu.be/ZyXwVuTsR98",
         type: "long",
-        source: "manual"
+        source: "manual",
       },
       {
         id: "youtube-OldVideo001",
@@ -102,11 +110,14 @@ test("video merging deduplicates and preserves CMS corrections and custom media"
         title: "Older archive upload",
         url: "https://www.youtube.com/watch?v=OldVideo001",
         type: "long",
-        date: "2025-01-01T00:00:00Z"
-      }
-    ]
+        date: "2025-01-01T00:00:00Z",
+      },
+    ],
   };
-  const types = new Map([["AbCdEfGhI12", "long"], ["ZyXwVuTsR98", "short"]]);
+  const types = new Map([
+    ["AbCdEfGhI12", "long"],
+    ["ZyXwVuTsR98", "short"],
+  ]);
   const merged = mergeVideos(existing, entries, types, CHANNEL_ID);
 
   assert.equal(merged.items.length, 3);
@@ -116,7 +127,10 @@ test("video merging deduplicates and preserves CMS corrections and custom media"
   assert.equal(updated.thumbnail, "/assets/uploads/custom.jpg");
   assert.equal(updated.hidden, true);
   assert.equal(updated.order, 9);
-  assert.ok(merged.items.some((item) => item.sourceId === "OldVideo001"), "archive entries accumulate after leaving the feed");
+  assert.ok(
+    merged.items.some((item) => item.sourceId === "OldVideo001"),
+    "archive entries accumulate after leaving the feed"
+  );
 });
 
 test("drops imported videos left over from a different channel", () => {
@@ -130,24 +144,48 @@ test("drops imported videos left over from a different channel", () => {
         title: "Wrong channel upload",
         url: "https://www.youtube.com/watch?v=OldWrong001",
         type: "long",
-        date: "2026-01-01T00:00:00Z"
+        date: "2026-01-01T00:00:00Z",
       },
       {
         title: "Manual entry",
         url: "https://youtu.be/ManualVid01",
         source: "manual",
         type: "long",
-        date: "2026-01-02T00:00:00Z"
-      }
-    ]
+        date: "2026-01-02T00:00:00Z",
+      },
+    ],
   };
   const entries = [
-    { sourceId: "AbCdEfGhI12", title: "Long Adventure & Boss Fight", date: "2026-08-12T10:00:00+00:00", url: "https://www.youtube.com/watch?v=AbCdEfGhI12" },
-    { sourceId: "ZyXwVuTsR98", title: "Quick Short!", date: "2026-08-13T11:00:00Z", url: "https://www.youtube.com/watch?v=ZyXwVuTsR98" }
+    {
+      sourceId: "AbCdEfGhI12",
+      title: "Long Adventure & Boss Fight",
+      date: "2026-08-12T10:00:00+00:00",
+      url: "https://www.youtube.com/watch?v=AbCdEfGhI12",
+    },
+    {
+      sourceId: "ZyXwVuTsR98",
+      title: "Quick Short!",
+      date: "2026-08-13T11:00:00Z",
+      url: "https://www.youtube.com/watch?v=ZyXwVuTsR98",
+    },
   ];
-  const merged = mergeVideos(existing, entries, new Map([["AbCdEfGhI12", "long"], ["ZyXwVuTsR98", "short"]]), CHANNEL_ID);
+  const merged = mergeVideos(
+    existing,
+    entries,
+    new Map([
+      ["AbCdEfGhI12", "long"],
+      ["ZyXwVuTsR98", "short"],
+    ]),
+    CHANNEL_ID
+  );
 
-  assert.ok(!merged.items.some((item) => item.sourceId === "OldWrong001"), "other-channel leftovers are dropped");
-  assert.ok(merged.items.some((item) => item.url.includes("ManualVid01")), "manual entries always survive");
+  assert.ok(
+    !merged.items.some((item) => item.sourceId === "OldWrong001"),
+    "other-channel leftovers are dropped"
+  );
+  assert.ok(
+    merged.items.some((item) => item.url.includes("ManualVid01")),
+    "manual entries always survive"
+  );
   assert.equal(merged.channelId, CHANNEL_ID);
 });

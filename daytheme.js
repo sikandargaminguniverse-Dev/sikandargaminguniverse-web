@@ -8,14 +8,44 @@
   "use strict";
 
   var DAY_THEMES = [
-    { id: "new-year",      label: "New Year \u2726",      md: "01-01", radius: "20px", glow: "#7dd3fc" },
-    { id: "republic-day",  label: "Republic Day \u{1F1EE}\u{1F1F3}", md: "01-26", radius: "14px", glow: "#ff9933" },
-    { id: "april-fools",   label: "April Fools \u{1F0CF}", md: "04-01", radius: "22px", glow: "#f472b6" },
-    { id: "star-wars",     label: "May the 4th \u{1F680}", md: "05-04", radius: "4px",  glow: "#22d3ee" },
-    { id: "independence",  label: "Independence Day \u{1F1EE}\u{1F1F3}", md: "08-15", radius: "14px", glow: "#ff9933" },
-    { id: "halloween",     label: "Halloween \u{1F383}",   md: "10-31", radius: "4px",  glow: "#fb923c" },
-    { id: "christmas",     label: "Christmas \u{1F384}",   md: "12-25", radius: "20px", glow: "#4ade80" },
-    { id: "new-years-eve", label: "New Year's Eve \u{1F386}", md: "12-31", radius: "20px", glow: "#facc15" }
+    { id: "new-year", label: "New Year \u2726", md: "01-01", radius: "20px", glow: "#7dd3fc" },
+    {
+      id: "republic-day",
+      label: "Republic Day \u{1F1EE}\u{1F1F3}",
+      md: "01-26",
+      radius: "14px",
+      glow: "#ff9933",
+    },
+    {
+      id: "april-fools",
+      label: "April Fools \u{1F0CF}",
+      md: "04-01",
+      radius: "22px",
+      glow: "#f472b6",
+    },
+    {
+      id: "star-wars",
+      label: "May the 4th \u{1F680}",
+      md: "05-04",
+      radius: "4px",
+      glow: "#22d3ee",
+    },
+    {
+      id: "independence",
+      label: "Independence Day \u{1F1EE}\u{1F1F3}",
+      md: "08-15",
+      radius: "14px",
+      glow: "#ff9933",
+    },
+    { id: "halloween", label: "Halloween \u{1F383}", md: "10-31", radius: "4px", glow: "#fb923c" },
+    { id: "christmas", label: "Christmas \u{1F384}", md: "12-25", radius: "20px", glow: "#4ade80" },
+    {
+      id: "new-years-eve",
+      label: "New Year's Eve \u{1F386}",
+      md: "12-31",
+      radius: "20px",
+      glow: "#facc15",
+    },
   ];
 
   var WEEKEND = { id: "weekend", label: "Weekend mode \u{1F3AE}", radius: "16px", glow: "#f59e0b" };

@@ -7,13 +7,19 @@
   "use strict";
 
   var root = document.documentElement;
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var SOUND_PREF_KEY = "sgu_sound_enabled_v1";
   var SOUND_STARTED_KEY = "sgu_sound_started_at_v1";
 
   function soundWanted() {
-    try { return localStorage.getItem(SOUND_PREF_KEY) === "1"; } catch (error) { return false; }
+    try {
+      return localStorage.getItem(SOUND_PREF_KEY) === "1";
+    } catch (error) {
+      return false;
+    }
   }
 
   function setSoundWanted(enabled) {
@@ -68,7 +74,9 @@
     toast.textContent = message;
     toast.classList.add("show");
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2400);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2400);
   }
 
   function currentTheme() {
@@ -88,7 +96,9 @@
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
     if (remember) {
-      try { localStorage.setItem("sgu_theme", theme); } catch (error) {}
+      try {
+        localStorage.setItem("sgu_theme", theme);
+      } catch (error) {}
     }
     updateThemeButton();
   }
@@ -100,7 +110,9 @@
     applyTheme(next, true);
     showToast(next === "light" ? "Light mode unlocked ☀" : "Back to dark mode 🌙");
     if (sound.enabled) sound.toggleTone();
-    window.setTimeout(function () { root.classList.remove("theme-switching"); }, 360);
+    window.setTimeout(function () {
+      root.classList.remove("theme-switching");
+    }, 360);
   });
 
   /* ----------------------------------------------------------------------
@@ -123,8 +135,8 @@
     pointerFrame = 0;
     root.style.setProperty("--pointer-x", pointerX + "px");
     root.style.setProperty("--pointer-y", pointerY + "px");
-    var shiftX = ((pointerX / Math.max(window.innerWidth, 1)) - .5) * -8;
-    var shiftY = ((pointerY / Math.max(window.innerHeight, 1)) - .5) * -5;
+    var shiftX = (pointerX / Math.max(window.innerWidth, 1) - 0.5) * -8;
+    var shiftY = (pointerY / Math.max(window.innerHeight, 1) - 0.5) * -5;
     root.style.setProperty("--scene-x", shiftX.toFixed(2) + "px");
     root.style.setProperty("--scene-y", shiftY.toFixed(2) + "px");
   }
@@ -134,36 +146,59 @@
     var pixel = document.createElement("span");
     var size = burst ? 7 + Math.random() * 5 : 4 + Math.random() * 5;
     pixel.className = "sgu-pixel";
-    pixel.style.left = (x - size / 2) + "px";
-    pixel.style.top = (y - size / 2) + "px";
+    pixel.style.left = x - size / 2 + "px";
+    pixel.style.top = y - size / 2 + "px";
     pixel.style.width = size + "px";
     pixel.style.height = size + "px";
-    pixel.style.setProperty("--pixel-color", pixelColors[Math.floor(Math.random() * pixelColors.length)]);
-    pixel.style.setProperty("--pixel-dx", ((Math.random() - .5) * (burst ? 42 : 16)).toFixed(1) + "px");
-    pixel.style.setProperty("--pixel-dy", ((Math.random() - .2) * (burst ? 42 : 20)).toFixed(1) + "px");
+    pixel.style.setProperty(
+      "--pixel-color",
+      pixelColors[Math.floor(Math.random() * pixelColors.length)]
+    );
+    pixel.style.setProperty(
+      "--pixel-dx",
+      ((Math.random() - 0.5) * (burst ? 42 : 16)).toFixed(1) + "px"
+    );
+    pixel.style.setProperty(
+      "--pixel-dy",
+      ((Math.random() - 0.2) * (burst ? 42 : 20)).toFixed(1) + "px"
+    );
     pixelLayer.appendChild(pixel);
-    pixel.addEventListener("animationend", function () { pixel.remove(); }, { once: true });
+    pixel.addEventListener(
+      "animationend",
+      function () {
+        pixel.remove();
+      },
+      { once: true }
+    );
   }
 
   if (finePointer && !reduceMotion) {
-    document.addEventListener("pointermove", function (event) {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (!pointerFrame) pointerFrame = window.requestAnimationFrame(paintPointer);
+    document.addEventListener(
+      "pointermove",
+      function (event) {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (!pointerFrame) pointerFrame = window.requestAnimationFrame(paintPointer);
 
-      var distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
-      var now = performance.now();
-      if (distance > 12 && now - lastPixelTime > 24) {
-        spawnPixel(event.clientX, event.clientY, false);
-        lastX = event.clientX;
-        lastY = event.clientY;
-        lastPixelTime = now;
-      }
-    }, { passive: true });
+        var distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+        var now = performance.now();
+        if (distance > 12 && now - lastPixelTime > 24) {
+          spawnPixel(event.clientX, event.clientY, false);
+          lastX = event.clientX;
+          lastY = event.clientY;
+          lastPixelTime = now;
+        }
+      },
+      { passive: true }
+    );
 
-    document.addEventListener("pointerdown", function (event) {
-      for (var i = 0; i < 7; i += 1) spawnPixel(event.clientX, event.clientY, true);
-    }, { passive: true });
+    document.addEventListener(
+      "pointerdown",
+      function (event) {
+        for (var i = 0; i < 7; i += 1) spawnPixel(event.clientX, event.clientY, true);
+      },
+      { passive: true }
+    );
   }
 
   /* ----------------------------------------------------------------------
@@ -193,10 +228,10 @@
       this.compressor.threshold.value = -24;
       this.compressor.knee.value = 20;
       this.compressor.ratio.value = 5;
-      this.compressor.attack.value = .012;
-      this.compressor.release.value = .24;
+      this.compressor.attack.value = 0.012;
+      this.compressor.release.value = 0.24;
       this.master = this.context.createGain();
-      this.master.gain.value = .42;
+      this.master.gain.value = 0.42;
       this.master.connect(this.compressor);
       this.compressor.connect(this.context.destination);
     }
@@ -210,7 +245,7 @@
     var value = 0;
     for (var i = 0; i < length; i += 1) {
       var random = Math.random() * 2 - 1;
-      value = smooth ? value * .975 + random * .025 : random;
+      value = smooth ? value * 0.975 + random * 0.025 : random;
       data[i] = value;
     }
     return buffer;
@@ -226,8 +261,8 @@
     noise.loop = true;
     noiseFilter.type = "lowpass";
     noiseFilter.frequency.value = 620;
-    noiseFilter.Q.value = .35;
-    noiseGain.gain.value = .034;
+    noiseFilter.Q.value = 0.35;
+    noiseGain.gain.value = 0.034;
     noise.connect(noiseFilter);
     noiseFilter.connect(noiseGain);
     noiseGain.connect(this.master);
@@ -241,7 +276,7 @@
     crackle.loop = true;
     crackleFilter.type = "highpass";
     crackleFilter.frequency.value = 3600;
-    crackleGain.gain.value = .0028;
+    crackleGain.gain.value = 0.0028;
     crackle.connect(crackleFilter);
     crackleFilter.connect(crackleGain);
     crackleGain.connect(this.master);
@@ -252,10 +287,10 @@
   SGUSound.prototype.playChord = function () {
     if (!this.enabled || !this.context) return;
     var progressions = [
-      [130.81,164.81,196.00,246.94],
-      [110.00,130.81,164.81,196.00],
-      [87.31,130.81,164.81,196.00],
-      [98.00,123.47,146.83,164.81]
+      [130.81, 164.81, 196.0, 246.94],
+      [110.0, 130.81, 164.81, 196.0],
+      [87.31, 130.81, 164.81, 196.0],
+      [98.0, 123.47, 146.83, 164.81],
     ];
     var notes = progressions[this.chordIndex % progressions.length];
     var now = this.context.currentTime;
@@ -270,10 +305,10 @@
       oscillator.detune.value = (index - 1.5) * 2.2;
       filter.type = "lowpass";
       filter.frequency.value = 900;
-      gain.gain.setValueAtTime(.0001, now);
-      gain.gain.exponentialRampToValueAtTime(.024, now + .75);
-      gain.gain.exponentialRampToValueAtTime(.014, now + 2.6);
-      gain.gain.exponentialRampToValueAtTime(.0001, now + 4.05);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.024, now + 0.75);
+      gain.gain.exponentialRampToValueAtTime(0.014, now + 2.6);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.05);
       oscillator.connect(filter);
       filter.connect(gain);
       gain.connect(master);
@@ -289,13 +324,13 @@
     var gain = this.context.createGain();
     oscillator.type = "sine";
     oscillator.frequency.setValueAtTime(105, now);
-    oscillator.frequency.exponentialRampToValueAtTime(44, now + .16);
-    gain.gain.setValueAtTime(.07, now);
-    gain.gain.exponentialRampToValueAtTime(.0001, now + .20);
+    oscillator.frequency.exponentialRampToValueAtTime(44, now + 0.16);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
     oscillator.connect(gain);
     gain.connect(this.master);
     oscillator.start(now);
-    oscillator.stop(now + .22);
+    oscillator.stop(now + 0.22);
   };
 
   SGUSound.prototype.noiseHit = function (highpass, volume, duration) {
@@ -303,23 +338,23 @@
     var source = this.context.createBufferSource();
     var filter = this.context.createBiquadFilter();
     var gain = this.context.createGain();
-    source.buffer = this.makeNoiseBuffer(duration + .05, false);
+    source.buffer = this.makeNoiseBuffer(duration + 0.05, false);
     filter.type = "highpass";
     filter.frequency.value = highpass;
     gain.gain.setValueAtTime(volume, now);
-    gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     source.connect(filter);
     filter.connect(gain);
     gain.connect(this.master);
     source.start(now);
-    source.stop(now + duration + .02);
+    source.stop(now + duration + 0.02);
   };
 
   SGUSound.prototype.playBeat = function () {
     if (!this.enabled || !this.context) return;
     if (this.beatIndex % 2 === 0) this.kick();
-    if (this.beatIndex % 4 === 1 || this.beatIndex % 4 === 3) this.noiseHit(900, .022, .13);
-    this.noiseHit(5200, .007, .035);
+    if (this.beatIndex % 4 === 1 || this.beatIndex % 4 === 3) this.noiseHit(900, 0.022, 0.13);
+    this.noiseHit(5200, 0.007, 0.035);
     this.beatIndex = (this.beatIndex + 1) % 4;
   };
 
@@ -337,17 +372,23 @@
       // shared start timestamp makes the lofi feel continuous when resumed.
       var elapsedSeconds = Math.max(0, (Date.now() - Number(startedAt || Date.now())) / 1000);
       self.chordIndex = Math.floor(elapsedSeconds / 4.2) % 4;
-      self.beatIndex = Math.floor(elapsedSeconds / .81) % 4;
+      self.beatIndex = Math.floor(elapsedSeconds / 0.81) % 4;
       self.enabled = true;
       self.startAmbience();
       self.playChord();
       self.playBeat();
-      self.chordTimer = window.setInterval(function () { self.playChord(); }, 4200);
-      self.beatTimer = window.setInterval(function () { self.playBeat(); }, 810);
+      self.chordTimer = window.setInterval(function () {
+        self.playChord();
+      }, 4200);
+      self.beatTimer = window.setInterval(function () {
+        self.playBeat();
+      }, 810);
       self.toggleTone();
     })();
 
-    return this.startPromise.finally(function () { self.startPromise = null; });
+    return this.startPromise.finally(function () {
+      self.startPromise = null;
+    });
   };
 
   SGUSound.prototype.stop = function () {
@@ -358,8 +399,12 @@
     this.beatTimer = 0;
     [this.noiseSource, this.crackleSource].forEach(function (source) {
       if (!source) return;
-      try { source.stop(); } catch (error) {}
-      try { source.disconnect(); } catch (error) {}
+      try {
+        source.stop();
+      } catch (error) {}
+      try {
+        source.disconnect();
+      } catch (error) {}
     });
     this.noiseSource = null;
     this.crackleSource = null;
@@ -377,28 +422,32 @@
     oscillator.frequency.setValueAtTime(startFrequency, now);
     oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, endFrequency), now + duration);
     gain.gain.setValueAtTime(volume, now);
-    gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     oscillator.connect(gain);
     gain.connect(this.master);
     oscillator.start(now);
-    oscillator.stop(now + duration + .01);
+    oscillator.stop(now + duration + 0.01);
   };
 
   SGUSound.prototype.hover = function () {
     var now = performance.now();
     if (now - this.lastHoverAt < 90) return;
     this.lastHoverAt = now;
-    this.tone(650, 820, .045, .011, "sine");
+    this.tone(650, 820, 0.045, 0.011, "sine");
   };
-  SGUSound.prototype.click = function () { this.tone(260, 170, .075, .024, "triangle"); };
+  SGUSound.prototype.click = function () {
+    this.tone(260, 170, 0.075, 0.024, "triangle");
+  };
   SGUSound.prototype.hit = function () {
-    this.tone(92, 38, .14, .075, "sine");
-    this.noiseHit(260, .032, .11);
+    this.tone(92, 38, 0.14, 0.075, "sine");
+    this.noiseHit(260, 0.032, 0.11);
   };
   SGUSound.prototype.toggleTone = function () {
-    this.tone(440, 660, .12, .026, "sine");
+    this.tone(440, 660, 0.12, 0.026, "sine");
     var self = this;
-    window.setTimeout(function () { self.tone(660, 880, .12, .020, "sine"); }, 85);
+    window.setTimeout(function () {
+      self.tone(660, 880, 0.12, 0.02, "sine");
+    }, 85);
   };
 
   var sound = new SGUSound();
@@ -442,13 +491,21 @@
   // Keeping this listener on every page makes the single On/Off preference
   // global while respecting browser autoplay rules.
   if (soundWanted()) {
-    document.addEventListener("pointerdown", function resumeOnPointer(event) {
-      if (event.target.closest && event.target.closest(".sgu-experience-controls")) return;
-      resumeWantedSound(false);
-    }, { capture: true, passive: true });
-    document.addEventListener("keydown", function resumeOnKeyboard() {
-      resumeWantedSound(false);
-    }, { capture: true });
+    document.addEventListener(
+      "pointerdown",
+      function resumeOnPointer(event) {
+        if (event.target.closest && event.target.closest(".sgu-experience-controls")) return;
+        resumeWantedSound(false);
+      },
+      { capture: true, passive: true }
+    );
+    document.addEventListener(
+      "keydown",
+      function resumeOnKeyboard() {
+        resumeWantedSound(false);
+      },
+      { capture: true }
+    );
 
     if (navigator.userActivation && navigator.userActivation.hasBeenActive) {
       resumeWantedSound(false);
@@ -476,17 +533,27 @@
   });
 
   var lastHoverTarget = null;
-  document.addEventListener("pointerover", function (event) {
-    if (!sound.enabled || !finePointer) return;
-    var target = event.target.closest("a,button,.video-card,.game-card,.loadout-card,.social-card");
-    if (!target || target === lastHoverTarget || target.hasAttribute("data-sgu-no-sfx")) return;
-    lastHoverTarget = target;
-    sound.hover();
-  }, { passive: true });
+  document.addEventListener(
+    "pointerover",
+    function (event) {
+      if (!sound.enabled || !finePointer) return;
+      var target = event.target.closest(
+        "a,button,.video-card,.game-card,.loadout-card,.social-card"
+      );
+      if (!target || target === lastHoverTarget || target.hasAttribute("data-sgu-no-sfx")) return;
+      lastHoverTarget = target;
+      sound.hover();
+    },
+    { passive: true }
+  );
 
-  document.addEventListener("pointerout", function (event) {
-    if (lastHoverTarget && !lastHoverTarget.contains(event.relatedTarget)) lastHoverTarget = null;
-  }, { passive: true });
+  document.addEventListener(
+    "pointerout",
+    function (event) {
+      if (lastHoverTarget && !lastHoverTarget.contains(event.relatedTarget)) lastHoverTarget = null;
+    },
+    { passive: true }
+  );
 
   document.addEventListener("click", function (event) {
     if (!sound.enabled) return;

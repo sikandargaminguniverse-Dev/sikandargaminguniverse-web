@@ -8,7 +8,7 @@ window.SGUVideos = (function () {
   }
 
   function timestamp(item) {
-    const value = new Date(item && item.date || 0).getTime();
+    const value = new Date((item && item.date) || 0).getTime();
     return Number.isFinite(value) ? value : 0;
   }
 
@@ -24,9 +24,16 @@ window.SGUVideos = (function () {
         const id = videoId(item.url);
         if (!/^[A-Za-z0-9_-]{11}$/.test(id) || seen.has(id)) return false;
         seen.add(id);
-        return options?.includeBroadcasts || !["live", "upcoming", "unknown"].includes(broadcastState(item));
+        return (
+          options?.includeBroadcasts ||
+          !["live", "upcoming", "unknown"].includes(broadcastState(item))
+        );
       })
-      .map(function (item) { return Object.assign({}, item, { type: broadcastState(item) === "ended" ? "long" : normalizeType(item.type) }); })
+      .map(function (item) {
+        return Object.assign({}, item, {
+          type: broadcastState(item) === "ended" ? "long" : normalizeType(item.type),
+        });
+      })
       .sort(function (a, b) {
         return timestamp(b) - timestamp(a) || Number(b.order || 0) - Number(a.order || 0);
       });
@@ -34,15 +41,29 @@ window.SGUVideos = (function () {
 
   function liveItems(items, at) {
     const now = at ?? Date.now();
-    return visibleItems(items, { includeBroadcasts: true }).filter(function (item) {
-      const checked = Date.parse(item.liveCheckedAt || "");
-      const started = Date.parse(item.liveStartedAt || "");
-      return broadcastState(item) === "live" && !item.liveEndedAt
-        && Number.isFinite(checked) && checked <= now && now - checked <= LIVE_FRESHNESS_MS
-        && (!Number.isFinite(started) || started <= now);
-    }).sort(function (a, b) {
-      return (Date.parse(b.liveStartedAt) || timestamp(b)) - (Date.parse(a.liveStartedAt) || timestamp(a));
-    }).slice(0, 2).map(function (item) { return Object.assign({}, item, { type: "live" }); });
+    return visibleItems(items, { includeBroadcasts: true })
+      .filter(function (item) {
+        const checked = Date.parse(item.liveCheckedAt || "");
+        const started = Date.parse(item.liveStartedAt || "");
+        return (
+          broadcastState(item) === "live" &&
+          !item.liveEndedAt &&
+          Number.isFinite(checked) &&
+          checked <= now &&
+          now - checked <= LIVE_FRESHNESS_MS &&
+          (!Number.isFinite(started) || started <= now)
+        );
+      })
+      .sort(function (a, b) {
+        return (
+          (Date.parse(b.liveStartedAt) || timestamp(b)) -
+          (Date.parse(a.liveStartedAt) || timestamp(a))
+        );
+      })
+      .slice(0, 2)
+      .map(function (item) {
+        return Object.assign({}, item, { type: "live" });
+      });
   }
 
   // Only the homepage supplies this section. Stale/unknown status never means ended.
@@ -53,16 +74,31 @@ window.SGUVideos = (function () {
     section.hidden = !shown.length;
     if (!grid) return shown;
     grid.textContent = "";
-    shown.forEach(function (item) { grid.appendChild(createCard(item)); });
+    shown.forEach(function (item) {
+      grid.appendChild(createCard(item));
+    });
     const note = section.querySelector("[data-live-checked]");
-    if (note) note.textContent = shown.length ? "Status checked at " + new Date(Math.min(...shown.map(item => Date.parse(item.liveCheckedAt)))).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST. YouTube has the latest status." : "";
+    if (note)
+      note.textContent = shown.length
+        ? "Status checked at " +
+          new Date(
+            Math.min(...shown.map((item) => Date.parse(item.liveCheckedAt)))
+          ).toLocaleTimeString("en-IN", {
+            hour: "numeric",
+            minute: "2-digit",
+            timeZone: "Asia/Kolkata",
+          }) +
+          " IST. YouTube has the latest status."
+        : "";
     return shown;
   }
 
   // Poll saved same-origin JSON, not YouTube or a private API key in the browser.
   function watchHomepage(section, initialData, onChange, options) {
     const settings = options || {};
-    let data = initialData || { items: [] }, busy = false, stopped = false;
+    let data = initialData || { items: [] },
+      busy = false,
+      stopped = false;
     let signature = JSON.stringify(data.items || []);
     const paint = function () {
       const shown = renderLive(section, data.items || []);
@@ -73,7 +109,10 @@ window.SGUVideos = (function () {
       if (stopped || busy || document.hidden) return;
       busy = true;
       try {
-        const response = await (settings.fetchImpl || fetch)("content/videos.json", { cache: "no-store", signal: AbortSignal.timeout(10000) });
+        const response = await (settings.fetchImpl || fetch)("content/videos.json", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000),
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const next = await response.json();
         if (!Array.isArray(next?.items)) throw new Error("Unexpected videos response");
@@ -84,20 +123,39 @@ window.SGUVideos = (function () {
           signature = nextSignature;
           if (onChange) onChange(data.items);
         }
-      } catch (error) { console.warn("Could not refresh saved live status", error); }
-      finally { busy = false; if (!stopped) paint(); }
+      } catch (error) {
+        console.warn("Could not refresh saved live status", error);
+      } finally {
+        busy = false;
+        if (!stopped) paint();
+      }
     }
-    const visible = function () { if (!document.hidden) { paint(); refresh(); } };
+    const visible = function () {
+      if (!document.hidden) {
+        paint();
+        refresh();
+      }
+    };
     paint();
     const timer = setInterval(refresh, 60000);
     document.addEventListener("visibilitychange", visible);
-    return { refresh, stop: function () { stopped = true; clearInterval(timer); document.removeEventListener("visibilitychange", visible); } };
+    return {
+      refresh,
+      stop: function () {
+        stopped = true;
+        clearInterval(timer);
+        document.removeEventListener("visibilitychange", visible);
+      },
+    };
   }
 
   function videoId(value) {
     try {
       const url = new URL(value);
-      const host = url.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+      const host = url.hostname
+        .toLowerCase()
+        .replace(/^www\./, "")
+        .replace(/^m\./, "");
       if (host === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
       if (["youtube.com", "music.youtube.com"].includes(host)) {
         if (url.pathname === "/watch") return url.searchParams.get("v") || "";
@@ -124,7 +182,7 @@ window.SGUVideos = (function () {
           day: "numeric",
           month: "short",
           year: "numeric",
-          timeZone: "Asia/Kolkata"
+          timeZone: "Asia/Kolkata",
         });
   }
 
@@ -136,8 +194,18 @@ window.SGUVideos = (function () {
     media.className = "video-thumb";
     const badge = document.createElement("span");
     badge.className = "video-type";
-    badge.textContent = item.type === "live" ? "LIVE NOW" : item.broadcastStatus === "ended" ? "STREAM REPLAY" : item.type === "short" ? "SHORT" : "LONG FORM";
-    if (item.type === "live") { badge.classList.add("video-type-live"); card.classList.add("video-card-live"); }
+    badge.textContent =
+      item.type === "live"
+        ? "LIVE NOW"
+        : item.broadcastStatus === "ended"
+          ? "STREAM REPLAY"
+          : item.type === "short"
+            ? "SHORT"
+            : "LONG FORM";
+    if (item.type === "live") {
+      badge.classList.add("video-type-live");
+      card.classList.add("video-card-live");
+    }
     media.appendChild(badge);
 
     const thumbnail = item.thumbnail || youtubeThumbnail(item.url);
@@ -174,7 +242,12 @@ window.SGUVideos = (function () {
     open.href = item.url;
     open.target = "_blank";
     open.rel = "noopener";
-    open.textContent = item.type === "live" ? "Watch live ↗" : item.broadcastStatus === "ended" ? "Watch replay ↗" : "Watch ↗";
+    open.textContent =
+      item.type === "live"
+        ? "Watch live ↗"
+        : item.broadcastStatus === "ended"
+          ? "Watch replay ↗"
+          : "Watch ↗";
     open.setAttribute("aria-label", `Open ${item.title} on YouTube`);
     open.addEventListener("click", function () {
       // counts toward the homepage "most-watched" trending tiles
@@ -203,11 +276,15 @@ window.SGUVideos = (function () {
     if (container.__shortsTimer) clearInterval(container.__shortsTimer);
     container.__shortsTimer = null;
 
-    const shorts = visibleItems(items).filter(function (item) { return item.type === "short"; });
+    const shorts = visibleItems(items).filter(function (item) {
+      return item.type === "short";
+    });
     const shown = Number.isFinite(Number(limit)) ? shorts.slice(0, Number(limit)) : shorts;
     const track = document.createElement("div");
     track.className = "shorts-track";
-    shown.forEach(function (item) { track.appendChild(createScrollerCard(item)); });
+    shown.forEach(function (item) {
+      track.appendChild(createScrollerCard(item));
+    });
     container.textContent = "";
     container.appendChild(track);
 
@@ -216,7 +293,9 @@ window.SGUVideos = (function () {
       return;
     }
 
-    const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || shown.length < 2) return;
 
     let index = 0;
@@ -240,15 +319,22 @@ window.SGUVideos = (function () {
       }
     };
     let resumeTimer = null;
-    const onTouchEnd = function () { clearTimeout(resumeTimer); resumeTimer = setTimeout(start, 2200); };
-    const onVisibility = function () { if (document.hidden) stop(); else start(); };
+    const onTouchEnd = function () {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(start, 2200);
+    };
+    const onVisibility = function () {
+      if (document.hidden) stop();
+      else start();
+    };
     container.addEventListener("pointerenter", stop);
     container.addEventListener("pointerleave", start);
     container.addEventListener("touchstart", stop, { passive: true });
     container.addEventListener("touchend", onTouchEnd, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     container.__shortsCleanup = function () {
-      stop(); clearTimeout(resumeTimer);
+      stop();
+      clearTimeout(resumeTimer);
       container.removeEventListener("pointerenter", stop);
       container.removeEventListener("pointerleave", start);
       container.removeEventListener("touchstart", stop);
@@ -262,7 +348,9 @@ window.SGUVideos = (function () {
     const empty = document.createElement("div");
     empty.className = "videos-empty";
     const title = document.createElement("strong");
-    title.textContent = hasVideos ? `No ${filter === "short" ? "Shorts" : "long videos"} here yet` : "No videos yet";
+    title.textContent = hasVideos
+      ? `No ${filter === "short" ? "Shorts" : "long videos"} here yet`
+      : "No videos yet";
     const copy = document.createElement("span");
     copy.textContent = hasVideos
       ? "Try the All tab, or check the channel for the latest upload."
@@ -279,13 +367,20 @@ window.SGUVideos = (function () {
 
     function draw() {
       container.textContent = "";
-      const filtered = filter === "all" ? all : all.filter(function (item) { return item.type === filter; });
+      const filtered =
+        filter === "all"
+          ? all
+          : all.filter(function (item) {
+              return item.type === filter;
+            });
       const shown = settings.limit ? filtered.slice(0, settings.limit) : filtered;
       if (!shown.length) {
         container.appendChild(emptyState(all.length > 0, filter));
         return;
       }
-      shown.forEach(function (item) { container.appendChild(createCard(item)); });
+      shown.forEach(function (item) {
+        container.appendChild(createCard(item));
+      });
     }
 
     const controls = settings.controls ? document.querySelectorAll(settings.controls) : [];
@@ -318,5 +413,21 @@ window.SGUVideos = (function () {
     }
   }
 
-  return { LIVE_FRESHNESS_MS, broadcastState, liveItems, renderLive, watchHomepage, normalizeType, visibleItems, videoId, youtubeThumbnail, formatDate, createCard, createScrollerCard, render, renderScroller, load };
+  return {
+    LIVE_FRESHNESS_MS,
+    broadcastState,
+    liveItems,
+    renderLive,
+    watchHomepage,
+    normalizeType,
+    visibleItems,
+    videoId,
+    youtubeThumbnail,
+    formatDate,
+    createCard,
+    createScrollerCard,
+    render,
+    renderScroller,
+    load,
+  };
 })();

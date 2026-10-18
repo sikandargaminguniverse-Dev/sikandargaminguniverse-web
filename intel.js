@@ -47,7 +47,7 @@
     "Bookmark SGU's Giveaways page — fresh drops are added every single day.",
     "Watch a pro play your main game once a week — you steal one new trick every time.",
     "If a game feels too hard, lower difficulty without shame — games are for fun.",
-    "Follow SGU on YouTube — honest gameplay before you spend money on any game."
+    "Follow SGU on YouTube — honest gameplay before you spend money on any game.",
   ];
 
   function tipForToday() {
@@ -102,7 +102,12 @@
 
     var date = document.createElement("span");
     date.className = "sgu-intel-date";
-    date.textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+    date.textContent = new Date().toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "Asia/Kolkata",
+    });
     panel.appendChild(date);
 
     tipEl = document.createElement("p");
@@ -155,14 +160,18 @@
      or stop. */
   var lastScroll = 0;
 
-  window.addEventListener("scroll", function () {
-    var now = window.scrollY || 0;
-    var delta = now - lastScroll;
-    lastScroll = now;
-    if (panel.classList.contains("open")) return;
-    if (delta > 6) launcher.classList.add("away");
-    else if (delta < -6 || now < 40) launcher.classList.remove("away");
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    function () {
+      var now = window.scrollY || 0;
+      var delta = now - lastScroll;
+      lastScroll = now;
+      if (panel.classList.contains("open")) return;
+      if (delta > 6) launcher.classList.add("away");
+      else if (delta < -6 || now < 40) launcher.classList.remove("away");
+    },
+    { passive: true }
+  );
 
   function mount() {
     if (!document.body) {
@@ -192,14 +201,19 @@
     pill.className = "sgu-toast";
     pill.textContent = message;
     document.body.appendChild(pill);
-    setTimeout(function () { pill.remove(); }, 2400);
+    setTimeout(function () {
+      pill.remove();
+    }, 2400);
   }
 
   /* ---------------- App-like behaviour (silent) ----------------
      The service worker keeps SGU fast and working offline; browsers may
      still offer "Install app" from their own menu. No nagging chip. */
 
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  if (
+    "serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.hostname === "localhost")
+  ) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {
         // Install silently unavailable (e.g. preview sandbox) — never breaks the page.
@@ -208,8 +222,11 @@
   }
 
   if (window.console && console.log) {
-    console.log("%cSGU %c— psst… try typing \"god\" 👑",
-      "color:#ffb100;font-weight:800;font-size:16px", "color:#8a93a6");
+    console.log(
+      '%cSGU %c— psst… try typing "god" 👑',
+      "color:#ffb100;font-weight:800;font-size:16px",
+      "color:#8a93a6"
+    );
   }
 
   mount();

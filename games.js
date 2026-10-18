@@ -13,12 +13,7 @@ window.GamesUtils = (function () {
   const PUBLIC_TIME_ZONE = "Asia/Kolkata";
   let currencyConversion = null;
 
-  const TRUSTED_STORES = new Set([
-    "Epic Games Store",
-    "Steam",
-    "Ubisoft Connect",
-    "GOG"
-  ]);
+  const TRUSTED_STORES = new Set(["Epic Games Store", "Steam", "Ubisoft Connect", "GOG"]);
 
   function toTimestamp(item) {
     const raw = item && (item.date || item.publishedDate);
@@ -34,9 +29,10 @@ window.GamesUtils = (function () {
 
   function discountPercent(item) {
     const rawDirect = item && item.discountPercent;
-    const direct = rawDirect === "" || rawDirect === null || rawDirect === undefined ? NaN : Number(rawDirect);
+    const direct =
+      rawDirect === "" || rawDirect === null || rawDirect === undefined ? NaN : Number(rawDirect);
     if (Number.isFinite(direct)) return Math.max(0, Math.min(100, Math.round(direct)));
-    const match = String(item && item.discount || "").match(/(\d{1,3}(?:\.\d+)?)\s*%/);
+    const match = String((item && item.discount) || "").match(/(\d{1,3}(?:\.\d+)?)\s*%/);
     return match ? Math.max(0, Math.min(100, Math.round(Number(match[1])))) : 0;
   }
 
@@ -50,12 +46,14 @@ window.GamesUtils = (function () {
   }
 
   function offerPriority(a, b) {
-    return Number(isTrustedStore(b)) - Number(isTrustedStore(a))
-      || Number(isPopularGame(b)) - Number(isPopularGame(a))
-      || discountPercent(b) - discountPercent(a)
-      || toPriority(b) - toPriority(a)
-      || toTimestamp(b) - toTimestamp(a)
-      || String(a.title || "").localeCompare(String(b.title || ""));
+    return (
+      Number(isTrustedStore(b)) - Number(isTrustedStore(a)) ||
+      Number(isPopularGame(b)) - Number(isPopularGame(a)) ||
+      discountPercent(b) - discountPercent(a) ||
+      toPriority(b) - toPriority(a) ||
+      toTimestamp(b) - toTimestamp(a) ||
+      String(a.title || "").localeCompare(String(b.title || ""))
+    );
   }
 
   function sortByPriority(list) {
@@ -63,13 +61,16 @@ window.GamesUtils = (function () {
     // offers within those slots. Switching comparators based on the pair's types
     // creates cycles (offer A < free B < offer C < A) and input-dependent results.
     const sorted = [...list].sort(function (a, b) {
-      return toPriority(b) - toPriority(a) || toTimestamp(b) - toTimestamp(a)
-        || String(a.title || "").localeCompare(String(b.title || ""))
-        || String(a.id || "").localeCompare(String(b.id || ""));
+      return (
+        toPriority(b) - toPriority(a) ||
+        toTimestamp(b) - toTimestamp(a) ||
+        String(a.title || "").localeCompare(String(b.title || "")) ||
+        String(a.id || "").localeCompare(String(b.id || ""))
+      );
     });
-    const offers = sorted.filter(item => item.type === "offer").sort(offerPriority);
+    const offers = sorted.filter((item) => item.type === "offer").sort(offerPriority);
     let nextOffer = 0;
-    return sorted.map(item => item.type === "offer" ? offers[nextOffer++] : item);
+    return sorted.map((item) => (item.type === "offer" ? offers[nextOffer++] : item));
   }
 
   function sortByDiscount(list) {
@@ -92,8 +93,10 @@ window.GamesUtils = (function () {
 
   function sortByStore(list) {
     return [...list].sort(function (a, b) {
-      return String(normalizeStore(a)).localeCompare(String(normalizeStore(b)))
-        || toTimestamp(b) - toTimestamp(a);
+      return (
+        String(normalizeStore(a)).localeCompare(String(normalizeStore(b))) ||
+        toTimestamp(b) - toTimestamp(a)
+      );
     });
   }
 
@@ -112,8 +115,10 @@ window.GamesUtils = (function () {
     return [...list].sort(function (a, b) {
       const difference = gamesFirstRank(a) - gamesFirstRank(b);
       if (difference) return difference;
-      return toTimestamp(b) - toTimestamp(a)
-        || String(a.title || "").localeCompare(String(b.title || ""));
+      return (
+        toTimestamp(b) - toTimestamp(a) ||
+        String(a.title || "").localeCompare(String(b.title || ""))
+      );
     });
   }
 
@@ -130,14 +135,17 @@ window.GamesUtils = (function () {
      giveawayType wins; unknown manual records get a cautious fallback of
      "other" so they are never shown as full games without evidence. */
   const GIVEAWAY_TYPE_LABELS = {
-    "game": "Game",
+    game: "Game",
     "in-game": "In-game",
     "song-theme": "Song-Theme",
-    "other": "Other"
+    other: "Other",
   };
 
   function giveawayTypeOf(item) {
-    const raw = String(item && (item.giveawayType || item.sourceType) || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+    const raw = String((item && (item.giveawayType || item.sourceType)) || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[\s_]+/g, "-");
     if (GIVEAWAY_TYPE_LABELS[raw]) return raw;
     if (raw === "dlc") return "in-game";
     if (raw === "beta") return "other";
@@ -145,22 +153,41 @@ window.GamesUtils = (function () {
     return "other";
   }
 
-  function listingEnd(item) { return item && (item.endDate || item.endsAt) || ""; }
+  function listingEnd(item) {
+    return (item && (item.endDate || item.endsAt)) || "";
+  }
 
   function formatDateTime(value) {
     const time = Date.parse(value);
     if (!Number.isFinite(time)) return "";
-    return new Date(time).toLocaleString(PUBLIC_LOCALE, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: PUBLIC_TIME_ZONE }) + " IST";
+    return (
+      new Date(time).toLocaleString(PUBLIC_LOCALE, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: PUBLIC_TIME_ZONE,
+      }) + " IST"
+    );
   }
 
   function availabilityText(item) {
     if (isExpired(item)) return "This offer has ended";
     const date = formatDateTime(listingEnd(item));
     if (item.type === "f2p") return "Free to play · optional purchases may apply";
-    if (item.type === "offer") return date ? `Offer ends ${date}` : "End date not listed — check the store";
-    if (item.accessKind === "free-weekend") return date ? `Free to play till ${date}` : "Free trial · end date not listed";
-    if (item.accessKind === "free-to-keep") return date ? `Claim by ${date} · keep it afterwards` : "Free to keep · claim deadline not listed";
-    return date ? `Free until ${date} · check the claim terms` : "Free now · check the store for the deadline";
+    if (item.type === "offer")
+      return date ? `Offer ends ${date}` : "End date not listed — check the store";
+    if (item.accessKind === "free-weekend")
+      return date ? `Free to play till ${date}` : "Free trial · end date not listed";
+    if (item.accessKind === "free-to-keep")
+      return date
+        ? `Claim by ${date} · keep it afterwards`
+        : "Free to keep · claim deadline not listed";
+    return date
+      ? `Free until ${date} · check the claim terms`
+      : "Free now · check the store for the deadline";
   }
 
   function endsInText(item, at) {
@@ -196,26 +223,36 @@ window.GamesUtils = (function () {
     /^score .* for free .*$/i,
     /^.* is currently \d+% off at [^.]*\.$/i,
     /^please note .*$/i,
-    /^free now\.?$/i
+    /^free now\.?$/i,
   ];
 
   function friendlyDescription(item) {
-    const raw = String(item && (item.description || item.note) || "").replace(/\s+/g, " ").trim();
+    const raw = String((item && (item.description || item.note)) || "")
+      .replace(/\s+/g, " ")
+      .trim();
     const store = normalizeStore(item);
     const keep = raw
       .split(/(?<=[.!?])\s+/)
       .filter(function (sentence) {
-        return sentence && !BOILERPLATE_PATTERNS.some(function (pattern) { return pattern.test(sentence); });
+        return (
+          sentence &&
+          !BOILERPLATE_PATTERNS.some(function (pattern) {
+            return pattern.test(sentence);
+          })
+        );
       })
       .join(" ");
 
     let text = keep;
     // Historic automated F2P copy promised "forever". A service can close or
     // change its pricing, so don't repeat that promise on today's cards.
-    if (item && item.type === "f2p" && !item.manualOverride && /free forever|no expiry/i.test(text)) text = "Free to play, with optional purchases. Check the store for current availability.";
+    if (item && item.type === "f2p" && !item.manualOverride && /free forever|no expiry/i.test(text))
+      text = "Free to play, with optional purchases. Check the store for current availability.";
     if (!text) {
-      if (item && item.type === "f2p") text = "Free to play. Optional purchases may be available in the game.";
-      else if (item && item.type === "offer") text = `On sale at ${store}. Check the price and region before buying.`;
+      if (item && item.type === "f2p")
+        text = "Free to play. Optional purchases may be available in the game.";
+      else if (item && item.type === "offer")
+        text = `On sale at ${store}. Check the price and region before buying.`;
       else text = `Check ${store} for the claim details and availability.`;
     }
     if (text.length > 160) text = text.slice(0, 157).replace(/[,;:.!?\s]+$/, "") + "…";
@@ -227,21 +264,34 @@ window.GamesUtils = (function () {
      Fallback is a neutral "Game" — never a fake specific genre. */
   const GENRE_PATTERNS = [
     ["racing", /\b(racing|racer|drift|moto(r)?|kart|car\b|cars\b|speed|horse racing)\b/i],
-    ["shooter", /\b(shooter|shoot(er)?|fps|zombie|zombies|gun|warfare|strike|battle royale|survival shooter)\b/i],
+    [
+      "shooter",
+      /\b(shooter|shoot(er)?|fps|zombie|zombies|gun|warfare|strike|battle royale|survival shooter)\b/i,
+    ],
     ["horror", /\b(horror|scary|haunted|creepy|nightmare|fear)\b/i],
     ["rpg", /\b(rpg|role[- ]play|dungeon|souls|fantasy|magic|dragon|quest|loot|rune)\b/i],
     ["strategy", /\b(strategy|tactics|tower defense|tycoon|empire|kingdom|builder|colony|army)\b/i],
-    ["simulation", /\b(simulator|simulation|farming|farm\b|flight|truck|bus|life sim|hospital|school)\b/i],
-    ["sports", /\b(football|soccer|cricket|basketball|golf|tennis|hockey|skate|boxing|wrestling)\b/i],
+    [
+      "simulation",
+      /\b(simulator|simulation|farming|farm\b|flight|truck|bus|life sim|hospital|school)\b/i,
+    ],
+    [
+      "sports",
+      /\b(football|soccer|cricket|basketball|golf|tennis|hockey|skate|boxing|wrestling)\b/i,
+    ],
     ["puzzle", /\b(puzzle|match[- ]3|block|brain|logic|maze|sudoku|minesweeper)\b/i],
     ["platformer", /\b(platformer|side[- ]scroll|jump|runner|parkour)\b/i],
-    ["adventure", /\b(adventure|explore|island|survival|craft|world|story|journey|open[- ]world|mystery)\b/i],
-    ["action", /\b(action|fight|combat|ninja|samurai|arena|boss)\b/i]
+    [
+      "adventure",
+      /\b(adventure|explore|island|survival|craft|world|story|journey|open[- ]world|mystery)\b/i,
+    ],
+    ["action", /\b(action|fight|combat|ninja|samurai|arena|boss)\b/i],
   ];
 
   function guessGenre(item) {
     if (!item) return "game";
-    if (item.type === "f2p" || /free[- ]to[- ]play/i.test(String(item.sourceType || ""))) return "f2p";
+    if (item.type === "f2p" || /free[- ]to[- ]play/i.test(String(item.sourceType || "")))
+      return "f2p";
     const title = String(item.title || "");
     const text = `${title} ${item.description || ""}`;
     for (const [genre, pattern] of GENRE_PATTERNS) {
@@ -254,10 +304,19 @@ window.GamesUtils = (function () {
   }
 
   const GENRE_LABELS = {
-    racing: "🏎️ Racing", shooter: "🎯 Shooter", horror: "👻 Horror", rpg: "🐉 RPG",
-    strategy: "♟️ Strategy", simulation: "🛠️ Simulator", sports: "⚽ Sports",
-    puzzle: "🧩 Puzzle", platformer: "🕹️ Platformer", adventure: "🗺️ Adventure",
-    action: "💥 Action", f2p: "♾️ Free-to-Play", game: "🎮 Game"
+    racing: "🏎️ Racing",
+    shooter: "🎯 Shooter",
+    horror: "👻 Horror",
+    rpg: "🐉 RPG",
+    strategy: "♟️ Strategy",
+    simulation: "🛠️ Simulator",
+    sports: "⚽ Sports",
+    puzzle: "🧩 Puzzle",
+    platformer: "🕹️ Platformer",
+    adventure: "🗺️ Adventure",
+    action: "💥 Action",
+    f2p: "♾️ Free-to-Play",
+    game: "🎮 Game",
   };
 
   function hostname(value) {
@@ -274,19 +333,25 @@ window.GamesUtils = (function () {
      hostname, in that order. */
   function normalizeStore(item) {
     const urlHost = hostname(item && item.url);
-    const candidates = [
-      item && item.store,
-      item && item.sourceStore,
-      item && item.platform
-    ].filter(Boolean).map(function (value) { return String(value).toLowerCase(); });
+    const candidates = [item && item.store, item && item.sourceStore, item && item.platform]
+      .filter(Boolean)
+      .map(function (value) {
+        return String(value).toLowerCase();
+      });
     const metadata = candidates.join(" | ");
 
-    if (/store\.steampowered\.com$/.test(urlHost) || /(^|[^a-z])steam([^a-z]|$)/.test(metadata)) return "Steam";
-    if (/(^|\.)epicgames\.com$/.test(urlHost) || /epic games(?: store)?/.test(metadata)) return "Epic Games Store";
-    if (/(^|\.)ubisoft\.com$/.test(urlHost) || /ubisoft|uplay/.test(metadata)) return "Ubisoft Connect";
+    if (/store\.steampowered\.com$/.test(urlHost) || /(^|[^a-z])steam([^a-z]|$)/.test(metadata))
+      return "Steam";
+    if (/(^|\.)epicgames\.com$/.test(urlHost) || /epic games(?: store)?/.test(metadata))
+      return "Epic Games Store";
+    if (/(^|\.)ubisoft\.com$/.test(urlHost) || /ubisoft|uplay/.test(metadata))
+      return "Ubisoft Connect";
     if (/(^|\.)gog\.com$/.test(urlHost) || /(^|[^a-z])gog([^a-z]|$)/.test(metadata)) return "GOG";
 
-    return String(item && (item.store || item.sourceStore || item.platform || item.sourceType) || "Gaming offer").trim();
+    return String(
+      (item && (item.store || item.sourceStore || item.platform || item.sourceType)) ||
+        "Gaming offer"
+    ).trim();
   }
 
   function isTrustedStore(item) {
@@ -306,14 +371,16 @@ window.GamesUtils = (function () {
       day: "numeric",
       month: "short",
       year: "numeric",
-      timeZone: PUBLIC_TIME_ZONE
+      timeZone: PUBLIC_TIME_ZONE,
     });
   }
 
   function moneyAmount(value) {
     if (value === undefined || value === null || value === "") return NaN;
     if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
-    const match = String(value).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+    const match = String(value)
+      .replace(/,/g, "")
+      .match(/-?\d+(?:\.\d+)?/);
     const amount = Number(match?.[0]);
     return Number.isFinite(amount) ? amount : NaN;
   }
@@ -332,7 +399,7 @@ window.GamesUtils = (function () {
       if (!currency) {
         return new Intl.NumberFormat(PUBLIC_LOCALE, {
           minimumFractionDigits: 2,
-          maximumFractionDigits: 2
+          maximumFractionDigits: 2,
         }).format(amount);
       }
       return new Intl.NumberFormat(PUBLIC_LOCALE, {
@@ -340,7 +407,7 @@ window.GamesUtils = (function () {
         currency: currency,
         currencyDisplay: "symbol",
         minimumFractionDigits: settings.approximate ? 0 : 2,
-        maximumFractionDigits: settings.approximate ? 0 : 2
+        maximumFractionDigits: settings.approximate ? 0 : 2,
       }).format(amount);
     } catch (error) {
       if (!currency) return amount.toFixed(2);
@@ -350,16 +417,20 @@ window.GamesUtils = (function () {
 
   function normalizeCurrencyConversion(value) {
     const rate = Number(value && value.rate);
-    const date = String(value && value.date || "");
+    const date = String((value && value.date) || "");
     const parsedDate = new Date(`${date}T00:00:00Z`);
-    const dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(date)
-      && !Number.isNaN(parsedDate.getTime())
-      && parsedDate.toISOString().slice(0, 10) === date;
-    if (String(value && value.base || "").toUpperCase() !== "USD"
-      || String(value && value.quote || "").toUpperCase() !== "INR"
-      || !Number.isFinite(rate)
-      || rate <= 0
-      || !dateIsValid) return null;
+    const dateIsValid =
+      /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+      !Number.isNaN(parsedDate.getTime()) &&
+      parsedDate.toISOString().slice(0, 10) === date;
+    if (
+      String((value && value.base) || "").toUpperCase() !== "USD" ||
+      String((value && value.quote) || "").toUpperCase() !== "INR" ||
+      !Number.isFinite(rate) ||
+      rate <= 0 ||
+      !dateIsValid
+    )
+      return null;
     return Object.assign({}, value, { base: "USD", quote: "INR", rate: rate, date: date });
   }
 
@@ -369,10 +440,11 @@ window.GamesUtils = (function () {
   }
 
   function itemCurrency(item) {
-    const explicit = String(item && item.priceCurrency || "").toUpperCase();
+    const explicit = String((item && item.priceCurrency) || "").toUpperCase();
     if (/^[A-Z]{3}$/.test(explicit)) return explicit;
-    if (["gamerpower", "cheapshark"].includes(String(item && item.source || "").toLowerCase())) return "USD";
-    if (/^Worth\s+(?:USD\s*)?\$/i.test(String(item && item.discount || ""))) return "USD";
+    if (["gamerpower", "cheapshark"].includes(String((item && item.source) || "").toLowerCase()))
+      return "USD";
+    if (/^Worth\s+(?:USD\s*)?\$/i.test(String((item && item.discount) || ""))) return "USD";
     return "";
   }
 
@@ -380,10 +452,14 @@ window.GamesUtils = (function () {
     let originalValue = item && item.originalPrice;
     let saleValue = item && item.salePrice;
     let valueFromBadge = false;
-    if ((originalValue === undefined || originalValue === null || originalValue === "")
-      && (saleValue === undefined || saleValue === null || saleValue === "")
-      && itemCurrency(item) === "USD") {
-      const worth = String(item && item.discount || "").replace(/,/g, "").match(/^Worth\s+(?:USD\s*)?\$?\s*(\d+(?:\.\d+)?)/i);
+    if (
+      (originalValue === undefined || originalValue === null || originalValue === "") &&
+      (saleValue === undefined || saleValue === null || saleValue === "") &&
+      itemCurrency(item) === "USD"
+    ) {
+      const worth = String((item && item.discount) || "")
+        .replace(/,/g, "")
+        .match(/^Worth\s+(?:USD\s*)?\$?\s*(\d+(?:\.\d+)?)/i);
       if (worth) {
         originalValue = worth[1];
         valueFromBadge = true;
@@ -394,7 +470,7 @@ window.GamesUtils = (function () {
       saleValue,
       originalAmount: moneyAmount(originalValue),
       saleAmount: moneyAmount(saleValue),
-      valueFromBadge
+      valueFromBadge,
     };
   }
 
@@ -444,8 +520,9 @@ window.GamesUtils = (function () {
     watch.className = "btn btn-ghost how-to-watch";
     watch.target = "_blank";
     watch.rel = "noopener";
-    watch.href = item.howToVideoUrl
-      || `https://www.youtube.com/results?search_query=${encodeURIComponent(`how to get ${item.title || ""} free`)}`;
+    watch.href =
+      item.howToVideoUrl ||
+      `https://www.youtube.com/results?search_query=${encodeURIComponent(`how to get ${item.title || ""} free`)}`;
     watch.textContent = "▶ Watch video";
     watch.setAttribute("aria-label", `Watch how to get ${item.title || "this game"}`);
     strip.appendChild(watch);
@@ -458,7 +535,7 @@ window.GamesUtils = (function () {
      visitor never hits a dead end. Phones always get the website directly.
      ------------------------------------------------------------------ */
   function storeAppUrl(item) {
-    const url = String(item && item.url || "");
+    const url = String((item && item.url) || "");
     const store = normalizeStore(item);
     if (!url) return "";
     if (store === "Steam" && /store\.steampowered\.com/i.test(url)) {
@@ -481,7 +558,7 @@ window.GamesUtils = (function () {
   }
 
   function openListing(item) {
-    const webUrl = String(item && item.url || "");
+    const webUrl = String((item && item.url) || "");
     const appUrl = isDesktopBrowser() ? storeAppUrl(item) : "";
     if (!appUrl || !webUrl) {
       if (webUrl) window.open(webUrl, "_blank", "noopener");
@@ -514,10 +591,18 @@ window.GamesUtils = (function () {
     media.className = "game-card-media";
     if (item.image) {
       const image = document.createElement("img");
-      image.src = item.image;
+      const bestImage = listingImageUrl(item);
+      image.src = bestImage;
       image.alt = item.title ? `${item.title} artwork` : "Game artwork";
       image.loading = "lazy";
+      image.decoding = "async";
+      image.dataset.fallbackSrc = item.image || "";
       image.addEventListener("error", function () {
+        if (image.dataset.fallbackSrc && image.src !== image.dataset.fallbackSrc) {
+          image.src = image.dataset.fallbackSrc;
+          image.dataset.fallbackSrc = "";
+          return;
+        }
         image.remove();
         media.classList.add("game-card-media-fallback");
         media.textContent = "SGU DROP";
@@ -534,7 +619,12 @@ window.GamesUtils = (function () {
       badge.textContent = "FREE TO PLAY";
       badge.classList.add("game-deal-badge-free");
     } else if (item.type === "free") {
-      badge.textContent = item.accessKind === "free-weekend" ? "FREE TRIAL" : item.accessKind === "free-to-keep" ? "FREE TO KEEP" : "FREE NOW";
+      badge.textContent =
+        item.accessKind === "free-weekend"
+          ? "FREE TRIAL"
+          : item.accessKind === "free-to-keep"
+            ? "FREE TO KEEP"
+            : "FREE NOW";
       badge.classList.add("game-deal-badge-free");
     } else if (percent) {
       badge.textContent = `${percent}% OFF`;
@@ -556,10 +646,15 @@ window.GamesUtils = (function () {
     metadata.appendChild(textElement("span", "game-genre-chip", GENRE_LABELS[genre] || "Game"));
     metadata.lastChild.setAttribute("data-genre", genre);
     metadata.appendChild(textElement("span", "game-store", normalizeStore(item)));
-    if (item.type === "offer" && isPopularGame(item)) metadata.appendChild(textElement("span", "game-famous-chip", "Popular pick"));
+    if (item.type === "offer" && isPopularGame(item))
+      metadata.appendChild(textElement("span", "game-famous-chip", "Popular pick"));
+    if (item.listingKind === "audio")
+      metadata.appendChild(textElement("span", "game-type-chip", "Soundtrack / SFX"));
     if (item.isAAA) metadata.appendChild(textElement("span", "game-aaa-chip", "⭐ AAA"));
     if (item.type === "giveaway") {
-      metadata.appendChild(textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"));
+      metadata.appendChild(
+        textElement("span", "game-type-chip", GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other")
+      );
     }
     body.appendChild(metadata);
 
@@ -570,7 +665,11 @@ window.GamesUtils = (function () {
     if (endsIn && endsIn !== "expired") {
       const dates = document.createElement("div");
       dates.className = "game-dates";
-      const pill = textElement("span", "game-date-chip game-date-end", (endsInUrgent(item) ? "⚡ " : "⏳ ") + endsIn);
+      const pill = textElement(
+        "span",
+        "game-date-chip game-date-end",
+        (endsInUrgent(item) ? "⚡ " : "⏳ ") + endsIn
+      );
       pill.setAttribute("data-end", listingEnd(item));
       if (endsInUrgent(item)) pill.classList.add("urgent");
       dates.appendChild(pill);
@@ -582,10 +681,14 @@ window.GamesUtils = (function () {
       const faceDetails = priceDetails(item);
       const faceCurrency = itemCurrency(item);
       const faceInr = approximateInr(item, faceDetails);
-      const faceMoney = (value, amount) => (faceInr && Number.isFinite(amount) ? rupeeText(amount) : formatMoney(value, faceCurrency));
+      const faceMoney = (value, amount) =>
+        faceInr && Number.isFinite(amount) ? rupeeText(amount) : formatMoney(value, faceCurrency);
       const faceWorth = faceMoney(faceDetails.originalValue, faceInr && faceInr.originalAmount);
-      const faceWorthFree = faceDetails.valueFromBadge
-        || (Number.isFinite(faceDetails.originalAmount) && faceDetails.originalAmount > 0 && faceDetails.saleAmount === 0);
+      const faceWorthFree =
+        faceDetails.valueFromBadge ||
+        (Number.isFinite(faceDetails.originalAmount) &&
+          faceDetails.originalAmount > 0 &&
+          faceDetails.saleAmount === 0);
       const facePrices = document.createElement("div");
       facePrices.className = "game-prices face-prices";
       if (item.type === "offer") {
@@ -595,10 +698,18 @@ window.GamesUtils = (function () {
         if (sale) facePrices.appendChild(textElement("span", "game-price-sale", sale));
       } else if (item.type === "f2p") {
         facePrices.appendChild(textElement("span", "game-price-sale", "Free to play"));
-        if (faceWorth && !faceWorthFree) facePrices.appendChild(textElement("span", "game-price-original", faceWorth));
+        if (faceWorth && !faceWorthFree)
+          facePrices.appendChild(textElement("span", "game-price-original", faceWorth));
       } else {
         facePrices.appendChild(textElement("span", "game-price-sale", "Free"));
-        if (faceWorth) facePrices.appendChild(textElement("span", faceWorthFree ? "game-price-value" : "game-price-original", `Worth ${faceWorth}`));
+        if (faceWorth)
+          facePrices.appendChild(
+            textElement(
+              "span",
+              faceWorthFree ? "game-price-value" : "game-price-original",
+              `Worth ${faceWorth}`
+            )
+          );
       }
       if (facePrices.childNodes.length) body.appendChild(facePrices);
     }
@@ -611,10 +722,18 @@ window.GamesUtils = (function () {
       open.href = item.url;
       open.target = "_blank";
       open.rel = "noopener";
-      open.textContent = item.type === "offer" ? "See deal ↗" : item.accessKind === "free-weekend" ? "Play free ↗" : "Open store ↗";
+      open.textContent =
+        item.type === "offer"
+          ? "See deal ↗"
+          : item.accessKind === "free-weekend"
+            ? "Play free ↗"
+            : "Open store ↗";
       open.setAttribute("aria-label", `Open ${item.title || "listing"}`);
       open.addEventListener("click", function (event) {
-        if (isExpired(item)) { event.preventDefault(); return; }
+        if (isExpired(item)) {
+          event.preventDefault();
+          return;
+        }
         trackClick("listings", item.id || item.url); // counts toward trending
         const appUrl = isDesktopBrowser() ? storeAppUrl(item) : "";
         if (!appUrl) return; // no store app on this device → normal website link
@@ -644,17 +763,28 @@ window.GamesUtils = (function () {
     const fullDetails = priceDetails(item);
     const fullCurrency = itemCurrency(item);
     const fullInr = approximateInr(item, fullDetails);
-    const fullMoney = (value, amount) => (fullInr && Number.isFinite(amount) ? rupeeText(amount) : formatMoney(value, fullCurrency));
+    const fullMoney = (value, amount) =>
+      fullInr && Number.isFinite(amount) ? rupeeText(amount) : formatMoney(value, fullCurrency);
     const fullOriginal = fullMoney(fullDetails.originalValue, fullInr && fullInr.originalAmount);
-    const fullIsFreeValue = fullDetails.valueFromBadge
-      || (Number.isFinite(fullDetails.originalAmount) && fullDetails.originalAmount > 0 && fullDetails.saleAmount === 0);
-    const fullSale = fullIsFreeValue ? "Free" : fullMoney(fullDetails.saleValue, fullInr && fullInr.saleAmount);
+    const fullIsFreeValue =
+      fullDetails.valueFromBadge ||
+      (Number.isFinite(fullDetails.originalAmount) &&
+        fullDetails.originalAmount > 0 &&
+        fullDetails.saleAmount === 0);
+    const fullSale = fullIsFreeValue
+      ? "Free"
+      : fullMoney(fullDetails.saleValue, fullInr && fullInr.saleAmount);
     if (fullOriginal || fullSale) {
       const prices = document.createElement("div");
       prices.className = "game-prices";
       if (fullOriginal) {
-        prices.appendChild(textElement("span", fullIsFreeValue ? "game-price-value" : "game-price-original",
-          fullIsFreeValue ? `Worth ${fullOriginal}` : fullOriginal));
+        prices.appendChild(
+          textElement(
+            "span",
+            fullIsFreeValue ? "game-price-value" : "game-price-original",
+            fullIsFreeValue ? `Worth ${fullOriginal}` : fullOriginal
+          )
+        );
       }
       if (fullSale) prices.appendChild(textElement("span", "game-price-sale", fullSale));
       details.appendChild(prices);
@@ -665,9 +795,14 @@ window.GamesUtils = (function () {
 
     const detailDates = document.createElement("div");
     detailDates.className = "game-dates";
-    if (item.date) detailDates.appendChild(textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`));
+    if (item.date)
+      detailDates.appendChild(
+        textElement("span", "game-date-chip", `Added ${formatDate(item.date)}`)
+      );
     if (listingEnd(item)) {
-      detailDates.appendChild(textElement("span", "game-date-chip", `Ends ${formatDateTime(listingEnd(item))}`));
+      detailDates.appendChild(
+        textElement("span", "game-date-chip", `Ends ${formatDateTime(listingEnd(item))}`)
+      );
     }
     if (detailDates.childNodes.length) details.appendChild(detailDates);
 
@@ -703,7 +838,11 @@ window.GamesUtils = (function () {
     document.querySelectorAll(".game-card[data-listing-end]").forEach(function (card) {
       if (!isExpired({ endDate: card.getAttribute("data-listing-end") })) return;
       const link = card.querySelector(".game-open");
-      if (link) { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); link.textContent = "Offer ended"; }
+      if (link) {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+        link.textContent = "Offer ended";
+      }
       const badge = card.querySelector(".game-deal-badge");
       if (badge) badge.textContent = "ENDED";
       const availability = card.querySelector(".game-availability");
@@ -714,7 +853,9 @@ window.GamesUtils = (function () {
   function startTicker() {
     if (tickerStarted) return;
     tickerStarted = true;
-    setInterval(function () { if (!document.hidden) tickListings(); }, 15000);
+    setInterval(function () {
+      if (!document.hidden) tickListings();
+    }, 15000);
     document.addEventListener("visibilitychange", tickListings);
   }
 
@@ -723,12 +864,20 @@ window.GamesUtils = (function () {
   function renderList(containerEl, items, emptyText, options) {
     if (!containerEl) return;
     containerEl.textContent = "";
-    const list = (Array.isArray(items) ? items : []).filter(item => item && !isDeferredListing(item) && item.title && item.url && !isExpired(item));
+    const list = (Array.isArray(items) ? items : []).filter(
+      (item) => item && !isDeferredListing(item) && item.title && item.url && !isExpired(item)
+    );
     if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "games-empty";
       empty.appendChild(textElement("strong", "games-empty-title", "Nothing to show just now"));
-      empty.appendChild(textElement("span", "games-empty-copy", emptyText || "Try another filter, or come back after the next update."));
+      empty.appendChild(
+        textElement(
+          "span",
+          "games-empty-copy",
+          emptyText || "Try another filter, or come back after the next update."
+        )
+      );
       containerEl.appendChild(empty);
       return;
     }
@@ -766,7 +915,9 @@ window.GamesUtils = (function () {
     const max = Math.max(1, Math.min(5, Number(limit) || 2));
     return window.SGUContent.get("videos.json", { items: [] }).then(function (data) {
       const videos = (Array.isArray(data && data.items) ? data.items : [])
-        .filter(function (video) { return video && video.title && video.url; })
+        .filter(function (video) {
+          return video && video.title && video.url;
+        })
         .slice(0, max);
       if (!videos.length) return;
       const list = document.createElement("ul");
@@ -798,22 +949,37 @@ window.GamesUtils = (function () {
       const raw = JSON.parse(localStorage.getItem(TRENDS_KEY) || "{}");
       for (const kind of ["listings", "videos"]) {
         if (!raw?.[kind] || typeof raw[kind] !== "object") continue;
-        Object.entries(raw[kind]).slice(-2000).forEach(([key, hits]) => {
-          if (Array.isArray(hits)) clean[kind][key] = hits.filter(ts => Number.isFinite(ts) && ts > 0 && ts <= Date.now()).slice(-40);
-        });
+        Object.entries(raw[kind])
+          .slice(-2000)
+          .forEach(([key, hits]) => {
+            if (Array.isArray(hits))
+              clean[kind][key] = hits
+                .filter((ts) => Number.isFinite(ts) && ts > 0 && ts <= Date.now())
+                .slice(-40);
+          });
       }
-    } catch (_) { /* Missing, corrupt or blocked storage must not break listings. */ }
+    } catch (_) {
+      /* Missing, corrupt or blocked storage must not break listings. */
+    }
     return clean;
   }
 
   function writeTrends(data) {
-    try { localStorage.setItem(TRENDS_KEY, JSON.stringify(data)); } catch (_) { /* Private browsing. */ }
+    try {
+      localStorage.setItem(TRENDS_KEY, JSON.stringify(data));
+    } catch (_) {
+      /* Private browsing. */
+    }
   }
 
   function trackClick(kind, key) {
     if (!["listings", "videos"].includes(kind) || !key) return;
-    const data = readTrends(), cutoff = Date.now() - TRENDS_KEEP_MS;
-    Object.keys(data[kind]).forEach(id => { data[kind][id] = data[kind][id].filter(ts => ts >= cutoff); if (!data[kind][id].length) delete data[kind][id]; });
+    const data = readTrends(),
+      cutoff = Date.now() - TRENDS_KEEP_MS;
+    Object.keys(data[kind]).forEach((id) => {
+      data[kind][id] = data[kind][id].filter((ts) => ts >= cutoff);
+      if (!data[kind][id].length) delete data[kind][id];
+    });
     data[kind][key] = (data[kind][key] || []).concat(Date.now()).slice(-40);
     writeTrends(data);
     window.dispatchEvent(new CustomEvent("sgu:trends-updated"));
@@ -821,25 +987,54 @@ window.GamesUtils = (function () {
 
   function countHits(data, kind, key, windowMs) {
     const since = windowMs ? Date.now() - windowMs : 0;
-    return (data[kind]?.[key] || []).filter(ts => ts >= since).length;
+    return (data[kind]?.[key] || []).filter((ts) => ts >= since).length;
   }
-  function clickCount(kind, key, windowMs) { return countHits(readTrends(), kind, key, windowMs); }
+  function clickCount(kind, key, windowMs) {
+    return countHits(readTrends(), kind, key, windowMs);
+  }
 
   function mostEngaged(items, kind, windowMs) {
     const data = readTrends(); // One storage read per ranking, not one per game.
-    let best = null, bestCount = 0;
-    (Array.isArray(items) ? items : []).forEach(item => {
-      if (!item || isDeferredListing(item) || item.hidden || item.active === false || isExpired(item)) return;
-      const count = countHits(data, kind, (kind === "videos" ? item.sourceId : item.id) || item.url, windowMs);
-      if (count > bestCount) { best = item; bestCount = count; }
+    let best = null,
+      bestCount = 0;
+    (Array.isArray(items) ? items : []).forEach((item) => {
+      if (
+        !item ||
+        isDeferredListing(item) ||
+        item.hidden ||
+        item.active === false ||
+        isExpired(item)
+      )
+        return;
+      const count = countHits(
+        data,
+        kind,
+        (kind === "videos" ? item.sourceId : item.id) || item.url,
+        windowMs
+      );
+      if (count > bestCount) {
+        best = item;
+        bestCount = count;
+      }
     });
     return best;
   }
-  function mostClicked(items, windowMs) { return mostEngaged(items, "listings", windowMs); }
-  function mostWatched(items, windowMs) { return mostEngaged(items, "videos", windowMs); }
+  function mostClicked(items, windowMs) {
+    return mostEngaged(items, "listings", windowMs);
+  }
+  function mostWatched(items, windowMs) {
+    return mostEngaged(items, "videos", windowMs);
+  }
 
   function isStale(item, at) {
-    if (!item || item.manualOverride || !item.source || item.source === "manual" || item.type === "f2p") return false;
+    if (
+      !item ||
+      item.manualOverride ||
+      !item.source ||
+      item.source === "manual" ||
+      item.type === "f2p"
+    )
+      return false;
     const verified = Date.parse(item.lastVerified || "");
     return Number.isFinite(verified) && (at ?? Date.now()) - verified > 7 * 86400000;
   }
@@ -853,8 +1048,21 @@ window.GamesUtils = (function () {
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
       // Always-free 60-day rule: games still inside their 60-day proof window
-    // (provenFree === false) wait in the data but never reach the page.
-    return game && !isDeferredListing(game) && game.title && game.url && game.type === type && game.hidden !== true && game.active !== false && game.provenFree !== false && !isStale(game) && (!game.startsAt || Date.parse(game.startsAt) <= Date.now()) && !isExpired(game) && (type !== "offer" || (discountPercent(game) >= 50 && discountPercent(game) <= 99));
+      // (provenFree === false) wait in the data but never reach the page.
+      return (
+        game &&
+        !isDeferredListing(game) &&
+        game.title &&
+        game.url &&
+        game.type === type &&
+        game.hidden !== true &&
+        game.active !== false &&
+        game.provenFree !== false &&
+        !isStale(game) &&
+        (!game.startsAt || Date.parse(game.startsAt) <= Date.now()) &&
+        !isExpired(game) &&
+        (type !== "offer" || (discountPercent(game) >= 50 && discountPercent(game) <= 99))
+      );
     });
   }
 
@@ -864,12 +1072,34 @@ window.GamesUtils = (function () {
      explicit editor flag — so a cheap unknown game cannot take over the
      homepage just because its discount is large. USD offers are checked
      after the verified USD→INR conversion above. */
-  const POPULAR_GAME_PATTERN = /\b(?:apex legends|ark(?:\s*:\s*survival)?|assassin'?s creed|baldur'?s gate|battlefield|borderlands|call of duty|civilization|cyberpunk|dark souls|days gone|death stranding|destiny|diablo|doom|dragon age|dragon ball|dying light|elden ring|fallout|far cry|fifa|final fantasy|forza|ghost of tsushima|god of war|grand theft auto|gta\b|hades|halo|helldivers|hogwarts|hollow knight|horizon|hunger games|kingdom hearts|like a dragon|madden|mario|mass effect|metro|minecraft|monster hunter|mortal kombat|need for speed|nfs\b|overwatch|persona|pokemon|pubg|red dead|resident evil|rdr2|rainbow six|rust\b|saints row|sea of thieves|sekiro|silent hill|skyrim|sons? of the forest|spider-?man|star wars|starfield|stardew valley|street fighter|subnautica|tekken|terraria|the last of us|the witcher|tomb raider|total war|undertale|valorant|watch dogs|world of warcraft|yakuza)\b/i;
+  const POPULAR_GAME_PATTERN =
+    /\b(?:apex legends|ark(?:\s*:\s*survival)?|assassin'?s creed|baldur'?s gate|battlefield|borderlands|call of duty|civilization|cyberpunk|dark souls|days gone|death stranding|destiny|diablo|doom|dragon age|dragon ball|dying light|elden ring|fallout|far cry|fifa|final fantasy|forza|ghost of tsushima|god of war|grand theft auto|gta\b|hades|halo|helldivers|hogwarts|hollow knight|horizon|hunger games|kingdom hearts|like a dragon|madden|mario|mass effect|metro|minecraft|monster hunter|mortal kombat|need for speed|nfs\b|overwatch|persona|pokemon|pubg|red dead|resident evil|rdr2|rainbow six|rust\b|saints row|sea of thieves|sekiro|silent hill|skyrim|sons? of the forest|spider-?man|star wars|starfield|stardew valley|street fighter|subnautica|tekken|terraria|the last of us|the witcher|tomb raider|total war|undertale|valorant|watch dogs|world of warcraft|yakuza)\b/i;
+
+  function isAudioProduct(item) {
+    return /\b(soundtrack|original soundtrack|ost|sound effects?|sfx|music album|game soundtrack)\b/i.test(
+      String((item && item.title) || "")
+    );
+  }
 
   function isPopularGame(item) {
-    if (!item) return false;
+    if (!item || isAudioProduct(item)) return false;
     if (item.popular === true || item.isPopular === true) return true;
     return POPULAR_GAME_PATTERN.test(String(item.title || ""));
+  }
+
+  function listingImageUrl(item) {
+    const source = String((item && item.image) || "");
+    const sourceId = String((item && item.sourceId) || "");
+    const appId =
+      item && item.source === "steam-search" && /^\d+$/.test(sourceId)
+        ? sourceId
+        : source.match(/\/steam\/apps\/(\d+)\//)?.[1];
+    // The paginated Steam results endpoint supplies tiny 231×87 capsules.
+    // Replace those with the official storefront header art (460×215).
+    if (appId && (item.source === "steam-search" || /capsule_231x87/i.test(source))) {
+      return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
+    }
+    return source;
   }
 
   function salePriceInr(item) {
@@ -883,26 +1113,32 @@ window.GamesUtils = (function () {
     return (Array.isArray(items) ? items : [])
       .filter(function (item) {
         const saleInr = salePriceInr(item);
-        return isPopularGame(item)
-          && discountPercent(item) >= 50
-          && discountPercent(item) <= 99
-          && Number.isFinite(saleInr)
-          && saleInr > 0
-          && saleInr <= 500;
+        return (
+          isPopularGame(item) &&
+          discountPercent(item) >= 50 &&
+          discountPercent(item) <= 99 &&
+          Number.isFinite(saleInr) &&
+          saleInr > 0 &&
+          saleInr <= 500
+        );
       })
       .sort(function (a, b) {
-        return discountPercent(b) - discountPercent(a)
-          || salePriceInr(a) - salePriceInr(b)
-          || toTimestamp(b) - toTimestamp(a);
+        return (
+          discountPercent(b) - discountPercent(a) ||
+          salePriceInr(a) - salePriceInr(b) ||
+          toTimestamp(b) - toTimestamp(a)
+        );
       });
   }
 
   function famousFirst(items) {
-    return items.filter(isPopularGame).concat(items.filter(item => !isPopularGame(item)));
+    return items.filter(isPopularGame).concat(items.filter((item) => !isPopularGame(item)));
   }
 
   function homepageOffers(limit) {
-    return byType("offer").sort(offerPriority).slice(0, Math.max(1, Number(limit) || 2));
+    return byType("offer")
+      .sort(offerPriority)
+      .slice(0, Math.max(1, Number(limit) || 2));
   }
 
   function trustedHomepage(type, limit) {
@@ -924,8 +1160,11 @@ window.GamesUtils = (function () {
         sourceStatus: data.sourceStatus || {},
         currencyConversion: normalizeCurrencyConversion(data.currencyConversion),
         items: (Array.isArray(data.items) ? data.items : []).map(function (item) {
-          return Object.assign({}, item, { type: type, lastVerified: item.lastVerified || data.lastUpdated || "" });
-        })
+          return Object.assign({}, item, {
+            type: type,
+            lastVerified: item.lastVerified || data.lastUpdated || "",
+          });
+        }),
       };
     } catch (error) {
       console.warn(`Could not load content/${file}`, error);
@@ -938,12 +1177,19 @@ window.GamesUtils = (function () {
     loadFile("free-games.json", "free"),
     loadFile("offers.json", "offer"),
     loadFile("giveaways.json", "giveaway"),
-    loadFile("free-to-play.json", "f2p")
+    loadFile("free-to-play.json", "f2p"),
   ]).then(function (lists) {
-    ["free", "offer", "giveaway", "f2p"].forEach((type, index) => { feedStatus[type] = lists[index]; });
-    const conversions = lists.map(function (list) { return list.currencyConversion; }).filter(Boolean).sort(function (a, b) {
-      return String(b.date).localeCompare(String(a.date));
+    ["free", "offer", "giveaway", "f2p"].forEach((type, index) => {
+      feedStatus[type] = lists[index];
     });
+    const conversions = lists
+      .map(function (list) {
+        return list.currencyConversion;
+      })
+      .filter(Boolean)
+      .sort(function (a, b) {
+        return String(b.date).localeCompare(String(a.date));
+      });
     setCurrencyConversion(conversions[0] || null);
     window.GAMES_DATA = lists[0].items.concat(lists[1].items, lists[2].items, lists[3].items);
     window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: window.GAMES_DATA }));
@@ -981,6 +1227,8 @@ window.GamesUtils = (function () {
     renderList,
     byType,
     isPopularGame,
+    isAudioProduct,
+    listingImageUrl,
     popularBudgetDeals,
     homepageOffers,
     trustedHomepage,
@@ -994,8 +1242,12 @@ window.GamesUtils = (function () {
     openListing,
     endsInUrgent,
     guessGenre,
-    genreLabel: function (item) { return GENRE_LABELS[guessGenre(item)] || "Game"; },
-    giveawayTypeLabel: function (item) { return GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other"; },
+    genreLabel: function (item) {
+      return GENRE_LABELS[guessGenre(item)] || "Game";
+    },
+    giveawayTypeLabel: function (item) {
+      return GIVEAWAY_TYPE_LABELS[giveawayTypeOf(item)] || "Other";
+    },
     renderChannelVideos,
     endsInText,
     allStores: function (items) {
@@ -1009,16 +1261,31 @@ window.GamesUtils = (function () {
         }
       });
       const order = [
-        "Epic Games Store", "Steam", "GOG", "Ubisoft Connect", "Humble",
-        "Fanatical", "GamerPower", "itch.io", "Prime Gaming", "PlayStation",
-        "Xbox", "Android", "iOS"
+        "Epic Games Store",
+        "Steam",
+        "GOG",
+        "Ubisoft Connect",
+        "Humble",
+        "Fanatical",
+        "GamerPower",
+        "itch.io",
+        "Prime Gaming",
+        "PlayStation",
+        "Xbox",
+        "Android",
+        "iOS",
       ];
       return stores.sort(function (a, b) {
-        const indexA = order.findIndex(function (name) { return a.toLowerCase().includes(name.toLowerCase()); });
-        const indexB = order.findIndex(function (name) { return b.toLowerCase().includes(name.toLowerCase()); });
-        if (indexA !== indexB) return (indexA < 0 ? order.length : indexA) - (indexB < 0 ? order.length : indexB);
+        const indexA = order.findIndex(function (name) {
+          return a.toLowerCase().includes(name.toLowerCase());
+        });
+        const indexB = order.findIndex(function (name) {
+          return b.toLowerCase().includes(name.toLowerCase());
+        });
+        if (indexA !== indexB)
+          return (indexA < 0 ? order.length : indexA) - (indexB < 0 ? order.length : indexB);
         return a.localeCompare(b);
       });
-    }
+    },
   };
 })();

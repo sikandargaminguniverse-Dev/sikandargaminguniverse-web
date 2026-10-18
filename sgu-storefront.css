@@ -1,0 +1,364 @@
+/* SGU discovery storefront: bold atmosphere, simple hierarchy, clear actions. */
+.sgu-store-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 1240px;
+  margin: 26px auto 30px;
+  padding: clamp(42px, 7vw, 88px) clamp(22px, 7vw, 82px) 38px;
+  text-align: left;
+  border: 1px solid rgba(164, 230, 255, 0.19);
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(5, 11, 18, 0.96) 3%,
+      rgba(7, 13, 19, 0.82) 56%,
+      rgba(8, 15, 18, 0.48)
+    ),
+    radial-gradient(ellipse at 78% 18%, rgba(0, 229, 255, 0.24), transparent 42%),
+    radial-gradient(ellipse at 92% 90%, rgba(141, 245, 183, 0.16), transparent 34%);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.35),
+    inset 0 1px rgba(255, 255, 255, 0.06);
+}
+.sgu-store-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.32;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, transparent 0 58%, rgba(255, 255, 255, 0.07) 58.1%, transparent 58.4%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 47px,
+      rgba(98, 223, 255, 0.055) 48px,
+      transparent 49px
+    );
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.sgu-store-hero::after {
+  content: "SGU / DROP ZONE";
+  position: absolute;
+  right: clamp(18px, 5vw, 64px);
+  bottom: 25px;
+  color: rgba(210, 245, 255, 0.22);
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.2em;
+}
+.sgu-store-hero .eyebrow {
+  color: #8df5b7;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.sgu-live-mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #8df5b7;
+  box-shadow: 0 0 14px #8df5b7;
+  animation: sgu-pulse 2.2s infinite;
+}
+.sgu-store-hero .offers-page-title {
+  max-width: 900px;
+  margin: 15px 0 12px;
+  font-size: clamp(42px, 7.4vw, 82px);
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.sgu-store-hero .offers-page-title span {
+  color: #8df5b7;
+  text-shadow: 0 0 34px rgba(141, 245, 183, 0.22);
+}
+.sgu-store-hero .offers-page-sub {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(14px, 1.6vw, 17px);
+  line-height: 1.75;
+  color: #c1cfda;
+}
+.sgu-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 26px;
+}
+.sgu-hero-cta,
+.sgu-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 46px;
+  padding: 0 19px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 800;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    background 0.18s;
+}
+.sgu-hero-cta {
+  color: #06110d !important;
+  background: #8df5b7;
+  box-shadow: 0 8px 30px rgba(54, 211, 142, 0.22);
+}
+.sgu-hero-secondary {
+  color: #eef8ff !important;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+}
+.sgu-hero-cta:hover,
+.sgu-hero-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+.sgu-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  color: #aab8c5;
+  font: 700 9px var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.sgu-hero-note i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #8df5b7;
+}
+.sgu-store-hero + .offer-page-section {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.offer-page-section > .section-title {
+  font-size: clamp(20px, 3vw, 29px);
+}
+.listing-status {
+  border-left: 2px solid #8df5b7;
+  padding: 9px 13px;
+  background: rgba(141, 245, 183, 0.055);
+  border-radius: 0 8px 8px 0;
+}
+/* Keep storefront content legible over the existing SGU parallax world. */
+.game-card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.game-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(141, 245, 183, 0.46);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.32),
+    0 0 25px rgba(98, 223, 255, 0.07);
+}
+.game-card-media {
+  background-image: linear-gradient(135deg, rgba(98, 223, 255, 0.08), transparent 60%);
+}
+.game-open {
+  font-weight: 800;
+}
+@keyframes sgu-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #8df5b7;
+  }
+  50% {
+    box-shadow: 0 0 15px #8df5b7;
+  }
+}
+@media (max-width: 640px) {
+  .sgu-store-hero {
+    margin: 13px 12px 22px;
+    padding: 40px 22px 29px;
+    border-radius: 15px;
+  }
+  .sgu-store-hero::after {
+    display: none;
+  }
+  .sgu-store-hero .offers-page-title {
+    font-size: clamp(40px, 12vw, 62px);
+  }
+  .sgu-hero-note {
+    gap: 7px;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sgu-live-mark {
+    animation: none;
+  }
+}
+
+/* Rotating spotlight: a live carousel from verified listing JSON, with manual controls. */
+.sgu-featured-strip[hidden] {
+  display: none;
+}
+.sgu-featured-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto 32px;
+  padding: clamp(16px, 2.2vw, 26px);
+  border: 1px solid rgba(141, 245, 183, 0.27);
+  border-radius: 18px;
+  background: linear-gradient(115deg, rgba(9, 15, 21, 0.96), rgba(11, 20, 27, 0.91));
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.28),
+    inset 0 1px rgba(255, 255, 255, 0.05);
+  animation: sgu-spotlight-in 0.55s ease both;
+}
+.sgu-featured-art {
+  position: relative;
+  display: grid;
+  min-height: 190px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 12px;
+  background: radial-gradient(ellipse, rgba(98, 223, 255, 0.12), #080c12 72%);
+}
+.sgu-featured-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 65%, rgba(0, 0, 0, 0.32));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.sgu-featured-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.4));
+}
+.sgu-featured-copy {
+  min-width: 0;
+  padding: 4px 8px 4px 0;
+}
+.sgu-featured-kicker {
+  margin: 0 0 11px;
+  color: #8df5b7;
+  font: 800 10px var(--font-mono);
+  letter-spacing: 0.15em;
+}
+.sgu-featured-kicker .sgu-live-mark {
+  width: 7px;
+  height: 7px;
+}
+.sgu-featured-copy h2 {
+  margin: 0 0 10px;
+  color: #f2f7fb;
+  font-size: clamp(25px, 3.7vw, 40px);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.sgu-featured-meta {
+  margin: 0 0 8px;
+  color: #8ce5f6;
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.03em;
+}
+.sgu-featured-deadline {
+  margin: 0 0 20px;
+  color: #c1cfda;
+  font-size: 13px;
+}
+.sgu-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.sgu-rotation-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aab8c5;
+  font: 700 10px var(--font-mono);
+}
+.sgu-rotation-controls button {
+  min-width: 31px;
+  min-height: 31px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 7px;
+  color: #eaf6fa;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+.sgu-rotation-controls button:hover {
+  border-color: #8df5b7;
+  color: #8df5b7;
+}
+.sgu-rotation-controls button:last-child {
+  margin-left: 3px;
+  padding-inline: 10px;
+}
+@keyframes sgu-spotlight-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes sgu-store-drift {
+  from {
+    background-position:
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      12px 8px,
+      -8px 4px;
+  }
+}
+.sgu-store-hero::before {
+  animation: sgu-store-drift 18s ease-in-out infinite alternate;
+}
+@media (max-width: 760px) {
+  .sgu-featured-strip {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 0 12px 24px;
+    padding: 14px;
+  }
+  .sgu-featured-art {
+    min-height: 150px;
+  }
+  .sgu-featured-copy {
+    padding: 0 4px 6px;
+  }
+  .sgu-featured-copy h2 {
+    font-size: clamp(24px, 7vw, 34px);
+  }
+  .sgu-featured-actions {
+    gap: 10px;
+  }
+  .sgu-rotation-controls {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sgu-store-hero::before,
+  .sgu-featured-strip {
+    animation: none;
+  }
+}

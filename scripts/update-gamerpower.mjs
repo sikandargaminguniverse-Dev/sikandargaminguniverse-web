@@ -3,22 +3,49 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { isFamousTitle, eligibleOffer, endDate, freeAccessKind, fetchCheapSharkPages, collectionBudgetMs, checkSteamTrials, fetchSteamSearch, steamSearchListings, normalizeSteamFree, fetchGogPages, normalizeGog, request } from "./store-sources.mjs";
+import {
+  isFamousTitle,
+  eligibleOffer,
+  endDate,
+  freeAccessKind,
+  fetchCheapSharkPages,
+  collectionBudgetMs,
+  checkSteamTrials,
+  fetchSteamSearch,
+  steamSearchListings,
+  normalizeSteamFree,
+  fetchGogPages,
+  normalizeGog,
+  request,
+} from "./store-sources.mjs";
 import { isDeferredListing, deferredStatus } from "./listing-policy.mjs";
 import { fileCheckpoint } from "./listing-checkpoints.mjs";
 import { extractChannelId, parseAtomFeed } from "./update-youtube-videos.mjs";
 
-export const GAMERPOWER_API_URL = process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
-export const CHEAPSHARK_STORES_URL = process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
-export const CHEAPSHARK_DEALS_URL = process.env.CHEAPSHARK_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=60";
+export const GAMERPOWER_API_URL =
+  process.env.GAMERPOWER_API_URL || "https://www.gamerpower.com/api/giveaways?sort-by=date";
+export const CHEAPSHARK_STORES_URL =
+  process.env.CHEAPSHARK_STORES_URL || "https://www.cheapshark.com/api/1.0/stores";
+export const CHEAPSHARK_DEALS_URL =
+  process.env.CHEAPSHARK_DEALS_URL ||
+  "https://www.cheapshark.com/api/1.0/deals?onSale=1&sortBy=Savings&pageSize=60";
 // cc=in → Steam's INDIAN storefront: prices come in paisa and are real ₹
 // deals Indian gamers actually see (regional pricing differs from the US).
-export const STEAM_SPECIALS_URL = process.env.STEAM_SPECIALS_URL || "https://store.steampowered.com/api/featuredcategories/?cc=in&l=english";
+export const STEAM_SPECIALS_URL =
+  process.env.STEAM_SPECIALS_URL ||
+  "https://store.steampowered.com/api/featuredcategories/?cc=in&l=english";
 export const STEAM_SPECIALS_CURRENCY = process.env.STEAM_SPECIALS_CURRENCY || "INR";
-export const EPIC_PROMOTIONS_URL = process.env.EPIC_PROMOTIONS_URL || "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=IN&allowCountries=IN";
-export const CHEAPSHARK_F2P_DEALS_URL = process.env.CHEAPSHARK_F2P_DEALS_URL || "https://www.cheapshark.com/api/1.0/deals?upperPrice=0&lowerPrice=0&sortBy=Title&pageSize=60";
-export const USD_INR_RATE_URL = process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
-const USER_AGENT = process.env.SGU_SYNC_USER_AGENT || "SikandarGamingUniverse-website/2.0 (https://github.com/sikandargaminguniverse-Dev/sikandargaminguniverse-web)";
+export const EPIC_PROMOTIONS_URL =
+  process.env.EPIC_PROMOTIONS_URL ||
+  "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=IN&allowCountries=IN";
+export const CHEAPSHARK_F2P_DEALS_URL =
+  process.env.CHEAPSHARK_F2P_DEALS_URL ||
+  "https://www.cheapshark.com/api/1.0/deals?upperPrice=0&lowerPrice=0&sortBy=Title&pageSize=60";
+export const USD_INR_RATE_URL =
+  process.env.USD_INR_RATE_URL || "https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR";
+const USER_AGENT =
+  process.env.SGU_SYNC_USER_AGENT ||
+  "SikandarGamingUniverse-website/2.0 (https://github.com/sikandargaminguniverse-Dev/sikandargaminguniverse-web)";
 const FREE_GAMES_FILE = resolve("content/free-games.json");
 const OFFERS_FILE = resolve("content/offers.json");
 const GIVEAWAYS_FILE = resolve("content/giveaways.json");
@@ -41,7 +68,7 @@ export async function readCollection(path) {
     return {
       ...parsed,
       lastUpdated: parsed.lastUpdated || "",
-      items: Array.isArray(parsed.items) ? parsed.items : []
+      items: Array.isArray(parsed.items) ? parsed.items : [],
     };
   } catch (error) {
     if (error.code === "ENOENT") return { lastUpdated: "", items: [] };
@@ -56,23 +83,27 @@ export function normalizeCurrencyConversion(payload) {
   const rate = Number(record?.rate);
   const date = String(record?.date || "");
   const parsedDate = new Date(`${date}T00:00:00Z`);
-  const dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(date)
-    && !Number.isNaN(parsedDate.getTime())
-    && parsedDate.toISOString().slice(0, 10) === date;
-  if (base !== "USD" || quote !== "INR" || !Number.isFinite(rate) || rate <= 0 || !dateIsValid) return null;
+  const dateIsValid =
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    !Number.isNaN(parsedDate.getTime()) &&
+    parsedDate.toISOString().slice(0, 10) === date;
+  if (base !== "USD" || quote !== "INR" || !Number.isFinite(rate) || rate <= 0 || !dateIsValid)
+    return null;
   return {
     base,
     quote,
     rate,
     date,
     source: "Frankfurter",
-    sourceUrl: "https://frankfurter.dev/"
+    sourceUrl: "https://frankfurter.dev/",
   };
 }
 
 function gamerPowerWorth(value) {
   if (!value || value === "N/A") return "";
-  const match = String(value).replace(/,/g, "").match(/(?:(?:USD\s*)?\$\s*|USD\s+)(\d+(?:\.\d+)?)/i);
+  const match = String(value)
+    .replace(/,/g, "")
+    .match(/(?:(?:USD\s*)?\$\s*|USD\s+)(\d+(?:\.\d+)?)/i);
   const amount = Number(match?.[1]);
   return Number.isFinite(amount) && amount > 0 ? amount.toFixed(2) : "";
 }
@@ -100,12 +131,16 @@ function knownStoreFromPlatform(platform) {
    Titles/descriptions only split DLC into in-game extras vs soundtracks.
    Anything still unclear stays "Other" and is never shown as a full game.
    ---------------------------------------------------------------------- */
-const IN_GAME_PATTERN = /\b(dlc|skin|skins|item|items|currency|points|gems|coins|credits|emote|emotes|crate|crates|loot|boost(?:er)?|battle[\s-]?pass|season[\s-]?pass|expansion|add-?on|pack|bundle|cosmetic|outfit|weapon|mount|pet|unlock)\b/i;
-const SONG_THEME_PATTERN = /\b(soundtrack|ost|theme|themes|song|songs|music(?:al)?(\s+score)?|score)\b/i;
+const IN_GAME_PATTERN =
+  /\b(dlc|skin|skins|item|items|currency|points|gems|coins|credits|emote|emotes|crate|crates|loot|boost(?:er)?|battle[\s-]?pass|season[\s-]?pass|expansion|add-?on|pack|bundle|cosmetic|outfit|weapon|mount|pet|unlock)\b/i;
+const SONG_THEME_PATTERN =
+  /\b(soundtrack|ost|theme|themes|song|songs|music(?:al)?(\s+score)?|score)\b/i;
 const GAME_TYPE_VALUES = new Set(["game", "in-game", "song-theme", "other"]);
 
 export function classifyGiveaway(entry) {
-  const type = String(entry?.type || entry?.sourceType || "").trim().toLowerCase();
+  const type = String(entry?.type || entry?.sourceType || "")
+    .trim()
+    .toLowerCase();
   const title = String(entry?.title || "");
   const text = `${title} ${entry?.description || ""}`;
 
@@ -118,7 +153,10 @@ export function classifyGiveaway(entry) {
 }
 
 export function normalizeGiveawayType(value) {
-  const type = String(value || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+  const type = String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
   return GAME_TYPE_VALUES.has(type) ? type : "";
 }
 
@@ -138,7 +176,9 @@ export function normalizeEpicFreeGames(payload, options = {}) {
     const wrappers = Array.isArray(element?.promotions?.promotionalOffers)
       ? element.promotions.promotionalOffers
       : [];
-    for (const offer of wrappers.flatMap(wrapper => Array.isArray(wrapper?.promotionalOffers) ? wrapper.promotionalOffers : [])) {
+    for (const offer of wrappers.flatMap((wrapper) =>
+      Array.isArray(wrapper?.promotionalOffers) ? wrapper.promotionalOffers : []
+    )) {
       if (!offer) continue;
       const start = Date.parse(offer.startDate || "");
       const end = Date.parse(offer.endDate || "");
@@ -148,11 +188,16 @@ export function normalizeEpicFreeGames(payload, options = {}) {
       const actualPrice = element?.price?.totalPrice?.discountPrice;
       if (actualPrice !== undefined && Number(actualPrice) !== 0) continue;
 
-      const slug = String(element?.productSlug
-        || (element?.catalogNs?.mappings || []).find(mapping => mapping?.pageType === "productHome")?.pageSlug
-        || element?.catalogNs?.slug
-        || (element?.offerMappings || []).find((mapping) => mapping?.pageType === "productHome")?.pageSlug
-        || "");
+      const slug = String(
+        element?.productSlug ||
+          (element?.catalogNs?.mappings || []).find(
+            (mapping) => mapping?.pageType === "productHome"
+          )?.pageSlug ||
+          element?.catalogNs?.slug ||
+          (element?.offerMappings || []).find((mapping) => mapping?.pageType === "productHome")
+            ?.pageSlug ||
+          ""
+      );
       if (!element?.title || !slug) continue;
 
       const total = element?.price?.totalPrice || {};
@@ -160,9 +205,16 @@ export function normalizeEpicFreeGames(payload, options = {}) {
       const decimals = Number(fiat?.currencyInfo?.decimals);
       let currency = String(fiat?.currency || total?.currencyCode || "USD").toUpperCase();
       let originalPrice = "";
-      if (Array.isArray(fiat.integerAmounts) && fiat.integerAmounts[0]?.amount !== undefined && Number.isFinite(decimals)) {
+      if (
+        Array.isArray(fiat.integerAmounts) &&
+        fiat.integerAmounts[0]?.amount !== undefined &&
+        Number.isFinite(decimals)
+      ) {
         originalPrice = (Number(fiat.integerAmounts[0].amount) / Math.pow(10, decimals)).toFixed(2);
-      } else if (total.originalPrice !== undefined && Number.isFinite(Number(total.originalPrice))) {
+      } else if (
+        total.originalPrice !== undefined &&
+        Number.isFinite(Number(total.originalPrice))
+      ) {
         originalPrice = (Number(total.originalPrice) / 100).toFixed(2);
       } else if (Number.isFinite(Number(total.basePrice))) {
         originalPrice = (Number(total.basePrice) / 100).toFixed(2);
@@ -175,8 +227,12 @@ export function normalizeEpicFreeGames(payload, options = {}) {
         sourceId: String(element.id || slug),
         sourceType: "Free game promotion",
         accessKind: "free-to-keep",
-        giveawayType: normalizeGiveawayType(classifyGiveaway({ type: "Game", title: element.title, description: element.description })),
-        image: ((element.keyImages || []).find((image) => image?.type === "OfferImageWide") || {}).url || "",
+        giveawayType: normalizeGiveawayType(
+          classifyGiveaway({ type: "Game", title: element.title, description: element.description })
+        ),
+        image:
+          ((element.keyImages || []).find((image) => image?.type === "OfferImageWide") || {}).url ||
+          "",
         title: String(element.title).trim(),
         description: String(element.description || "").trim(),
         url: `https://store.epicgames.com/en-US/p/${slug}`,
@@ -193,7 +249,7 @@ export function normalizeEpicFreeGames(payload, options = {}) {
         order: 0,
         hidden: false,
         active: true,
-        manualOverride: false
+        manualOverride: false,
       });
       break;
     }
@@ -213,7 +269,8 @@ const RESEARCH_VIDEO_LIMIT = 6;
 export async function collectChannelVideos(channelItems, fetchImpl = fetch, options = {}) {
   const collected = [];
   const deadline = options.deadline ?? Date.now() + collectionBudgetMs();
-  const signal = () => AbortSignal.timeout(Math.max(1, Math.min(15000, Math.floor(deadline - Date.now()))));
+  const signal = () =>
+    AbortSignal.timeout(Math.max(1, Math.min(15000, Math.floor(deadline - Date.now()))));
   for (const channel of Array.isArray(channelItems) ? channelItems : []) {
     if (Date.now() >= deadline) throw new Error("Research video time budget reached");
     const url = String(channel?.url || "");
@@ -224,14 +281,21 @@ export async function collectChannelVideos(channelItems, fetchImpl = fetch, opti
       if (direct) {
         channelId = direct[1];
       } else {
-        const response = await fetchImpl(url, { signal: signal(), headers: { "user-agent": USER_AGENT } });
+        const response = await fetchImpl(url, {
+          signal: signal(),
+          headers: { "user-agent": USER_AGENT },
+        });
         if (response.ok) channelId = extractChannelId(await response.text());
       }
       if (!channelId) continue;
       if (Date.now() >= deadline) throw new Error("Time budget reached");
-      const feed = await fetchImpl(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
-        signal: signal(), headers: { "user-agent": USER_AGENT, accept: "application/xml" }
-      });
+      const feed = await fetchImpl(
+        `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
+        {
+          signal: signal(),
+          headers: { "user-agent": USER_AGENT, accept: "application/xml" },
+        }
+      );
       if (!feed.ok) continue;
       const entries = parseAtomFeed(await feed.text());
       for (const entry of entries) {
@@ -242,7 +306,7 @@ export async function collectChannelVideos(channelItems, fetchImpl = fetch, opti
           title: entry.title,
           url: entry.url,
           channel: String(channel.name),
-          published: entry.date || ""
+          published: entry.date || "",
         });
       }
     } catch (error) {
@@ -259,7 +323,8 @@ export async function collectChannelVideos(channelItems, fetchImpl = fetch, opti
 }
 
 export function generatedGamerPowerItem(entry, previous) {
-  const worth = entry.worth && entry.worth !== "N/A" ? `Worth ${entry.worth}` : entry.type || "Giveaway";
+  const worth =
+    entry.worth && entry.worth !== "N/A" ? `Worth ${entry.worth}` : entry.type || "Giveaway";
   const worthAmount = gamerPowerWorth(entry.worth);
   const platform = entry.platforms || "";
   return {
@@ -286,7 +351,7 @@ export function generatedGamerPowerItem(entry, previous) {
     order: Number.isFinite(Number(previous?.order)) ? Number(previous.order) : 0,
     hidden: previous?.hidden === true,
     active: previous?.active !== false,
-    manualOverride: false
+    manualOverride: false,
   };
 }
 
@@ -297,16 +362,16 @@ function unixDate(value) {
 }
 
 export const CHEAPSHARK_STORE_SEARCH_URLS = {
-  "1": "https://store.steampowered.com/search/?term={q}",         // Steam
-  "2": "https://www.gamersgate.com/games?q={q}",                 // GamersGate
-  "3": "https://www.greenmangaming.com/search/?query={q}",       // GreenManGaming
-  "4": "https://www.amazon.com/s?k={q}",                         // Amazon
-  "5": "https://www.gamestop.com/search/?q={q}",                 // GameStop
-  "7": "https://www.gog.com/en/games?query={q}",                 // GOG
-  "8": "https://www.ea.com/search?q={q}",                        // Origin / EA
-  "11": "https://www.humblebundle.com/store/search?search={q}",  // Humble Store
-  "13": "https://store.ubisoft.com/us/search/?q={q}",            // Ubisoft Connect (Uplay)
-  "25": "https://store.epicgames.com/en-US/browse?q={q}"         // Epic Games Store
+  1: "https://store.steampowered.com/search/?term={q}", // Steam
+  2: "https://www.gamersgate.com/games?q={q}", // GamersGate
+  3: "https://www.greenmangaming.com/search/?query={q}", // GreenManGaming
+  4: "https://www.amazon.com/s?k={q}", // Amazon
+  5: "https://www.gamestop.com/search/?q={q}", // GameStop
+  7: "https://www.gog.com/en/games?query={q}", // GOG
+  8: "https://www.ea.com/search?q={q}", // Origin / EA
+  11: "https://www.humblebundle.com/store/search?search={q}", // Humble Store
+  13: "https://store.ubisoft.com/us/search/?q={q}", // Ubisoft Connect (Uplay)
+  25: "https://store.epicgames.com/en-US/browse?q={q}", // Epic Games Store
 };
 
 // Open buttons land directly on the store's own search for the game instead
@@ -330,26 +395,116 @@ export function directStoreUrl(storeID, storeName, title) {
 const CURATED_ALWAYS_FREE_GAMES = [
   ["valorant", "VALORANT", "https://playvalorant.com/", "Riot Games", "PC"],
   ["roblox", "Roblox", "https://www.roblox.com/", "Roblox", "PC, Mobile, Console"],
-  ["fortnite", "Fortnite", "https://store.epicgames.com/en-US/p/fortnite", "Epic Games Store", "PC, Console, Mobile"],
-  ["league-of-legends", "League of Legends", "https://www.leagueoflegends.com/", "Riot Games", "PC"],
+  [
+    "fortnite",
+    "Fortnite",
+    "https://store.epicgames.com/en-US/p/fortnite",
+    "Epic Games Store",
+    "PC, Console, Mobile",
+  ],
+  [
+    "league-of-legends",
+    "League of Legends",
+    "https://www.leagueoflegends.com/",
+    "Riot Games",
+    "PC",
+  ],
   ["dota-2", "Dota 2", "https://store.steampowered.com/app/570/", "Steam", "PC"],
-  ["counter-strike-2", "Counter-Strike 2", "https://store.steampowered.com/app/730/", "Steam", "PC"],
-  ["apex-legends", "Apex Legends", "https://store.steampowered.com/app/1172470/", "Steam", "PC, Console"],
+  [
+    "counter-strike-2",
+    "Counter-Strike 2",
+    "https://store.steampowered.com/app/730/",
+    "Steam",
+    "PC",
+  ],
+  [
+    "apex-legends",
+    "Apex Legends",
+    "https://store.steampowered.com/app/1172470/",
+    "Steam",
+    "PC, Console",
+  ],
   ["warframe", "Warframe", "https://store.steampowered.com/app/230410/", "Steam", "PC, Console"],
-  ["pubg-battlegrounds", "PUBG: BATTLEGROUNDS", "https://store.steampowered.com/app/578080/", "Steam", "PC, Console"],
+  [
+    "pubg-battlegrounds",
+    "PUBG: BATTLEGROUNDS",
+    "https://store.steampowered.com/app/578080/",
+    "Steam",
+    "PC, Console",
+  ],
   ["destiny-2", "Destiny 2", "https://store.steampowered.com/app/1085660/", "Steam", "PC, Console"],
-  ["rocket-league", "Rocket League", "https://store.epicgames.com/en-US/p/rocket-league", "Epic Games Store", "PC, Console"],
+  [
+    "rocket-league",
+    "Rocket League",
+    "https://store.epicgames.com/en-US/p/rocket-league",
+    "Epic Games Store",
+    "PC, Console",
+  ],
   ["overwatch-2", "Overwatch 2", "https://overwatch.blizzard.com/", "Battle.net", "PC, Console"],
-  ["genshin-impact", "Genshin Impact", "https://genshin.hoyoverse.com/en/", "HoYoverse", "PC, Console, Mobile"],
-  ["honkai-star-rail", "Honkai: Star Rail", "https://hsr.hoyoverse.com/en-us/", "HoYoverse", "PC, Console, Mobile"],
-  ["call-of-duty-warzone", "Call of Duty: Warzone", "https://www.callofduty.com/warzone", "Activision", "PC, Console"],
-  ["path-of-exile", "Path of Exile", "https://store.steampowered.com/app/238960/", "Steam", "PC, Console"],
-  ["the-finals", "THE FINALS", "https://store.steampowered.com/app/2073850/", "Steam", "PC, Console"],
-  ["marvel-rivals", "Marvel Rivals", "https://store.steampowered.com/app/2767030/", "Steam", "PC, Console"],
-  ["brawlhalla", "Brawlhalla", "https://store.steampowered.com/app/291550/", "Steam", "PC, Console, Mobile"],
+  [
+    "genshin-impact",
+    "Genshin Impact",
+    "https://genshin.hoyoverse.com/en/",
+    "HoYoverse",
+    "PC, Console, Mobile",
+  ],
+  [
+    "honkai-star-rail",
+    "Honkai: Star Rail",
+    "https://hsr.hoyoverse.com/en-us/",
+    "HoYoverse",
+    "PC, Console, Mobile",
+  ],
+  [
+    "call-of-duty-warzone",
+    "Call of Duty: Warzone",
+    "https://www.callofduty.com/warzone",
+    "Activision",
+    "PC, Console",
+  ],
+  [
+    "path-of-exile",
+    "Path of Exile",
+    "https://store.steampowered.com/app/238960/",
+    "Steam",
+    "PC, Console",
+  ],
+  [
+    "the-finals",
+    "THE FINALS",
+    "https://store.steampowered.com/app/2073850/",
+    "Steam",
+    "PC, Console",
+  ],
+  [
+    "marvel-rivals",
+    "Marvel Rivals",
+    "https://store.steampowered.com/app/2767030/",
+    "Steam",
+    "PC, Console",
+  ],
+  [
+    "brawlhalla",
+    "Brawlhalla",
+    "https://store.steampowered.com/app/291550/",
+    "Steam",
+    "PC, Console, Mobile",
+  ],
   ["paladins", "Paladins", "https://store.steampowered.com/app/444090/", "Steam", "PC, Console"],
-  ["efootball", "eFootball", "https://store.steampowered.com/app/1665460/", "Steam", "PC, Console, Mobile"],
-  ["halo-infinite", "Halo Infinite Multiplayer", "https://www.xbox.com/en-US/games/halo-infinite", "Xbox", "PC, Console"]
+  [
+    "efootball",
+    "eFootball",
+    "https://store.steampowered.com/app/1665460/",
+    "Steam",
+    "PC, Console, Mobile",
+  ],
+  [
+    "halo-infinite",
+    "Halo Infinite Multiplayer",
+    "https://www.xbox.com/en-US/games/halo-infinite",
+    "Xbox",
+    "PC, Console",
+  ],
 ];
 
 const CURATED_ALWAYS_FREE_RELEASED_MS = Date.UTC(2020, 0, 1);
@@ -384,7 +539,7 @@ export function curatedAlwaysFreeGames() {
       order: 0,
       hidden: false,
       active: true,
-      manualOverride: false
+      manualOverride: false,
     };
   });
 }
@@ -408,11 +563,23 @@ export function normalizeCheapSharkFreeGames(deals, stores, options = {}) {
     if (!deal?.dealID || !deal?.title || !storeNames.has(storeID)) continue;
     // Real free-to-play titles were often never sold, so a zero normal price
     // is fine — only the sale price must actually be zero.
-    if (deal.salePrice === null || deal.salePrice === "" || deal.normalPrice === null || deal.normalPrice === "" || salePrice !== 0 || !Number.isFinite(normalPrice) || normalPrice !== 0) continue;
+    if (
+      deal.salePrice === null ||
+      deal.salePrice === "" ||
+      deal.normalPrice === null ||
+      deal.normalPrice === "" ||
+      salePrice !== 0 ||
+      !Number.isFinite(normalPrice) ||
+      normalPrice !== 0
+    )
+      continue;
 
     const key = `${deal.gameID || deal.title}:${storeID}`;
     const previous = bestByGameAndStore.get(key);
-    if (!previous || Number(deal.steamRatingPercent || 0) > Number(previous.steamRatingPercent || 0)) {
+    if (
+      !previous ||
+      Number(deal.steamRatingPercent || 0) > Number(previous.steamRatingPercent || 0)
+    ) {
       bestByGameAndStore.set(key, deal);
     }
   }
@@ -452,7 +619,7 @@ export function normalizeCheapSharkFreeGames(deals, stores, options = {}) {
         order: 0,
         hidden: false,
         active: true,
-        manualOverride: false
+        manualOverride: false,
       };
     });
 }
@@ -469,7 +636,8 @@ export function applyLaunchGate(incomingItems, nowMs = Date.now()) {
   const DAY = 24 * 60 * 60 * 1000;
   return (Array.isArray(incomingItems) ? incomingItems : []).map((item) => {
     const launchedMs = Number(item?.releasedMs);
-    const provenFree = Number.isFinite(launchedMs) && launchedMs > 0 && nowMs - launchedMs >= 60 * DAY;
+    const provenFree =
+      Number.isFinite(launchedMs) && launchedMs > 0 && nowMs - launchedMs >= 60 * DAY;
     return { ...item, provenFree };
   });
 }
@@ -479,7 +647,8 @@ export function applyLaunchGate(incomingItems, nowMs = Date.now()) {
    full price of $30+ is treated as a blockbuster. Used only to PRIORITIZE
    offers (and flag them on the site) — never to hide anything.
    ------------------------------------------------------------------ */
-const AAA_TITLE_PATTERN = /\b(gta|grand theft auto|call of duty|cod\b|battlefield|assassin's creed|fifa|ea (sports|fc)|need for speed|cyberpunk|witcher|elder scrolls|skyrim|fallout|red dead|elden ring|dark souls|sekiro|god of war|horizon|last of us|spider-?man|halo|gears of war|forza|doom|wolfenstein|tomb raider|mortal kombat|street fighter|tekken|monster hunter|resident evil|silent hill|far cry|watch dogs|rainbow six|destiny|borderlands|hogwarts|star wars|baldur's gate|hogwarts legacy|helldivers|sea of thieves|metro|deus ex|just cause|saints row|hitman|dishonored|prey\b|quake|diablo|overwatch|apex legends|frostpunk|total war|civilization|age of empires|company of heroes|mount & blade|days gone|death stranding|ghost of tsushima|returnal|ratchet & clank|crash bandicoot|spyro|persona|final fantasy|kingdom hearts|dragon quest|yakuza|like a dragon|nfs\b|f1\b(?!ormula)|moto gp|for honor|the crew|grow:|subnautica|green hell|the forest|sons of the forest|rust\b|ark: survival)\b/i;
+const AAA_TITLE_PATTERN =
+  /\b(gta|grand theft auto|call of duty|cod\b|battlefield|assassin's creed|fifa|ea (sports|fc)|need for speed|cyberpunk|witcher|elder scrolls|skyrim|fallout|red dead|elden ring|dark souls|sekiro|god of war|horizon|last of us|spider-?man|halo|gears of war|forza|doom|wolfenstein|tomb raider|mortal kombat|street fighter|tekken|monster hunter|resident evil|silent hill|far cry|watch dogs|rainbow six|destiny|borderlands|hogwarts|star wars|baldur's gate|hogwarts legacy|helldivers|sea of thieves|metro|deus ex|just cause|saints row|hitman|dishonored|prey\b|quake|diablo|overwatch|apex legends|frostpunk|total war|civilization|age of empires|company of heroes|mount & blade|days gone|death stranding|ghost of tsushima|returnal|ratchet & clank|crash bandicoot|spyro|persona|final fantasy|kingdom hearts|dragon quest|yakuza|like a dragon|nfs\b|f1\b(?!ormula)|moto gp|for honor|the crew|grow:|subnautica|green hell|the forest|sons of the forest|rust\b|ark: survival)\b/i;
 
 export function isAAAItem(item) {
   if (!item) return false;
@@ -513,9 +682,10 @@ export function parseSteamFeedPrice(value) {
 }
 
 function steamPriceDescription(title, percent, currency = "INR") {
-  const storefront = String(currency).toUpperCase() === "INR"
-    ? "Steam India's own ₹ pricing"
-    : "Steam's US pricing (shown approximately in ₹ on the site)";
+  const storefront =
+    String(currency).toUpperCase() === "INR"
+      ? "Steam India's own ₹ pricing"
+      : "Steam's US pricing (shown approximately in ₹ on the site)";
   return `${title} is ${percent}% off on Steam right now. Prices use ${storefront}. Deals can change.`;
 }
 
@@ -566,20 +736,26 @@ export function parsePagePrices(html) {
   // Steam has used data-price-final (integer paisa) in newer markup. On a
   // page containing a discount block, the pair is ordered full price, sale
   // price; the text classes above remain the preferred and clearer source.
-  const dataPrices = [...text.matchAll(/data-price-final=["'](\d+)["']/gi)]
-    .map((match) => parsePageMoney(match[1], true));
+  const dataPrices = [...text.matchAll(/data-price-final=["'](\d+)["']/gi)].map((match) =>
+    parsePageMoney(match[1], true)
+  );
   if (!Number.isFinite(original) && dataPrices.length >= 2) original = dataPrices[0];
-  if (!Number.isFinite(sale) && dataPrices.length >= 1) sale = dataPrices.length >= 2 ? dataPrices[1] : dataPrices[0];
+  if (!Number.isFinite(sale) && dataPrices.length >= 1)
+    sale = dataPrices.length >= 2 ? dataPrices[1] : dataPrices[0];
 
   // Embedded price_overview data is another copy of the store-page prices and
   // survives when Steam changes the visible HTML classes.
   if (!Number.isFinite(original)) {
-    const initialFormatted = text.match(/(?:initial_formatted|initialFormatted)["']?\s*:\s*["']([^"']+)["']/i)?.[1];
+    const initialFormatted = text.match(
+      /(?:initial_formatted|initialFormatted)["']?\s*:\s*["']([^"']+)["']/i
+    )?.[1];
     const initial = text.match(/(?:["']initial["']|\binitial)\s*:\s*(\d+)/i)?.[1];
     original = initialFormatted ? parsePageMoney(initialFormatted) : parsePageMoney(initial, true);
   }
   if (!Number.isFinite(sale)) {
-    const finalFormatted = text.match(/(?:final_formatted|finalFormatted)["']?\s*:\s*["']([^"']+)["']/i)?.[1];
+    const finalFormatted = text.match(
+      /(?:final_formatted|finalFormatted)["']?\s*:\s*["']([^"']+)["']/i
+    )?.[1];
     const final = text.match(/(?:["']final["']|\bfinal)\s*:\s*(\d+)/i)?.[1];
     sale = finalFormatted ? parsePageMoney(finalFormatted) : parsePageMoney(final, true);
   }
@@ -589,7 +765,7 @@ export function parsePagePrices(html) {
   if (!Number.isFinite(original) && !Number.isFinite(sale)) {
     const plain = classContent(text, "game_purchase_price");
     const price = parsePageMoney(plain);
-    if (Number.isFinite(price)) original = price, sale = price;
+    if (Number.isFinite(price)) ((original = price), (sale = price));
   }
 
   if (!Number.isFinite(original) && !Number.isFinite(sale)) return null;
@@ -598,16 +774,25 @@ export function parsePagePrices(html) {
 
 async function fetchPageCopy(appId, cc, deadline) {
   try {
-    return await request(`https://store.steampowered.com/app/${encodeURIComponent(String(appId || ""))}/?cc=${cc}&l=english`, fetch, true, { deadline });
-  } catch { return null; }
+    return await request(
+      `https://store.steampowered.com/app/${encodeURIComponent(String(appId || ""))}/?cc=${cc}&l=english`,
+      fetch,
+      true,
+      { deadline }
+    );
+  } catch {
+    return null;
+  }
 }
 
 function hasPricePair(prices) {
-  return Boolean(prices)
-    && Number.isFinite(prices.original)
-    && prices.original >= 0
-    && Number.isFinite(prices.sale)
-    && prices.sale >= 0;
+  return (
+    Boolean(prices) &&
+    Number.isFinite(prices.original) &&
+    prices.original >= 0 &&
+    Number.isFinite(prices.sale) &&
+    prices.sale >= 0
+  );
 }
 
 export async function repairSteamPrices(items, pageFetcher = fetchPageCopy, options = {}) {
@@ -622,7 +807,10 @@ export async function repairSteamPrices(items, pageFetcher = fetchPageCopy, opti
       continue;
     }
 
-    if (Date.now() >= deadline) { unresolved++; continue; }
+    if (Date.now() >= deadline) {
+      unresolved++;
+      continue;
+    }
     let page = null;
     let currency = "INR";
     try {
@@ -640,7 +828,10 @@ export async function repairSteamPrices(items, pageFetcher = fetchPageCopy, opti
     }
     // A card with only one price is not trustworthy. Drop it rather than ever
     // writing NaN or inventing the missing value.
-    if (!hasPricePair(page)) { unresolved++; continue; }
+    if (!hasPricePair(page)) {
+      unresolved++;
+      continue;
+    }
 
     const percent = (1 - page.sale / page.original) * 100;
     // The price may have changed since enumeration began. A readable price
@@ -655,7 +846,7 @@ export async function repairSteamPrices(items, pageFetcher = fetchPageCopy, opti
       salePrice: priceString(page.sale),
       priceCurrency: currency,
       description: steamPriceDescription(item.title, discountPercent, currency),
-      needsPagePrice: false
+      needsPagePrice: false,
     };
     repairedItem.isAAA = isAAAItem(repairedItem);
     repairedItem.order = (repairedItem.isAAA ? 40 : 0) + 10;
@@ -675,15 +866,22 @@ export function normalizeSteamSpecials(payload, options = {}) {
   return specials.items
     .map(function (entry) {
       const percent = Number(entry && entry.discount_percent);
-      const appId = String(entry && entry.id || "");
-      if (!eligibleOffer(entry?.name, percent, minDiscount) || !/^\d+$/.test(appId) || !entry.name) return null;
+      const appId = String((entry && entry.id) || "");
+      if (!eligibleOffer(entry?.name, percent, minDiscount) || !/^\d+$/.test(appId) || !entry.name)
+        return null;
       const title = String(entry.name).trim();
       const originalAmount = parseSteamFeedPrice(entry.original_price);
       const feedSaleAmount = parseSteamFeedPrice(entry.final_price ?? entry.discounted_price);
       // A rounded percentage cannot supply the exact missing store price.
       const saleAmount = feedSaleAmount;
       const needsPagePrice = !Number.isFinite(originalAmount) || !Number.isFinite(saleAmount);
-      if (!needsPagePrice && (originalAmount <= 0 || saleAmount <= 0 || !eligibleOffer(title, (1 - saleAmount / originalAmount) * 100, minDiscount))) return null;
+      if (
+        !needsPagePrice &&
+        (originalAmount <= 0 ||
+          saleAmount <= 0 ||
+          !eligibleOffer(title, (1 - saleAmount / originalAmount) * 100, minDiscount))
+      )
+        return null;
       const item = {
         id: `steam-specials-${appId}`,
         source: "steam",
@@ -709,7 +907,7 @@ export function normalizeSteamSpecials(payload, options = {}) {
         hidden: false,
         active: true,
         manualOverride: false,
-        needsPagePrice
+        needsPagePrice,
       };
       // Priority: AAA games and Steam/Epic/Xbox-family stores rise to the top.
       item.isAAA = isAAAItem(item);
@@ -718,7 +916,9 @@ export function normalizeSteamSpecials(payload, options = {}) {
     })
     .filter(Boolean)
     .sort(function (a, b) {
-      return Number(b.discountPercent) - Number(a.discountPercent) || a.title.localeCompare(b.title);
+      return (
+        Number(b.discountPercent) - Number(a.discountPercent) || a.title.localeCompare(b.title)
+      );
     })
     .slice(0, limit);
 }
@@ -755,17 +955,30 @@ export function normalizeCheapSharkDeals(deals, stores, options = {}) {
     const savings = Math.round(Number(deal?.savings));
     const storeID = String(deal?.storeID || "");
     if (!deal?.dealID || !deal?.title || !storeNames.has(storeID)) continue;
-    if (!Number.isFinite(normalPrice) || !Number.isFinite(salePrice) || !Number.isFinite(savings)) continue;
+    if (!Number.isFinite(normalPrice) || !Number.isFinite(salePrice) || !Number.isFinite(savings))
+      continue;
     const calculatedSavings = ((normalPrice - salePrice) / normalPrice) * 100;
-    if (normalPrice <= 0 || salePrice <= 0 || salePrice >= normalPrice || !eligibleOffer(deal.title, savings, minDiscount) || !eligibleOffer(deal.title, calculatedSavings, minDiscount)) continue;
+    if (
+      normalPrice <= 0 ||
+      salePrice <= 0 ||
+      salePrice >= normalPrice ||
+      !eligibleOffer(deal.title, savings, minDiscount) ||
+      !eligibleOffer(deal.title, calculatedSavings, minDiscount)
+    )
+      continue;
 
     const key = `${deal.gameID || deal.title}:${storeID}`;
     const previous = bestByGameAndStore.get(key);
-    if (!previous || Number(deal.savings) > Number(previous.savings)) bestByGameAndStore.set(key, deal);
+    if (!previous || Number(deal.savings) > Number(previous.savings))
+      bestByGameAndStore.set(key, deal);
   }
 
   return [...bestByGameAndStore.values()]
-    .sort((a, b) => Number(b.savings) - Number(a.savings) || Number(b.dealRating || 0) - Number(a.dealRating || 0))
+    .sort(
+      (a, b) =>
+        Number(b.savings) - Number(a.savings) ||
+        Number(b.dealRating || 0) - Number(a.dealRating || 0)
+    )
     .slice(0, limit)
     .map((deal) => {
       const storeID = String(deal.storeID);
@@ -798,7 +1011,7 @@ export function normalizeCheapSharkDeals(deals, stores, options = {}) {
         order: 0,
         hidden: false,
         active: true,
-        manualOverride: false
+        manualOverride: false,
       };
     });
 }
@@ -831,10 +1044,12 @@ export function mergeSource(existingItems, incomingItems, source) {
       ...incoming,
       id: previous?.id || incoming.id,
       image: previous?.image || incoming.image || "",
-      order: Number.isFinite(Number(previous?.order)) ? Number(previous.order) : Number(incoming.order || 0),
+      order: Number.isFinite(Number(previous?.order))
+        ? Number(previous.order)
+        : Number(incoming.order || 0),
       hidden: previous?.hidden === true,
       active: previous?.active !== false && incoming.active !== false,
-      manualOverride: false
+      manualOverride: false,
     });
   }
 
@@ -854,7 +1069,9 @@ export function mergeSource(existingItems, incomingItems, source) {
    1. biggest discount, then 2. preferred source (Steam's own feed beats
    aggregators), then 3. the more complete record (image/endDate). ---- */
 export function normalizeTitleKey(title) {
-  return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  return String(title || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "");
 }
 
 const DEDUPE_SOURCE_RANK = ["steam", "cheapshark", "epic", "gamerpower"];
@@ -867,9 +1084,13 @@ export function dedupeByTitle(items) {
     (item.title ? withTitle : withoutTitle).push(item);
   }
 
-  const byKey = new Map(), unkeyed = [];
+  const byKey = new Map(),
+    unkeyed = [];
   for (const item of withTitle) {
-    if (!normalizeTitleKey(item.title)) { unkeyed.push(item); continue; }
+    if (!normalizeTitleKey(item.title)) {
+      unkeyed.push(item);
+      continue;
+    }
     const key = `${normalizeTitleKey(item.title)}:${item.store || item.sourceStore || ""}:${item.accessKind || ""}`;
     const previous = byKey.get(key);
     byKey.set(key, previous ? betterListing(item, previous) : item);
@@ -908,12 +1129,13 @@ export function stripAutomatedGamerPowerOffers(items) {
    repeat the same title. Editor-overridden cards are always kept safe. */
 export function stripAutomatedFullGamesFromGiveaways(items) {
   return (Array.isArray(items) ? items : []).filter(
-    (item) => !(
-      item &&
-      item.giveawayType === "game" &&
-      item.manualOverride !== true &&
-      (item.source === "gamerpower" || item.source === "epic" || !item.source)
-    )
+    (item) =>
+      !(
+        item &&
+        item.giveawayType === "game" &&
+        item.manualOverride !== true &&
+        (item.source === "gamerpower" || item.source === "epic" || !item.source)
+      )
   );
 }
 
@@ -929,13 +1151,15 @@ export function sortCollection(items) {
 
 export function buildCollectionOutput(existing, items, lastUpdated, currencyConversion) {
   const metadata = Object.fromEntries(
-    Object.entries(existing || {}).filter(([key]) => !["lastUpdated", "currencyConversion", "items"].includes(key))
+    Object.entries(existing || {}).filter(
+      ([key]) => !["lastUpdated", "currencyConversion", "items"].includes(key)
+    )
   );
   return {
     lastUpdated,
     ...(currencyConversion ? { currencyConversion } : {}),
     ...metadata,
-    items: Array.isArray(items) ? items : []
+    items: Array.isArray(items) ? items : [],
   };
 }
 
@@ -947,19 +1171,34 @@ export async function fetchJson(url, label, fetchImpl = fetch, options = {}) {
 // feed preserves unseen rows, but never renews their verified timestamp.
 export function mergeRefresh(existing, result, source, now = Date.now()) {
   if (!result) return existing;
-  const incoming = result.items.filter(item => item.source === source).map(item => ({ ...item, lastVerified: item.lastVerified || new Date(now).toISOString() }));
+  const incoming = result.items
+    .filter((item) => item.source === source)
+    .map((item) => ({ ...item, lastVerified: item.lastVerified || new Date(now).toISOString() }));
   if (result.complete) return mergeSource(existing, incoming, source);
-  const seen = new Set(incoming.map(item => String(item.sourceId)));
-  const retained = existing.filter(item => item.source === source && item.sourceId && !item.manualOverride && !seen.has(String(item.sourceId)));
+  const seen = new Set(incoming.map((item) => String(item.sourceId)));
+  const retained = existing.filter(
+    (item) =>
+      item.source === source &&
+      item.sourceId &&
+      !item.manualOverride &&
+      !seen.has(String(item.sourceId))
+  );
   return mergeSource(existing, incoming, source).concat(retained);
 }
 
 export async function main() {
-  const now = Date.now(), checkedAt = new Date(now).toISOString();
+  const now = Date.now(),
+    checkedAt = new Date(now).toISOString();
   const deadline = now + collectionBudgetMs();
-  console.log(`Collecting available catalogue pages with a ${collectionBudgetMs() / 60000}-minute budget (50–99% offers; 100% free).`);
-  const progress = name => state => console.log(`${name}: ${JSON.stringify(state)}`);
-  const checkpoint = name => fileCheckpoint(resolve(`.listing-sync/${name}.json`), `${name}:50-99-v3:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`);
+  console.log(
+    `Collecting available catalogue pages with a ${collectionBudgetMs() / 60000}-minute budget (50–99% offers; 100% free).`
+  );
+  const progress = (name) => (state) => console.log(`${name}: ${JSON.stringify(state)}`);
+  const checkpoint = (name) =>
+    fileCheckpoint(
+      resolve(`.listing-sync/${name}.json`),
+      `${name}:50-99-v3:${CHEAPSHARK_DEALS_URL}:${CHEAPSHARK_F2P_DEALS_URL}`
+    );
   const status = {};
   async function source(name, fn, validate = () => true) {
     try {
@@ -973,25 +1212,49 @@ export async function main() {
       return null;
     }
   }
-  const [freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all([
-    FREE_GAMES_FILE, OFFERS_FILE, GIVEAWAYS_FILE, FREE_TO_PLAY_FILE, CHANNELS_FILE
-  ].map(readCollection));
+  const [freeGames, offers, giveaways, freeToPlay, channels] = await Promise.all(
+    [FREE_GAMES_FILE, OFFERS_FILE, GIVEAWAYS_FILE, FREE_TO_PLAY_FILE, CHANNELS_FILE].map(
+      readCollection
+    )
+  );
   const held = new Map();
   for (const collection of [freeGames, offers, giveaways, freeToPlay]) {
     held.set(collection, collection.items.filter(isDeferredListing));
-    collection.items = collection.items.filter(item => !isDeferredListing(item));
-    collection.items = collection.items.map(item => item.source && item.source !== "manual" ? { ...item, lastVerified: item.lastVerified || collection.lastUpdated } : item);
+    collection.items = collection.items.filter((item) => !isDeferredListing(item));
+    collection.items = collection.items.map((item) =>
+      item.source && item.source !== "manual"
+        ? { ...item, lastVerified: item.lastVerified || collection.lastUpdated }
+        : item
+    );
   }
   const [entries, stores, steam, epic, rate, f2pDeals, band, search, gog] = await Promise.all([
-    source("gamerpower", () => fetchJson(GAMERPOWER_API_URL, "GamerPower", fetch, { deadline }), Array.isArray),
+    source(
+      "gamerpower",
+      () => fetchJson(GAMERPOWER_API_URL, "GamerPower", fetch, { deadline }),
+      Array.isArray
+    ),
     null, // CheapShark is deferred; retain adapter code without making requests.
-    source("steam", () => fetchJson(STEAM_SPECIALS_URL, "Steam", fetch, { deadline }), data => Array.isArray(data?.specials?.items)),
-    source("epic", () => fetchJson(EPIC_PROMOTIONS_URL, "Epic", fetch, { deadline }), data => Array.isArray(data?.data?.Catalog?.searchStore?.elements)),
-    source("exchange-rate", () => fetchJson(USD_INR_RATE_URL, "Exchange rate", fetch, { deadline })),
+    source(
+      "steam",
+      () => fetchJson(STEAM_SPECIALS_URL, "Steam", fetch, { deadline }),
+      (data) => Array.isArray(data?.specials?.items)
+    ),
+    source(
+      "epic",
+      () => fetchJson(EPIC_PROMOTIONS_URL, "Epic", fetch, { deadline }),
+      (data) => Array.isArray(data?.data?.Catalog?.searchStore?.elements)
+    ),
+    source("exchange-rate", () =>
+      fetchJson(USD_INR_RATE_URL, "Exchange rate", fetch, { deadline })
+    ),
     { ...deferredStatus("cheapshark-f2p"), items: [] },
     { ...deferredStatus("cheapshark"), items: [] },
-    fetchSteamSearch({ deadline, checkpoint: checkpoint("steam-search"), onProgress: progress("steam-search") }),
-    fetchGogPages({ deadline, checkpoint: checkpoint("gog"), onProgress: progress("gog") })
+    fetchSteamSearch({
+      deadline,
+      checkpoint: checkpoint("steam-search"),
+      onProgress: progress("steam-search"),
+    }),
+    fetchGogPages({ deadline, checkpoint: checkpoint("gog"), onProgress: progress("gog") }),
   ]);
   status.cheapshark = deferredStatus("cheapshark");
   status.stores = deferredStatus("stores");
@@ -1000,8 +1263,10 @@ export async function main() {
   status["steam-search"] = { ...search, items: undefined, count: search.items.length, checkedAt };
   status.gog = { ...gog, items: undefined, count: gog.items.length, checkedAt };
 
-  let freeItems = purgeExpiredListings(freeGames.items), offerItems = stripAutomatedGamerPowerOffers(purgeExpiredListings(offers.items));
-  let lootItems = stripAutomatedFullGamesFromGiveaways(purgeExpiredListings(giveaways.items)), f2pItems = freeToPlay.items;
+  let freeItems = purgeExpiredListings(freeGames.items),
+    offerItems = stripAutomatedGamerPowerOffers(purgeExpiredListings(offers.items));
+  let lootItems = stripAutomatedFullGamesFromGiveaways(purgeExpiredListings(giveaways.items)),
+    f2pItems = freeToPlay.items;
   function merge(data, sourceName, free = [], paid = [], loot = []) {
     if (!data) return;
     const complete = data.complete;
@@ -1010,28 +1275,87 @@ export async function main() {
     lootItems = mergeRefresh(lootItems, { items: loot, complete }, sourceName, now);
   }
   if (entries) {
-    const items = entries.filter(entry => entry?.id && entry.title && entry.status !== "Inactive" && (!isoDate(entry.end_date) || Date.parse(isoDate(entry.end_date)) > now)).map(entry => generatedGamerPowerItem(entry));
-    merge({ complete: true }, "gamerpower", items.filter(item => item.giveawayType === "game"), [], items.filter(item => item.giveawayType !== "game"));
+    const items = entries
+      .filter(
+        (entry) =>
+          entry?.id &&
+          entry.title &&
+          entry.status !== "Inactive" &&
+          (!isoDate(entry.end_date) || Date.parse(isoDate(entry.end_date)) > now)
+      )
+      .map((entry) => generatedGamerPowerItem(entry));
+    merge(
+      { complete: true },
+      "gamerpower",
+      items.filter((item) => item.giveawayType === "game"),
+      [],
+      items.filter((item) => item.giveawayType !== "game")
+    );
   }
   if (epic) merge({ complete: true }, "epic", normalizeEpicFreeGames(epic, { now }));
   if (stores) {
     const deals = band.items.concat(f2pDeals.items);
-    const paid = normalizeCheapSharkDeals(deals, stores).map(item => ({ ...item, order: (item.popular ? 100 : 0) + (/steam|epic|gog|ubisoft/i.test(item.store) ? 25 : 0) }));
-    // Zero-price promotions are limited-time claims, not permanently free games.
-    const names = new Map(stores.filter(s => Number(s.isActive) !== 0).map(s => [String(s.storeID), s.storeName]));
-    const free = deals.filter(d => d?.dealID && d.title && d.salePrice !== null && d.salePrice !== "" && Number(d.salePrice) === 0 && Number(d.normalPrice) > 0 && names.has(String(d.storeID))).map(d => ({
-      id: `cheapshark-free-${d.gameID}-${d.storeID}`, lastVerified: d.collectedAt, source: "cheapshark-free", sourceId: `${d.gameID || d.title}:${d.storeID}`, title: d.title, image: d.thumb || "", store: names.get(String(d.storeID)), url: directStoreUrl(d.storeID, names.get(String(d.storeID)), d.title), accessKind: "free-to-keep", giveawayType: "game", date: unixDate(d.lastChange), endDate: "", originalPrice: Number(d.normalPrice).toFixed(2), salePrice: "0.00", priceCurrency: "USD", active: true
+    const paid = normalizeCheapSharkDeals(deals, stores).map((item) => ({
+      ...item,
+      order: (item.popular ? 100 : 0) + (/steam|epic|gog|ubisoft/i.test(item.store) ? 25 : 0),
     }));
+    // Zero-price promotions are limited-time claims, not permanently free games.
+    const names = new Map(
+      stores.filter((s) => Number(s.isActive) !== 0).map((s) => [String(s.storeID), s.storeName])
+    );
+    const free = deals
+      .filter(
+        (d) =>
+          d?.dealID &&
+          d.title &&
+          d.salePrice !== null &&
+          d.salePrice !== "" &&
+          Number(d.salePrice) === 0 &&
+          Number(d.normalPrice) > 0 &&
+          names.has(String(d.storeID))
+      )
+      .map((d) => ({
+        id: `cheapshark-free-${d.gameID}-${d.storeID}`,
+        lastVerified: d.collectedAt,
+        source: "cheapshark-free",
+        sourceId: `${d.gameID || d.title}:${d.storeID}`,
+        title: d.title,
+        image: d.thumb || "",
+        store: names.get(String(d.storeID)),
+        url: directStoreUrl(d.storeID, names.get(String(d.storeID)), d.title),
+        accessKind: "free-to-keep",
+        giveawayType: "game",
+        date: unixDate(d.lastChange),
+        endDate: "",
+        originalPrice: Number(d.normalPrice).toFixed(2),
+        salePrice: "0.00",
+        priceCurrency: "USD",
+        active: true,
+      }));
     merge(status.cheapshark, "cheapshark", [], paid);
     merge(status.cheapshark, "cheapshark-free", free);
-    if (f2pDeals) f2pItems = mergeRefresh(f2pItems, { complete: f2pDeals.complete, items: applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals.items, stores)) }, "cheapshark", now);
+    if (f2pDeals)
+      f2pItems = mergeRefresh(
+        f2pItems,
+        {
+          complete: f2pDeals.complete,
+          items: applyLaunchGate(normalizeCheapSharkFreeGames(f2pDeals.items, stores)),
+        },
+        "cheapshark",
+        now
+      );
   }
   if (steam) {
     const normalized = normalizeSteamSpecials(steam);
     const repaired = await repairSteamPrices(normalized, undefined, { deadline });
     status.steam.unresolvedPrices = repaired.unresolved;
     status.steam.complete = repaired.unresolved === 0;
-    merge({ complete: repaired.unresolved === 0 }, "steam", [], repaired.items.filter(item => !item.endDate || Date.parse(item.endDate) > now));
+    merge(
+      { complete: repaired.unresolved === 0 },
+      "steam",
+      [],
+      repaired.items.filter((item) => !item.endDate || Date.parse(item.endDate) > now)
+    );
     merge({ complete: true }, "steam-free", normalizeSteamFree(steam, now));
   }
   const steamRows = steamSearchListings(search.items, now);
@@ -1041,37 +1365,113 @@ export async function main() {
 
   // No 40-game sample: inspect every discovered Steam app while budget remains.
   // The cursor/checked IDs are cached so the next run can reach an unfinished tail.
-  const candidates = [...normalizeSteamSpecials(steam), ...search.items.filter(item => !item.unsupported)];
+  const candidates = [
+    ...normalizeSteamSpecials(steam),
+    ...search.items.filter((item) => !item.unsupported),
+  ];
   if (candidates.length) {
-    const trials = await checkSteamTrials(candidates, { deadline, checkpoint: checkpoint("steam-trials"), onProgress: progress("steam-trials") });
-    const checked = new Set(trials.checkedIds), found = new Set(trials.items.map(item => item.sourceId));
-    freeItems = freeItems.filter(item => item.source !== "steam-weekend" || item.manualOverride || !checked.has(item.sourceId) || found.has(item.sourceId));
+    const trials = await checkSteamTrials(candidates, {
+      deadline,
+      checkpoint: checkpoint("steam-trials"),
+      onProgress: progress("steam-trials"),
+    });
+    const checked = new Set(trials.checkedIds),
+      found = new Set(trials.items.map((item) => item.sourceId));
+    freeItems = freeItems.filter(
+      (item) =>
+        item.source !== "steam-weekend" ||
+        item.manualOverride ||
+        !checked.has(item.sourceId) ||
+        found.has(item.sourceId)
+    );
     merge({ complete: false }, "steam-weekend", trials.items);
-    status["steam-weekend"] = { ...trials, items: undefined, checkedIds: undefined, count: trials.items.length, checkedAt, note: "Checks discovered Steam apps; no exhaustive official trial feed is available" };
+    status["steam-weekend"] = {
+      ...trials,
+      items: undefined,
+      checkedIds: undefined,
+      count: trials.items.length,
+      checkedAt,
+      note: "Checks discovered Steam apps; no exhaustive official trial feed is available",
+    };
   }
-  f2pItems = mergeRefresh(f2pItems, { complete: true, items: applyLaunchGate(curatedAlwaysFreeGames()) }, "curated-f2p", now);
-  const conversion = [normalizeCurrencyConversion(rate), ...[freeGames, offers, giveaways, freeToPlay].map(c => normalizeCurrencyConversion(c.currencyConversion))].filter(Boolean).sort((a, b) => b.date.localeCompare(a.date))[0];
+  f2pItems = mergeRefresh(
+    f2pItems,
+    { complete: true, items: applyLaunchGate(curatedAlwaysFreeGames()) },
+    "curated-f2p",
+    now
+  );
+  const conversion = [
+    normalizeCurrencyConversion(rate),
+    ...[freeGames, offers, giveaways, freeToPlay].map((c) =>
+      normalizeCurrencyConversion(c.currencyConversion)
+    ),
+  ]
+    .filter(Boolean)
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
   // If every listing source failed, leave files and timestamps untouched.
-  if (!entries && !epic && !steam && !band.complete && !band.items.length && !f2pDeals.complete && !f2pDeals.items.length && !search.complete && !search.items.length && !gog.complete && !gog.items.length) {
+  if (
+    !entries &&
+    !epic &&
+    !steam &&
+    !band.complete &&
+    !band.items.length &&
+    !f2pDeals.complete &&
+    !f2pDeals.items.length &&
+    !search.complete &&
+    !search.items.length &&
+    !gog.complete &&
+    !gog.items.length
+  ) {
     console.error(JSON.stringify({ sources: status }, null, 2));
     throw new Error("All listing sources failed; existing files were not changed");
   }
-  offerItems = offerItems.filter(item => item.manualOverride || item.source === "manual" || !item.source || eligibleOffer(item.title, Number(item.discountPercent)));
-  for (const [file, previous, items] of [[FREE_GAMES_FILE, freeGames, freeItems], [OFFERS_FILE, offers, offerItems], [GIVEAWAYS_FILE, giveaways, lootItems], [FREE_TO_PLAY_FILE, freeToPlay, f2pItems]]) {
-    const result = buildCollectionOutput(previous, sortCollection(dedupeByTitle(items)), checkedAt, conversion);
+  offerItems = offerItems.filter(
+    (item) =>
+      item.manualOverride ||
+      item.source === "manual" ||
+      !item.source ||
+      eligibleOffer(item.title, Number(item.discountPercent))
+  );
+  for (const [file, previous, items] of [
+    [FREE_GAMES_FILE, freeGames, freeItems],
+    [OFFERS_FILE, offers, offerItems],
+    [GIVEAWAYS_FILE, giveaways, lootItems],
+    [FREE_TO_PLAY_FILE, freeToPlay, f2pItems],
+  ]) {
+    const result = buildCollectionOutput(
+      previous,
+      sortCollection(dedupeByTitle(items)),
+      checkedAt,
+      conversion
+    );
     // Archived/deferred records are preserved byte-for-byte as objects, outside
     // active deduplication and expiry filtering. Public rendering excludes them.
     result.items.push(...held.get(previous));
     result.sourceStatus = status;
-    result.collectionRun = { startedAt: checkedAt, finishedAt: new Date().toISOString(), budgetMinutes: collectionBudgetMs() / 60000, minimumOfferDiscount: 50 };
+    result.collectionRun = {
+      startedAt: checkedAt,
+      finishedAt: new Date().toISOString(),
+      budgetMinutes: collectionBudgetMs() / 60000,
+      minimumOfferDiscount: 50,
+    };
     await writeFile(file, JSON.stringify(result, null, 2) + "\n");
   }
   try {
-    if (Date.now() >= deadline) throw new Error("Skipped optional research videos to keep the collection within its time budget");
+    if (Date.now() >= deadline)
+      throw new Error(
+        "Skipped optional research videos to keep the collection within its time budget"
+      );
     const videos = await collectChannelVideos(channels.items, fetch, { deadline });
-    await writeFile(CHANNELS_FILE, JSON.stringify({ ...channels, lastUpdated: checkedAt, videos }, null, 2) + "\n");
-  } catch (error) { console.warn(`Research videos: ${error.message}`); }
-  console.log(JSON.stringify({ free: freeItems.length, offers: offerItems.length, sources: status }, null, 2));
+    await writeFile(
+      CHANNELS_FILE,
+      JSON.stringify({ ...channels, lastUpdated: checkedAt, videos }, null, 2) + "\n"
+    );
+  } catch (error) {
+    console.warn(`Research videos: ${error.message}`);
+  }
+  console.log(
+    JSON.stringify({ free: freeItems.length, offers: offerItems.length, sources: status }, null, 2)
+  );
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
