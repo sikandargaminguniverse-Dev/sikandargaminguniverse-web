@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-01T19:09:33.972Z",
+  "lastUpdated": "2026-11-01T22:55:15.305Z",
   "items": [
+    {
+      "id": "youtube-vT7YQLyByqI",
+      "source": "youtube",
+      "sourceId": "vT7YQLyByqI",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-01T07:24:57.009Z",
+      "url": "https://www.youtube.com/watch?v=vT7YQLyByqI",
+      "type": "long",
+      "date": "2026-11-01T22:38:36+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/vT7YQLyByqI/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-U5NePSjWjRY",
+      "source": "youtube",
+      "sourceId": "U5NePSjWjRY",
+      "title": "Sorry 🙂🙏🏻Day 2/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/U5NePSjWjRY",
+      "type": "short",
+      "date": "2026-11-01T19:14:56+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/U5NePSjWjRY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-VvdT_DyAwcw",
       "source": "youtube",
@@ -21,7 +49,7 @@
       "sourceId": "Cc4hDulzDso",
       "title": "Maxing Out in Blox Fruits !!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-01T19:09:27.856Z",
+      "liveCheckedAt": "2026-11-01T22:55:05.434Z",
       "url": "https://www.youtube.com/watch?v=Cc4hDulzDso",
       "type": "long",
       "date": "2026-11-01T13:23:00+00:00",
@@ -47,27 +75,12 @@
       "id": "youtube-pXs1mIg6Zcs",
       "source": "youtube",
       "sourceId": "pXs1mIg6Zcs",
-      "title": "Road to Monetization Day 1/60🔥",
+      "title": "Day 1/60 of Road to Monetization 🔥",
       "url": "https://www.youtube.com/shorts/pXs1mIg6Zcs",
       "type": "short",
       "date": "2026-10-31T16:40:33+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/pXs1mIg6Zcs/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-vT7YQLyByqI",
-      "source": "youtube",
-      "sourceId": "vT7YQLyByqI",
-      "title": "Maxing Out in Blox Fruits !!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-01T07:24:57.009Z",
-      "url": "https://www.youtube.com/watch?v=vT7YQLyByqI",
-      "type": "long",
-      "date": "2026-10-31T16:33:22+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/vT7YQLyByqI/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2219,7 +2232,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-01T19:09:33.972Z",
+    "checkedAt": "2026-11-01T22:55:15.306Z",
     "checked": 31,
     "unavailable": 30
   }
