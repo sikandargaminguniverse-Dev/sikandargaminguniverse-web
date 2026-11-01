@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-01T07:25:08.384Z",
+  "lastUpdated": "2026-11-01T14:28:04.596Z",
   "items": [
+    {
+      "id": "youtube-Cc4hDulzDso",
+      "source": "youtube",
+      "sourceId": "Cc4hDulzDso",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "url": "https://www.youtube.com/watch?v=Cc4hDulzDso",
+      "type": "long",
+      "date": "2026-11-01T13:23:00+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/Cc4hDulzDso/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-01T14:27:57.655Z"
+    },
+    {
+      "id": "youtube-VvdT_DyAwcw",
+      "source": "youtube",
+      "sourceId": "VvdT_DyAwcw",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "url": "https://www.youtube.com/watch?v=VvdT_DyAwcw",
+      "type": "long",
+      "date": "2026-11-01T09:51:14+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/VvdT_DyAwcw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-2dAX-F2D0aE",
       "source": "youtube",
@@ -32,16 +60,16 @@
       "id": "youtube-vT7YQLyByqI",
       "source": "youtube",
       "sourceId": "vT7YQLyByqI",
-      "title": "Admin Abuse in Blox Fruits !!!",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-01T07:24:57.009Z",
       "url": "https://www.youtube.com/watch?v=vT7YQLyByqI",
       "type": "long",
       "date": "2026-10-31T16:33:22+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/vT7YQLyByqI/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-01T07:24:57.009Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-AcR9XfYwTgE",
@@ -2191,8 +2219,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-01T07:25:08.384Z",
+    "checkedAt": "2026-11-01T14:28:04.596Z",
     "checked": 31,
-    "unavailable": 29
+    "unavailable": 30
   }
 }
