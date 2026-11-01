@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-10-13T09:27:12.858Z",
+  "lastUpdated": "2026-11-01T09:17:24.891Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 95.97,
-    "date": "2026-10-13",
+    "rate": 95.11,
+    "date": "2026-11-01",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "gamerpower": {
-      "complete": true,
-      "checkedAt": "2026-10-13T09:27:12.858Z"
-    },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-10-13T09:27:12.858Z",
+      "checkedAt": "2026-11-01T09:17:24.891Z",
       "unresolvedPrices": 0
-    },
-    "epic": {
-      "complete": true,
-      "checkedAt": "2026-10-13T09:27:12.858Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-10-13T09:27:12.858Z"
+      "checkedAt": "2026-11-01T09:17:24.891Z"
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-11-01T09:17:24.891Z"
+    },
+    "epic": {
+      "complete": true,
+      "checkedAt": "2026-11-01T09:17:24.891Z"
     },
     "cheapshark": {
       "complete": false,
@@ -55,67 +55,62 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": false,
-      "error": "Source repeated a page",
-      "pagesFetched": 205,
-      "pagesCollected": 205,
-      "received": 10250,
-      "total": 10274,
+      "complete": true,
+      "pagesFetched": 260,
+      "pagesCollected": 260,
+      "received": 12999,
+      "total": 12999,
       "resumed": false,
-      "cycleStartedAt": "2026-10-13T09:27:12.975Z",
-      "nextPage": 205,
-      "nextOffset": 10250,
-      "count": 9746,
-      "checkedAt": "2026-10-13T09:27:12.858Z"
+      "cycleStartedAt": "2026-11-01T09:17:24.977Z",
+      "count": 12606,
+      "checkedAt": "2026-11-01T09:17:24.891Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 75,
-      "pagesCollected": 75,
-      "received": 3578,
-      "total": 3578,
+      "pagesFetched": 87,
+      "pagesCollected": 87,
+      "received": 4153,
+      "total": 4153,
       "resumed": false,
-      "cycleStartedAt": "2026-10-13T09:27:12.978Z",
-      "count": 3578,
-      "checkedAt": "2026-10-13T09:27:12.858Z"
+      "cycleStartedAt": "2026-11-01T09:17:24.978Z",
+      "count": 4153,
+      "checkedAt": "2026-11-01T09:17:24.891Z"
     },
     "steam-weekend": {
-      "complete": false,
-      "candidates": 9717,
-      "inspectedThisRun": 9716,
-      "remaining": 1,
+      "complete": true,
+      "candidates": 12567,
+      "inspectedThisRun": 12567,
+      "remaining": 0,
       "resumed": false,
-      "cycleStartedAt": "2026-10-13T09:36:16.092Z",
-      "errors": [
-        "376282: Steam app page could not be verified"
-      ],
+      "cycleStartedAt": "2026-11-01T09:28:57.871Z",
+      "errors": [],
       "count": 0,
-      "checkedAt": "2026-10-13T09:27:12.858Z",
+      "checkedAt": "2026-11-01T09:17:24.891Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-10-13T09:27:12.858Z",
-    "finishedAt": "2026-10-13T09:56:08.412Z",
+    "startedAt": "2026-11-01T09:17:24.891Z",
+    "finishedAt": "2026-11-01T09:55:52.987Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
     {
-      "id": "gamerpower-3812",
+      "id": "gamerpower-1546",
       "source": "gamerpower",
-      "sourceId": "3812",
+      "sourceId": "1546",
       "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6acd146463f85.jpg",
-      "title": "Vaultbreakers Starter Pack Key Giveaway",
-      "description": "Claim your free Vaultbreakers Starter Pack Key and unlock several in-game items for Vaultbreakers including 2000 Gold, 100 Legacy, Healing Potions and more!",
-      "url": "https://www.gamerpower.com/open/vaultbreakers-starter-pack-key-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/62ab8480b0e8f.jpg",
+      "title": "Dead by Daylight 100k Bloodpoints Key Giveaway",
+      "description": "Grab your free Dead by Daylight 100k Bloodpoints Key and unlock 100.000 Bloodpoints (in-game currency)! Please note that 10 ARP (Arena Rewards Points) are required to claim this key.",
+      "url": "https://www.gamerpower.com/open/dead-by-daylight-100k-bloodpoints-key-giveaway",
       "giveawayType": "in-game",
       "platform": "PC",
       "store": "",
       "sourceStore": "",
-      "date": "2026-10-12T13:09:56.000Z",
-      "endDate": "",
+      "date": "2026-10-30T14:26:20.000Z",
+      "endDate": "2026-12-31T23:59:59.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "",
       "salePrice": "",
@@ -126,50 +121,23 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
-      "id": "gamerpower-3811",
+      "id": "gamerpower-3831",
       "source": "gamerpower",
-      "sourceId": "3811",
-      "sourceType": "Early Access",
-      "image": "https://www.gamerpower.com/offers/1b/6ac9440c420f8.jpg",
-      "title": "Meltdown Playtest Steam Key Giveaway",
-      "description": "Claim free Steam keys for Meltdown (playtest)! The playtest will run from Oct 9 - 16.",
-      "url": "https://www.gamerpower.com/open/meltdown-playtest-steam-key-giveaway",
-      "giveawayType": "other",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-10-09T15:44:12.000Z",
-      "endDate": "2026-10-16T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Early Access",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
-    },
-    {
-      "id": "gamerpower-3805",
-      "source": "gamerpower",
-      "sourceId": "3805",
+      "sourceId": "3831",
       "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6ac77cb55089f.jpg",
-      "title": "Gear.Club Unlimited 3 - Gear.Club Signature Pack Steam Giveaway",
-      "description": "Score Gear.Club Unlimited 3 - Gear.Club Signature Pack (DLC) for free via Steam until until October 22. Please note the base game is required to enjoy this DLC content.",
-      "url": "https://www.gamerpower.com/open/gear-club-unlimited-3-gear-club-signature-pack-steam-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/6ae34f8e4b036.jpg",
+      "title": "Hunting Simulator 3 - Classic American Hunter Pack (Steam) Giveaway",
+      "description": "Score Hunting Simulator 3 - Classic American Hunter Pack (DLC) for free on Steam! Please note the base game is required to enjoy this content DLC.",
+      "url": "https://www.gamerpower.com/open/hunting-simulator-3-classic-american-hunter-pack-steam-giveaway",
       "giveawayType": "in-game",
       "platform": "PC, Steam",
       "store": "Steam",
       "sourceStore": "Steam",
-      "date": "2026-10-08T07:21:25.000Z",
-      "endDate": "2026-10-22T23:59:00.000Z",
+      "date": "2026-10-29T09:52:14.000Z",
+      "endDate": "2026-11-12T23:59:00.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "4.99",
       "salePrice": "0.00",
@@ -180,7 +148,115 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
+    },
+    {
+      "id": "gamerpower-3826",
+      "source": "gamerpower",
+      "sourceId": "3826",
+      "sourceType": "DLC",
+      "image": "https://www.gamerpower.com/offers/1b/6adf8f9e94cd7.jpg",
+      "title": "V Rising - Haunted Nights Castle Pack (Steam) Giveaway",
+      "description": "Claim V Rising - Haunted Nights Castle Pack (DLC) for free via Steam until November 2! Please note the base game is required to enjoy this content DLC.",
+      "url": "https://www.gamerpower.com/open/v-rising-haunted-nights-castle-pack-steam-giveaway",
+      "giveawayType": "in-game",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-10-26T13:36:30.000Z",
+      "endDate": "2026-11-02T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "",
+      "salePrice": "",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "DLC",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-01T09:17:24.891Z"
+    },
+    {
+      "id": "gamerpower-3819",
+      "source": "gamerpower",
+      "sourceId": "3819",
+      "sourceType": "Early Access",
+      "image": "https://www.gamerpower.com/offers/1b/6ad23bbd018d3.jpg",
+      "title": "Fathom Reach Playtest Steam Key Giveaway",
+      "description": "Claim your free Fathom Reach Playtest Steam Key and join the playtest!",
+      "url": "https://www.gamerpower.com/open/fathom-reach-playtest-steam-key-giveaway",
+      "giveawayType": "other",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-10-16T10:59:09.000Z",
+      "endDate": "2026-11-03T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "",
+      "salePrice": "",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Early Access",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-01T09:17:24.891Z"
+    },
+    {
+      "id": "gamerpower-3815",
+      "source": "gamerpower",
+      "sourceId": "3815",
+      "sourceType": "DLC",
+      "image": "https://www.gamerpower.com/offers/1b/wot-halloween.jpg",
+      "title": "World of Tanks: Halloween Gift Packs",
+      "description": "Halloween is here! Log in or register to World of Tanks and unlock a premium tier tank, plus more in-game goodies!\r\n\r\nNew players:\r\n- Großtraktor – Krupp, a Premium Tier III German medium tank\r\n- 3,000,000 credits\r\n- 45 days of WoT Premium Account\r\n- Up to 210 Missions for ×5 XP for logging in\r\n\r\nReturning players (60+ days away):\r\n- 4 Halloween-themed Commanders with enough Crew XP for 2 perks\r\n- The Obsidian, a Premium Tier VIII Soviet medium tank, to rent for 30 days\r\n- 2D style “Dark Knight”\r\n- 100 Decryption Keys\r\n",
+      "url": "https://www.gamerpower.com/open/world-of-tanks-halloween-gift-packs",
+      "giveawayType": "in-game",
+      "platform": "PC",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-10-15T08:02:50.000Z",
+      "endDate": "2026-11-02T23:59:59.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "",
+      "salePrice": "",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "DLC",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-01T09:17:24.891Z"
+    },
+    {
+      "id": "gamerpower-3814",
+      "source": "gamerpower",
+      "sourceId": "3814",
+      "sourceType": "DLC",
+      "image": "https://www.gamerpower.com/offers/1b/6acfc46e08a35.jpg",
+      "title": "Dungeons And Dragons Online: Bigby’s Better Gift Coupon Code",
+      "description": "Dungeons And Dragons Online Bigby’s Better Gift code is available until November 10, for all players! The code unlocks content packs, adventure packs, new character types, and much more. Enter BIGBYISBETTER within the “redeem coupon” area of the DDO in-game store!\n\nCODE: BIGBYISBETTER",
+      "url": "https://www.gamerpower.com/open/dungeons-and-dragons-online-bigby-s-better-gift-coupon-code",
+      "giveawayType": "in-game",
+      "platform": "PC",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-10-14T14:05:34.000Z",
+      "endDate": "2026-11-10T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "",
+      "salePrice": "",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "DLC",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3803",
@@ -207,7 +283,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3802",
@@ -234,88 +310,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
-    },
-    {
-      "id": "gamerpower-3800",
-      "source": "gamerpower",
-      "sourceId": "3800",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6abec7b87ff09.jpg",
-      "title": "Rotwood: Drakin Armoury Pack (Steam) Giveaway",
-      "description": "Score Rotwood: Drakin Armoury Pack (DLC) for free via Steam! Each pack unlocks new playable species, new weapon powers and much more! Please note the base game is required to enjoy this DLC content.",
-      "url": "https://www.gamerpower.com/open/rotwood-drakin-armoury-pack-steam-giveaway",
-      "giveawayType": "in-game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-10-01T16:51:04.000Z",
-      "endDate": "2026-10-15T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
-    },
-    {
-      "id": "gamerpower-3796",
-      "source": "gamerpower",
-      "sourceId": "3796",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6abe621aa0493.jpg",
-      "title": "MXGP 26 - Scrubdesignz Liveries (Steam) Giveaway",
-      "description": "Claim your free MXGP 26 - Scrubdesignz Liveries (DLC) via Steam! Please note the base game is required to enjoy this DLC content.",
-      "url": "https://www.gamerpower.com/open/mxgp-26-scrubdesignz-liveries-steam-giveaway",
-      "giveawayType": "in-game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-10-01T09:37:30.000Z",
-      "endDate": "2026-10-15T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
-    },
-    {
-      "id": "gamerpower-3795",
-      "source": "gamerpower",
-      "sourceId": "3795",
-      "sourceType": "Early Access",
-      "image": "https://www.gamerpower.com/offers/1b/nobrakesclub.jpg",
-      "title": "No Brakes Club Playtest Steam Key Giveaway",
-      "description": "Coffee Beans Dev is teaming up with our sister site DungeonLoot, to give away Steam playtest keys for No Brakes Club!\n\nBe among the first to try this retro multiplayer platformer. Claim your key now before it’s too late, the playtest ends October 18th!\n\nIf you enjoy the game, don’t forget to wishlist it on Steam!",
-      "url": "https://www.gamerpower.com/open/no-brakes-club-playtest-steam-keys",
-      "giveawayType": "other",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-09-30T11:42:13.000Z",
-      "endDate": "2026-10-18T23:59:59.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Early Access",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3793",
@@ -342,7 +337,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3789",
@@ -369,7 +364,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3785",
@@ -396,34 +391,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
-    },
-    {
-      "id": "gamerpower-3783",
-      "source": "gamerpower",
-      "sourceId": "3783",
-      "sourceType": "DLC",
-      "image": "https://www.gamerpower.com/offers/1b/6aac1bff56c85.jpg",
-      "title": "Aniimo Gift Pack Key Giveaway",
-      "description": "Claim your free Aniimo Gift Pack Key and unlock 66,666 Credits, 6 Aniipod Pros, and 6 Growth Flowers. Please note that this giveaway requires 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP for free every day simply by logging into the website.",
-      "url": "https://www.gamerpower.com/open/aniimo-gift-pack-key-giveaway",
-      "giveawayType": "in-game",
-      "platform": "PC, Playstation 5, Xbox Series X|S, Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-09-17T12:57:35.000Z",
-      "endDate": "2026-10-30T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "DLC",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3728",
@@ -450,7 +418,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3719",
@@ -477,7 +445,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3718",
@@ -504,7 +472,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3704",
@@ -531,7 +499,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3691",
@@ -558,7 +526,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3675",
@@ -585,7 +553,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3656",
@@ -612,7 +580,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3624",
@@ -639,7 +607,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1920",
@@ -666,7 +634,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3592",
@@ -693,7 +661,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3584",
@@ -720,7 +688,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3582",
@@ -747,7 +715,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3568",
@@ -774,7 +742,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3513",
@@ -801,7 +769,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3508",
@@ -828,7 +796,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3488",
@@ -855,7 +823,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3489",
@@ -882,7 +850,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3486",
@@ -909,7 +877,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3482",
@@ -936,7 +904,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3475",
@@ -963,7 +931,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3408",
@@ -990,7 +958,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3398",
@@ -1017,7 +985,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3373",
@@ -1044,7 +1012,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3321",
@@ -1071,7 +1039,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3145",
@@ -1098,7 +1066,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3293",
@@ -1125,7 +1093,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2856",
@@ -1152,7 +1120,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3144",
@@ -1179,7 +1147,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3112",
@@ -1206,7 +1174,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-3086",
@@ -1233,7 +1201,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2965",
@@ -1260,7 +1228,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2823",
@@ -1287,7 +1255,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2875",
@@ -1314,7 +1282,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2871",
@@ -1341,7 +1309,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2835",
@@ -1368,7 +1336,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2817",
@@ -1395,7 +1363,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2734",
@@ -1422,7 +1390,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2733",
@@ -1449,7 +1417,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2394",
@@ -1476,7 +1444,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2646",
@@ -1503,7 +1471,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2527",
@@ -1530,7 +1498,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2509",
@@ -1557,7 +1525,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2485",
@@ -1584,7 +1552,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2456",
@@ -1611,7 +1579,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2447",
@@ -1638,7 +1606,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2409",
@@ -1665,7 +1633,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2341",
@@ -1692,7 +1660,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-2318",
@@ -1719,7 +1687,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1890",
@@ -1746,7 +1714,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1812",
@@ -1773,7 +1741,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1599",
@@ -1800,7 +1768,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1531",
@@ -1827,7 +1795,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1498",
@@ -1854,7 +1822,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1268",
@@ -1881,7 +1849,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1266",
@@ -1908,7 +1876,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1262",
@@ -1935,7 +1903,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1231",
@@ -1962,7 +1930,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1130",
@@ -1989,7 +1957,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-1106",
@@ -2016,7 +1984,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-988",
@@ -2043,7 +2011,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-868",
@@ -2070,7 +2038,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-785",
@@ -2097,7 +2065,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-14",
@@ -2124,7 +2092,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-555",
@@ -2151,7 +2119,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-457",
@@ -2178,7 +2146,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-383",
@@ -2205,7 +2173,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-157",
@@ -2232,7 +2200,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-40",
@@ -2259,7 +2227,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-16",
@@ -2286,7 +2254,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-152",
@@ -2313,7 +2281,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-42",
@@ -2340,7 +2308,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-9",
@@ -2367,7 +2335,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-7",
@@ -2376,7 +2344,7 @@
       "sourceType": "DLC",
       "image": "https://www.gamerpower.com/offers/1b/5ec5099cc1698.jpg",
       "title": "Destiny 2: Free Emblem Codes",
-      "description": "Score free in-game Emblems for Destiny 2! You just need to redeem the codes bellow. Best of all, it&#39;s free! If anyone knows other Emblem codes, please feel free to share them! Please note that emblem codes probably have an expiration date, and will not work once expired\r\n\r\n    X9FGMAH6D\r\n    XFV-KHP-N97\r\n    A7LFYC44X\r\n    JDT-NLC-JKM\r\n    N3LXN6PXF\r\n    7CP-94V-LFP\r\n    FJ9-LAM-67F\r\n    7F9-767-F74\r\n    X4C-FGX-MX3\r\n    JD7-4CM-HJG\r\n    JNX-DMH-XLA\r\n    3VF-LGC-RLX",
+      "description": "Score free in-game Emblems for Destiny 2! You just need to redeem the codes bellow. Best of all, it's free! If anyone knows other Emblem codes, please feel free to share them! Please note that emblem codes probably have an expiration date, and will not work once expired\r\n\r\n    X9FGMAH6D\r\n    XFV-KHP-N97\r\n    A7LFYC44X\r\n    JDT-NLC-JKM\r\n    N3LXN6PXF\r\n    7CP-94V-LFP\r\n    FJ9-LAM-67F\r\n    7F9-767-F74\r\n    X4C-FGX-MX3\r\n    JD7-4CM-HJG\r\n    JNX-DMH-XLA\r\n    3VF-LGC-RLX",
       "url": "https://www.gamerpower.com/open/destiny-2-free-emblem-codes",
       "giveawayType": "in-game",
       "platform": "PC, Playstation 4, Xbox One",
@@ -2394,7 +2362,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-6",
@@ -2421,7 +2389,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     },
     {
       "id": "gamerpower-5",
@@ -2448,7 +2416,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-10-13T09:27:12.858Z"
+      "lastVerified": "2026-11-01T09:17:24.891Z"
     }
   ]
 }
