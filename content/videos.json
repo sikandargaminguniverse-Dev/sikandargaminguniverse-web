@@ -1,7 +1,48 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-02T09:41:54.754Z",
+  "lastUpdated": "2026-11-02T19:50:37.775Z",
   "items": [
+    {
+      "id": "youtube-zZ-zA0UeDI0",
+      "source": "youtube",
+      "sourceId": "zZ-zA0UeDI0",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "url": "https://www.youtube.com/watch?v=zZ-zA0UeDI0",
+      "type": "long",
+      "date": "2026-11-02T15:12:46+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/zZ-zA0UeDI0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-02T19:50:27.904Z"
+    },
+    {
+      "id": "youtube-EVpHORgrLS4",
+      "source": "youtube",
+      "sourceId": "EVpHORgrLS4",
+      "title": "Day 3/60 on the Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/EVpHORgrLS4",
+      "type": "short",
+      "date": "2026-11-02T13:10:11+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/EVpHORgrLS4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-YmgB3_iiUv4",
+      "source": "youtube",
+      "sourceId": "YmgB3_iiUv4",
+      "title": "I Hatched 10 Eggs in Ride a Pet and You Won't Believe What I Got!",
+      "url": "https://www.youtube.com/watch?v=YmgB3_iiUv4",
+      "type": "long",
+      "date": "2026-11-02T13:00:25+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/YmgB3_iiUv4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-vT7YQLyByqI",
       "source": "youtube",
@@ -2232,7 +2273,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-02T09:41:54.754Z",
+    "checkedAt": "2026-11-02T19:50:37.775Z",
     "checked": 31,
     "unavailable": 30
   }
