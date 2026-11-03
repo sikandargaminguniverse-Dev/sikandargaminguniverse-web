@@ -1,21 +1,34 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-03T16:38:30.283Z",
+  "lastUpdated": "2026-11-03T22:04:25.980Z",
   "items": [
+    {
+      "id": "youtube-cxPsarCM2n0",
+      "source": "youtube",
+      "sourceId": "cxPsarCM2n0",
+      "title": "Day 4/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/cxPsarCM2n0",
+      "type": "short",
+      "date": "2026-11-03T19:35:54+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/cxPsarCM2n0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-CfoNxC6-5Us",
       "source": "youtube",
       "sourceId": "CfoNxC6-5Us",
       "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-03T22:04:15.802Z",
       "url": "https://www.youtube.com/watch?v=CfoNxC6-5Us",
       "type": "long",
       "date": "2026-11-03T14:37:34+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/CfoNxC6-5Us/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-03T16:38:21.377Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-8YlsO2GUqv8",
@@ -2301,7 +2314,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-03T16:38:30.283Z",
+    "checkedAt": "2026-11-03T22:04:25.981Z",
     "checked": 32,
     "unavailable": 31
   }
