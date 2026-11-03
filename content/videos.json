@@ -1,12 +1,27 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-03T08:47:16.038Z",
+  "lastUpdated": "2026-11-03T16:38:30.283Z",
   "items": [
+    {
+      "id": "youtube-CfoNxC6-5Us",
+      "source": "youtube",
+      "sourceId": "CfoNxC6-5Us",
+      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "url": "https://www.youtube.com/watch?v=CfoNxC6-5Us",
+      "type": "long",
+      "date": "2026-11-03T14:37:34+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/CfoNxC6-5Us/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-03T16:38:21.377Z"
+    },
     {
       "id": "youtube-8YlsO2GUqv8",
       "source": "youtube",
       "sourceId": "8YlsO2GUqv8",
-      "title": "Maxing Out in Blox Fruits !!!",
+      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
       "url": "https://www.youtube.com/watch?v=8YlsO2GUqv8",
       "type": "long",
       "date": "2026-11-03T08:14:47+00:00",
@@ -2286,8 +2301,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-03T08:47:16.038Z",
+    "checkedAt": "2026-11-03T16:38:30.283Z",
     "checked": 32,
-    "unavailable": 32
+    "unavailable": 31
   }
 }
