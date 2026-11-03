@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-02T19:50:37.775Z",
+  "lastUpdated": "2026-11-03T08:47:16.038Z",
   "items": [
+    {
+      "id": "youtube-8YlsO2GUqv8",
+      "source": "youtube",
+      "sourceId": "8YlsO2GUqv8",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "url": "https://www.youtube.com/watch?v=8YlsO2GUqv8",
+      "type": "long",
+      "date": "2026-11-03T08:14:47+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/8YlsO2GUqv8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-Cc4hDulzDso",
+      "source": "youtube",
+      "sourceId": "Cc4hDulzDso",
+      "title": "Maxing Out in Blox Fruits !!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-02T09:41:49.038Z",
+      "url": "https://www.youtube.com/watch?v=Cc4hDulzDso",
+      "type": "long",
+      "date": "2026-11-03T03:19:54+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/Cc4hDulzDso/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-zZ-zA0UeDI0",
       "source": "youtube",
@@ -81,21 +109,6 @@
       "date": "2026-11-01T15:24:15+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/VvdT_DyAwcw/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-Cc4hDulzDso",
-      "source": "youtube",
-      "sourceId": "Cc4hDulzDso",
-      "title": "Maxing Out in Blox Fruits !!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-02T09:41:49.038Z",
-      "url": "https://www.youtube.com/watch?v=Cc4hDulzDso",
-      "type": "long",
-      "date": "2026-11-01T13:23:00+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/Cc4hDulzDso/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2273,8 +2286,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-02T19:50:37.775Z",
-    "checked": 31,
-    "unavailable": 30
+    "checkedAt": "2026-11-03T08:47:16.038Z",
+    "checked": 32,
+    "unavailable": 32
   }
 }
