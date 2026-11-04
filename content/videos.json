@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-03T22:04:25.980Z",
+  "lastUpdated": "2026-11-04T09:28:29.135Z",
   "items": [
+    {
+      "id": "youtube-8YlsO2GUqv8",
+      "source": "youtube",
+      "sourceId": "8YlsO2GUqv8",
+      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "url": "https://www.youtube.com/watch?v=8YlsO2GUqv8",
+      "type": "long",
+      "date": "2026-11-03T22:11:22+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/8YlsO2GUqv8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-cxPsarCM2n0",
       "source": "youtube",
@@ -21,25 +34,12 @@
       "sourceId": "CfoNxC6-5Us",
       "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-03T22:04:15.802Z",
+      "liveCheckedAt": "2026-11-04T09:28:23.612Z",
       "url": "https://www.youtube.com/watch?v=CfoNxC6-5Us",
       "type": "long",
       "date": "2026-11-03T14:37:34+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/CfoNxC6-5Us/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-8YlsO2GUqv8",
-      "source": "youtube",
-      "sourceId": "8YlsO2GUqv8",
-      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
-      "url": "https://www.youtube.com/watch?v=8YlsO2GUqv8",
-      "type": "long",
-      "date": "2026-11-03T08:14:47+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/8YlsO2GUqv8/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2314,7 +2314,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-03T22:04:25.981Z",
+    "checkedAt": "2026-11-04T09:28:29.136Z",
     "checked": 32,
     "unavailable": 31
   }
