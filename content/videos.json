@@ -1,21 +1,49 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-04T17:28:00.377Z",
+  "lastUpdated": "2026-11-04T22:50:53.597Z",
   "items": [
+    {
+      "id": "youtube-CfoNxC6-5Us",
+      "source": "youtube",
+      "sourceId": "CfoNxC6-5Us",
+      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-04T09:28:23.612Z",
+      "url": "https://www.youtube.com/watch?v=CfoNxC6-5Us",
+      "type": "long",
+      "date": "2026-11-04T21:38:12+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/CfoNxC6-5Us/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-SEsE4SarwzA",
+      "source": "youtube",
+      "sourceId": "SEsE4SarwzA",
+      "title": "Sorry Day 5/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/SEsE4SarwzA",
+      "type": "short",
+      "date": "2026-11-04T18:12:56+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/SEsE4SarwzA/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-zzTrHKGuk-w",
       "source": "youtube",
       "sourceId": "zzTrHKGuk-w",
       "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-04T22:50:45.597Z",
       "url": "https://www.youtube.com/watch?v=zzTrHKGuk-w",
       "type": "long",
       "date": "2026-11-04T14:57:55+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/zzTrHKGuk-w/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-04T17:27:51.077Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-IgyJ0da45q0",
@@ -53,21 +81,6 @@
       "date": "2026-11-03T19:35:54+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/cxPsarCM2n0/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-CfoNxC6-5Us",
-      "source": "youtube",
-      "sourceId": "CfoNxC6-5Us",
-      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-04T09:28:23.612Z",
-      "url": "https://www.youtube.com/watch?v=CfoNxC6-5Us",
-      "type": "long",
-      "date": "2026-11-03T14:37:34+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/CfoNxC6-5Us/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2342,7 +2355,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-04T17:28:00.377Z",
+    "checkedAt": "2026-11-04T22:50:53.597Z",
     "checked": 32,
     "unavailable": 31
   }
