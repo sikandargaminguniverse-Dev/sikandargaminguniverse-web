@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-04T22:50:53.597Z",
+  "lastUpdated": "2026-11-05T10:44:21.603Z",
   "items": [
     {
       "id": "youtube-CfoNxC6-5Us",
@@ -36,7 +36,7 @@
       "sourceId": "zzTrHKGuk-w",
       "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-04T22:50:45.597Z",
+      "liveCheckedAt": "2026-11-05T10:44:16.145Z",
       "url": "https://www.youtube.com/watch?v=zzTrHKGuk-w",
       "type": "long",
       "date": "2026-11-04T14:57:55+00:00",
@@ -2355,7 +2355,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-04T22:50:53.597Z",
+    "checkedAt": "2026-11-05T10:44:21.603Z",
     "checked": 32,
     "unavailable": 31
   }
