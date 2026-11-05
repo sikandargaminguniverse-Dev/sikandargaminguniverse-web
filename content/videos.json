@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-05T10:44:21.603Z",
+  "lastUpdated": "2026-11-05T18:20:44.995Z",
   "items": [
+    {
+      "id": "youtube-zzTrHKGuk-w",
+      "source": "youtube",
+      "sourceId": "zzTrHKGuk-w",
+      "title": "Maxxing out in Blox Fruits!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-05T10:44:16.145Z",
+      "url": "https://www.youtube.com/watch?v=zzTrHKGuk-w",
+      "type": "long",
+      "date": "2026-11-05T17:55:22+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/zzTrHKGuk-w/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-06PCNHmOldM",
+      "source": "youtube",
+      "sourceId": "06PCNHmOldM",
+      "title": "I Played the Scariest GTA 5 Mission!",
+      "url": "https://www.youtube.com/watch?v=06PCNHmOldM",
+      "type": "long",
+      "date": "2026-11-05T12:35:35+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/06PCNHmOldM/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-CfoNxC6-5Us",
       "source": "youtube",
@@ -27,21 +55,6 @@
       "date": "2026-11-04T18:12:56+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/SEsE4SarwzA/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-zzTrHKGuk-w",
-      "source": "youtube",
-      "sourceId": "zzTrHKGuk-w",
-      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-05T10:44:16.145Z",
-      "url": "https://www.youtube.com/watch?v=zzTrHKGuk-w",
-      "type": "long",
-      "date": "2026-11-04T14:57:55+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/zzTrHKGuk-w/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -949,15 +962,17 @@
       "source": "youtube",
       "sourceId": "OBAQWYePYPs",
       "title": "Let's Play Roblox!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-09-25T12:20:56.269Z",
+      "broadcastStatus": "ended",
+      "liveCheckedAt": "2026-11-05T18:20:37.730Z",
       "url": "https://www.youtube.com/watch?v=OBAQWYePYPs",
       "type": "long",
       "date": "2026-09-25T15:18:47+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/OBAQWYePYPs/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "liveStartedAt": "2026-09-25T13:00:22.000Z",
+      "liveEndedAt": "2026-09-25T15:10:39.000Z"
     },
     {
       "id": "youtube-aSYEQxPrAIM",
@@ -2355,7 +2370,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-05T10:44:21.603Z",
+    "checkedAt": "2026-11-05T18:20:44.995Z",
     "checked": 32,
     "unavailable": 31
   }
