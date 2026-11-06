@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-11-05T09:31:24.335Z",
+  "lastUpdated": "2026-11-06T09:26:24.771Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 94.61,
-    "date": "2026-11-05",
+    "rate": 94.42,
+    "date": "2026-11-06",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "steam": {
       "complete": true,
-      "checkedAt": "2026-11-05T09:31:24.335Z",
+      "checkedAt": "2026-11-06T09:26:24.771Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-11-05T09:31:24.335Z"
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-11-05T09:31:24.335Z"
+      "checkedAt": "2026-11-06T09:26:24.771Z"
     },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-11-05T09:31:24.335Z"
+      "checkedAt": "2026-11-06T09:26:24.771Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-11-06T09:26:24.771Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,49 +56,185 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 173,
-      "pagesCollected": 173,
-      "received": 8607,
-      "total": 8607,
+      "pagesFetched": 175,
+      "pagesCollected": 175,
+      "received": 8750,
+      "total": 8750,
       "resumed": false,
-      "cycleStartedAt": "2026-11-05T09:31:24.517Z",
-      "count": 8226,
-      "checkedAt": "2026-11-05T09:31:24.335Z"
+      "cycleStartedAt": "2026-11-06T09:26:24.887Z",
+      "count": 8351,
+      "checkedAt": "2026-11-06T09:26:24.771Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 63,
-      "pagesCollected": 63,
-      "received": 3008,
-      "total": 3008,
+      "pagesFetched": 66,
+      "pagesCollected": 66,
+      "received": 3131,
+      "total": 3131,
       "resumed": false,
-      "cycleStartedAt": "2026-11-05T09:31:24.519Z",
-      "count": 3008,
-      "checkedAt": "2026-11-05T09:31:24.335Z"
+      "cycleStartedAt": "2026-11-06T09:26:24.889Z",
+      "count": 3131,
+      "checkedAt": "2026-11-06T09:26:24.771Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 8207,
-      "inspectedThisRun": 699,
-      "remaining": 2,
+      "candidates": 8333,
+      "inspectedThisRun": 804,
+      "remaining": 3,
       "resumed": true,
       "cycleStartedAt": "2026-11-04T09:24:32.076Z",
       "errors": [
+        "817628: Steam app page could not be verified",
         "507010: Steam app page could not be verified",
         "489240: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-11-05T09:31:24.335Z",
+      "checkedAt": "2026-11-06T09:26:24.771Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-11-05T09:31:24.335Z",
-    "finishedAt": "2026-11-05T09:40:19.180Z",
+    "startedAt": "2026-11-06T09:26:24.771Z",
+    "finishedAt": "2026-11-06T09:36:47.171Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "gamerpower-3847",
+      "source": "gamerpower",
+      "sourceId": "3847",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aed159f0ca1d.jpg",
+      "title": "GMH - Good Morning Human (Epic Games) Giveaways",
+      "description": "Claim GMH - Good Morning Human for free via Epic Games Store! In a synthwave-inspired universe, achieve the best possible scores by avoiding obstacles in your path.",
+      "url": "https://www.gamerpower.com/open/gmh-good-morning-human-epic-games-giveaways",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-11-05T18:47:43.000Z",
+      "endDate": "2026-11-08T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "9.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $9.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-06T09:26:24.771Z"
+    },
+    {
+      "id": "epic-a9748abde1c94b66aae5250bb9fc5503",
+      "source": "epic",
+      "sourceId": "a9748abde1c94b66aae5250bb9fc5503",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/a53f91e55c6840018cb5de0b204f1ad9/idle-champions-of-the-forgotten-realms-1cv5z.jpg",
+      "title": "Idle Champions of the Forgotten Realms",
+      "description": "Idle Champions of the Forgotten Realms is a Dungeons & Dragons strategy management game uniting characters from throughout the D&D multiverse into a grand adventure.",
+      "url": "https://store.epicgames.com/en-US/p/idle-champions-of-the-forgotten-realms",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-11-05T16:00:00.000Z",
+      "endDate": "2026-11-12T16:00:00.000Z",
+      "originalPrice": "0.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-06T09:26:24.771Z"
+    },
+    {
+      "id": "epic-3be0a0d8479946d78f60d90c9442a0b4",
+      "source": "epic",
+      "sourceId": "3be0a0d8479946d78f60d90c9442a0b4",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/5c36b876e80d4285b9993947efeeaf2b/flotsam-1yczl.jpg",
+      "title": "Flotsam",
+      "description": "The floating garbage town survival game! Scavenge what precious garbage you can from the ocean's surface and grow your city while doing your best to survive in this colorful post-apocalyptic world.",
+      "url": "https://store.epicgames.com/en-US/p/flotsam-266287",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-11-05T16:00:00.000Z",
+      "endDate": "2026-11-12T16:00:00.000Z",
+      "originalPrice": "589.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-06T09:26:24.771Z"
+    },
+    {
+      "id": "gamerpower-3846",
+      "source": "gamerpower",
+      "sourceId": "3846",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aecabf3ea6a1.jpg",
+      "title": "Chants of Sennaar (Mobile) Giveaway",
+      "description": "Chants of Sennaar (Mobile version) is free until November 12 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
+      "url": "https://www.gamerpower.com/open/chants-of-sennaar-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Android, iOS",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-11-05T11:16:51.000Z",
+      "endDate": "2026-11-12T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "7.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $7.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-06T09:26:24.771Z"
+    },
+    {
+      "id": "gamerpower-3845",
+      "source": "gamerpower",
+      "sourceId": "3845",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aeca99004384.jpg",
+      "title": "Flotsam (Epic Games) Giveaway",
+      "description": "Set sail with this giveaway! Download Flotsam for free via Epic Games Store! Flotsam is a cool 3d city-builder in a flooded world. Don´t miss it!",
+      "url": "https://www.gamerpower.com/open/flotsam-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-11-05T11:06:40.000Z",
+      "endDate": "2026-11-12T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "24.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $24.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-06T09:26:24.771Z"
+    },
     {
       "id": "gamerpower-3843",
       "source": "gamerpower",
@@ -124,7 +260,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3842",
@@ -151,7 +287,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3841",
@@ -178,7 +314,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3840",
@@ -205,7 +341,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3839",
@@ -232,7 +368,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3838",
@@ -259,7 +395,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3837",
@@ -286,7 +422,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3346",
@@ -313,88 +449,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "epic-4e469c7d8bbf49bcabc2c07127d3d946",
-      "source": "epic",
-      "sourceId": "4e469c7d8bbf49bcabc2c07127d3d946",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/9ab7eaaeb2f041969b350955b789f0f7/sorry-were-closed-1orqh.png",
-      "title": "Sorry We're Closed",
-      "description": "Sorry We're Closed is a story-driven survival horror game about demons, angels and what happens when both sides collide. A mix of fixed-camera exploration and arcade-style shooting where Michelle must use her Third Eye to see between worlds, uncover secrets and solve puzzles.",
-      "url": "https://store.epicgames.com/en-US/p/sorry-were-closed-724c86",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-10-29T15:00:00.000Z",
-      "endDate": "2026-11-05T16:00:00.000Z",
-      "originalPrice": "899.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-3832",
-      "source": "gamerpower",
-      "sourceId": "3832",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae3661d090e9.jpg",
-      "title": "Galaxy Kart (Mobile) Giveaway",
-      "description": "Galaxy Kart (Mobile version) is free until November 5 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
-      "url": "https://www.gamerpower.com/open/galaxy-kart-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-10-29T11:28:29.000Z",
-      "endDate": "2026-11-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-3426",
-      "source": "gamerpower",
-      "sourceId": "3426",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/69481a230819b.jpg",
-      "title": "Sorry We're Closed (Epic Games) Giveaway",
-      "description": "Score Sorry We're Closed for free on Epic Games Store! Sorry We're Closed is a single-player survival game with arcade-style combat, puzzles and multiple endings. Check it out!",
-      "url": "https://www.gamerpower.com/open/sorry-we-re-closed-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-10-29T11:09:14.000Z",
-      "endDate": "2026-11-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "24.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $24.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3830",
@@ -421,7 +476,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3340",
@@ -448,7 +503,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3331",
@@ -475,7 +530,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3328",
@@ -502,7 +557,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3322",
@@ -529,7 +584,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3324",
@@ -556,7 +611,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3316",
@@ -583,7 +638,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3716",
@@ -610,61 +665,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-3421",
-      "source": "gamerpower",
-      "sourceId": "3421",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6946b7c157bca.jpg",
-      "title": "Very Realistic Game Dev Simulator (Itch.io) Giveaway",
-      "description": "Are you planning on getting into game dev? Then this might be for you! Very Realistic Game Dev Simulator is free on Itch.io for a limited time!",
-      "url": "https://www.gamerpower.com/open/very-realistic-game-dev-simulator-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-02-16T09:50:41.000Z",
-      "endDate": "2026-11-05T23:59:35.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-3496",
-      "source": "gamerpower",
-      "sourceId": "3496",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/698fa7369c1f5.jpg",
-      "title": "Cherophobia (Itch.io) Giveaway",
-      "description": "Download Cherophobia for free via Itch.io! Cherophobia is a short 3D psychological horror game.",
-      "url": "https://www.gamerpower.com/open/cherophobia-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-02-13T17:35:34.000Z",
-      "endDate": "2026-11-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3446",
@@ -691,142 +692,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-3422",
-      "source": "gamerpower",
-      "sourceId": "3422",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6946b8c46bc9b.jpg",
-      "title": "Do You Have a Moment to Talk About Our Lord and Savior? (Itch.io) Giveaway",
-      "description": "Grab “Do You Have a Moment to Talk About Our Lord and Savior?” for free on itch.io! A short 3D roguelike deckbuilder with retro PSX-style graphics.",
-      "url": "https://www.gamerpower.com/open/do-you-have-a-moment-to-talk-about-our-lord-and-savior-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2025-12-20T09:55:00.000Z",
-      "endDate": "2026-11-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "2.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $2.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-2089",
-      "source": "gamerpower",
-      "sourceId": "2089",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/639e763b0c618.jpg",
-      "title": "Project Malice (itch.io) Giveaway",
-      "description": "Score Project Malice for free on itch.io! Project Malice is an indie isometric roguelike third-person shooter game about a ruined Earth.",
-      "url": "https://www.gamerpower.com/open/project-malice-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2025-12-18T09:21:51.000Z",
-      "endDate": "2026-11-05T23:59:59.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-2091",
-      "source": "gamerpower",
-      "sourceId": "2091",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/639f704bc35bc.jpg",
-      "title": "Buckler 2 (itch.io) Giveaway",
-      "description": "Download Buckler 2 for free via itch.io! Buckler 2 is a 2d retro-styled roguelite platformer with unique levels and a diverse cast of characters. Check it out!",
-      "url": "https://www.gamerpower.com/open/buckler-2-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2025-12-18T09:21:51.000Z",
-      "endDate": "2026-11-05T23:59:59.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-1329",
-      "source": "gamerpower",
-      "sourceId": "1329",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/61c3b92ec8e9f.jpg",
-      "title": "Roseblight (itch.io) Giveaway",
-      "description": "Grab Roseblight for free on itch.io! Roseblight is an RPG about a gardener with a dark secret...",
-      "url": "https://www.gamerpower.com/open/roseblight",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2025-12-18T09:21:51.000Z",
-      "endDate": "2026-11-05T23:59:59.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "7.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $7.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
-    },
-    {
-      "id": "gamerpower-3180",
-      "source": "gamerpower",
-      "sourceId": "3180",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/684151ffd5fd6.jpg",
-      "title": "Solace Inc. (itchio) Giveaway",
-      "description": "Hack, slash, shoot, and blast! Download Solace Inc. for free on itchi.o. Solace Inc. is a 2D survivors-like game where you recruit your employees against endless hordes of enemies.",
-      "url": "https://www.gamerpower.com/open/solace-inc-itchio-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2025-12-18T09:21:51.000Z",
-      "endDate": "2026-11-05T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-3251",
@@ -853,7 +719,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     },
     {
       "id": "gamerpower-2204",
@@ -880,7 +746,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-05T09:31:24.335Z"
+      "lastVerified": "2026-11-06T09:26:24.771Z"
     }
   ]
 }

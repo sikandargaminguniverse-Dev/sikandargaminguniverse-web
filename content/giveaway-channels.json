@@ -1,6 +1,19 @@
 {
-  "lastUpdated": "2026-11-05T09:31:24.335Z",
-  "videos": [],
+  "lastUpdated": "2026-11-06T09:26:24.771Z",
+  "videos": [
+    {
+      "title": "007 First Light - Free Starter Pack Trailer | PS5 Games",
+      "url": "https://www.youtube.com/watch?v=l9d8Hm4CUDQ",
+      "channel": "PlayStation",
+      "published": "2026-11-05T19:30:36+00:00"
+    },
+    {
+      "title": "007 First Light - Free Starter Pack",
+      "url": "https://www.youtube.com/watch?v=NVkCumd9DYQ",
+      "channel": "Xbox",
+      "published": "2026-11-05T15:19:22+00:00"
+    }
+  ],
   "items": [
     {
       "name": "Epic Games Store",
