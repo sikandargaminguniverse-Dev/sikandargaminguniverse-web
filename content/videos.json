@@ -1,21 +1,19 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-06T18:25:55.993Z",
+  "lastUpdated": "2026-11-07T10:26:44.159Z",
   "items": [
     {
-      "id": "youtube-oeHV1hiCLjI",
+      "id": "youtube-RETsIifpssA",
       "source": "youtube",
-      "sourceId": "oeHV1hiCLjI",
-      "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
-      "url": "https://www.youtube.com/watch?v=oeHV1hiCLjI",
-      "type": "long",
-      "date": "2026-11-06T16:12:05+00:00",
+      "sourceId": "RETsIifpssA",
+      "title": "Day 7/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/RETsIifpssA",
+      "type": "short",
+      "date": "2026-11-06T19:27:31+00:00",
       "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/oeHV1hiCLjI/hqdefault.jpg",
+      "thumbnail": "https://i3.ytimg.com/vi/RETsIifpssA/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-06T18:25:49.662Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-qSkVA4xtlK8",
@@ -24,9 +22,24 @@
       "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
       "url": "https://www.youtube.com/watch?v=qSkVA4xtlK8",
       "type": "long",
-      "date": "2026-11-06T13:43:23+00:00",
+      "date": "2026-11-06T18:26:29+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/qSkVA4xtlK8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-oeHV1hiCLjI",
+      "source": "youtube",
+      "sourceId": "oeHV1hiCLjI",
+      "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-07T10:26:37.950Z",
+      "url": "https://www.youtube.com/watch?v=oeHV1hiCLjI",
+      "type": "long",
+      "date": "2026-11-06T16:12:05+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/oeHV1hiCLjI/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2411,7 +2424,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-06T18:25:55.993Z",
+    "checkedAt": "2026-11-07T10:26:44.159Z",
     "checked": 31,
     "unavailable": 30
   }
