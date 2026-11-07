@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-07T10:26:44.159Z",
+  "lastUpdated": "2026-11-07T16:36:16.352Z",
   "items": [
+    {
+      "id": "youtube-qdUJs0nryCw",
+      "source": "youtube",
+      "sourceId": "qdUJs0nryCw",
+      "title": "New Biome in Steal an Egg!!",
+      "url": "https://www.youtube.com/watch?v=qdUJs0nryCw",
+      "type": "long",
+      "date": "2026-11-07T16:34:29+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/qdUJs0nryCw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-07T16:36:08.337Z"
+    },
     {
       "id": "youtube-RETsIifpssA",
       "source": "youtube",
@@ -32,7 +47,7 @@
       "id": "youtube-oeHV1hiCLjI",
       "source": "youtube",
       "sourceId": "oeHV1hiCLjI",
-      "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
+      "title": "New Biome in Steal an Egg!!",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-11-07T10:26:37.950Z",
       "url": "https://www.youtube.com/watch?v=oeHV1hiCLjI",
@@ -2424,8 +2439,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-07T10:26:44.159Z",
-    "checked": 31,
-    "unavailable": 30
+    "checkedAt": "2026-11-07T16:36:16.353Z",
+    "checked": 32,
+    "unavailable": 31
   }
 }
