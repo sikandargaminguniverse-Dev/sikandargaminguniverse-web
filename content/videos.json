@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-08T17:58:22.845Z",
+  "lastUpdated": "2026-11-08T21:57:38.122Z",
   "items": [
+    {
+      "id": "youtube-qdUJs0nryCw",
+      "source": "youtube",
+      "sourceId": "qdUJs0nryCw",
+      "title": "Making My Own Roblox Game! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-08T12:15:23.216Z",
+      "url": "https://www.youtube.com/watch?v=qdUJs0nryCw",
+      "type": "long",
+      "date": "2026-11-08T19:52:52+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/qdUJs0nryCw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-eyeb982oGA8",
+      "source": "youtube",
+      "sourceId": "eyeb982oGA8",
+      "title": "Sorry Day 9/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/eyeb982oGA8",
+      "type": "short",
+      "date": "2026-11-08T19:39:32+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/eyeb982oGA8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube--o72AYfVcG0",
+      "source": "youtube",
+      "sourceId": "-o72AYfVcG0",
+      "title": "Making My Own Roblox Game! 😂",
+      "url": "https://www.youtube.com/watch?v=-o72AYfVcG0",
+      "type": "long",
+      "date": "2026-11-08T19:27:10+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/-o72AYfVcG0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-08T21:57:27.068Z"
+    },
     {
       "id": "youtube-omXqYTurF14",
       "source": "youtube",
@@ -27,21 +70,6 @@
       "date": "2026-11-07T17:41:52+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/oeHV1hiCLjI/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-qdUJs0nryCw",
-      "source": "youtube",
-      "sourceId": "qdUJs0nryCw",
-      "title": "Making My Own Roblox Game! 😂",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-08T12:15:23.216Z",
-      "url": "https://www.youtube.com/watch?v=qdUJs0nryCw",
-      "type": "long",
-      "date": "2026-11-07T16:34:29+00:00",
-      "order": 0,
-      "thumbnail": "https://i2.ytimg.com/vi/qdUJs0nryCw/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2452,8 +2480,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-08T17:58:22.845Z",
-    "checked": 32,
+    "checkedAt": "2026-11-08T21:57:38.122Z",
+    "checked": 33,
     "unavailable": 32
   }
 }
