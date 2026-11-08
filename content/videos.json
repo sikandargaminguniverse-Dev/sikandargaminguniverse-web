@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-08T12:15:29.335Z",
+  "lastUpdated": "2026-11-08T17:58:22.845Z",
   "items": [
     {
       "id": "youtube-omXqYTurF14",
@@ -34,7 +34,7 @@
       "id": "youtube-qdUJs0nryCw",
       "source": "youtube",
       "sourceId": "qdUJs0nryCw",
-      "title": "New Biome in Steal an Egg!!",
+      "title": "Making My Own Roblox Game! 😂",
       "broadcastStatus": "upcoming",
       "liveCheckedAt": "2026-11-08T12:15:23.216Z",
       "url": "https://www.youtube.com/watch?v=qdUJs0nryCw",
@@ -2452,8 +2452,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-08T12:15:29.336Z",
+    "checkedAt": "2026-11-08T17:58:22.845Z",
     "checked": 32,
-    "unavailable": 31
+    "unavailable": 32
   }
 }
