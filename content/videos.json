@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-07T20:28:40.790Z",
+  "lastUpdated": "2026-11-08T12:15:29.335Z",
   "items": [
     {
       "id": "youtube-omXqYTurF14",
@@ -36,7 +36,7 @@
       "sourceId": "qdUJs0nryCw",
       "title": "New Biome in Steal an Egg!!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-07T20:28:32.852Z",
+      "liveCheckedAt": "2026-11-08T12:15:23.216Z",
       "url": "https://www.youtube.com/watch?v=qdUJs0nryCw",
       "type": "long",
       "date": "2026-11-07T16:34:29+00:00",
@@ -2452,7 +2452,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-07T20:28:40.790Z",
+    "checkedAt": "2026-11-08T12:15:29.336Z",
     "checked": 32,
     "unavailable": 31
   }
