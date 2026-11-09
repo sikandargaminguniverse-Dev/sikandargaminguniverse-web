@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-11-08T09:01:24.150Z",
+  "lastUpdated": "2026-11-09T09:50:14.750Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 94.1,
-    "date": "2026-11-08",
+    "rate": 94,
+    "date": "2026-11-09",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "gamerpower": {
+    "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-11-08T09:01:24.150Z"
+      "checkedAt": "2026-11-09T09:50:14.750Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-11-08T09:01:24.150Z",
+      "checkedAt": "2026-11-09T09:50:14.750Z",
       "unresolvedPrices": 0
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-11-08T09:01:24.150Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-11-08T09:01:24.150Z"
+      "checkedAt": "2026-11-09T09:50:14.750Z"
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-11-09T09:50:14.750Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,76 +56,50 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 165,
-      "pagesCollected": 165,
-      "received": 8240,
-      "total": 8240,
+      "pagesFetched": 168,
+      "pagesCollected": 168,
+      "received": 8373,
+      "total": 8373,
       "resumed": false,
-      "cycleStartedAt": "2026-11-08T09:01:24.271Z",
-      "count": 7941,
-      "checkedAt": "2026-11-08T09:01:24.150Z"
+      "cycleStartedAt": "2026-11-09T09:50:14.882Z",
+      "count": 8168,
+      "checkedAt": "2026-11-09T09:50:14.750Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 66,
       "pagesCollected": 66,
-      "received": 3123,
-      "total": 3123,
+      "received": 3122,
+      "total": 3122,
       "resumed": false,
-      "cycleStartedAt": "2026-11-08T09:01:24.273Z",
-      "count": 3123,
-      "checkedAt": "2026-11-08T09:01:24.150Z"
+      "cycleStartedAt": "2026-11-09T09:50:14.886Z",
+      "count": 3122,
+      "checkedAt": "2026-11-09T09:50:14.750Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 7921,
-      "inspectedThisRun": 218,
-      "remaining": 2,
+      "candidates": 8151,
+      "inspectedThisRun": 418,
+      "remaining": 3,
       "resumed": true,
       "cycleStartedAt": "2026-11-04T09:24:32.076Z",
       "errors": [
+        "817628: Steam app page could not be verified",
         "507010: Steam app page could not be verified",
         "489240: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-11-08T09:01:24.150Z",
+      "checkedAt": "2026-11-09T09:50:14.750Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-11-08T09:01:24.150Z",
-    "finishedAt": "2026-11-08T09:08:58.450Z",
+    "startedAt": "2026-11-09T09:50:14.750Z",
+    "finishedAt": "2026-11-09T09:58:37.902Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
-    {
-      "id": "gamerpower-3847",
-      "source": "gamerpower",
-      "sourceId": "3847",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aed159f0ca1d.jpg",
-      "title": "GMH - Good Morning Human (Epic Games) Giveaways",
-      "description": "Claim GMH - Good Morning Human for free via Epic Games Store! In a synthwave-inspired universe, achieve the best possible scores by avoiding obstacles in your path.",
-      "url": "https://www.gamerpower.com/open/gmh-good-morning-human-epic-games-giveaways",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-05T18:47:43.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
     {
       "id": "epic-a9748abde1c94b66aae5250bb9fc5503",
       "source": "epic",
@@ -151,7 +125,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "epic-3be0a0d8479946d78f60d90c9442a0b4",
@@ -178,7 +152,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3846",
@@ -205,7 +179,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3845",
@@ -232,169 +206,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
-    {
-      "id": "gamerpower-3842",
-      "source": "gamerpower",
-      "sourceId": "3842",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae7cab593610.jpg",
-      "title": "Highway Driving (Epic Games) Giveaway",
-      "description": "Score Highway Driving for free on Epic Games Store. Highway Driving is 3D racing game with casual gameplay.",
-      "url": "https://www.gamerpower.com/open/highway-driving-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-01T18:26:45.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
-    {
-      "id": "gamerpower-3841",
-      "source": "gamerpower",
-      "sourceId": "3841",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae7c63220dc4.jpg",
-      "title": "Dark Mystery (Epic Games) Giveaway",
-      "description": "Claim Dark Mystery for free on Epic Games Store! Dark Mystery is a 2d platformer game with 35 exciting levels.",
-      "url": "https://www.gamerpower.com/open/dark-mystery-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-01T18:07:30.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "7.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $7.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
-    {
-      "id": "gamerpower-3840",
-      "source": "gamerpower",
-      "sourceId": "3840",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae7b210288b2.jpg",
-      "title": "Horse Racing (Epic Games) Giveaway",
-      "description": "Download Horse Racing for free via Epic Games Store until Nov 8.",
-      "url": "https://www.gamerpower.com/open/horse-racing-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-01T16:41:36.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
-    {
-      "id": "gamerpower-3839",
-      "source": "gamerpower",
-      "sourceId": "3839",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae74d1a29ca6.jpg",
-      "title": "Epic World - Hunt For Quest (Epic Games) Giveaway",
-      "description": "Save 100% on Claim Epic World - Hunt For Quest via Epic Games Store! Epic World is a 2d platformer action game with hidden treasures and dangerous enemies.",
-      "url": "https://www.gamerpower.com/open/epic-world-hunt-for-quest-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-01T09:30:50.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "6.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $6.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
-    {
-      "id": "gamerpower-3838",
-      "source": "gamerpower",
-      "sourceId": "3838",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae6414cb0f67.jpg",
-      "title": "Gladiator: Blades of Fury (Epic Games) Giveaway",
-      "description": "Download Gladiator: Blades of Fury for free via Epic Games Store! Gladiator: Blades of Fury is a 3d melee fighting game set during the medieval period.",
-      "url": "https://www.gamerpower.com/open/gladiator-blades-of-fury-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-10-31T15:28:12.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
-    },
-    {
-      "id": "gamerpower-3837",
-      "source": "gamerpower",
-      "sourceId": "3837",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6ae64030ca5f5.jpg",
-      "title": "Quiztopia: The Ultimate Trivia (Epic Games) Giveaway",
-      "description": "Claim Quiztopia: The Ultimate Trivia for free via Epic Games Store. Quiztopia: The Ultimate Trivia is a indie trivia game for kids for age 5 and above.",
-      "url": "https://www.gamerpower.com/open/quiztopia-the-ultimate-trivia-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-10-31T15:23:28.000Z",
-      "endDate": "2026-11-08T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "7.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $7.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3346",
@@ -421,7 +233,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3830",
@@ -448,7 +260,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3340",
@@ -475,7 +287,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3331",
@@ -502,7 +314,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3328",
@@ -529,7 +341,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3322",
@@ -556,7 +368,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3324",
@@ -583,7 +395,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3316",
@@ -610,7 +422,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3716",
@@ -637,7 +449,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3446",
@@ -664,7 +476,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-3251",
@@ -691,7 +503,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     },
     {
       "id": "gamerpower-2204",
@@ -718,7 +530,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-08T09:01:24.150Z"
+      "lastVerified": "2026-11-09T09:50:14.750Z"
     }
   ]
 }
