@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-08T21:57:38.122Z",
+  "lastUpdated": "2026-11-09T08:43:01.441Z",
   "items": [
     {
       "id": "youtube-qdUJs0nryCw",
@@ -34,16 +34,16 @@
       "id": "youtube--o72AYfVcG0",
       "source": "youtube",
       "sourceId": "-o72AYfVcG0",
-      "title": "Making My Own Roblox Game! 😂",
+      "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-08T21:57:27.068Z",
       "url": "https://www.youtube.com/watch?v=-o72AYfVcG0",
       "type": "long",
       "date": "2026-11-08T19:27:10+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/-o72AYfVcG0/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-08T21:57:27.068Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-omXqYTurF14",
@@ -2480,8 +2480,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-08T21:57:38.122Z",
+    "checkedAt": "2026-11-09T08:43:01.441Z",
     "checked": 33,
-    "unavailable": 32
+    "unavailable": 33
   }
 }
