@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-09T19:13:58.474Z",
+  "lastUpdated": "2026-11-10T10:00:34.417Z",
   "items": [
     {
       "id": "youtube-EITd8L4fPcU",
@@ -35,15 +35,15 @@
       "source": "youtube",
       "sourceId": "4byT7WwV510",
       "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-10T10:00:27.857Z",
       "url": "https://www.youtube.com/watch?v=4byT7WwV510",
       "type": "long",
       "date": "2026-11-09T11:16:31+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/4byT7WwV510/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-09T19:13:49.640Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-qdUJs0nryCw",
@@ -2508,7 +2508,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-09T19:13:58.475Z",
+    "checkedAt": "2026-11-10T10:00:34.417Z",
     "checked": 33,
     "unavailable": 32
   }
