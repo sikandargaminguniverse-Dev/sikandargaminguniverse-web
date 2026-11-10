@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-10T10:00:34.417Z",
+  "lastUpdated": "2026-11-10T17:41:21.178Z",
   "items": [
+    {
+      "id": "youtube-4byT7WwV510",
+      "source": "youtube",
+      "sourceId": "4byT7WwV510",
+      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-10T10:00:27.857Z",
+      "url": "https://www.youtube.com/watch?v=4byT7WwV510",
+      "type": "long",
+      "date": "2026-11-10T17:19:37+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/4byT7WwV510/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-cd9KbrLa1g0",
+      "source": "youtube",
+      "sourceId": "cd9KbrLa1g0",
+      "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "url": "https://www.youtube.com/watch?v=cd9KbrLa1g0",
+      "type": "long",
+      "date": "2026-11-10T15:29:36+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/cd9KbrLa1g0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-10T17:41:12.167Z"
+    },
+    {
+      "id": "youtube-TWTB9sT6nCU",
+      "source": "youtube",
+      "sourceId": "TWTB9sT6nCU",
+      "title": "I Completed My First Ever Story Game💀!",
+      "url": "https://www.youtube.com/shorts/TWTB9sT6nCU",
+      "type": "short",
+      "date": "2026-11-10T15:26:05+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/TWTB9sT6nCU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-EITd8L4fPcU",
       "source": "youtube",
@@ -27,21 +70,6 @@
       "date": "2026-11-09T13:36:43+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/-o72AYfVcG0/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-4byT7WwV510",
-      "source": "youtube",
-      "sourceId": "4byT7WwV510",
-      "title": "😱 MY FIRST TIME IN RACCOON CITY! 🧟 | Resident Evil 2 Remake LIVE 🔴",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-10T10:00:27.857Z",
-      "url": "https://www.youtube.com/watch?v=4byT7WwV510",
-      "type": "long",
-      "date": "2026-11-09T11:16:31+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/4byT7WwV510/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2508,7 +2536,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-10T10:00:34.417Z",
+    "checkedAt": "2026-11-10T17:41:21.179Z",
     "checked": 33,
     "unavailable": 32
   }
