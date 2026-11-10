@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-10T17:41:21.178Z",
+  "lastUpdated": "2026-11-10T22:33:57.328Z",
   "items": [
+    {
+      "id": "youtube-mxM1Dt2zwzo",
+      "source": "youtube",
+      "sourceId": "mxM1Dt2zwzo",
+      "title": "Day 10/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/mxM1Dt2zwzo",
+      "type": "short",
+      "date": "2026-11-10T19:47:31+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/mxM1Dt2zwzo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-4byT7WwV510",
       "source": "youtube",
@@ -22,15 +35,15 @@
       "source": "youtube",
       "sourceId": "cd9KbrLa1g0",
       "title": "JUST ANOTHER DAY IN LOS SANTOS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-10T22:33:47.677Z",
       "url": "https://www.youtube.com/watch?v=cd9KbrLa1g0",
       "type": "long",
       "date": "2026-11-10T15:29:36+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/cd9KbrLa1g0/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-10T17:41:12.167Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-TWTB9sT6nCU",
@@ -2536,8 +2549,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-10T17:41:21.179Z",
-    "checked": 33,
-    "unavailable": 32
+    "checkedAt": "2026-11-10T22:33:57.328Z",
+    "checked": 34,
+    "unavailable": 33
   }
 }
