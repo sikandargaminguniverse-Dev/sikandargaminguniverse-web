@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-11T09:35:10.653Z",
+  "lastUpdated": "2026-11-11T17:25:16.234Z",
   "items": [
+    {
+      "id": "youtube-yNqb2eiMsLQ",
+      "source": "youtube",
+      "sourceId": "yNqb2eiMsLQ",
+      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "url": "https://www.youtube.com/watch?v=yNqb2eiMsLQ",
+      "type": "long",
+      "date": "2026-11-11T13:29:32+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/yNqb2eiMsLQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-11T17:25:08.607Z"
+    },
+    {
+      "id": "youtube-xetAYcxvy-A",
+      "source": "youtube",
+      "sourceId": "xetAYcxvy-A",
+      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "url": "https://www.youtube.com/watch?v=xetAYcxvy-A",
+      "type": "long",
+      "date": "2026-11-11T11:34:33+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/xetAYcxvy-A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-mxM1Dt2zwzo",
       "source": "youtube",
@@ -2549,8 +2577,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-11T09:35:10.653Z",
-    "checked": 34,
-    "unavailable": 33
+    "checkedAt": "2026-11-11T17:25:16.235Z",
+    "checked": 35,
+    "unavailable": 34
   }
 }
