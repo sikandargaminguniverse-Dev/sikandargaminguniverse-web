@@ -1,21 +1,34 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-11T17:25:16.234Z",
+  "lastUpdated": "2026-11-11T23:40:24.387Z",
   "items": [
+    {
+      "id": "youtube-DNLILhoEceU",
+      "source": "youtube",
+      "sourceId": "DNLILhoEceU",
+      "title": "Day 12/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/DNLILhoEceU",
+      "type": "short",
+      "date": "2026-11-11T19:39:23+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/DNLILhoEceU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-yNqb2eiMsLQ",
       "source": "youtube",
       "sourceId": "yNqb2eiMsLQ",
       "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-11T23:40:16.377Z",
       "url": "https://www.youtube.com/watch?v=yNqb2eiMsLQ",
       "type": "long",
       "date": "2026-11-11T13:29:32+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/yNqb2eiMsLQ/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-11T17:25:08.607Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-xetAYcxvy-A",
@@ -2577,7 +2590,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-11T17:25:16.235Z",
+    "checkedAt": "2026-11-11T23:40:24.387Z",
     "checked": 35,
     "unavailable": 34
   }
