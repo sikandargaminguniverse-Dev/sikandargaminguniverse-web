@@ -1,7 +1,50 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-11T23:40:24.387Z",
+  "lastUpdated": "2026-11-12T13:00:19.104Z",
   "items": [
+    {
+      "id": "youtube-F_e6qvPlUo4",
+      "source": "youtube",
+      "sourceId": "F_e6qvPlUo4",
+      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "url": "https://www.youtube.com/watch?v=F_e6qvPlUo4",
+      "type": "long",
+      "date": "2026-11-12T12:59:47+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/F_e6qvPlUo4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-12T13:00:11.247Z"
+    },
+    {
+      "id": "youtube-xetAYcxvy-A",
+      "source": "youtube",
+      "sourceId": "xetAYcxvy-A",
+      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "url": "https://www.youtube.com/watch?v=xetAYcxvy-A",
+      "type": "long",
+      "date": "2026-11-12T02:21:24+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/xetAYcxvy-A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-cd9KbrLa1g0",
+      "source": "youtube",
+      "sourceId": "cd9KbrLa1g0",
+      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-11T09:35:04.367Z",
+      "url": "https://www.youtube.com/watch?v=cd9KbrLa1g0",
+      "type": "long",
+      "date": "2026-11-11T23:55:54+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/cd9KbrLa1g0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-DNLILhoEceU",
       "source": "youtube",
@@ -31,19 +74,6 @@
       "manualOverride": false
     },
     {
-      "id": "youtube-xetAYcxvy-A",
-      "source": "youtube",
-      "sourceId": "xetAYcxvy-A",
-      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
-      "url": "https://www.youtube.com/watch?v=xetAYcxvy-A",
-      "type": "long",
-      "date": "2026-11-11T11:34:33+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/xetAYcxvy-A/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
       "id": "youtube-mxM1Dt2zwzo",
       "source": "youtube",
       "sourceId": "mxM1Dt2zwzo",
@@ -68,21 +98,6 @@
       "date": "2026-11-10T17:19:37+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/4byT7WwV510/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-cd9KbrLa1g0",
-      "source": "youtube",
-      "sourceId": "cd9KbrLa1g0",
-      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-11T09:35:04.367Z",
-      "url": "https://www.youtube.com/watch?v=cd9KbrLa1g0",
-      "type": "long",
-      "date": "2026-11-10T15:29:36+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/cd9KbrLa1g0/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2590,7 +2605,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-11T23:40:24.387Z",
+    "checkedAt": "2026-11-12T13:00:19.104Z",
     "checked": 35,
     "unavailable": 34
   }
