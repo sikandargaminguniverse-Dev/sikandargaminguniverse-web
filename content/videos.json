@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-13T16:47:42.284Z",
+  "lastUpdated": "2026-11-13T22:15:06.657Z",
   "items": [
+    {
+      "id": "youtube-LNSka-1hJyc",
+      "source": "youtube",
+      "sourceId": "LNSka-1hJyc",
+      "title": "Day 14/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/LNSka-1hJyc",
+      "type": "short",
+      "date": "2026-11-13T19:22:14+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/LNSka-1hJyc/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-kzUgx36mlCA",
       "source": "youtube",
@@ -13,7 +26,9 @@
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/kzUgx36mlCA/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-13T22:14:57.009Z"
     },
     {
       "id": "youtube-6CiZlPzyWkk",
@@ -88,7 +103,7 @@
       "id": "youtube-JWWhFJp38MQ",
       "source": "youtube",
       "sourceId": "JWWhFJp38MQ",
-      "title": "Day 14/60 of Road to Monetization 🔥",
+      "title": "Day 13/60 of Road to Monetization 🔥",
       "url": "https://www.youtube.com/shorts/JWWhFJp38MQ",
       "type": "short",
       "date": "2026-11-12T19:14:28+00:00",
@@ -142,7 +157,7 @@
       "id": "youtube-mxM1Dt2zwzo",
       "source": "youtube",
       "sourceId": "mxM1Dt2zwzo",
-      "title": "Day 10/60 of Road to Monetization 🔥",
+      "title": "Day 11/60 of Road to Monetization 🔥",
       "url": "https://www.youtube.com/shorts/mxM1Dt2zwzo",
       "type": "short",
       "date": "2026-11-10T19:47:31+00:00",
@@ -2670,8 +2685,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-13T16:47:42.284Z",
-    "checked": 37,
+    "checkedAt": "2026-11-13T22:15:06.657Z",
+    "checked": 38,
     "unavailable": 37
   }
 }
