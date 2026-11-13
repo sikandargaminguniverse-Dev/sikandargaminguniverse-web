@@ -1,17 +1,17 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-12T20:45:15.731Z",
+  "lastUpdated": "2026-11-13T08:42:56.284Z",
   "items": [
     {
-      "id": "youtube-JWWhFJp38MQ",
+      "id": "youtube-to4wkqIeTDs",
       "source": "youtube",
-      "sourceId": "JWWhFJp38MQ",
-      "title": "Day 14/60 of Road to Monetization 🔥",
-      "url": "https://www.youtube.com/shorts/JWWhFJp38MQ",
-      "type": "short",
-      "date": "2026-11-12T19:14:28+00:00",
+      "sourceId": "to4wkqIeTDs",
+      "title": "Can You Actually Play PS5 Games on PC?",
+      "url": "https://www.youtube.com/watch?v=to4wkqIeTDs",
+      "type": "long",
+      "date": "2026-11-13T07:09:14+00:00",
       "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/JWWhFJp38MQ/hqdefault.jpg",
+      "thumbnail": "https://i1.ytimg.com/vi/to4wkqIeTDs/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -24,9 +24,37 @@
       "liveCheckedAt": "2026-11-12T13:00:11.247Z",
       "url": "https://www.youtube.com/watch?v=F_e6qvPlUo4",
       "type": "long",
-      "date": "2026-11-12T12:59:47+00:00",
+      "date": "2026-11-13T02:56:17+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/F_e6qvPlUo4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-yNqb2eiMsLQ",
+      "source": "youtube",
+      "sourceId": "yNqb2eiMsLQ",
+      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-11T23:40:16.377Z",
+      "url": "https://www.youtube.com/watch?v=yNqb2eiMsLQ",
+      "type": "long",
+      "date": "2026-11-13T00:58:37+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/yNqb2eiMsLQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-JWWhFJp38MQ",
+      "source": "youtube",
+      "sourceId": "JWWhFJp38MQ",
+      "title": "Day 14/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/JWWhFJp38MQ",
+      "type": "short",
+      "date": "2026-11-12T19:14:28+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/JWWhFJp38MQ/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -68,21 +96,6 @@
       "date": "2026-11-11T19:39:23+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/DNLILhoEceU/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-yNqb2eiMsLQ",
-      "source": "youtube",
-      "sourceId": "yNqb2eiMsLQ",
-      "title": "MAXXING OUT IN BLOX FRUITS!! 😂",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-11T23:40:16.377Z",
-      "url": "https://www.youtube.com/watch?v=yNqb2eiMsLQ",
-      "type": "long",
-      "date": "2026-11-11T13:29:32+00:00",
-      "order": 0,
-      "thumbnail": "https://i2.ytimg.com/vi/yNqb2eiMsLQ/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2618,8 +2631,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-12T20:45:15.731Z",
-    "checked": 35,
-    "unavailable": 35
+    "checkedAt": "2026-11-13T08:42:56.284Z",
+    "checked": 36,
+    "unavailable": 36
   }
 }
