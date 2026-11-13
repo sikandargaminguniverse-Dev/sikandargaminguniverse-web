@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-11-12T09:52:15.356Z",
+  "lastUpdated": "2026-11-13T09:33:30.418Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 93.73,
-    "date": "2026-11-12",
+    "rate": 93.85,
+    "date": "2026-11-13",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "gamerpower": {
+    "steam": {
       "complete": true,
-      "checkedAt": "2026-11-12T09:52:15.356Z"
+      "checkedAt": "2026-11-13T09:33:30.418Z",
+      "unresolvedPrices": 0
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-11-12T09:52:15.356Z"
+      "checkedAt": "2026-11-13T09:33:30.418Z"
     },
-    "steam": {
+    "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-11-12T09:52:15.356Z",
-      "unresolvedPrices": 0
+      "checkedAt": "2026-11-13T09:33:30.418Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-11-12T09:52:15.356Z"
+      "checkedAt": "2026-11-13T09:33:30.418Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,65 +56,63 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 133,
-      "pagesCollected": 133,
-      "received": 6627,
-      "total": 6627,
+      "pagesFetched": 130,
+      "pagesCollected": 130,
+      "received": 6454,
+      "total": 6454,
       "resumed": false,
-      "cycleStartedAt": "2026-11-12T09:52:15.464Z",
-      "count": 6409,
-      "checkedAt": "2026-11-12T09:52:15.356Z"
+      "cycleStartedAt": "2026-11-13T09:33:30.491Z",
+      "count": 6203,
+      "checkedAt": "2026-11-13T09:33:30.418Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 69,
-      "pagesCollected": 69,
-      "received": 3298,
-      "total": 3298,
+      "pagesFetched": 54,
+      "pagesCollected": 54,
+      "received": 2571,
+      "total": 2571,
       "resumed": false,
-      "cycleStartedAt": "2026-11-12T09:52:15.466Z",
-      "count": 3298,
-      "checkedAt": "2026-11-12T09:52:15.356Z"
+      "cycleStartedAt": "2026-11-13T09:33:30.492Z",
+      "count": 2571,
+      "checkedAt": "2026-11-13T09:33:30.418Z"
     },
     "steam-weekend": {
-      "complete": false,
-      "candidates": 6393,
-      "inspectedThisRun": 6392,
-      "remaining": 1,
-      "resumed": false,
+      "complete": true,
+      "candidates": 6188,
+      "inspectedThisRun": 708,
+      "remaining": 0,
+      "resumed": true,
       "cycleStartedAt": "2026-11-12T09:58:07.281Z",
-      "errors": [
-        "817628: Steam app page could not be verified"
-      ],
+      "errors": [],
       "count": 0,
-      "checkedAt": "2026-11-12T09:52:15.356Z",
+      "checkedAt": "2026-11-13T09:33:30.418Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-11-12T09:52:15.356Z",
-    "finishedAt": "2026-11-12T10:12:13.050Z",
+    "startedAt": "2026-11-13T09:33:30.418Z",
+    "finishedAt": "2026-11-13T09:40:51.698Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
     {
-      "id": "epic-a9748abde1c94b66aae5250bb9fc5503",
+      "id": "epic-9975548b6d404a94b8a9bdb34cad49e9",
       "source": "epic",
-      "sourceId": "a9748abde1c94b66aae5250bb9fc5503",
+      "sourceId": "9975548b6d404a94b8a9bdb34cad49e9",
       "sourceType": "Free game promotion",
       "accessKind": "free-to-keep",
       "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/a53f91e55c6840018cb5de0b204f1ad9/idle-champions-of-the-forgotten-realms-1cv5z.jpg",
-      "title": "Idle Champions of the Forgotten Realms",
-      "description": "Idle Champions of the Forgotten Realms is a Dungeons & Dragons strategy management game uniting characters from throughout the D&D multiverse into a grand adventure.",
-      "url": "https://store.epicgames.com/en-US/p/idle-champions-of-the-forgotten-realms",
+      "image": "https://cdn1.epicgames.com/spt-assets/357100ca5613420e98208c5f14585e9d/knightica-1nuxm.png",
+      "title": "Knightica",
+      "description": "Recruit units, place them strategically, and find the synergies in this Roguelike AutoBattler!\nKnightica lets you guide a warband through challenges to free the Kingdoms.\nDiscover combinations, weave powerful enchants, face dangerous monsters, and lead your army to victory!",
+      "url": "https://store.epicgames.com/en-US/p/knightica-3be45c",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-11-05T16:00:00.000Z",
-      "endDate": "2026-11-12T16:00:00.000Z",
-      "originalPrice": "0.00",
+      "date": "2026-11-12T16:00:00.000Z",
+      "endDate": "2026-11-19T16:00:00.000Z",
+      "originalPrice": "539.00",
       "salePrice": "0.00",
       "priceCurrency": "INR",
       "discountPercent": "",
@@ -123,88 +121,34 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
-      "id": "epic-3be0a0d8479946d78f60d90c9442a0b4",
-      "source": "epic",
-      "sourceId": "3be0a0d8479946d78f60d90c9442a0b4",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
+      "id": "gamerpower-3850",
+      "source": "gamerpower",
+      "sourceId": "3850",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6af5f33e49913.jpg",
+      "title": "Knightica (Epic Games) Giveaway",
+      "description": "Score Knightica for free via Epic Games Store! Knightica is a 2d turn-based roguelike auto-battler where you lead an army of powerful units.\r\n\r\n*Please note this game is also available via Epic Games App (Android and iOS)!",
+      "url": "https://www.gamerpower.com/open/knightica-epic-games-giveaway",
       "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/5c36b876e80d4285b9993947efeeaf2b/flotsam-1yczl.jpg",
-      "title": "Flotsam",
-      "description": "The floating garbage town survival game! Scavenge what precious garbage you can from the ocean's surface and grow your city while doing your best to survive in this colorful post-apocalyptic world.",
-      "url": "https://store.epicgames.com/en-US/p/flotsam-266287",
-      "platform": "PC, Epic Games Store",
+      "platform": "PC, Android, iOS, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-11-05T16:00:00.000Z",
-      "endDate": "2026-11-12T16:00:00.000Z",
-      "originalPrice": "569.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
-    },
-    {
-      "id": "gamerpower-3846",
-      "source": "gamerpower",
-      "sourceId": "3846",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aecabf3ea6a1.jpg",
-      "title": "Chants of Sennaar (Mobile) Giveaway",
-      "description": "Chants of Sennaar (Mobile version) is free until November 12 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
-      "url": "https://www.gamerpower.com/open/chants-of-sennaar-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-11-05T11:16:51.000Z",
-      "endDate": "2026-11-12T23:59:00.000Z",
+      "date": "2026-11-12T12:11:26.000Z",
+      "endDate": "2026-11-19T23:59:00.000Z",
       "accessKind": "free-to-keep",
-      "originalPrice": "7.99",
+      "originalPrice": "14.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
       "discountPercent": "",
-      "discount": "Worth $7.99",
+      "discount": "Worth $14.99",
       "order": 0,
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
-    },
-    {
-      "id": "gamerpower-3845",
-      "source": "gamerpower",
-      "sourceId": "3845",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aeca99004384.jpg",
-      "title": "Flotsam (Epic Games) Giveaway",
-      "description": "Set sail with this giveaway! Download Flotsam for free via Epic Games Store! Flotsam is a cool 3d city-builder in a flooded world. Don´t miss it!",
-      "url": "https://www.gamerpower.com/open/flotsam-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-05T11:06:40.000Z",
-      "endDate": "2026-11-12T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "24.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $24.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3346",
@@ -231,7 +175,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3830",
@@ -258,7 +202,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3340",
@@ -285,7 +229,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3331",
@@ -312,7 +256,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3328",
@@ -339,7 +283,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3322",
@@ -366,7 +310,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3324",
@@ -393,7 +337,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3316",
@@ -420,7 +364,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3716",
@@ -447,7 +391,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3446",
@@ -474,7 +418,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-3251",
@@ -501,7 +445,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     },
     {
       "id": "gamerpower-2204",
@@ -528,7 +472,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-12T09:52:15.356Z"
+      "lastVerified": "2026-11-13T09:33:30.418Z"
     }
   ]
 }
