@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-13T22:15:06.657Z",
+  "lastUpdated": "2026-11-14T09:20:45.588Z",
   "items": [
+    {
+      "id": "youtube-6CiZlPzyWkk",
+      "source": "youtube",
+      "sourceId": "6CiZlPzyWkk",
+      "title": "I Tried Feeding Animals by THROWING FOOD in Roblox! 😂🍎",
+      "url": "https://www.youtube.com/watch?v=6CiZlPzyWkk",
+      "type": "long",
+      "date": "2026-11-14T02:55:38+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/6CiZlPzyWkk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-b0x3GTkmSxY",
+      "source": "youtube",
+      "sourceId": "b0x3GTkmSxY",
+      "title": "I Tried Feeding Animals by THROWING FOOD in Roblox! 😂🍎",
+      "url": "https://www.youtube.com/watch?v=b0x3GTkmSxY",
+      "type": "long",
+      "date": "2026-11-14T00:43:22+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/b0x3GTkmSxY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-LNSka-1hJyc",
       "source": "youtube",
@@ -20,39 +46,13 @@
       "source": "youtube",
       "sourceId": "kzUgx36mlCA",
       "title": "I Tried Feeding Animals by THROWING FOOD in Roblox! 😂🍎",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-14T09:20:38.513Z",
       "url": "https://www.youtube.com/watch?v=kzUgx36mlCA",
       "type": "long",
       "date": "2026-11-13T15:05:47+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/kzUgx36mlCA/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-13T22:14:57.009Z"
-    },
-    {
-      "id": "youtube-6CiZlPzyWkk",
-      "source": "youtube",
-      "sourceId": "6CiZlPzyWkk",
-      "title": "I Tried Feeding Animals by THROWING FOOD in Roblox! 😂🍎",
-      "url": "https://www.youtube.com/watch?v=6CiZlPzyWkk",
-      "type": "long",
-      "date": "2026-11-13T12:52:05+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/6CiZlPzyWkk/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-b0x3GTkmSxY",
-      "source": "youtube",
-      "sourceId": "b0x3GTkmSxY",
-      "title": "I Tried Feeding Animals by THROWING FOOD in Roblox! 😂🍎",
-      "url": "https://www.youtube.com/watch?v=b0x3GTkmSxY",
-      "type": "long",
-      "date": "2026-11-13T11:50:04+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/b0x3GTkmSxY/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2685,7 +2685,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-13T22:15:06.657Z",
+    "checkedAt": "2026-11-14T09:20:45.588Z",
     "checked": 38,
     "unavailable": 37
   }
