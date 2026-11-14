@@ -1,21 +1,49 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-14T15:53:55.556Z",
+  "lastUpdated": "2026-11-14T20:38:35.090Z",
   "items": [
+    {
+      "id": "youtube-CvD5tvUy10A",
+      "source": "youtube",
+      "sourceId": "CvD5tvUy10A",
+      "title": "Day 14/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/CvD5tvUy10A",
+      "type": "short",
+      "date": "2026-11-14T19:54:43+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/CvD5tvUy10A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-kzUgx36mlCA",
+      "source": "youtube",
+      "sourceId": "kzUgx36mlCA",
+      "title": "Admin Abuse in Roblox!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-14T09:20:38.513Z",
+      "url": "https://www.youtube.com/watch?v=kzUgx36mlCA",
+      "type": "long",
+      "date": "2026-11-14T18:54:34+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/kzUgx36mlCA/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-RKV4EzQ4UtU",
       "source": "youtube",
       "sourceId": "RKV4EzQ4UtU",
       "title": "Admin Abuse in Roblox!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-14T15:53:37.769Z",
       "url": "https://www.youtube.com/watch?v=RKV4EzQ4UtU",
       "type": "long",
       "date": "2026-11-14T15:41:36+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/RKV4EzQ4UtU/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-14T15:53:37.769Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-6CiZlPzyWkk",
@@ -53,21 +81,6 @@
       "date": "2026-11-13T19:22:14+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/LNSka-1hJyc/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-kzUgx36mlCA",
-      "source": "youtube",
-      "sourceId": "kzUgx36mlCA",
-      "title": "Admin Abuse in Roblox!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-14T09:20:38.513Z",
-      "url": "https://www.youtube.com/watch?v=kzUgx36mlCA",
-      "type": "long",
-      "date": "2026-11-13T15:05:47+00:00",
-      "order": 0,
-      "thumbnail": "https://i4.ytimg.com/vi/kzUgx36mlCA/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2700,8 +2713,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-14T15:53:55.557Z",
+    "checkedAt": "2026-11-14T20:38:35.090Z",
     "checked": 38,
-    "unavailable": 37
+    "unavailable": 38
   }
 }
