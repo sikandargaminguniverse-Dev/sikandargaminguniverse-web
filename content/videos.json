@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-15T14:42:01.340Z",
+  "lastUpdated": "2026-11-15T19:59:11.668Z",
   "items": [
+    {
+      "id": "youtube-6G3xXbLJy5o",
+      "source": "youtube",
+      "sourceId": "6G3xXbLJy5o",
+      "title": "Day 15/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/6G3xXbLJy5o",
+      "type": "short",
+      "date": "2026-11-15T18:45:44+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/6G3xXbLJy5o/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-CvD5tvUy10A",
       "source": "youtube",
@@ -2713,8 +2726,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-15T14:42:01.341Z",
-    "checked": 38,
-    "unavailable": 38
+    "checkedAt": "2026-11-15T19:59:11.668Z",
+    "checked": 39,
+    "unavailable": 39
   }
 }
