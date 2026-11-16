@@ -1,7 +1,89 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-15T23:55:39.884Z",
+  "lastUpdated": "2026-11-16T16:04:41.328Z",
   "items": [
+    {
+      "id": "youtube-z3MUPIumrFo",
+      "source": "youtube",
+      "sourceId": "z3MUPIumrFo",
+      "title": "The Last Ride in GTA 5!",
+      "url": "https://www.youtube.com/watch?v=z3MUPIumrFo",
+      "type": "long",
+      "date": "2026-11-16T15:50:08+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/z3MUPIumrFo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-16T16:04:30.036Z"
+    },
+    {
+      "id": "youtube-Lrbw99j9Sf0",
+      "source": "youtube",
+      "sourceId": "Lrbw99j9Sf0",
+      "title": "Only W Trading in Blox Fruits!!",
+      "url": "https://www.youtube.com/watch?v=Lrbw99j9Sf0",
+      "type": "long",
+      "date": "2026-11-16T14:35:13+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/Lrbw99j9Sf0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-dlGbqntRg5c",
+      "source": "youtube",
+      "sourceId": "dlGbqntRg5c",
+      "title": "The Last Ride in GTA 5!",
+      "url": "https://www.youtube.com/watch?v=dlGbqntRg5c",
+      "type": "long",
+      "date": "2026-11-16T13:03:09+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/dlGbqntRg5c/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-YABtuz-Lklo",
+      "source": "youtube",
+      "sourceId": "YABtuz-Lklo",
+      "title": "The Last Ride in GTA 5!",
+      "url": "https://www.youtube.com/watch?v=YABtuz-Lklo",
+      "type": "long",
+      "date": "2026-11-16T12:59:58+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/YABtuz-Lklo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-IQAaa0Xx4ic",
+      "source": "youtube",
+      "sourceId": "IQAaa0Xx4ic",
+      "title": "PS Plus Sale is here🔥",
+      "url": "https://www.youtube.com/shorts/IQAaa0Xx4ic",
+      "type": "short",
+      "date": "2026-11-16T12:05:52+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/IQAaa0Xx4ic/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-RKV4EzQ4UtU",
+      "source": "youtube",
+      "sourceId": "RKV4EzQ4UtU",
+      "title": "Helping Subscribers in Blox Fruits!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-14T15:53:37.769Z",
+      "url": "https://www.youtube.com/watch?v=RKV4EzQ4UtU",
+      "type": "long",
+      "date": "2026-11-16T02:35:32+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/RKV4EzQ4UtU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-6G3xXbLJy5o",
       "source": "youtube",
@@ -40,21 +122,6 @@
       "date": "2026-11-14T18:54:34+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/kzUgx36mlCA/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-RKV4EzQ4UtU",
-      "source": "youtube",
-      "sourceId": "RKV4EzQ4UtU",
-      "title": "Helping Subscribers in Blox Fruits!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-14T15:53:37.769Z",
-      "url": "https://www.youtube.com/watch?v=RKV4EzQ4UtU",
-      "type": "long",
-      "date": "2026-11-14T15:41:36+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/RKV4EzQ4UtU/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2726,8 +2793,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-15T23:55:39.885Z",
-    "checked": 39,
+    "checkedAt": "2026-11-16T16:04:41.328Z",
+    "checked": 40,
     "unavailable": 39
   }
 }
