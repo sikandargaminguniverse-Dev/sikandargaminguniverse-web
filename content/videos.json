@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-17T00:10:24.697Z",
+  "lastUpdated": "2026-11-17T08:07:50.322Z",
   "items": [
+    {
+      "id": "youtube-YABtuz-Lklo",
+      "source": "youtube",
+      "sourceId": "YABtuz-Lklo",
+      "title": "The Last Ride in GTA 5!",
+      "url": "https://www.youtube.com/watch?v=YABtuz-Lklo",
+      "type": "long",
+      "date": "2026-11-17T02:58:03+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/YABtuz-Lklo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-PqJxh6T0Myk",
       "source": "youtube",
@@ -21,7 +34,7 @@
       "sourceId": "z3MUPIumrFo",
       "title": "The Last Ride in GTA 5!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-17T00:10:12.999Z",
+      "liveCheckedAt": "2026-11-17T08:07:42.148Z",
       "url": "https://www.youtube.com/watch?v=z3MUPIumrFo",
       "type": "long",
       "date": "2026-11-16T15:50:08+00:00",
@@ -53,19 +66,6 @@
       "date": "2026-11-16T13:03:09+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/dlGbqntRg5c/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-YABtuz-Lklo",
-      "source": "youtube",
-      "sourceId": "YABtuz-Lklo",
-      "title": "The Last Ride in GTA 5!",
-      "url": "https://www.youtube.com/watch?v=YABtuz-Lklo",
-      "type": "long",
-      "date": "2026-11-16T12:59:58+00:00",
-      "order": 0,
-      "thumbnail": "https://i2.ytimg.com/vi/YABtuz-Lklo/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2806,7 +2806,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-17T00:10:24.697Z",
+    "checkedAt": "2026-11-17T08:07:50.322Z",
     "checked": 41,
     "unavailable": 40
   }
