@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-17T17:35:34.373Z",
+  "lastUpdated": "2026-11-17T23:56:28.954Z",
   "items": [
+    {
+      "id": "youtube-QTFOqwOAYC8",
+      "source": "youtube",
+      "sourceId": "QTFOqwOAYC8",
+      "title": "Day 18/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/QTFOqwOAYC8",
+      "type": "short",
+      "date": "2026-11-17T18:16:10+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/QTFOqwOAYC8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-Dx5Gv6jxggw",
+      "source": "youtube",
+      "sourceId": "Dx5Gv6jxggw",
+      "title": "PS Plus Black Friday Sale Is INSANE! 😱",
+      "url": "https://www.youtube.com/watch?v=Dx5Gv6jxggw",
+      "type": "long",
+      "date": "2026-11-17T17:57:54+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/Dx5Gv6jxggw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-YABtuz-Lklo",
       "source": "youtube",
@@ -2806,8 +2832,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-17T17:35:34.374Z",
-    "checked": 41,
-    "unavailable": 41
+    "checkedAt": "2026-11-17T23:56:28.954Z",
+    "checked": 42,
+    "unavailable": 42
   }
 }
