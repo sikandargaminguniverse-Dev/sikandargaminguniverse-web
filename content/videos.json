@@ -1,21 +1,34 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-16T16:04:41.328Z",
+  "lastUpdated": "2026-11-17T00:10:24.697Z",
   "items": [
+    {
+      "id": "youtube-PqJxh6T0Myk",
+      "source": "youtube",
+      "sourceId": "PqJxh6T0Myk",
+      "title": "Day 17/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/PqJxh6T0Myk",
+      "type": "short",
+      "date": "2026-11-16T19:58:58+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/PqJxh6T0Myk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-z3MUPIumrFo",
       "source": "youtube",
       "sourceId": "z3MUPIumrFo",
       "title": "The Last Ride in GTA 5!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-17T00:10:12.999Z",
       "url": "https://www.youtube.com/watch?v=z3MUPIumrFo",
       "type": "long",
       "date": "2026-11-16T15:50:08+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/z3MUPIumrFo/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-16T16:04:30.036Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-Lrbw99j9Sf0",
@@ -88,7 +101,7 @@
       "id": "youtube-6G3xXbLJy5o",
       "source": "youtube",
       "sourceId": "6G3xXbLJy5o",
-      "title": "Day 15/60 of Road to Monetization 🔥",
+      "title": "Sorry Day 16/60 of Road to Monetization 🔥",
       "url": "https://www.youtube.com/shorts/6G3xXbLJy5o",
       "type": "short",
       "date": "2026-11-15T18:45:44+00:00",
@@ -101,7 +114,7 @@
       "id": "youtube-CvD5tvUy10A",
       "source": "youtube",
       "sourceId": "CvD5tvUy10A",
-      "title": "Day 14/60 of Road to Monetization 🔥",
+      "title": "Day 15/60 of Road to Monetization 🔥",
       "url": "https://www.youtube.com/shorts/CvD5tvUy10A",
       "type": "short",
       "date": "2026-11-14T19:54:43+00:00",
@@ -2793,8 +2806,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-16T16:04:41.328Z",
-    "checked": 40,
-    "unavailable": 39
+    "checkedAt": "2026-11-17T00:10:24.697Z",
+    "checked": 41,
+    "unavailable": 40
   }
 }
