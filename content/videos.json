@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-18T07:12:41.572Z",
+  "lastUpdated": "2026-11-18T16:33:22.026Z",
   "items": [
+    {
+      "id": "youtube-P9LIUT1SFZ8",
+      "source": "youtube",
+      "sourceId": "P9LIUT1SFZ8",
+      "title": "Let’s play GTA 6!🔥",
+      "url": "https://www.youtube.com/shorts/P9LIUT1SFZ8",
+      "type": "short",
+      "date": "2026-11-18T16:08:19+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/P9LIUT1SFZ8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-vfKmertEpE8",
+      "source": "youtube",
+      "sourceId": "vfKmertEpE8",
+      "title": "GTA 6 Recap: Everything That Happened From 2022 to 2026! 🤯",
+      "url": "https://www.youtube.com/watch?v=vfKmertEpE8",
+      "type": "long",
+      "date": "2026-11-18T16:00:37+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/vfKmertEpE8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-z3MUPIumrFo",
       "source": "youtube",
@@ -2832,7 +2858,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-18T07:12:41.573Z",
+    "checkedAt": "2026-11-18T16:33:22.026Z",
     "checked": 42,
     "unavailable": 42
   }
