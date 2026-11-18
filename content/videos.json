@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-17T23:56:28.954Z",
+  "lastUpdated": "2026-11-18T07:12:41.572Z",
   "items": [
+    {
+      "id": "youtube-z3MUPIumrFo",
+      "source": "youtube",
+      "sourceId": "z3MUPIumrFo",
+      "title": "The Last Ride in GTA 5!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-17T08:07:42.148Z",
+      "url": "https://www.youtube.com/watch?v=z3MUPIumrFo",
+      "type": "long",
+      "date": "2026-11-18T03:02:25+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/z3MUPIumrFo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-QTFOqwOAYC8",
       "source": "youtube",
@@ -51,21 +66,6 @@
       "date": "2026-11-16T19:58:58+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/PqJxh6T0Myk/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-z3MUPIumrFo",
-      "source": "youtube",
-      "sourceId": "z3MUPIumrFo",
-      "title": "The Last Ride in GTA 5!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-17T08:07:42.148Z",
-      "url": "https://www.youtube.com/watch?v=z3MUPIumrFo",
-      "type": "long",
-      "date": "2026-11-16T15:50:08+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/z3MUPIumrFo/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2832,7 +2832,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-17T23:56:28.954Z",
+    "checkedAt": "2026-11-18T07:12:41.573Z",
     "checked": 42,
     "unavailable": 42
   }
