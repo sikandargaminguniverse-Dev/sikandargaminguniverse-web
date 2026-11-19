@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-19T04:05:55.273Z",
+  "lastUpdated": "2026-11-19T12:54:48.754Z",
   "items": [
     {
       "id": "youtube-R2kSb-2RA5E",
@@ -34,7 +34,7 @@
       "sourceId": "5cAsuuk6pJc",
       "title": "GTA 6 is here!",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-19T04:05:46.604Z",
+      "liveCheckedAt": "2026-11-19T12:54:39.650Z",
       "url": "https://www.youtube.com/watch?v=5cAsuuk6pJc",
       "type": "long",
       "date": "2026-11-18T19:36:28+00:00",
@@ -2899,7 +2899,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-19T04:05:55.273Z",
+    "checkedAt": "2026-11-19T12:54:48.754Z",
     "checked": 43,
     "unavailable": 42
   }
