@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-11-19T10:23:08.969Z",
+  "lastUpdated": "2026-11-20T10:03:23.520Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 93.32,
-    "date": "2026-11-19",
+    "rate": 93.18,
+    "date": "2026-11-20",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "steam": {
       "complete": true,
-      "checkedAt": "2026-11-19T10:23:08.969Z",
+      "checkedAt": "2026-11-20T10:03:23.520Z",
       "unresolvedPrices": 0
-    },
-    "gamerpower": {
-      "complete": true,
-      "checkedAt": "2026-11-19T10:23:08.969Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-11-19T10:23:08.969Z"
+      "checkedAt": "2026-11-20T10:03:23.520Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-11-19T10:23:08.969Z"
+      "checkedAt": "2026-11-20T10:03:23.520Z"
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-11-20T10:03:23.520Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,48 +56,129 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 148,
-      "pagesCollected": 148,
-      "received": 7356,
-      "total": 7356,
+      "pagesFetched": 150,
+      "pagesCollected": 150,
+      "received": 7469,
+      "total": 7469,
       "resumed": false,
-      "cycleStartedAt": "2026-11-19T10:23:09.044Z",
-      "count": 7135,
-      "checkedAt": "2026-11-19T10:23:08.969Z"
+      "cycleStartedAt": "2026-11-20T10:03:23.679Z",
+      "count": 7243,
+      "checkedAt": "2026-11-20T10:03:23.520Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 75,
-      "pagesCollected": 75,
-      "received": 3571,
-      "total": 3571,
+      "pagesFetched": 73,
+      "pagesCollected": 73,
+      "received": 3484,
+      "total": 3484,
       "resumed": false,
-      "cycleStartedAt": "2026-11-19T10:23:09.045Z",
-      "count": 3571,
-      "checkedAt": "2026-11-19T10:23:08.969Z"
+      "cycleStartedAt": "2026-11-20T10:03:23.685Z",
+      "count": 3484,
+      "checkedAt": "2026-11-20T10:03:23.520Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 7112,
-      "inspectedThisRun": 7111,
+      "candidates": 7221,
+      "inspectedThisRun": 950,
       "remaining": 1,
-      "resumed": false,
+      "resumed": true,
       "cycleStartedAt": "2026-11-19T10:29:42.812Z",
       "errors": [
-        "817628: Steam app page could not be verified"
+        "552280: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-11-19T10:23:08.969Z",
+      "checkedAt": "2026-11-20T10:03:23.520Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-11-19T10:23:08.969Z",
-    "finishedAt": "2026-11-19T10:45:21.306Z",
+    "startedAt": "2026-11-20T10:03:23.520Z",
+    "finishedAt": "2026-11-20T10:11:58.282Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "epic-1f9a12b06b4f437790b6913ad136a08c",
+      "source": "epic",
+      "sourceId": "1f9a12b06b4f437790b6913ad136a08c",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/83a240506a884c10ad8fb99694e57a0d/mark-of-the-deep-w1ygr.png",
+      "title": "Mark of the Deep",
+      "description": "Mark of the Deep is an epic pirate-themed adventure with a strong narrative and a thrilling mix of Metroidvania and Souls-Like elements. Embark on this journey, explore the mysteries of a cursed island and find your missing pirate crew!",
+      "url": "https://store.epicgames.com/en-US/p/mark-of-the-deep-f7dc08",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-11-19T16:00:00.000Z",
+      "endDate": "2026-11-26T16:00:00.000Z",
+      "originalPrice": "880.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-20T10:03:23.520Z"
+    },
+    {
+      "id": "gamerpower-3854",
+      "source": "gamerpower",
+      "sourceId": "3854",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aff20a09cb65.jpg",
+      "title": "Lonesome Village (Mobile) Giveaway",
+      "description": "Chants of Sennaar (Mobile version) is free until November 26 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
+      "url": "https://www.gamerpower.com/open/lonesome-village-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Android, iOS",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-11-19T11:15:28.000Z",
+      "endDate": "2026-11-26T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "4.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $4.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-20T10:03:23.520Z"
+    },
+    {
+      "id": "gamerpower-3853",
+      "source": "gamerpower",
+      "sourceId": "3853",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6aff1d0e4942d.jpg",
+      "title": "Mark of the Deep (Epic Games) Giveaway",
+      "description": "Score Mark of the Deep for free on Epic Games Store! Mark of the Deep is a pirate-themed adventure game with elements from Metroidvania and Souls-Like games.",
+      "url": "https://www.gamerpower.com/open/mark-of-the-deep-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-11-19T11:00:14.000Z",
+      "endDate": "2026-11-26T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "19.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $19.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-11-20T10:03:23.520Z"
+    },
     {
       "id": "gamerpower-3852",
       "source": "gamerpower",
@@ -123,61 +204,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
-    },
-    {
-      "id": "epic-9975548b6d404a94b8a9bdb34cad49e9",
-      "source": "epic",
-      "sourceId": "9975548b6d404a94b8a9bdb34cad49e9",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/357100ca5613420e98208c5f14585e9d/knightica-1nuxm.png",
-      "title": "Knightica",
-      "description": "Recruit units, place them strategically, and find the synergies in this Roguelike AutoBattler!\nKnightica lets you guide a warband through challenges to free the Kingdoms.\nDiscover combinations, weave powerful enchants, face dangerous monsters, and lead your army to victory!",
-      "url": "https://store.epicgames.com/en-US/p/knightica-3be45c",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-12T16:00:00.000Z",
-      "endDate": "2026-11-19T16:00:00.000Z",
-      "originalPrice": "539.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
-    },
-    {
-      "id": "gamerpower-3850",
-      "source": "gamerpower",
-      "sourceId": "3850",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6af5f33e49913.jpg",
-      "title": "Knightica (Epic Games) Giveaway",
-      "description": "Score Knightica for free via Epic Games Store! Knightica is a 2d turn-based roguelike auto-battler where you lead an army of powerful units.\r\n\r\n*Please note this game is also available via Epic Games App (Android and iOS)!",
-      "url": "https://www.gamerpower.com/open/knightica-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Android, iOS, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-12T12:11:26.000Z",
-      "endDate": "2026-11-19T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "14.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $14.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3346",
@@ -204,7 +231,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3830",
@@ -231,7 +258,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3340",
@@ -258,7 +285,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3331",
@@ -285,7 +312,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3328",
@@ -312,7 +339,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3322",
@@ -339,7 +366,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3324",
@@ -366,7 +393,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3316",
@@ -393,7 +420,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3716",
@@ -420,7 +447,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3446",
@@ -447,7 +474,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-3251",
@@ -474,7 +501,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     },
     {
       "id": "gamerpower-2204",
@@ -501,7 +528,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-11-19T10:23:08.969Z"
+      "lastVerified": "2026-11-20T10:03:23.520Z"
     }
   ]
 }
