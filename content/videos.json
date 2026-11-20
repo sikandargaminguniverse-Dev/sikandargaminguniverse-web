@@ -1,7 +1,48 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-20T10:24:39.281Z",
+  "lastUpdated": "2026-11-20T18:46:35.838Z",
   "items": [
+    {
+      "id": "youtube--OA7dcCdq9M",
+      "source": "youtube",
+      "sourceId": "-OA7dcCdq9M",
+      "title": "GTA 6 is here!",
+      "url": "https://www.youtube.com/watch?v=-OA7dcCdq9M",
+      "type": "long",
+      "date": "2026-11-20T18:17:41+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/-OA7dcCdq9M/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-CKEqqTjxTHk",
+      "source": "youtube",
+      "sourceId": "CKEqqTjxTHk",
+      "title": "GTA 6 & Day 21/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/CKEqqTjxTHk",
+      "type": "short",
+      "date": "2026-11-20T18:13:11+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/CKEqqTjxTHk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-FXc8FCSbbsw",
+      "source": "youtube",
+      "sourceId": "FXc8FCSbbsw",
+      "title": "GTA 6 is here!",
+      "url": "https://www.youtube.com/watch?v=FXc8FCSbbsw",
+      "type": "long",
+      "date": "2026-11-20T17:50:14+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/FXc8FCSbbsw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-20T18:46:24.109Z"
+    },
     {
       "id": "youtube-5cAsuuk6pJc",
       "source": "youtube",
@@ -2912,8 +2953,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-20T10:24:39.281Z",
-    "checked": 43,
+    "checkedAt": "2026-11-20T18:46:35.838Z",
+    "checked": 44,
     "unavailable": 43
   }
 }
