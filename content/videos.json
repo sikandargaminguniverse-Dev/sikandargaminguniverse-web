@@ -1,7 +1,37 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-21T07:27:11.509Z",
+  "lastUpdated": "2026-11-21T15:34:15.236Z",
   "items": [
+    {
+      "id": "youtube-FXc8FCSbbsw",
+      "source": "youtube",
+      "sourceId": "FXc8FCSbbsw",
+      "title": "Maxxing Out in Blox Fruits!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-21T00:20:45.941Z",
+      "url": "https://www.youtube.com/watch?v=FXc8FCSbbsw",
+      "type": "long",
+      "date": "2026-11-21T10:36:52+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/FXc8FCSbbsw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-h1Cp3HLYm50",
+      "source": "youtube",
+      "sourceId": "h1Cp3HLYm50",
+      "title": "Maxxing Out in Blox Fruits!!!",
+      "url": "https://www.youtube.com/watch?v=h1Cp3HLYm50",
+      "type": "long",
+      "date": "2026-11-21T10:12:01+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/h1Cp3HLYm50/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-21T15:34:06.399Z"
+    },
     {
       "id": "youtube--OA7dcCdq9M",
       "source": "youtube",
@@ -25,21 +55,6 @@
       "date": "2026-11-20T18:13:11+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/CKEqqTjxTHk/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-FXc8FCSbbsw",
-      "source": "youtube",
-      "sourceId": "FXc8FCSbbsw",
-      "title": "Maxxing Out in Blox Fruits!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-21T00:20:45.941Z",
-      "url": "https://www.youtube.com/watch?v=FXc8FCSbbsw",
-      "type": "long",
-      "date": "2026-11-20T17:50:14+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/FXc8FCSbbsw/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -2953,8 +2968,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-21T07:27:11.510Z",
+    "checkedAt": "2026-11-21T15:34:15.237Z",
     "checked": 44,
-    "unavailable": 44
+    "unavailable": 43
   }
 }
