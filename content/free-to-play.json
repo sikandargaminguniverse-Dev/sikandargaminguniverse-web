@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-11-20T10:03:23.520Z",
+  "lastUpdated": "2026-11-21T09:51:58.010Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 93.18,
-    "date": "2026-11-20",
+    "rate": 92.94,
+    "date": "2026-11-21",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-11-21T09:51:58.010Z"
+    },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-11-20T10:03:23.520Z",
+      "checkedAt": "2026-11-21T09:51:58.010Z",
       "unresolvedPrices": 0
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-11-20T10:03:23.520Z"
+      "checkedAt": "2026-11-21T09:51:58.010Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-11-20T10:03:23.520Z"
-    },
-    "gamerpower": {
-      "complete": true,
-      "checkedAt": "2026-11-20T10:03:23.520Z"
+      "checkedAt": "2026-11-21T09:51:58.010Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,30 +56,30 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 150,
-      "pagesCollected": 150,
-      "received": 7469,
-      "total": 7469,
+      "pagesFetched": 154,
+      "pagesCollected": 154,
+      "received": 7667,
+      "total": 7667,
       "resumed": false,
-      "cycleStartedAt": "2026-11-20T10:03:23.679Z",
-      "count": 7243,
-      "checkedAt": "2026-11-20T10:03:23.520Z"
+      "cycleStartedAt": "2026-11-21T09:51:58.135Z",
+      "count": 7428,
+      "checkedAt": "2026-11-21T09:51:58.010Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 73,
-      "pagesCollected": 73,
-      "received": 3484,
-      "total": 3484,
+      "pagesFetched": 65,
+      "pagesCollected": 65,
+      "received": 3117,
+      "total": 3117,
       "resumed": false,
-      "cycleStartedAt": "2026-11-20T10:03:23.685Z",
-      "count": 3484,
-      "checkedAt": "2026-11-20T10:03:23.520Z"
+      "cycleStartedAt": "2026-11-21T09:51:58.137Z",
+      "count": 3117,
+      "checkedAt": "2026-11-21T09:51:58.010Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 7221,
-      "inspectedThisRun": 950,
+      "candidates": 7396,
+      "inspectedThisRun": 586,
       "remaining": 1,
       "resumed": true,
       "cycleStartedAt": "2026-11-19T10:29:42.812Z",
@@ -87,13 +87,13 @@
         "552280: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-11-20T10:03:23.520Z",
+      "checkedAt": "2026-11-21T09:51:58.010Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-11-20T10:03:23.520Z",
-    "finishedAt": "2026-11-20T10:11:58.395Z",
+    "startedAt": "2026-11-21T09:51:58.010Z",
+    "finishedAt": "2026-11-21T10:00:07.487Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -124,7 +124,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-roblox",
@@ -152,7 +152,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-fortnite",
@@ -180,7 +180,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-league-of-legends",
@@ -208,7 +208,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-dota-2",
@@ -236,7 +236,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-counter-strike-2",
@@ -264,7 +264,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-apex-legends",
@@ -292,7 +292,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-warframe",
@@ -320,7 +320,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-pubg-battlegrounds",
@@ -348,7 +348,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-destiny-2",
@@ -376,7 +376,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-rocket-league",
@@ -404,7 +404,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-overwatch-2",
@@ -432,7 +432,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-genshin-impact",
@@ -460,7 +460,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-honkai-star-rail",
@@ -488,7 +488,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-call-of-duty-warzone",
@@ -516,7 +516,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-path-of-exile",
@@ -544,7 +544,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-the-finals",
@@ -572,7 +572,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-marvel-rivals",
@@ -600,7 +600,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-brawlhalla",
@@ -628,7 +628,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-paladins",
@@ -656,7 +656,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-efootball",
@@ -684,7 +684,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     },
     {
       "id": "curated-f2p-halo-infinite",
@@ -712,7 +712,7 @@
       "active": true,
       "manualOverride": false,
       "provenFree": true,
-      "lastVerified": "2026-11-20T10:03:23.520Z"
+      "lastVerified": "2026-11-21T09:51:58.010Z"
     }
   ]
 }
