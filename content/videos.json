@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-11-21T15:34:15.236Z",
+  "lastUpdated": "2026-11-21T21:04:54.075Z",
   "items": [
+    {
+      "id": "youtube-h1Cp3HLYm50",
+      "source": "youtube",
+      "sourceId": "h1Cp3HLYm50",
+      "title": "GTA 6 is here!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-11-21T15:34:06.399Z",
+      "url": "https://www.youtube.com/watch?v=h1Cp3HLYm50",
+      "type": "long",
+      "date": "2026-11-21T21:03:41+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/h1Cp3HLYm50/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-kyrUdvK48fI",
+      "source": "youtube",
+      "sourceId": "kyrUdvK48fI",
+      "title": "GTA 6 & Day 22/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/kyrUdvK48fI",
+      "type": "short",
+      "date": "2026-11-21T19:28:15+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/kyrUdvK48fI/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-FXc8FCSbbsw",
       "source": "youtube",
@@ -16,21 +44,6 @@
       "thumbnail": "https://i3.ytimg.com/vi/FXc8FCSbbsw/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
-    },
-    {
-      "id": "youtube-h1Cp3HLYm50",
-      "source": "youtube",
-      "sourceId": "h1Cp3HLYm50",
-      "title": "Maxxing Out in Blox Fruits!!!",
-      "url": "https://www.youtube.com/watch?v=h1Cp3HLYm50",
-      "type": "long",
-      "date": "2026-11-21T10:12:01+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/h1Cp3HLYm50/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-21T15:34:06.399Z"
     },
     {
       "id": "youtube--OA7dcCdq9M",
@@ -2968,8 +2981,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-11-21T15:34:15.237Z",
+    "checkedAt": "2026-11-21T21:04:54.075Z",
     "checked": 44,
-    "unavailable": 43
+    "unavailable": 44
   }
 }
