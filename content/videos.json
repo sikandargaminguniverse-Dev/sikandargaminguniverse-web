@@ -1,7 +1,46 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-01T11:42:37.031Z",
+  "lastUpdated": "2026-12-03T11:59:25.721Z",
   "items": [
+    {
+      "id": "youtube-16HUo0XF0fg",
+      "source": "youtube",
+      "sourceId": "16HUo0XF0fg",
+      "title": "Day 33/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/16HUo0XF0fg",
+      "type": "short",
+      "date": "2026-12-02T19:57:22+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/16HUo0XF0fg/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-COdOxcwRdKk",
+      "source": "youtube",
+      "sourceId": "COdOxcwRdKk",
+      "title": "KINGPIN is coming back…!!!",
+      "url": "https://www.youtube.com/watch?v=COdOxcwRdKk",
+      "type": "long",
+      "date": "2026-12-01T20:03:02+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/COdOxcwRdKk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-yI-97Bip52A",
+      "source": "youtube",
+      "sourceId": "yI-97Bip52A",
+      "title": "Day 32/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/yI-97Bip52A",
+      "type": "short",
+      "date": "2026-12-01T19:50:24+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/yI-97Bip52A/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-bnL3kUsR4_E",
       "source": "youtube",
@@ -3176,7 +3215,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-01T11:42:37.031Z",
+    "checkedAt": "2026-12-03T11:59:25.721Z",
     "checked": 48,
     "unavailable": 48
   }
