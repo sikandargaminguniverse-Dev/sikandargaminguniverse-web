@@ -1,7 +1,35 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-04T07:48:20.709Z",
+  "lastUpdated": "2026-12-04T16:27:19.997Z",
   "items": [
+    {
+      "id": "youtube-dxpfAMyPL1o",
+      "source": "youtube",
+      "sourceId": "dxpfAMyPL1o",
+      "title": "Finding Hidden Locations in GTA 6…!!!",
+      "url": "https://www.youtube.com/watch?v=dxpfAMyPL1o",
+      "type": "long",
+      "date": "2026-12-04T12:46:28+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/dxpfAMyPL1o/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-b_mTSn4FqlM",
+      "source": "youtube",
+      "sourceId": "b_mTSn4FqlM",
+      "title": "Hunting for Hidden Items in GTA 6🔥",
+      "url": "https://www.youtube.com/shorts/b_mTSn4FqlM",
+      "type": "short",
+      "date": "2026-12-04T12:02:00+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/b_mTSn4FqlM/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-04T16:27:08.983Z"
+    },
     {
       "id": "youtube-Aj21gLBzVDI",
       "source": "youtube",
@@ -3228,8 +3256,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-04T07:48:20.709Z",
+    "checkedAt": "2026-12-04T16:27:19.997Z",
     "checked": 48,
-    "unavailable": 48
+    "unavailable": 47
   }
 }
