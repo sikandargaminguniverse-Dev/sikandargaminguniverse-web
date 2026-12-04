@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-04T16:27:19.997Z",
+  "lastUpdated": "2026-12-04T23:29:16.802Z",
   "items": [
     {
       "id": "youtube-dxpfAMyPL1o",
@@ -9,7 +9,7 @@
       "title": "Finding Hidden Locations in GTA 6…!!!",
       "url": "https://www.youtube.com/watch?v=dxpfAMyPL1o",
       "type": "long",
-      "date": "2026-12-04T12:46:28+00:00",
+      "date": "2026-12-04T21:20:44+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/dxpfAMyPL1o/hqdefault.jpg",
       "hidden": false,
@@ -20,15 +20,15 @@
       "source": "youtube",
       "sourceId": "b_mTSn4FqlM",
       "title": "Hunting for Hidden Items in GTA 6🔥",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-04T16:27:08.983Z",
       "url": "https://www.youtube.com/shorts/b_mTSn4FqlM",
       "type": "short",
       "date": "2026-12-04T12:02:00+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/b_mTSn4FqlM/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-04T16:27:08.983Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-Aj21gLBzVDI",
@@ -54,7 +54,9 @@
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/16HUo0XF0fg/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-04T23:29:07.665Z"
     },
     {
       "id": "youtube-COdOxcwRdKk",
@@ -798,15 +800,17 @@
       "source": "youtube",
       "sourceId": "qdUJs0nryCw",
       "title": "Making My Own Roblox Game! 😂",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-11-08T12:15:23.216Z",
+      "broadcastStatus": "ended",
+      "liveCheckedAt": "2026-12-04T23:29:07.665Z",
       "url": "https://www.youtube.com/watch?v=qdUJs0nryCw",
       "type": "long",
       "date": "2026-11-08T19:52:52+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/qdUJs0nryCw/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "liveStartedAt": "2026-11-08T13:13:05.000Z",
+      "liveEndedAt": "2026-11-08T17:34:00.000Z"
     },
     {
       "id": "youtube-eyeb982oGA8",
@@ -3256,8 +3260,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-04T16:27:19.997Z",
+    "checkedAt": "2026-12-04T23:29:16.802Z",
     "checked": 48,
-    "unavailable": 47
+    "unavailable": 46
   }
 }
