@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-03T00:31:45.911Z",
+  "lastUpdated": "2026-12-04T03:13:57.745Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.57,
-    "date": "2026-12-02",
+    "rate": 92.8,
+    "date": "2026-12-04",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-03T00:31:45.911Z"
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-12-03T00:31:45.911Z"
+      "checkedAt": "2026-12-04T03:13:57.745Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-12-03T00:31:45.911Z",
+      "checkedAt": "2026-12-04T03:13:57.745Z",
       "unresolvedPrices": 0
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-12-04T03:13:57.745Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-03T00:31:45.911Z"
+      "checkedAt": "2026-12-04T03:13:57.745Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,57 +56,192 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 237,
-      "pagesCollected": 237,
-      "received": 11816,
-      "total": 11816,
+      "pagesFetched": 256,
+      "pagesCollected": 256,
+      "received": 12778,
+      "total": 12778,
       "resumed": false,
-      "cycleStartedAt": "2026-12-03T00:31:46.062Z",
-      "count": 11424,
-      "checkedAt": "2026-12-03T00:31:45.911Z"
+      "cycleStartedAt": "2026-12-04T03:13:57.876Z",
+      "count": 12193,
+      "checkedAt": "2026-12-04T03:13:57.745Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 89,
-      "pagesCollected": 89,
-      "received": 4225,
-      "total": 4225,
+      "pagesFetched": 70,
+      "pagesCollected": 70,
+      "received": 3343,
+      "total": 3343,
       "resumed": false,
-      "cycleStartedAt": "2026-12-03T00:31:46.064Z",
-      "count": 4225,
-      "checkedAt": "2026-12-03T00:31:45.911Z"
+      "cycleStartedAt": "2026-12-04T03:13:57.878Z",
+      "count": 3343,
+      "checkedAt": "2026-12-04T03:13:57.745Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 11375,
-      "inspectedThisRun": 1505,
-      "remaining": 13,
+      "candidates": 12133,
+      "inspectedThisRun": 1841,
+      "remaining": 12,
       "resumed": true,
       "cycleStartedAt": "2026-12-01T19:32:22.929Z",
       "errors": [
-        "1031920: Steam app page could not be verified",
+        "939000: Steam app page could not be verified",
         "873190: Steam app page could not be verified",
+        "1031920: Steam app page could not be verified",
         "1073220: Steam app page could not be verified",
         "973090: Steam app page could not be verified",
-        "975640: Steam app page could not be verified",
         "1150620: Steam app page could not be verified",
         "893950: Steam app page could not be verified",
-        "939000: Steam app page could not be verified",
+        "975640: Steam app page could not be verified",
         "1058110: Steam app page could not be verified",
         "1098870: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-03T00:31:45.911Z",
+      "checkedAt": "2026-12-04T03:13:57.745Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-03T00:31:45.911Z",
-    "finishedAt": "2026-12-03T00:45:54.964Z",
+    "startedAt": "2026-12-04T03:13:57.745Z",
+    "finishedAt": "2026-12-04T03:28:52.440Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "epic-72bd05148adb4e2cacb8b2efaa4c0297",
+      "source": "epic",
+      "sourceId": "72bd05148adb4e2cacb8b2efaa4c0297",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
+      "title": "Strange Antiquities",
+      "description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
+      "url": "https://store.epicgames.com/en-US/p/strange-antiquities-e37660",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-03T16:00:00.000Z",
+      "endDate": "2026-12-10T16:00:00.000Z",
+      "originalPrice": "639.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-04T03:13:57.745Z"
+    },
+    {
+      "id": "gamerpower-1294",
+      "source": "gamerpower",
+      "sourceId": "1294",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/61aa6ac241369.jpg",
+      "title": "Die Young (IndieGala) Giveaway",
+      "description": "Ready to dive into some intense survival action? Get Die Young for free via IndieGala! Die Young is a first-person open-world survival game with astonishing landscapes and parkour. Grab it now!",
+      "url": "https://www.gamerpower.com/open/die-young",
+      "giveawayType": "game",
+      "platform": "PC, DRM-Free",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-12-03T13:09:24.000Z",
+      "endDate": "",
+      "accessKind": "free-to-keep",
+      "originalPrice": "19.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $19.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-04T03:13:57.745Z"
+    },
+    {
+      "id": "gamerpower-3870",
+      "source": "gamerpower",
+      "sourceId": "3870",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b119473de1d9.jpg",
+      "title": "Hidden around the World (Mobile) Giveaway",
+      "description": "Hidden around the World (Mobile version) is free until December 10 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
+      "url": "https://www.gamerpower.com/open/hidden-around-the-world-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Android, iOS",
+      "store": "",
+      "sourceStore": "",
+      "date": "2026-12-03T11:10:27.000Z",
+      "endDate": "2026-12-10T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "2.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $2.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-04T03:13:57.745Z"
+    },
+    {
+      "id": "gamerpower-3869",
+      "source": "gamerpower",
+      "sourceId": "3869",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b119210cd1c2.jpg",
+      "title": "Strange Antiquities (Epic Games) Giveaway",
+      "description": "Grab Strange Antiquities for free on the Epic Games Store this week! A cozy 2D simulation game where you become the custodian of a shop filled with mysterious antiquities. Don't miss it!",
+      "url": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-03T11:00:16.000Z",
+      "endDate": "2026-12-10T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "17.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $17.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-04T03:13:57.745Z"
+    },
+    {
+      "id": "gamerpower-3825",
+      "source": "gamerpower",
+      "sourceId": "3825",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6add376bc36a0.jpg",
+      "title": "MAFIA HOTEL (Epic Games) Giveaway",
+      "description": "Claim MAFIA HOTEL for free via Epic Games Store! MAFIA HOTEL is a 3d multiplayer social deduction game for up to 16 players.",
+      "url": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-03T08:42:48.000Z",
+      "endDate": "2026-12-07T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "1.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $1.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-04T03:13:57.745Z"
+    },
     {
       "id": "gamerpower-3866",
       "source": "gamerpower",
@@ -132,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3863",
@@ -159,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3862",
@@ -186,7 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3861",
@@ -213,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3334",
@@ -240,115 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
-    },
-    {
-      "id": "epic-0623017cf9f341efbe07557f46beb4e8",
-      "source": "epic",
-      "sourceId": "0623017cf9f341efbe07557f46beb4e8",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/69576a28f7154fe9a0dce97508da5163/firestone-online-idle-rpg-1inmf.jpg",
-      "title": "Firestone – Idle Clicker Online RPG",
-      "description": "Your heroes never stop fighting. Build an unstoppable team in a fantasy idle RPG with AFK progression and offline rewards. Collect heroes and powerful gear, master formations, defeat epic bosses, and return to bigger rewards and endless incremental growth.",
-      "url": "https://store.epicgames.com/en-US/p/firestone-online-idle-rpg-bfd04b",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-26T16:00:00.000Z",
-      "endDate": "2026-12-03T16:00:00.000Z",
-      "originalPrice": "0.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
-    },
-    {
-      "id": "epic-f0a333114190492c84a9decd2bb43875",
-      "source": "epic",
-      "sourceId": "f0a333114190492c84a9decd2bb43875",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/545b4dd8bb364c12b719268198a93ef3/bread-and-fred-3jnwn.jpg",
-      "title": "Bread and Fred",
-      "description": "Grab your best bud for help in this new co-op challenge to help two adorable penguins, Bread and Fred, reach the top of the snowy summit. Time your jumps, cling to walls and swing across gaps to see how far you can make it before you tumble all the way back down the mountain.",
-      "url": "https://store.epicgames.com/en-US/p/bread-and-fred-1db362",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-26T16:00:00.000Z",
-      "endDate": "2026-12-03T16:00:00.000Z",
-      "originalPrice": "539.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
-    },
-    {
-      "id": "gamerpower-3858",
-      "source": "gamerpower",
-      "sourceId": "3858",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b085c2f77be3.jpg",
-      "title": "A Tiny Sticker Tale (Mobile) Giveaway",
-      "description": "A Tiny Sticker Tale (Mobile version) is free until December 3 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
-      "url": "https://www.gamerpower.com/open/a-tiny-sticker-tale-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-11-26T11:19:59.000Z",
-      "endDate": "2026-12-03T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
-    },
-    {
-      "id": "gamerpower-3857",
-      "source": "gamerpower",
-      "sourceId": "3857",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b0857f437cbd.jpg",
-      "title": "Bread and Fred (Epic Games) Giveaway",
-      "description": "The mountain awaits you! Claim Bread and Fred for free via Epic Games Store! Bread and Fred is a cute 2d co-op platformer where two players must cooperate to climb to the top of a snowy mountain.",
-      "url": "https://www.gamerpower.com/open/bread-and-fred-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-11-26T11:01:56.000Z",
-      "endDate": "2026-12-03T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "14.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $14.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3346",
@@ -375,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3340",
@@ -402,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3331",
@@ -429,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3328",
@@ -456,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3324",
@@ -483,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3316",
@@ -510,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3716",
@@ -537,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3446",
@@ -564,7 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-3251",
@@ -591,7 +618,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     },
     {
       "id": "gamerpower-2204",
@@ -618,7 +645,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-03T00:31:45.911Z"
+      "lastVerified": "2026-12-04T03:13:57.745Z"
     }
   ]
 }
