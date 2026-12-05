@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-05T13:51:46.698Z",
+  "lastUpdated": "2026-12-05T21:36:21.699Z",
   "items": [
+    {
+      "id": "youtube-WNobon9EiDY",
+      "source": "youtube",
+      "sourceId": "WNobon9EiDY",
+      "title": "Finding Hidden Locations in GTA 6…!!!",
+      "url": "https://www.youtube.com/watch?v=WNobon9EiDY",
+      "type": "long",
+      "date": "2026-12-05T20:20:32+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/WNobon9EiDY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-bH8ZLajQO4U",
+      "source": "youtube",
+      "sourceId": "bH8ZLajQO4U",
+      "title": "Day 34/60 of Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/bH8ZLajQO4U",
+      "type": "short",
+      "date": "2026-12-05T19:06:10+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/bH8ZLajQO4U/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-dxpfAMyPL1o",
       "source": "youtube",
@@ -21,7 +47,7 @@
       "sourceId": "b_mTSn4FqlM",
       "title": "Hunting for Hidden Items in GTA 6🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-04T16:27:08.983Z",
+      "liveCheckedAt": "2026-12-05T21:36:07.273Z",
       "url": "https://www.youtube.com/shorts/b_mTSn4FqlM",
       "type": "short",
       "date": "2026-12-04T12:02:00+00:00",
@@ -108,7 +134,9 @@
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/m3BVyAE09kA/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-05T21:36:07.273Z"
     },
     {
       "id": "youtube-zXNle-oZ0RE",
@@ -3260,8 +3288,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-05T13:51:46.698Z",
+    "checkedAt": "2026-12-05T21:36:21.699Z",
     "checked": 47,
-    "unavailable": 47
+    "unavailable": 45
   }
 }
