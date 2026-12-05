@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-04T23:29:16.802Z",
+  "lastUpdated": "2026-12-05T04:41:41.242Z",
   "items": [
     {
       "id": "youtube-dxpfAMyPL1o",
@@ -48,15 +48,15 @@
       "source": "youtube",
       "sourceId": "16HUo0XF0fg",
       "title": "Day 33/60 of Road to Monetization 🔥",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-04T23:29:07.665Z",
       "url": "https://www.youtube.com/shorts/16HUo0XF0fg",
       "type": "short",
       "date": "2026-12-02T19:57:22+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/16HUo0XF0fg/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-04T23:29:07.665Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-COdOxcwRdKk",
@@ -3260,8 +3260,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-04T23:29:16.802Z",
-    "checked": 48,
-    "unavailable": 46
+    "checkedAt": "2026-12-05T04:41:41.242Z",
+    "checked": 47,
+    "unavailable": 47
   }
 }
