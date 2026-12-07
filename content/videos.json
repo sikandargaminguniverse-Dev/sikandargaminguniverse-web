@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-07T09:56:45.888Z",
+  "lastUpdated": "2026-12-07T23:45:59.053Z",
   "items": [
+    {
+      "id": "youtube-4LlxP9gvYWo",
+      "source": "youtube",
+      "sourceId": "4LlxP9gvYWo",
+      "title": "Day 36/60: The Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/4LlxP9gvYWo",
+      "type": "short",
+      "date": "2026-12-07T18:12:47+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/4LlxP9gvYWo/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-cfhZtvmSZvg",
+      "source": "youtube",
+      "sourceId": "cfhZtvmSZvg",
+      "title": "Finding Hidden Locations in GTA 6…!!!",
+      "url": "https://www.youtube.com/watch?v=cfhZtvmSZvg",
+      "type": "long",
+      "date": "2026-12-07T18:03:12+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/cfhZtvmSZvg/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-qKCIj2nxL7s",
       "source": "youtube",
@@ -3320,7 +3346,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-07T09:56:45.889Z",
+    "checkedAt": "2026-12-07T23:45:59.053Z",
     "checked": 47,
     "unavailable": 47
   }
