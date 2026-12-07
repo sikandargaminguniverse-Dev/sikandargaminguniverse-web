@@ -1,22 +1,7 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-07T01:17:41.026Z",
+  "lastUpdated": "2026-12-07T09:56:45.888Z",
   "items": [
-    {
-      "id": "youtube-H0haazTC74s",
-      "source": "youtube",
-      "sourceId": "H0haazTC74s",
-      "title": "Day 35/60: The Road to Monetization 🔥",
-      "url": "https://www.youtube.com/shorts/H0haazTC74s",
-      "type": "short",
-      "date": "2026-12-06T18:38:12+00:00",
-      "order": 0,
-      "thumbnail": "https://i1.ytimg.com/vi/H0haazTC74s/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-07T01:17:30.822Z"
-    },
     {
       "id": "youtube-qKCIj2nxL7s",
       "source": "youtube",
@@ -24,9 +9,24 @@
       "title": "Finding Hidden Locations in GTA 6…!!!",
       "url": "https://www.youtube.com/watch?v=qKCIj2nxL7s",
       "type": "long",
-      "date": "2026-12-06T15:32:21+00:00",
+      "date": "2026-12-07T05:58:06+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/qKCIj2nxL7s/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-H0haazTC74s",
+      "source": "youtube",
+      "sourceId": "H0haazTC74s",
+      "title": "Day 35/60: The Road to Monetization 🔥",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-07T01:17:30.822Z",
+      "url": "https://www.youtube.com/shorts/H0haazTC74s",
+      "type": "short",
+      "date": "2026-12-06T18:38:12+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/H0haazTC74s/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -3320,8 +3320,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-07T01:17:41.026Z",
+    "checkedAt": "2026-12-07T09:56:45.889Z",
     "checked": 47,
-    "unavailable": 46
+    "unavailable": 47
   }
 }
