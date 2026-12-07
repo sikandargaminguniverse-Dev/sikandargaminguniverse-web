@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-06T10:25:19.217Z",
+  "lastUpdated": "2026-12-07T11:36:31.659Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.82,
-    "date": "2026-12-06",
+    "rate": 92.78,
+    "date": "2026-12-07",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-12-06T10:25:19.217Z"
-    },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-06T10:25:19.217Z"
+      "checkedAt": "2026-12-07T11:36:31.659Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-12-07T11:36:31.659Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-12-06T10:25:19.217Z",
+      "checkedAt": "2026-12-07T11:36:31.659Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-06T10:25:19.217Z"
+      "checkedAt": "2026-12-07T11:36:31.659Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,14 +56,14 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 228,
-      "pagesCollected": 228,
-      "received": 11379,
-      "total": 11379,
+      "pagesFetched": 226,
+      "pagesCollected": 226,
+      "received": 11269,
+      "total": 11269,
       "resumed": false,
-      "cycleStartedAt": "2026-12-06T10:25:19.376Z",
-      "count": 10961,
-      "checkedAt": "2026-12-06T10:25:19.217Z"
+      "cycleStartedAt": "2026-12-07T11:36:31.744Z",
+      "count": 10772,
+      "checkedAt": "2026-12-07T11:36:31.659Z"
     },
     "gog": {
       "complete": true,
@@ -72,37 +72,37 @@
       "received": 3371,
       "total": 3371,
       "resumed": false,
-      "cycleStartedAt": "2026-12-06T10:25:19.380Z",
+      "cycleStartedAt": "2026-12-07T11:36:31.746Z",
       "count": 3371,
-      "checkedAt": "2026-12-06T10:25:19.217Z"
+      "checkedAt": "2026-12-07T11:36:31.659Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 10909,
-      "inspectedThisRun": 283,
+      "candidates": 10720,
+      "inspectedThisRun": 365,
       "remaining": 13,
       "resumed": true,
       "cycleStartedAt": "2026-12-01T19:32:22.929Z",
       "errors": [
         "1412913: Steam app page could not be verified",
-        "1073220: Steam app page could not be verified",
         "873190: Steam app page could not be verified",
         "1031920: Steam app page could not be verified",
         "973090: Steam app page could not be verified",
-        "975640: Steam app page could not be verified",
-        "818940: Steam app page could not be verified",
-        "893950: Steam app page could not be verified",
+        "1073220: Steam app page could not be verified",
         "1091210: Steam app page could not be verified",
-        "1150620: Steam app page could not be verified"
+        "975640: Steam app page could not be verified",
+        "893950: Steam app page could not be verified",
+        "1150620: Steam app page could not be verified",
+        "818940: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-06T10:25:19.217Z",
+      "checkedAt": "2026-12-07T11:36:31.659Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-06T10:25:19.217Z",
-    "finishedAt": "2026-12-06T10:36:09.706Z",
+    "startedAt": "2026-12-07T11:36:31.659Z",
+    "finishedAt": "2026-12-07T11:47:25.357Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -132,7 +132,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-1294",
@@ -159,7 +159,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3870",
@@ -186,7 +186,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3869",
@@ -213,7 +213,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3825",
@@ -240,34 +240,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
-    },
-    {
-      "id": "gamerpower-3863",
-      "source": "gamerpower",
-      "sourceId": "3863",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b0a113ba497d.jpg",
-      "title": "Lonely in the Winter (itch.io) Giveaway",
-      "description": "Claim Lonely in the Winter for free via itch.io! Lonely in the Winter is a small 2d rpg game with casual gameplay.",
-      "url": "https://www.gamerpower.com/open/lonely-in-the-winter-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-11-27T18:24:43.000Z",
-      "endDate": "2026-12-06T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "2.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $2.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3861",
@@ -294,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3334",
@@ -321,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3346",
@@ -348,7 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3340",
@@ -375,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3331",
@@ -402,7 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3328",
@@ -429,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3324",
@@ -456,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3316",
@@ -483,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3716",
@@ -510,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3446",
@@ -537,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-3251",
@@ -564,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     },
     {
       "id": "gamerpower-2204",
@@ -591,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-06T10:25:19.217Z"
+      "lastVerified": "2026-12-07T11:36:31.659Z"
     }
   ]
 }
