@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-08T08:40:30.888Z",
+  "lastUpdated": "2026-12-08T20:56:52.188Z",
   "items": [
+    {
+      "id": "youtube-afI5okcSGz0",
+      "source": "youtube",
+      "sourceId": "afI5okcSGz0",
+      "title": "Getting Pinned in WWE 2K26…!!!",
+      "url": "https://www.youtube.com/watch?v=afI5okcSGz0",
+      "type": "long",
+      "date": "2026-12-08T19:22:18+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/afI5okcSGz0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-gEU0WJwlnb8",
+      "source": "youtube",
+      "sourceId": "gEU0WJwlnb8",
+      "title": "Day 36/60: The Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/gEU0WJwlnb8",
+      "type": "short",
+      "date": "2026-12-08T18:45:01+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/gEU0WJwlnb8/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-4LlxP9gvYWo",
       "source": "youtube",
@@ -131,7 +157,7 @@
       "sourceId": "16HUo0XF0fg",
       "title": "Day 33/60 of Road to Monetization 🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-04T23:29:07.665Z",
+      "liveCheckedAt": "2026-12-08T20:56:39.028Z",
       "url": "https://www.youtube.com/shorts/16HUo0XF0fg",
       "type": "short",
       "date": "2026-12-02T19:57:22+00:00",
@@ -3346,8 +3372,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-08T08:40:30.889Z",
+    "checkedAt": "2026-12-08T20:56:52.188Z",
     "checked": 47,
-    "unavailable": 45
+    "unavailable": 46
   }
 }
