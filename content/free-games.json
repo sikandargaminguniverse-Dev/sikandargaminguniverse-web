@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-07T11:36:31.659Z",
+  "lastUpdated": "2026-12-08T13:16:10.041Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.78,
-    "date": "2026-12-07",
+    "rate": 92.59,
+    "date": "2026-12-08",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-07T11:36:31.659Z"
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-12-07T11:36:31.659Z"
+      "checkedAt": "2026-12-08T13:16:10.041Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-12-07T11:36:31.659Z",
+      "checkedAt": "2026-12-08T13:16:10.041Z",
       "unresolvedPrices": 0
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-12-08T13:16:10.041Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-07T11:36:31.659Z"
+      "checkedAt": "2026-12-08T13:16:10.041Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,57 +56,103 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 226,
-      "pagesCollected": 226,
-      "received": 11269,
-      "total": 11269,
+      "pagesFetched": 220,
+      "pagesCollected": 220,
+      "received": 10981,
+      "total": 10981,
       "resumed": false,
-      "cycleStartedAt": "2026-12-07T11:36:31.744Z",
-      "count": 10772,
-      "checkedAt": "2026-12-07T11:36:31.659Z"
+      "cycleStartedAt": "2026-12-08T13:16:10.486Z",
+      "count": 10414,
+      "checkedAt": "2026-12-08T13:16:10.041Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 71,
       "pagesCollected": 71,
-      "received": 3371,
-      "total": 3371,
+      "received": 3373,
+      "total": 3373,
       "resumed": false,
-      "cycleStartedAt": "2026-12-07T11:36:31.746Z",
-      "count": 3371,
-      "checkedAt": "2026-12-07T11:36:31.659Z"
+      "cycleStartedAt": "2026-12-08T13:16:10.490Z",
+      "count": 3373,
+      "checkedAt": "2026-12-08T13:16:10.041Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 10720,
-      "inspectedThisRun": 365,
-      "remaining": 13,
+      "candidates": 10380,
+      "inspectedThisRun": 2660,
+      "remaining": 2,
       "resumed": true,
       "cycleStartedAt": "2026-12-01T19:32:22.929Z",
       "errors": [
-        "1412913: Steam app page could not be verified",
-        "873190: Steam app page could not be verified",
-        "1031920: Steam app page could not be verified",
-        "973090: Steam app page could not be verified",
-        "1073220: Steam app page could not be verified",
-        "1091210: Steam app page could not be verified",
-        "975640: Steam app page could not be verified",
-        "893950: Steam app page could not be verified",
-        "1150620: Steam app page could not be verified",
+        "662210: Steam app page could not be verified",
         "818940: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-07T11:36:31.659Z",
+      "checkedAt": "2026-12-08T13:16:10.041Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-07T11:36:31.659Z",
-    "finishedAt": "2026-12-07T11:47:25.357Z",
+    "startedAt": "2026-12-08T13:16:10.041Z",
+    "finishedAt": "2026-12-08T13:31:59.308Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "gamerpower-3874",
+      "source": "gamerpower",
+      "sourceId": "3874",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b16def33d391.jpg",
+      "title": "Zi (Epic Games) Giveaway",
+      "description": "Download Zi for free on Epic Games Store! Zi is a 3d casual battle tank shooter with physics and a map editor.",
+      "url": "https://www.gamerpower.com/open/zi-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-07T11:29:39.000Z",
+      "endDate": "2026-12-14T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "8.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $8.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-08T13:16:10.041Z"
+    },
+    {
+      "id": "gamerpower-3873",
+      "source": "gamerpower",
+      "sourceId": "3873",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b16dd6860538.jpg",
+      "title": "Julai (Epic Games) Giveaway",
+      "description": "Scoop Julai for free via Epic Games Store! Julai is a indie 3d sci-fi shooter.",
+      "url": "https://www.gamerpower.com/open/julai-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-07T11:23:04.000Z",
+      "endDate": "2026-12-14T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "8.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $8.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-08T13:16:10.041Z"
+    },
     {
       "id": "epic-72bd05148adb4e2cacb8b2efaa4c0297",
       "source": "epic",
@@ -132,7 +178,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-1294",
@@ -159,7 +205,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3870",
@@ -186,7 +232,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3869",
@@ -213,34 +259,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
-    },
-    {
-      "id": "gamerpower-3825",
-      "source": "gamerpower",
-      "sourceId": "3825",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6add376bc36a0.jpg",
-      "title": "MAFIA HOTEL (Epic Games) Giveaway",
-      "description": "Claim MAFIA HOTEL for free via Epic Games Store! MAFIA HOTEL is a 3d multiplayer social deduction game for up to 16 players.",
-      "url": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-03T08:42:48.000Z",
-      "endDate": "2026-12-07T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3861",
@@ -267,7 +286,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3334",
@@ -294,7 +313,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3346",
@@ -321,7 +340,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3340",
@@ -348,7 +367,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3331",
@@ -375,7 +394,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3328",
@@ -402,7 +421,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3324",
@@ -429,7 +448,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3316",
@@ -456,7 +475,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3716",
@@ -483,7 +502,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3446",
@@ -510,7 +529,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-3251",
@@ -537,7 +556,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     },
     {
       "id": "gamerpower-2204",
@@ -564,7 +583,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-07T11:36:31.659Z"
+      "lastVerified": "2026-12-08T13:16:10.041Z"
     }
   ]
 }
