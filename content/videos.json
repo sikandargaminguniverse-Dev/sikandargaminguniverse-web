@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-09T05:35:03.389Z",
+  "lastUpdated": "2026-12-09T19:22:50.679Z",
   "items": [
+    {
+      "id": "youtube-I2cPLp64LPc",
+      "source": "youtube",
+      "sourceId": "I2cPLp64LPc",
+      "title": "Let's Loot in GTA 6!!",
+      "url": "https://www.youtube.com/watch?v=I2cPLp64LPc",
+      "type": "long",
+      "date": "2026-12-09T19:18:44+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/I2cPLp64LPc/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-NqsG71_ulwg",
+      "source": "youtube",
+      "sourceId": "NqsG71_ulwg",
+      "title": "Day 37/60: The Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/NqsG71_ulwg",
+      "type": "short",
+      "date": "2026-12-09T18:27:43+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/NqsG71_ulwg/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-afI5okcSGz0",
       "source": "youtube",
@@ -20,15 +46,15 @@
       "source": "youtube",
       "sourceId": "gEU0WJwlnb8",
       "title": "Day 36/60: The Road to Monetization 🔥",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-09T05:34:52.690Z",
       "url": "https://www.youtube.com/shorts/gEU0WJwlnb8",
       "type": "short",
       "date": "2026-12-08T18:45:01+00:00",
       "order": 0,
       "thumbnail": "https://i4.ytimg.com/vi/gEU0WJwlnb8/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-09T05:34:52.690Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-4LlxP9gvYWo",
@@ -75,7 +101,7 @@
       "sourceId": "H0haazTC74s",
       "title": "Day 35/60: The Road to Monetization 🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-09T05:34:52.690Z",
+      "liveCheckedAt": "2026-12-09T19:22:37.303Z",
       "url": "https://www.youtube.com/shorts/H0haazTC74s",
       "type": "short",
       "date": "2026-12-06T18:38:12+00:00",
@@ -103,7 +129,7 @@
       "sourceId": "bH8ZLajQO4U",
       "title": "Day 34/60 of Road to Monetization 🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-06T19:12:33.865Z",
+      "liveCheckedAt": "2026-12-09T19:22:37.303Z",
       "url": "https://www.youtube.com/shorts/bH8ZLajQO4U",
       "type": "short",
       "date": "2026-12-05T19:06:10+00:00",
@@ -145,15 +171,15 @@
       "source": "youtube",
       "sourceId": "Aj21gLBzVDI",
       "title": "Stream Cancelled🥹",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-09T05:34:52.690Z",
       "url": "https://www.youtube.com/shorts/Aj21gLBzVDI",
       "type": "short",
       "date": "2026-12-03T12:51:46+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/Aj21gLBzVDI/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-09T05:34:52.690Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-16HUo0XF0fg",
@@ -161,7 +187,7 @@
       "sourceId": "16HUo0XF0fg",
       "title": "Day 33/60 of Road to Monetization 🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-09T05:34:52.690Z",
+      "liveCheckedAt": "2026-12-09T19:22:37.303Z",
       "url": "https://www.youtube.com/shorts/16HUo0XF0fg",
       "type": "short",
       "date": "2026-12-02T19:57:22+00:00",
@@ -3376,8 +3402,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-09T05:35:03.389Z",
+    "checkedAt": "2026-12-09T19:22:50.680Z",
     "checked": 47,
-    "unavailable": 43
+    "unavailable": 44
   }
 }
