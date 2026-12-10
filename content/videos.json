@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-09T19:22:50.679Z",
+  "lastUpdated": "2026-12-10T08:25:27.218Z",
   "items": [
     {
       "id": "youtube-I2cPLp64LPc",
@@ -26,7 +26,9 @@
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/NqsG71_ulwg/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-10T08:25:18.732Z"
     },
     {
       "id": "youtube-afI5okcSGz0",
@@ -157,7 +159,7 @@
       "sourceId": "b_mTSn4FqlM",
       "title": "Hunting for Hidden Items in GTA 6🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-05T21:36:07.273Z",
+      "liveCheckedAt": "2026-12-10T08:25:18.732Z",
       "url": "https://www.youtube.com/shorts/b_mTSn4FqlM",
       "type": "short",
       "date": "2026-12-04T12:02:00+00:00",
@@ -3402,8 +3404,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-09T19:22:50.680Z",
+    "checkedAt": "2026-12-10T08:25:27.218Z",
     "checked": 47,
-    "unavailable": 44
+    "unavailable": 45
   }
 }
