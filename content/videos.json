@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-10T08:25:27.218Z",
+  "lastUpdated": "2026-12-11T01:56:50.980Z",
   "items": [
+    {
+      "id": "youtube-lIFAe0OUtaU",
+      "source": "youtube",
+      "sourceId": "lIFAe0OUtaU",
+      "title": "Epic Games Sale is here🔥",
+      "url": "https://www.youtube.com/shorts/lIFAe0OUtaU",
+      "type": "short",
+      "date": "2026-12-10T19:16:57+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/lIFAe0OUtaU/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-O33StzEr9bs",
+      "source": "youtube",
+      "sourceId": "O33StzEr9bs",
+      "title": "Let's Loot in GTA 6!!",
+      "url": "https://www.youtube.com/watch?v=O33StzEr9bs",
+      "type": "long",
+      "date": "2026-12-10T15:23:37+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/O33StzEr9bs/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-I2cPLp64LPc",
       "source": "youtube",
@@ -20,15 +46,15 @@
       "source": "youtube",
       "sourceId": "NqsG71_ulwg",
       "title": "Day 37/60: The Road to Monetization 🔥",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-10T08:25:18.732Z",
       "url": "https://www.youtube.com/shorts/NqsG71_ulwg",
       "type": "short",
       "date": "2026-12-09T18:27:43+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/NqsG71_ulwg/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-10T08:25:18.732Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-afI5okcSGz0",
@@ -174,7 +200,7 @@
       "sourceId": "Aj21gLBzVDI",
       "title": "Stream Cancelled🥹",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-09T05:34:52.690Z",
+      "liveCheckedAt": "2026-12-11T01:56:41.501Z",
       "url": "https://www.youtube.com/shorts/Aj21gLBzVDI",
       "type": "short",
       "date": "2026-12-03T12:51:46+00:00",
@@ -3404,8 +3430,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-10T08:25:27.218Z",
+    "checkedAt": "2026-12-11T01:56:50.980Z",
     "checked": 47,
-    "unavailable": 45
+    "unavailable": 46
   }
 }
