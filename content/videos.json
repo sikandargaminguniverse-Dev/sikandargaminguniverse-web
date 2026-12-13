@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-12T09:24:36.076Z",
+  "lastUpdated": "2026-12-13T01:29:59.294Z",
   "items": [
+    {
+      "id": "youtube-ADP8N8rjC-4",
+      "source": "youtube",
+      "sourceId": "ADP8N8rjC-4",
+      "title": "Day 38/60: The Road to Monetization 🔥",
+      "url": "https://www.youtube.com/shorts/ADP8N8rjC-4",
+      "type": "short",
+      "date": "2026-12-12T21:48:03+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/ADP8N8rjC-4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-zrrOsRXYq1E",
       "source": "youtube",
@@ -30,7 +43,9 @@
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/5HkG7Yhp5sA/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-13T01:29:54.376Z"
     },
     {
       "id": "youtube-iMche7JA9uk",
@@ -3571,7 +3586,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-12T09:24:36.077Z",
+    "checkedAt": "2026-12-13T01:29:59.295Z",
     "checked": 15,
     "unavailable": 14
   }
