@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-12T16:55:36.635Z",
+  "lastUpdated": "2026-12-13T16:01:15.021Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.51,
-    "date": "2026-12-12",
+    "rate": 92.46,
+    "date": "2026-12-13",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "epic": {
-      "complete": true,
-      "checkedAt": "2026-12-12T16:55:36.635Z"
-    },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-12-12T16:55:36.635Z",
+      "checkedAt": "2026-12-13T16:01:15.021Z",
       "unresolvedPrices": 0
     },
-    "exchange-rate": {
+    "epic": {
       "complete": true,
-      "checkedAt": "2026-12-12T16:55:36.635Z"
+      "checkedAt": "2026-12-13T16:01:15.021Z"
     },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-12T16:55:36.635Z"
+      "checkedAt": "2026-12-13T16:01:15.021Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-12-13T16:01:15.021Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,14 +56,14 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 220,
-      "pagesCollected": 220,
-      "received": 10981,
-      "total": 10981,
+      "pagesFetched": 208,
+      "pagesCollected": 208,
+      "received": 10396,
+      "total": 10396,
       "resumed": false,
-      "cycleStartedAt": "2026-12-12T16:55:36.743Z",
-      "count": 10590,
-      "checkedAt": "2026-12-12T16:55:36.635Z"
+      "cycleStartedAt": "2026-12-13T16:01:15.109Z",
+      "count": 10047,
+      "checkedAt": "2026-12-13T16:01:15.021Z"
     },
     "gog": {
       "complete": true,
@@ -72,28 +72,29 @@
       "received": 4478,
       "total": 4478,
       "resumed": false,
-      "cycleStartedAt": "2026-12-12T16:55:36.745Z",
+      "cycleStartedAt": "2026-12-13T16:01:15.110Z",
       "count": 4478,
-      "checkedAt": "2026-12-12T16:55:36.635Z"
+      "checkedAt": "2026-12-13T16:01:15.021Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 10551,
-      "inspectedThisRun": 147,
-      "remaining": 1,
+      "candidates": 10010,
+      "inspectedThisRun": 127,
+      "remaining": 2,
       "resumed": true,
       "cycleStartedAt": "2026-12-09T15:05:01.442Z",
       "errors": [
+        "129576: Steam app page could not be verified",
         "662210: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-12T16:55:36.635Z",
+      "checkedAt": "2026-12-13T16:01:15.021Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-12T16:55:36.635Z",
-    "finishedAt": "2026-12-12T17:06:13.613Z",
+    "startedAt": "2026-12-13T16:01:15.021Z",
+    "finishedAt": "2026-12-13T16:10:52.129Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -123,7 +124,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "epic-641526672f1141f68b0c0d2ae293e523",
@@ -150,7 +151,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3880",
@@ -177,7 +178,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3879",
@@ -204,7 +205,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3878",
@@ -231,7 +232,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3877",
@@ -258,7 +259,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3876",
@@ -285,7 +286,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3874",
@@ -312,7 +313,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3873",
@@ -339,7 +340,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3861",
@@ -366,7 +367,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3334",
@@ -393,7 +394,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3346",
@@ -420,7 +421,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3340",
@@ -447,7 +448,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3331",
@@ -474,7 +475,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3328",
@@ -501,7 +502,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3324",
@@ -528,7 +529,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3316",
@@ -555,7 +556,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3716",
@@ -582,7 +583,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3446",
@@ -609,7 +610,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-3251",
@@ -636,7 +637,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     },
     {
       "id": "gamerpower-2204",
@@ -663,7 +664,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-12T16:55:36.635Z"
+      "lastVerified": "2026-12-13T16:01:15.021Z"
     }
   ]
 }
