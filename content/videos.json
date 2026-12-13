@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-13T01:29:59.294Z",
+  "lastUpdated": "2026-12-13T14:58:28.198Z",
   "items": [
+    {
+      "id": "youtube-iMche7JA9uk",
+      "source": "youtube",
+      "sourceId": "iMche7JA9uk",
+      "title": "Let's Loot in GTA 6!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-12-12T09:24:32.429Z",
+      "url": "https://www.youtube.com/watch?v=iMche7JA9uk",
+      "type": "long",
+      "date": "2026-12-13T05:30:44+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/iMche7JA9uk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-ADP8N8rjC-4",
       "source": "youtube",
@@ -37,28 +52,13 @@
       "source": "youtube",
       "sourceId": "5HkG7Yhp5sA",
       "title": "Day 38/60: The Road to Monetization 🔥",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-13T01:29:54.376Z",
       "url": "https://www.youtube.com/shorts/5HkG7Yhp5sA",
       "type": "short",
       "date": "2026-12-11T18:17:23+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/5HkG7Yhp5sA/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-13T01:29:54.376Z"
-    },
-    {
-      "id": "youtube-iMche7JA9uk",
-      "source": "youtube",
-      "sourceId": "iMche7JA9uk",
-      "title": "Let's Loot in GTA 6!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-12-12T09:24:32.429Z",
-      "url": "https://www.youtube.com/watch?v=iMche7JA9uk",
-      "type": "long",
-      "date": "2026-12-11T17:53:16+00:00",
-      "order": 0,
-      "thumbnail": "https://i2.ytimg.com/vi/iMche7JA9uk/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -164,7 +164,7 @@
       "sourceId": "4LlxP9gvYWo",
       "title": "Day 36/60: The Road to Monetization 🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-11T17:59:21.840Z",
+      "liveCheckedAt": "2026-12-13T14:58:24.774Z",
       "url": "https://www.youtube.com/shorts/4LlxP9gvYWo",
       "type": "short",
       "date": "2026-12-07T18:12:47+00:00",
@@ -3586,7 +3586,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-13T01:29:59.295Z",
+    "checkedAt": "2026-12-13T14:58:28.198Z",
     "checked": 15,
     "unavailable": 14
   }
