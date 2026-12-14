@@ -1,7 +1,33 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-13T14:58:28.198Z",
+  "lastUpdated": "2026-12-14T23:19:38.043Z",
   "items": [
+    {
+      "id": "youtube-SGcQLkpBqc4",
+      "source": "youtube",
+      "sourceId": "SGcQLkpBqc4",
+      "title": "Getting ready for the Big Heist!!",
+      "url": "https://www.youtube.com/watch?v=SGcQLkpBqc4",
+      "type": "long",
+      "date": "2026-12-14T19:20:54+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/SGcQLkpBqc4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-9U85ypawakw",
+      "source": "youtube",
+      "sourceId": "9U85ypawakw",
+      "title": "Happy Anniversary to you all 🎊🥳",
+      "url": "https://www.youtube.com/shorts/9U85ypawakw",
+      "type": "short",
+      "date": "2026-12-14T18:50:04+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/9U85ypawakw/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-iMche7JA9uk",
       "source": "youtube",
@@ -3586,8 +3612,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-13T14:58:28.198Z",
+    "checkedAt": "2026-12-14T23:19:38.044Z",
     "checked": 15,
-    "unavailable": 14
+    "unavailable": 15
   }
 }
