@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-14T23:19:38.043Z",
+  "lastUpdated": "2026-12-15T16:53:01.405Z",
   "items": [
+    {
+      "id": "youtube-rJ9l4f0ceSQ",
+      "source": "youtube",
+      "sourceId": "rJ9l4f0ceSQ",
+      "title": "Getting ready for the Big Heist!!",
+      "url": "https://www.youtube.com/watch?v=rJ9l4f0ceSQ",
+      "type": "long",
+      "date": "2026-12-15T15:33:20+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/rJ9l4f0ceSQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-SGcQLkpBqc4",
       "source": "youtube",
@@ -26,7 +39,9 @@
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/9U85ypawakw/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false
+      "manualOverride": false,
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-15T16:52:57.090Z"
     },
     {
       "id": "youtube-iMche7JA9uk",
@@ -3612,8 +3627,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-14T23:19:38.044Z",
+    "checkedAt": "2026-12-15T16:53:01.405Z",
     "checked": 15,
-    "unavailable": 15
+    "unavailable": 14
   }
 }
