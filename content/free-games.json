@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-14T17:28:45.182Z",
+  "lastUpdated": "2026-12-15T21:43:23.442Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.25,
-    "date": "2026-12-14",
+    "rate": 92.04,
+    "date": "2026-12-15",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-12-14T17:28:45.182Z"
+      "checkedAt": "2026-12-15T21:43:23.442Z"
     },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-14T17:28:45.182Z"
+      "checkedAt": "2026-12-15T21:43:23.442Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-12-14T17:28:45.182Z",
+      "checkedAt": "2026-12-15T21:43:23.442Z",
       "unresolvedPrices": 0
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-14T17:28:45.182Z"
+      "checkedAt": "2026-12-15T21:43:23.442Z"
     },
     "cheapshark": {
       "complete": false,
@@ -56,74 +56,74 @@
     },
     "steam-search": {
       "complete": true,
-      "pagesFetched": 199,
-      "pagesCollected": 199,
-      "received": 9931,
-      "total": 9931,
+      "pagesFetched": 145,
+      "pagesCollected": 145,
+      "received": 7213,
+      "total": 7213,
       "resumed": false,
-      "cycleStartedAt": "2026-12-14T17:28:45.345Z",
-      "count": 9449,
-      "checkedAt": "2026-12-14T17:28:45.182Z"
+      "cycleStartedAt": "2026-12-15T21:43:23.721Z",
+      "count": 7035,
+      "checkedAt": "2026-12-15T21:43:23.442Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 94,
       "pagesCollected": 94,
-      "received": 4478,
-      "total": 4478,
+      "received": 4487,
+      "total": 4487,
       "resumed": false,
-      "cycleStartedAt": "2026-12-14T17:28:45.347Z",
-      "count": 4478,
-      "checkedAt": "2026-12-14T17:28:45.182Z"
+      "cycleStartedAt": "2026-12-15T21:43:23.723Z",
+      "count": 4487,
+      "checkedAt": "2026-12-15T21:43:23.442Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 9411,
-      "inspectedThisRun": 212,
+      "candidates": 7002,
+      "inspectedThisRun": 536,
       "remaining": 1,
       "resumed": true,
       "cycleStartedAt": "2026-12-09T15:05:01.442Z",
       "errors": [
-        "662210: Steam app page could not be verified"
+        "129576: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-14T17:28:45.182Z",
+      "checkedAt": "2026-12-15T21:43:23.442Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-14T17:28:45.182Z",
-    "finishedAt": "2026-12-14T17:38:15.874Z",
+    "startedAt": "2026-12-15T21:43:23.442Z",
+    "finishedAt": "2026-12-15T21:51:02.740Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
     {
-      "id": "gamerpower-3843",
+      "id": "gamerpower-3886",
       "source": "gamerpower",
-      "sourceId": "3843",
+      "sourceId": "3886",
       "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aeb27dbc0e38.jpg",
-      "title": "Letter Quest: Grimm's Journey Remastered Steam Key Giveaway",
-      "description": "Grab free Steam keys for Letter Quest: Grimm's Journey Remastered via Fanatical! Letter Quest: Grimm's Journey Remastered is a 2d turn-based RPG with clever wordplay. Don´t miss it!",
-      "url": "https://www.gamerpower.com/open/letter-quest-grimm-s-journey-remastered-steam-key-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
+      "title": "Bunnyhop (Epic Games) Giveaway",
+      "description": "Hop into something adorable! Bunnyhop is a cozy little side-scrolling adventure set in Cloverbell Valley, where you'll bounce through all four changing seasons gathering fresh veggies and rescuing your bunny buddies. And right now you can grab it free to keep on the Epic Games Store until December 31, 2026, so don't let this one hop away!",
+      "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
       "giveawayType": "game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-12-14T09:06:46.000Z",
-      "endDate": "2026-12-15T23:59:00.000Z",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-14T17:50:51.000Z",
+      "endDate": "2026-12-31T23:59:00.000Z",
       "accessKind": "free-to-keep",
-      "originalPrice": "6.99",
+      "originalPrice": "4.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
       "discountPercent": "",
-      "discount": "Worth $6.99",
+      "discount": "Worth $4.99",
       "order": 0,
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-1482",
@@ -150,7 +150,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "epic-641526672f1141f68b0c0d2ae293e523",
@@ -177,7 +177,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3880",
@@ -204,7 +204,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3879",
@@ -231,7 +231,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3878",
@@ -258,7 +258,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3877",
@@ -285,7 +285,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3876",
@@ -312,61 +312,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
-    },
-    {
-      "id": "gamerpower-3874",
-      "source": "gamerpower",
-      "sourceId": "3874",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b16def33d391.jpg",
-      "title": "Zi (Epic Games) Giveaway",
-      "description": "Download Zi for free on Epic Games Store! Zi is a 3d casual battle tank shooter with physics and a map editor.",
-      "url": "https://www.gamerpower.com/open/zi-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-07T11:29:39.000Z",
-      "endDate": "2026-12-14T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "8.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $8.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
-    },
-    {
-      "id": "gamerpower-3873",
-      "source": "gamerpower",
-      "sourceId": "3873",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b16dd6860538.jpg",
-      "title": "Julai (Epic Games) Giveaway",
-      "description": "Scoop Julai for free via Epic Games Store! Julai is a indie 3d sci-fi shooter.",
-      "url": "https://www.gamerpower.com/open/julai-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-07T11:23:04.000Z",
-      "endDate": "2026-12-14T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "8.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $8.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3861",
@@ -393,7 +339,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3334",
@@ -420,7 +366,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3346",
@@ -447,7 +393,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3340",
@@ -474,7 +420,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3331",
@@ -501,7 +447,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3328",
@@ -528,7 +474,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3324",
@@ -555,7 +501,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3316",
@@ -582,7 +528,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3716",
@@ -609,7 +555,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3446",
@@ -636,7 +582,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-3251",
@@ -663,7 +609,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     },
     {
       "id": "gamerpower-2204",
@@ -690,7 +636,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-14T17:28:45.182Z"
+      "lastVerified": "2026-12-15T21:43:23.442Z"
     }
   ]
 }
