@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-15T16:53:01.405Z",
+  "lastUpdated": "2026-12-16T18:27:01.864Z",
   "items": [
+    {
+      "id": "youtube-ZOqIWP3JdhQ",
+      "source": "youtube",
+      "sourceId": "ZOqIWP3JdhQ",
+      "title": "Getting ready for the Big Heist!!",
+      "url": "https://www.youtube.com/watch?v=ZOqIWP3JdhQ",
+      "type": "long",
+      "date": "2026-12-16T15:28:59+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/ZOqIWP3JdhQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-rJ9l4f0ceSQ",
       "source": "youtube",
@@ -9,9 +22,26 @@
       "title": "Getting ready for the Big Heist!!",
       "url": "https://www.youtube.com/watch?v=rJ9l4f0ceSQ",
       "type": "long",
-      "date": "2026-12-15T15:33:20+00:00",
+      "date": "2026-12-15T21:05:21+00:00",
       "order": 0,
       "thumbnail": "https://i3.ytimg.com/vi/rJ9l4f0ceSQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "ended",
+      "liveCheckedAt": "2026-12-16T18:26:57.324Z",
+      "liveStartedAt": "2026-12-15T15:34:16.000Z",
+      "liveEndedAt": "2026-12-15T17:40:55.000Z"
+    },
+    {
+      "id": "youtube-40xKOS3sy7Y",
+      "source": "youtube",
+      "sourceId": "40xKOS3sy7Y",
+      "title": "This is the end...💔",
+      "url": "https://www.youtube.com/shorts/40xKOS3sy7Y",
+      "type": "short",
+      "date": "2026-12-15T18:57:59+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/40xKOS3sy7Y/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -33,15 +63,15 @@
       "source": "youtube",
       "sourceId": "9U85ypawakw",
       "title": "Happy Anniversary to you all 🎊🥳",
+      "broadcastStatus": "none",
+      "liveCheckedAt": "2026-12-15T16:52:57.090Z",
       "url": "https://www.youtube.com/shorts/9U85ypawakw",
       "type": "short",
       "date": "2026-12-14T18:50:04+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/9U85ypawakw/hqdefault.jpg",
       "hidden": false,
-      "manualOverride": false,
-      "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-15T16:52:57.090Z"
+      "manualOverride": false
     },
     {
       "id": "youtube-iMche7JA9uk",
@@ -126,7 +156,7 @@
       "sourceId": "lIFAe0OUtaU",
       "title": "Epic Games Sale is here🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-11T17:59:21.840Z",
+      "liveCheckedAt": "2026-12-16T18:26:57.324Z",
       "url": "https://www.youtube.com/shorts/lIFAe0OUtaU",
       "type": "short",
       "date": "2026-12-10T19:16:57+00:00",
@@ -3627,8 +3657,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-15T16:53:01.405Z",
+    "checkedAt": "2026-12-16T18:27:01.864Z",
     "checked": 15,
-    "unavailable": 14
+    "unavailable": 13
   }
 }
