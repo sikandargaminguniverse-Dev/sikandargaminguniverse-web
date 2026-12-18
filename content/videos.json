@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-18T01:43:15.768Z",
+  "lastUpdated": "2026-12-18T07:21:25.367Z",
   "items": [
     {
       "id": "youtube-m7dtundThnY",
@@ -9,7 +9,7 @@
       "title": "Who is this guy?",
       "url": "https://www.youtube.com/watch?v=m7dtundThnY",
       "type": "long",
-      "date": "2026-12-17T15:25:39+00:00",
+      "date": "2026-12-18T05:50:58+00:00",
       "order": 0,
       "thumbnail": "https://i2.ytimg.com/vi/m7dtundThnY/hqdefault.jpg",
       "hidden": false,
@@ -34,7 +34,7 @@
       "sourceId": "rJ9l4f0ceSQ",
       "title": "Getting ready for the Big Heist!!",
       "broadcastStatus": "ended",
-      "liveCheckedAt": "2026-12-18T01:43:11.466Z",
+      "liveCheckedAt": "2026-12-18T07:21:22.710Z",
       "liveStartedAt": "2026-12-15T15:34:16.000Z",
       "liveEndedAt": "2026-12-15T17:40:55.000Z",
       "url": "https://www.youtube.com/watch?v=rJ9l4f0ceSQ",
@@ -3670,8 +3670,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-18T01:43:15.768Z",
+    "checkedAt": "2026-12-18T07:21:25.367Z",
     "checked": 15,
-    "unavailable": 12
+    "unavailable": 14
   }
 }
