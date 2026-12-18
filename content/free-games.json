@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-17T08:28:32.931Z",
+  "lastUpdated": "2026-12-18T08:19:39.153Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92,
-    "date": "2026-12-17",
+    "rate": 92.15,
+    "date": "2026-12-18",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-17T08:28:32.931Z"
+      "checkedAt": "2026-12-18T08:19:39.153Z"
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-12-17T08:28:32.931Z"
-    },
-    "steam": {
-      "complete": true,
-      "checkedAt": "2026-12-17T08:28:32.931Z",
-      "unresolvedPrices": 0
+      "checkedAt": "2026-12-18T08:19:39.153Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-17T08:28:32.931Z"
+      "checkedAt": "2026-12-18T08:19:39.153Z"
+    },
+    "steam": {
+      "complete": true,
+      "checkedAt": "2026-12-18T08:19:39.153Z",
+      "unresolvedPrices": 0
     },
     "cheapshark": {
       "complete": false,
@@ -55,49 +55,143 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": true,
-      "pagesFetched": 112,
-      "pagesCollected": 112,
-      "received": 5565,
-      "total": 5565,
+      "complete": false,
+      "error": "Source repeated a page",
+      "pagesFetched": 1089,
+      "pagesCollected": 1089,
+      "received": 54450,
+      "total": 67420,
       "resumed": false,
-      "cycleStartedAt": "2026-12-17T08:28:33.018Z",
-      "count": 5425,
-      "checkedAt": "2026-12-17T08:28:32.931Z"
+      "cycleStartedAt": "2026-12-18T08:19:39.253Z",
+      "nextPage": 1089,
+      "nextOffset": 54450,
+      "count": 50927,
+      "checkedAt": "2026-12-18T08:19:39.153Z"
     },
     "gog": {
       "complete": true,
-      "pagesFetched": 94,
-      "pagesCollected": 94,
-      "received": 4485,
-      "total": 4485,
+      "pagesFetched": 97,
+      "pagesCollected": 97,
+      "received": 4613,
+      "total": 4613,
       "resumed": false,
-      "cycleStartedAt": "2026-12-17T08:28:33.020Z",
-      "count": 4485,
-      "checkedAt": "2026-12-17T08:28:32.931Z"
+      "cycleStartedAt": "2026-12-18T08:19:39.254Z",
+      "count": 4613,
+      "checkedAt": "2026-12-18T08:19:39.153Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 5394,
-      "inspectedThisRun": 5393,
-      "remaining": 1,
-      "resumed": false,
+      "candidates": 50766,
+      "inspectedThisRun": 29784,
+      "remaining": 16828,
+      "resumed": true,
       "cycleStartedAt": "2026-12-17T08:33:32.044Z",
       "errors": [
-        "129576: Steam app page could not be verified"
+        "507010: Steam app page could not be verified",
+        "10220: Steam app page could not be verified",
+        "720250: Steam app page could not be verified",
+        "552280: Steam app page could not be verified",
+        "485380: Steam app page could not be verified",
+        "662210: Steam app page could not be verified",
+        "489240: Steam app page could not be verified",
+        "818940: Steam app page could not be verified",
+        "209830: Steam app page could not be verified",
+        "321060: Steam app page could not be verified"
       ],
+      "error": "Collection time budget reached; the unfinished source will resume on the next run",
       "count": 0,
-      "checkedAt": "2026-12-17T08:28:32.931Z",
+      "checkedAt": "2026-12-18T08:19:39.153Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-17T08:28:32.931Z",
-    "finishedAt": "2026-12-17T08:44:33.661Z",
+    "startedAt": "2026-12-18T08:19:39.153Z",
+    "finishedAt": "2026-12-18T10:14:39.185Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "epic-b5d4165634b946f2a40e5162a7b6288f",
+      "source": "epic",
+      "sourceId": "b5d4165634b946f2a40e5162a7b6288f",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
+      "title": "My Time at Sandrock",
+      "description": "My Time at Sandrock",
+      "url": "https://store.epicgames.com/en-US/p/my-time-at-sandrock",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-17T16:00:00.000Z",
+      "endDate": "2026-12-18T16:00:00.000Z",
+      "originalPrice": "0.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-18T08:19:39.153Z"
+    },
+    {
+      "id": "gamerpower-3889",
+      "source": "gamerpower",
+      "sourceId": "3889",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b24205b9fe59.jpg",
+      "title": "The Dark Meadow (Mobile) Giveaway",
+      "description": "The Dark Meadow is free until December 24 on the Epic Games Store App for Android and iOS. Explore the ruins of Montclair Hospital with a crossbow and sword in this dark fairytale game from Phosphor Games. Note: May not be available in all regions.",
+      "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
+      "giveawayType": "game",
+      "platform": "Epic Games Store, Android, iOS",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-17T12:48:11.000Z",
+      "endDate": "2026-12-24T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "5.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $5.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-18T08:19:39.153Z"
+    },
+    {
+      "id": "gamerpower-3888",
+      "source": "gamerpower",
+      "sourceId": "3888",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b24080c80934.jpg",
+      "title": "My Time at Sandrock (Epic Games) Giveaway",
+      "description": "Pack your bags for the desert, Builder! My Time at Sandrock is free to keep on the Epic Games Store for just 24 hours as part of the holiday mystery games, so do not sleep on this one! My Time at Sandrock is sequel to My Time at Portia. Gather resources, craft machines, grow crops, befriend the locals, and defend Sandrock from monsters and sandstorms in this cozy life-sim RPG.",
+      "url": "https://www.gamerpower.com/open/my-time-at-sandrock-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-17T11:06:42.000Z",
+      "endDate": "2026-12-18T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "39.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $39.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-18T08:19:39.153Z"
+    },
     {
       "id": "gamerpower-3887",
       "source": "gamerpower",
@@ -123,7 +217,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3886",
@@ -150,7 +244,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-1482",
@@ -177,88 +271,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
-    },
-    {
-      "id": "epic-641526672f1141f68b0c0d2ae293e523",
-      "source": "epic",
-      "sourceId": "641526672f1141f68b0c0d2ae293e523",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
-      "title": "Skull and Bones Deluxe Edition",
-      "description": "Skull and Bones Deluxe Edition",
-      "url": "https://store.epicgames.com/en-US/p/skull-and-bones--deluxe-edition",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-10T16:00:00.000Z",
-      "endDate": "2026-12-17T16:00:00.000Z",
-      "originalPrice": "0.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
-    },
-    {
-      "id": "gamerpower-3880",
-      "source": "gamerpower",
-      "sourceId": "3880",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b1ad107b29d4.jpg",
-      "title": "Horn (Mobile) Giveaway",
-      "description": "Horn (Mobile version) is free until December 17 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.",
-      "url": "https://www.gamerpower.com/open/horn-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Android, iOS",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-10T11:19:19.000Z",
-      "endDate": "2026-12-17T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "",
-      "salePrice": "",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Game",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
-    },
-    {
-      "id": "gamerpower-3879",
-      "source": "gamerpower",
-      "sourceId": "3879",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b1acda17369a.jpg",
-      "title": "Skull and Bones Deluxe Edition (Epic Games) Giveaway",
-      "description": "Set sail into this giveaway and grab Skull and Bones Deluxe Edition for FREE on the Epic Games Store! Skull and Bones Deluxe Edition is a popular open-world pirate action RPG from Ubisoft! Don´t miss it!",
-      "url": "https://www.gamerpower.com/open/skull-and-bones-deluxe-edition-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-10T11:04:49.000Z",
-      "endDate": "2026-12-17T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "39.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $39.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3878",
@@ -285,7 +298,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3877",
@@ -312,7 +325,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3876",
@@ -339,7 +352,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3861",
@@ -366,7 +379,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3334",
@@ -393,7 +406,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3346",
@@ -420,7 +433,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3829",
@@ -447,7 +460,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3340",
@@ -474,7 +487,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3331",
@@ -501,7 +514,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3328",
@@ -528,7 +541,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3324",
@@ -555,7 +568,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3316",
@@ -582,7 +595,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3716",
@@ -609,7 +622,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3446",
@@ -636,7 +649,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-3251",
@@ -663,7 +676,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     },
     {
       "id": "gamerpower-2204",
@@ -690,7 +703,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-17T08:28:32.931Z"
+      "lastVerified": "2026-12-18T08:19:39.153Z"
     }
   ]
 }
