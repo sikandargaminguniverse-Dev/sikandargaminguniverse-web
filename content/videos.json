@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-18T14:06:20.368Z",
+  "lastUpdated": "2026-12-18T18:49:25.176Z",
   "items": [
     {
       "id": "youtube-m7dtundThnY",
@@ -34,7 +34,7 @@
       "sourceId": "rJ9l4f0ceSQ",
       "title": "Getting ready for the Big Heist!!",
       "broadcastStatus": "ended",
-      "liveCheckedAt": "2026-12-18T14:06:17.667Z",
+      "liveCheckedAt": "2026-12-18T18:49:20.364Z",
       "liveStartedAt": "2026-12-15T15:34:16.000Z",
       "liveEndedAt": "2026-12-15T17:40:55.000Z",
       "url": "https://www.youtube.com/watch?v=rJ9l4f0ceSQ",
@@ -77,7 +77,7 @@
       "sourceId": "9U85ypawakw",
       "title": "Happy Anniversary to you all 🎊🥳",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-15T16:52:57.090Z",
+      "liveCheckedAt": "2026-12-18T18:49:20.364Z",
       "url": "https://www.youtube.com/shorts/9U85ypawakw",
       "type": "short",
       "date": "2026-12-14T18:50:04+00:00",
@@ -169,7 +169,7 @@
       "sourceId": "lIFAe0OUtaU",
       "title": "Epic Games Sale is here🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-18T01:43:11.466Z",
+      "liveCheckedAt": "2026-12-18T18:49:20.364Z",
       "url": "https://www.youtube.com/shorts/lIFAe0OUtaU",
       "type": "short",
       "date": "2026-12-10T19:16:57+00:00",
@@ -201,7 +201,7 @@
       "sourceId": "NqsG71_ulwg",
       "title": "Day 37/60: The Road to Monetization 🔥",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-18T01:43:11.466Z",
+      "liveCheckedAt": "2026-12-18T18:49:20.364Z",
       "url": "https://www.youtube.com/shorts/NqsG71_ulwg",
       "type": "short",
       "date": "2026-12-09T18:27:43+00:00",
@@ -3670,8 +3670,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-18T14:06:20.368Z",
+    "checkedAt": "2026-12-18T18:49:25.176Z",
     "checked": 15,
-    "unavailable": 14
+    "unavailable": 11
   }
 }
