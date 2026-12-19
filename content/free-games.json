@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-18T08:19:39.153Z",
+  "lastUpdated": "2026-12-19T07:57:02.131Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.15,
-    "date": "2026-12-18",
+    "rate": 92.21,
+    "date": "2026-12-20",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "gamerpower": {
-      "complete": true,
-      "checkedAt": "2026-12-18T08:19:39.153Z"
-    },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-12-18T08:19:39.153Z"
-    },
-    "epic": {
-      "complete": true,
-      "checkedAt": "2026-12-18T08:19:39.153Z"
+      "checkedAt": "2026-12-19T07:57:02.131Z"
     },
     "steam": {
       "complete": true,
-      "checkedAt": "2026-12-18T08:19:39.153Z",
+      "checkedAt": "2026-12-19T07:57:02.131Z",
       "unresolvedPrices": 0
+    },
+    "epic": {
+      "complete": true,
+      "checkedAt": "2026-12-19T07:57:02.131Z"
+    },
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2026-12-19T07:57:02.131Z"
     },
     "cheapshark": {
       "complete": false,
@@ -57,76 +57,75 @@
     "steam-search": {
       "complete": false,
       "error": "Source repeated a page",
-      "pagesFetched": 1089,
-      "pagesCollected": 1089,
-      "received": 54450,
-      "total": 67420,
-      "resumed": false,
+      "pagesFetched": 42,
+      "pagesCollected": 1131,
+      "received": 56550,
+      "total": 67704,
+      "resumed": true,
       "cycleStartedAt": "2026-12-18T08:19:39.253Z",
-      "nextPage": 1089,
-      "nextOffset": 54450,
-      "count": 50927,
-      "checkedAt": "2026-12-18T08:19:39.153Z"
+      "nextPage": 1131,
+      "nextOffset": 56550,
+      "count": 52182,
+      "checkedAt": "2026-12-19T07:57:02.131Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 97,
       "pagesCollected": 97,
-      "received": 4613,
-      "total": 4613,
+      "received": 4620,
+      "total": 4620,
       "resumed": false,
-      "cycleStartedAt": "2026-12-18T08:19:39.254Z",
-      "count": 4613,
-      "checkedAt": "2026-12-18T08:19:39.153Z"
+      "cycleStartedAt": "2026-12-19T07:57:02.907Z",
+      "count": 4620,
+      "checkedAt": "2026-12-19T07:57:02.131Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 50766,
-      "inspectedThisRun": 29784,
-      "remaining": 16828,
+      "candidates": 52021,
+      "inspectedThisRun": 18029,
+      "remaining": 27,
       "resumed": true,
       "cycleStartedAt": "2026-12-17T08:33:32.044Z",
       "errors": [
-        "507010: Steam app page could not be verified",
         "10220: Steam app page could not be verified",
+        "507010: Steam app page could not be verified",
         "720250: Steam app page could not be verified",
         "552280: Steam app page could not be verified",
-        "485380: Steam app page could not be verified",
-        "662210: Steam app page could not be verified",
         "489240: Steam app page could not be verified",
+        "485380: Steam app page could not be verified",
         "818940: Steam app page could not be verified",
-        "209830: Steam app page could not be verified",
-        "321060: Steam app page could not be verified"
+        "662210: Steam app page could not be verified",
+        "321060: Steam app page could not be verified",
+        "209830: Steam app page could not be verified"
       ],
-      "error": "Collection time budget reached; the unfinished source will resume on the next run",
       "count": 0,
-      "checkedAt": "2026-12-18T08:19:39.153Z",
+      "checkedAt": "2026-12-19T07:57:02.131Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-18T08:19:39.153Z",
-    "finishedAt": "2026-12-18T10:14:39.185Z",
+    "startedAt": "2026-12-19T07:57:02.131Z",
+    "finishedAt": "2026-12-19T08:40:32.702Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
     {
-      "id": "epic-b5d4165634b946f2a40e5162a7b6288f",
+      "id": "epic-7b086ec5e2da42aa95a0197c4bea79e2",
       "source": "epic",
-      "sourceId": "b5d4165634b946f2a40e5162a7b6288f",
+      "sourceId": "7b086ec5e2da42aa95a0197c4bea79e2",
       "sourceType": "Free game promotion",
       "accessKind": "free-to-keep",
       "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
-      "title": "My Time at Sandrock",
-      "description": "My Time at Sandrock",
-      "url": "https://store.epicgames.com/en-US/p/my-time-at-sandrock",
+      "image": "https://cdn1.epicgames.com/spt-assets/c77b556bacac4a69b76989c30e1731a7/plateup-komv5.png",
+      "title": "PlateUp!",
+      "description": "PlateUp!",
+      "url": "https://store.epicgames.com/en-US/p/plateup-a99631",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-12-17T16:00:00.000Z",
-      "endDate": "2026-12-18T16:00:00.000Z",
+      "date": "2026-12-18T16:00:00.000Z",
+      "endDate": "2026-12-19T16:00:00.000Z",
       "originalPrice": "0.00",
       "salePrice": "0.00",
       "priceCurrency": "INR",
@@ -136,7 +135,115 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
+    },
+    {
+      "id": "gamerpower-3896",
+      "source": "gamerpower",
+      "sourceId": "3896",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b256a77eb1bf.jpg",
+      "title": "Vampire Party (Steam) Giveaway",
+      "description": "The Vampire Survivors folks are throwing a party! Vampire Party is free to keep on Steam for 48 hours, until December 20. Up to 4 players throw rocks at each other in this surreal party game from poncle, with online and split-screen chaos.",
+      "url": "https://www.gamerpower.com/open/vampire-party-steam-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-12-18T12:18:18.000Z",
+      "endDate": "2026-12-20T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "1.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $1.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-19T07:57:02.131Z"
+    },
+    {
+      "id": "gamerpower-3895",
+      "source": "gamerpower",
+      "sourceId": "3895",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b255922cf6b2.jpg",
+      "title": "PlateUp! (Epic Games) Giveaway",
+      "description": "PlateUp! is today's Epic holiday mystery game, and it's free to keep on the Epic Games Store for the next 24 hours. Run a restaurant solo or with up to three friends..",
+      "url": "https://www.gamerpower.com/open/plateup-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-18T11:04:07.000Z",
+      "endDate": "2026-12-19T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "19.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $19.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-19T07:57:02.131Z"
+    },
+    {
+      "id": "gamerpower-3894",
+      "source": "gamerpower",
+      "sourceId": "3894",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg",
+      "title": "Circle Empires (GOG) Giveaway",
+      "description": "Build an empire one circle at a time! Circle Empires is free to keep on GOG for a limited time as part of their holiday giveaway. Expand across interconnected circles, plunder loot, recruit creatures and heroes, and crush rival empires in this fast-paced strategy game from Luminous.",
+      "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, GOG",
+      "store": "GOG",
+      "sourceStore": "GOG",
+      "date": "2026-12-18T09:14:15.000Z",
+      "endDate": "2026-12-21T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "8.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $8.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-19T07:57:02.131Z"
+    },
+    {
+      "id": "gamerpower-2994",
+      "source": "gamerpower",
+      "sourceId": "2994",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6747512096284.jpg",
+      "title": "Breathedge (Steam) Key Giveaway",
+      "description": "Let’s explore space! Fanatical is back with another cool Steam giveaway! Claim free Steam keys for Breathedge! Breathedge is an engaging space survival adventure game that lets you craft tools, pilot vehicles, and even take control of space stations. Check it out!",
+      "url": "https://www.gamerpower.com/open/breathedge-steam-key-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Steam",
+      "store": "Steam",
+      "sourceStore": "Steam",
+      "date": "2026-12-18T09:00:56.000Z",
+      "endDate": "2026-12-19T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "24.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $24.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3889",
@@ -163,34 +270,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
-    },
-    {
-      "id": "gamerpower-3888",
-      "source": "gamerpower",
-      "sourceId": "3888",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b24080c80934.jpg",
-      "title": "My Time at Sandrock (Epic Games) Giveaway",
-      "description": "Pack your bags for the desert, Builder! My Time at Sandrock is free to keep on the Epic Games Store for just 24 hours as part of the holiday mystery games, so do not sleep on this one! My Time at Sandrock is sequel to My Time at Portia. Gather resources, craft machines, grow crops, befriend the locals, and defend Sandrock from monsters and sandstorms in this cozy life-sim RPG.",
-      "url": "https://www.gamerpower.com/open/my-time-at-sandrock-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-17T11:06:42.000Z",
-      "endDate": "2026-12-18T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "39.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $39.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3887",
@@ -217,7 +297,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3886",
@@ -244,7 +324,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-1482",
@@ -271,7 +351,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3878",
@@ -298,7 +378,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3877",
@@ -325,7 +405,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3876",
@@ -352,7 +432,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3861",
@@ -379,7 +459,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3334",
@@ -406,7 +486,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3346",
@@ -433,7 +513,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3829",
@@ -460,7 +540,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3340",
@@ -487,7 +567,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3331",
@@ -514,7 +594,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3328",
@@ -541,7 +621,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3324",
@@ -568,7 +648,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3316",
@@ -595,7 +675,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3716",
@@ -622,7 +702,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3446",
@@ -649,7 +729,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-3251",
@@ -676,7 +756,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     },
     {
       "id": "gamerpower-2204",
@@ -703,7 +783,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-18T08:19:39.153Z"
+      "lastVerified": "2026-12-19T07:57:02.131Z"
     }
   ]
 }
