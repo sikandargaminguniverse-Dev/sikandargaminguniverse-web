@@ -44,6 +44,18 @@ supported path today.
 
 Red “N days left” text means the drop closes within 48 hours.
 
+## “Can it claim the games for me?”
+
+No — and no extension can do that safely. Every store needs your **signed-in session** and an
+explicit click on “Get” / “Add to account”; automating that means injecting scripts into
+logged-in store pages, breaks whenever the store changes, and can get your account flagged
+under their terms.
+
+What the radar does is the slow part for you: it finds every live drop, watches the stores every
+30 minutes, notifies you about new free-to-keep games, and gives you working claim links. The
+**Open all claims** button in the footer opens every visible claim page in background tabs, so
+claiming becomes one click per tab.
+
 ## Settings
 
 Right-click the icon → **Options** (or ⚙ in the popup):

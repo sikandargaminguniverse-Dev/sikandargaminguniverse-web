@@ -63,6 +63,14 @@ A page never renders a blank grid without saying why:
 - If a feed has no live drops left, `GamesUtils.renderEndedFallback()` lists the drops that
   closed most recently, clearly marked `ENDED`.
 
+## Keeping it running (and for how much)
+
+Free-game rows only change when the scheduled workflow runs, so “the page is empty” is usually a
+scheduling problem, not a code problem. [`KEEP_IT_RUNNING.md`](KEEP_IT_RUNNING.md) explains the
+GitHub Actions billing failure that stops the refresh on a **private** repository, the free fix
+(make the repo public — Actions are unlimited for public repos), two alternatives, which stores
+feed which page, and how to install and use the extension.
+
 ## Browser extension: SGU Free Games Radar
 
 `extension/` is a Manifest V3 browser extension that answers “what is free to claim right

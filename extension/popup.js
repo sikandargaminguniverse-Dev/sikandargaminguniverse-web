@@ -33,6 +33,7 @@ const el = {
   summary: document.getElementById("summary"),
   refresh: document.getElementById("refresh"),
   optionsLink: document.getElementById("optionsLink"),
+  openAll: document.getElementById("openAll"),
 };
 
 let currentState = { items: [], updatedAt: "", errors: [], counts: {} };
@@ -154,9 +155,7 @@ function renderCard(item) {
 
 function renderList() {
   el.list.textContent = "";
-  const items = currentState.items.filter(
-    (item) => !activeSource || item.source === activeSource
-  );
+  const items = visibleItems();
   if (!items.length) {
     const empty = node("div", "empty");
     empty.appendChild(
@@ -194,6 +193,12 @@ function renderList() {
   el.summary.textContent = currentState.items.length
     ? `${currentState.items.length} live · ${keep} free to keep`
     : "";
+  if (el.openAll) el.openAll.disabled = visibleItems().length === 0;
+}
+
+/** Items currently on screen (respects the store filter). */
+function visibleItems() {
+  return currentState.items.filter((item) => !activeSource || item.source === activeSource);
 }
 
 function render() {
@@ -248,6 +253,27 @@ async function refreshNow() {
   currentState = response.state;
   render();
 }
+
+/* Closest honest thing to "auto-claim": open every claim page at once in
+   background tabs, so claiming is one click per tab. No store lets an
+   extension finish a claim without your logged-in session and an explicit
+   "Get / Add to account" click, so this is deliberately one step short. */
+const OPEN_ALL_LIMIT = 10;
+
+el.openAll?.addEventListener("click", () => {
+  const targets = visibleItems()
+    .filter((item) => safeStoreUrl(item.url))
+    .slice(0, OPEN_ALL_LIMIT);
+  if (!targets.length) {
+    showNotice("Nothing to open right now.", "info");
+    return;
+  }
+  targets.forEach((item) => chrome.tabs.create({ url: item.url, active: false }));
+  showNotice(
+    `Opened ${targets.length} claim page${targets.length > 1 ? "s" : ""} in background tabs — press “Get” or “Add to account” on each to finish.`,
+    "info"
+  );
+});
 
 el.refresh.addEventListener("click", refreshNow);
 el.optionsLink.addEventListener("click", (event) => {
