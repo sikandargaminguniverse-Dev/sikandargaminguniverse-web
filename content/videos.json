@@ -1,7 +1,104 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-19T01:37:17.375Z",
+  "lastUpdated": "2026-12-25T15:47:58.065Z",
   "items": [
+    {
+      "id": "youtube-N1_q2wQ62DQ",
+      "source": "youtube",
+      "sourceId": "N1_q2wQ62DQ",
+      "title": "Heist in an Airport?",
+      "url": "https://www.youtube.com/watch?v=N1_q2wQ62DQ",
+      "type": "long",
+      "date": "2026-12-24T19:54:34+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/N1_q2wQ62DQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "ended",
+      "liveCheckedAt": "2026-12-25T15:47:53.782Z",
+      "liveStartedAt": "2026-12-24T15:29:37.000Z",
+      "liveEndedAt": "2026-12-24T17:36:07.000Z"
+    },
+    {
+      "id": "youtube-qMnZzQM3fHk",
+      "source": "youtube",
+      "sourceId": "qMnZzQM3fHk",
+      "title": "Heist in an Airport?",
+      "url": "https://www.youtube.com/watch?v=qMnZzQM3fHk",
+      "type": "long",
+      "date": "2026-12-24T18:02:39+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/qMnZzQM3fHk/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-12-25T15:47:53.782Z"
+    },
+    {
+      "id": "youtube-_XfdziFOSos",
+      "source": "youtube",
+      "sourceId": "_XfdziFOSos",
+      "title": "Heist in an Airport?",
+      "url": "https://www.youtube.com/watch?v=_XfdziFOSos",
+      "type": "long",
+      "date": "2026-12-24T05:44:02+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/_XfdziFOSos/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-LRAfrd12ZB4",
+      "source": "youtube",
+      "sourceId": "LRAfrd12ZB4",
+      "title": "Heist in an Airport?",
+      "url": "https://www.youtube.com/watch?v=LRAfrd12ZB4",
+      "type": "long",
+      "date": "2026-12-23T19:17:42+00:00",
+      "order": 0,
+      "thumbnail": "https://i1.ytimg.com/vi/LRAfrd12ZB4/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-Z1DUs0OyVwQ",
+      "source": "youtube",
+      "sourceId": "Z1DUs0OyVwQ",
+      "title": "Ready for the BIG HEIST?",
+      "url": "https://www.youtube.com/watch?v=Z1DUs0OyVwQ",
+      "type": "long",
+      "date": "2026-12-23T06:26:58+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/Z1DUs0OyVwQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-Oi9_pl2J0_o",
+      "source": "youtube",
+      "sourceId": "Oi9_pl2J0_o",
+      "title": "Ready for the BIG HEIST?",
+      "url": "https://www.youtube.com/watch?v=Oi9_pl2J0_o",
+      "type": "long",
+      "date": "2026-12-22T05:43:08+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/Oi9_pl2J0_o/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
+    {
+      "id": "youtube-3fvPecH3JLY",
+      "source": "youtube",
+      "sourceId": "3fvPecH3JLY",
+      "title": "Will he be executed...?",
+      "url": "https://www.youtube.com/watch?v=3fvPecH3JLY",
+      "type": "long",
+      "date": "2026-12-20T06:42:56+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/3fvPecH3JLY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-m7dtundThnY",
       "source": "youtube",
@@ -3670,8 +3767,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-19T01:37:17.375Z",
+    "checkedAt": "2026-12-25T15:47:58.065Z",
     "checked": 15,
-    "unavailable": 14
+    "unavailable": 13
   }
 }
