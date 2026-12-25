@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SGU Free Games Radar (preview)</title>
+    <link rel="stylesheet" href="../../popup.css" />
+    <style>
+      body {
+        width: 100%;
+        max-height: none;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">SGU</span>
+        <div>
+          <h1>Free Games Radar</h1>
+          <p id="updatedAt" class="updated">Checking the stores…</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="refresh" type="button" class="icon-btn" title="Refresh now" aria-label="Refresh now">↻</button>
+        <a id="optionsLink" class="icon-btn" href="../../options.html" target="_blank" title="Settings" aria-label="Settings">⚙</a>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+    <nav id="filters" class="filters" aria-label="Filter by store"></nav>
+    <main id="list" class="list" aria-live="polite"></main>
+    <footer class="foot">
+      <span id="summary" class="summary"></span>
+      <a href="https://sikandar.in/free-games.html" target="_blank" rel="noopener">Open SGU Free Games ↗</a>
+    </footer>
+
+    <script src="mock-chrome.js"></script>
+    <script type="module" src="../../popup.js"></script>
+    <script>
+      // Friendly fallback for very old browsers or a sandbox without ES modules.
+      setTimeout(function () {
+        var list = document.getElementById("list");
+        if (list && !list.children.length) {
+          list.className = "list";
+          list.innerHTML =
+            '<div class="empty"><strong>Preview needs ES modules</strong>' +
+            "<span>Open this page in Chrome, Edge or Firefox. The extension itself is unchanged.</span></div>";
+        }
+      }, 2500);
+    </script>
+  </body>
+</html>

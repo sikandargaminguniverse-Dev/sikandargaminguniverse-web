@@ -1598,12 +1598,17 @@
       }
     </style>
 
-    <link rel="stylesheet" href="listings.css?v=18" />
+    <link rel="stylesheet" href="listings.css?v=19" />
     <link rel="stylesheet" href="experience.css" />
     <script src="experience.js" defer></script>
     <script src="daytheme.js?v=1" defer></script>
     <script src="content.js"></script>
-    <script src="games.js?v=21"></script>
+    <script>
+      /* The homepage paints free games first. The deal catalogue is a large
+         file, so it streams in after the first paint instead of blocking it. */
+      window.SGU_FEEDS = ["free"];
+    </script>
+    <script src="games.js?v=22"></script>
     <script src="videos.js?v=3"></script>
     <!-- SGU BRAND START -->
 <link rel="canonical" href="https://sikandar.in/">
@@ -1983,26 +1988,45 @@
         initAmazonSearch(amazonSearchData || {});
 
         if (window.GamesUtils) {
+          const renderGamePreviews = function () {
+            const freeGames = window.GamesUtils.trustedHomepage("free", 2);
+            const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
+            const freeCount = document.getElementById("freeLiveCount");
+            const offerCount = document.getElementById("offerLiveCount");
+            if (freeCount)
+              freeCount.textContent = `${window.GamesUtils.byType("free").length} listed`;
+            if (offerCount)
+              offerCount.textContent = window.GamesUtils.byType("offer").length
+                ? `${window.GamesUtils.byType("offer").length} listed`
+                : "loading deals…";
+            window.GamesUtils.renderList(
+              document.getElementById("freeGamesPreview"),
+              freeGames,
+              "No free games are live right now. Open the Free Games page for the full list and the most recent drops."
+            );
+            if (offerGames.length)
+              window.GamesUtils.renderList(
+                document.getElementById("offerGamesPreview"),
+                offerGames,
+                ""
+              );
+            renderTrending(currentVideoItems);
+          };
+
           await window.GamesUtils.ready;
-          const freeGames = window.GamesUtils.trustedHomepage("free", 2);
-          const offerGames = window.GamesUtils.trustedHomepage("offer", 2);
-          const freeCount = document.getElementById("freeLiveCount");
-          const offerCount = document.getElementById("offerLiveCount");
-          if (freeCount)
-            freeCount.textContent = `${window.GamesUtils.byType("free").length} listed`;
-          if (offerCount)
-            offerCount.textContent = `${window.GamesUtils.byType("offer").length} listed`;
-          window.GamesUtils.renderList(
-            document.getElementById("freeGamesPreview"),
-            freeGames,
-            "No free games are listed right now. Check back after the next update."
-          );
-          window.GamesUtils.renderList(
-            document.getElementById("offerGamesPreview"),
-            offerGames,
-            "No offers are listed right now. Check back after the next update."
-          );
-          renderTrending(currentVideoItems);
+          renderGamePreviews();
+
+          // Free games are on screen already; the heavier catalogues arrive after.
+          window.GamesUtils.loadFeeds(["giveaway", "f2p"])
+            .then(renderGamePreviews)
+            .catch(function () {});
+          window.GamesUtils.loadFeeds(["offer"])
+            .then(renderGamePreviews)
+            .catch(function () {
+              const offerCount = document.getElementById("offerLiveCount");
+              if (offerCount) offerCount.textContent = "deals unavailable";
+            });
+
           window.addEventListener("sgu:trends-updated", function () {
             renderTrending(currentVideoItems);
           });

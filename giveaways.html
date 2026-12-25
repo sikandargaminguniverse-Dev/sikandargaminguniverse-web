@@ -431,12 +431,16 @@
         gap: 18px;
       }
     </style>
-    <link rel="stylesheet" href="listings.css?v=18" />
+    <link rel="stylesheet" href="listings.css?v=19" />
     <link rel="stylesheet" href="experience.css" />
     <script src="experience.js" defer></script>
     <script src="daytheme.js?v=1" defer></script>
 
-    <script src="games.js?v=21"></script>
+    <script>
+      /* Only this page's feed is fetched; other catalogues load on demand. */
+      window.SGU_FEEDS = ["giveaway"];
+    </script>
+    <script src="games.js?v=22"></script>
     <!-- SGU BRAND START -->
 <link rel="canonical" href="https://sikandar.in/giveaways.html">
 <meta property="og:site_name" content="Sikandar Gaming Universe">
@@ -584,7 +588,7 @@
 
         if (view === "all") {
           listTitle.innerHTML =
-            '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways';
+            '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways <span class="live-count" id="liveCount"></span>';
           typeChips.hidden = true;
         }
         Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (tab) {
@@ -675,6 +679,18 @@
           });
 
           apply();
+          if (view === "all") {
+            window.GamesUtils.loadFeeds(["free", "f2p", "offer"]).then(function () {
+              var refreshed = document.getElementById("liveCount");
+              if (refreshed) refreshed.textContent = baseItems().length + " matches";
+              apply();
+            });
+          } else if (!window.GamesUtils.byType("giveaway").length) {
+            window.GamesUtils.renderEndedFallback(list, "giveaway", {
+              append: false,
+              note: "No giveaways are live right now. These are the ones that closed most recently — check the store before claiming.",
+            });
+          }
 
           window.GamesUtils.renderChannelVideos(document.getElementById("sguLatestVideos"), 2);
 

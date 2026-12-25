@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SGU Free Games Radar — Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      body {
+        width: auto;
+        max-height: none;
+        min-width: 420px;
+        padding: 18px 20px 26px;
+        gap: 14px;
+      }
+      h1 {
+        font-size: 16px;
+      }
+      h2 {
+        margin: 0 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      section {
+        display: grid;
+        gap: 8px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+      }
+      label.row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      label.row span.hint {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--amber);
+      }
+      select {
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel-2);
+        color: var(--text);
+        font-size: 12px;
+      }
+      .status {
+        color: var(--green);
+        font-size: 11px;
+        min-height: 14px;
+      }
+      .fine {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      button.link {
+        justify-self: start;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel-2);
+        color: var(--text);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button.link:hover {
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head" style="padding: 0; border: 0; background: none">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">SGU</span>
+        <div>
+          <h1>Free Games Radar</h1>
+          <p class="updated">Settings are saved on this device only.</p>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Stores</h2>
+      <label class="row"><input type="checkbox" id="src-epic" /> Epic Games Store</label>
+      <label class="row"><input type="checkbox" id="src-steam" /> Steam</label>
+      <label class="row"><input type="checkbox" id="src-gog" /> GOG</label>
+      <label class="row">
+        <input type="checkbox" id="src-gamerpower" /> GamerPower
+        <span class="hint">(itch.io, IndieGala, Fanatical, DRM-free drops)</span>
+      </label>
+    </section>
+
+    <section>
+      <h2>Updates</h2>
+      <label class="row">
+        Check every
+        <select id="refreshMinutes">
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="180">3 hours</option>
+        </select>
+      </label>
+      <label class="row"><input type="checkbox" id="notify" /> Notify me about new free-to-keep games</label>
+      <label class="row"><input type="checkbox" id="badge" /> Show the unseen count on the toolbar icon</label>
+    </section>
+
+    <section>
+      <h2>History</h2>
+      <button class="link" id="clear" type="button">Clear saved data and re-scan</button>
+      <p class="fine">
+        The radar only stores what it fetched (titles, links and images) in this browser. Nothing
+        is sent to Sikandar Gaming Universe or to any third party beyond the stores themselves.
+      </p>
+    </section>
+
+    <p class="status" id="status" role="status"></p>
+
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

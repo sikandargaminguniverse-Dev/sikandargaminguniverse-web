@@ -35,6 +35,46 @@ The project is deliberately static. JSON under `content/` is the site’s conten
 - **Validation:** `scripts/audit-listings.mjs`, `scripts/listing-policy.mjs`, and `scripts/listing-checkpoints.mjs` enforce listing policies and help detect/resume incomplete collection.
 - **Tests:** `test/` contains Node tests using local fixtures; normal test runs do not require the game-source APIs.
 
+### Feeds load per page, not all at once
+
+`games.js` reads `window.SGU_FEEDS` (declared in a small inline script before the
+`games.js` tag) and downloads **only** those catalogues. Before this, every listing page
+waited for all four files — including the multi-megabyte deals catalogue — before drawing a
+single card, which is why the Free Games page could sit on “Loading the latest saved
+listings…” indefinitely on a phone.
+
+| Page | Feeds fetched on load | Loaded later |
+| --- | --- | --- |
+| `index.html` | free games | giveaways, always-free, then offers (after first paint) |
+| `free-games.html` | free games | giveaways + always-free + offers, only for `?view=all` |
+| `offers.html` | offers | free games, giveaways, always-free, only for `?view=all` |
+| `giveaways.html` | giveaways | others, only for `?view=all` |
+| `always-free.html` | free-to-play | others, only for `?view=all` |
+
+Anything else is available on demand through `GamesUtils.loadFeeds([...])`. If a feed is not
+loaded, `GamesUtils.byType()` simply returns nothing for that type — it never throws.
+
+### When a listing page has nothing to show
+
+A page never renders a blank grid without saying why:
+
+- `GamesUtils.statusLine(feedStatus)` explains how old the saved catalogue is and when the
+  daily refresh has stopped running.
+- If a feed has no live drops left, `GamesUtils.renderEndedFallback()` lists the drops that
+  closed most recently, clearly marked `ENDED`.
+
+## Browser extension: SGU Free Games Radar
+
+`extension/` is a Manifest V3 browser extension that answers “what is free to claim right
+now?” in one popup, using the same public store feeds: Epic, Steam (100%-off promotions),
+GOG and GamerPower (which covers itch.io, IndieGala, Fanatical, DRM-free and Prime Gaming).
+
+- Install: `chrome://extensions` → **Developer mode** → **Load unpacked** → `extension/`.
+- Full details, permissions and troubleshooting: [`extension/README.md`](extension/README.md).
+- UI preview without installing: `extension/tools/preview.html` served over HTTP.
+- Data layer tests: `node --test test/extension-sources.test.mjs`; icons are regenerated with
+  `npm run extension:icons`.
+
 ## Game-feed automation: what it does and does not do
 
 The workflow is `.github/workflows/update-gamerpower.yml`. It runs daily at **02:17 UTC (07:47 IST)** and can also be started manually using GitHub Actions → **Update game listings** → **Run workflow**. It has a 120-minute job limit and a 115-minute collection budget. It writes managed data under `content/` and records source completeness and errors in each listing file’s `sourceStatus`.
@@ -49,7 +89,39 @@ The updater currently uses these sources:
 
 **Not every source is enabled.** CheapShark and direct Epic paid-game collection are explicitly deferred in `scripts/listing-policy.mjs`; their saved/deferred records should not be treated as live verified offers. Steam free-weekend coverage is a best-effort check, not an exhaustive official feed. Store status is visible in `sourceStatus`; `complete: false` means the run did not verify the full source scope.
 
-The saved listings in this checkout were last updated **October 13, 2026**. Their Steam search status reports `Source repeated a page`, so that snapshot is incomplete. A successful test suite does not mean a live listing feed is current. Check the latest GitHub Actions run and its uploaded listing audit before claiming coverage is complete.
+### Publishing size limit
+
+The site is served as Cloudflare Workers static assets, which reject any single file over
+**25 MiB**. A full Steam/GOG crawl produced a 38 MB `content/offers.json`; that file could not
+be uploaded, so deals, the homepage offer tiles and the free-games page all failed together.
+
+`scripts/update-gamerpower.mjs` now caps every published catalogue at
+`SGU_PUBLISH_LIMIT_BYTES` (18 MiB by default, `trimToPublishLimit()` in the same file):
+
+- rows are kept in their existing priority order (editorial `order`, then newest first),
+- the low-priority tail is dropped and the count is logged in `collectionRun.trimmedItems`,
+- manual / archived / hidden records are never trimmed,
+- if a file is *still* over the limit the write is skipped and the previous file is kept, so a
+  bad crawl can no longer break a deployment.
+
+The full crawl still lives in the workflow’s cached checkpoint and audit reports.
+
+The saved listings in this checkout were last updated **December 19, 2026**. Their Steam search status reports `Source repeated a page`, so that snapshot is incomplete. A successful test suite does not mean a live listing feed is current. Check the latest GitHub Actions run and its uploaded listing audit before claiming coverage is complete.
+
+### If the listings look empty or frozen
+
+Free-game pages are driven by `content/*.json`, which the scheduled workflow rewrites. Two
+separate failures can make the site look broken even though the code is fine:
+
+1. **The refresh job is not running.** Open **Actions → Update game listings**. If runs fail
+   before starting with *“The job was not started because recent account payments have failed
+   or your spending limit needs to be increased”*, the repository’s GitHub billing needs
+   attention — no code change can fix that. Until it is resolved, run
+   `node scripts/update-gamerpower.mjs` locally (needs network access to the stores) and commit
+   the refreshed `content/` files.
+2. **Every saved drop has expired.** Free-game windows are short (often 24–72 hours), so a
+   catalogue that is a week old is legitimately empty. The page now says so, and falls back to
+   the recently ended drops instead of showing nothing.
 
 ### Discord bot is not connected
 

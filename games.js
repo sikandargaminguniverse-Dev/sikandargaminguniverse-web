@@ -863,9 +863,14 @@ window.GamesUtils = (function () {
   // Replacing a filter discards the old button and its closure completely.
   function renderList(containerEl, items, emptyText, options) {
     if (!containerEl) return;
-    containerEl.textContent = "";
+    if (!options?.append) containerEl.textContent = "";
     const list = (Array.isArray(items) ? items : []).filter(
-      (item) => item && !isDeferredListing(item) && item.title && item.url && !isExpired(item)
+      (item) =>
+        item &&
+        !isDeferredListing(item) &&
+        item.title &&
+        item.url &&
+        (options?.includeEnded ? true : !isExpired(item))
     );
     if (!list.length) {
       const empty = document.createElement("div");
@@ -895,7 +900,8 @@ window.GamesUtils = (function () {
       const batch = document.createDocumentFragment();
       const end = Math.min(list.length, shown + batchSize);
       for (; shown < end; shown++) {
-        if (!isExpired(list[shown])) batch.appendChild(renderCard(list[shown], options));
+        if (options?.includeEnded || !isExpired(list[shown]))
+          batch.appendChild(renderCard(list[shown], options));
       }
       containerEl.appendChild(batch);
       count.textContent = `Showing ${shown} of ${list.length}`;
@@ -905,6 +911,28 @@ window.GamesUtils = (function () {
     more.addEventListener("click", next);
     next();
     startTicker();
+    if (options?.includeEnded) tickListings();
+  }
+
+  /* Last-resort rendering: when a feed has no live drops left (an expired
+     giveaway window, or a catalogue that stopped refreshing), show the drops
+     that closed most recently with an honest explanation instead of the page
+     looking empty or broken. */
+  function renderEndedFallback(containerEl, type, options) {
+    if (!containerEl) return false;
+    const settings = options || {};
+    const items = recentlyEnded(type, settings.limit || 12);
+    if (!items.length) return false;
+    const note = textElement(
+      "p",
+      "games-ended-note",
+      settings.note ||
+        "Nothing is live right now. Here are the drops that closed most recently — check the store page before claiming."
+    );
+    if (settings.append === false) containerEl.textContent = "";
+    containerEl.appendChild(note);
+    renderList(containerEl, items, "", { append: true, includeEnded: true });
+    return true;
   }
 
   /* "From the channel": shows the channel's own latest uploads (from
@@ -1045,6 +1073,66 @@ window.GamesUtils = (function () {
     return /^(?:cheapshark(?:-|$)|epic-paid-direct$)/i.test(String(item?.source || ""));
   }
 
+  /* Free/loot listings that just ended. Used only as a fallback so a page is
+     never an unexplained blank screen when the saved catalogue has gone stale
+     (for example the daily refresh stopped running). */
+  function recentlyEnded(type, limit, at) {
+    const now = at ?? Date.now();
+    return (window.GAMES_DATA || [])
+      .filter(function (game) {
+        return (
+          game &&
+          game.title &&
+          game.url &&
+          game.type === type &&
+          !isDeferredListing(game) &&
+          game.hidden !== true &&
+          game.active !== false &&
+          game.provenFree !== false &&
+          isExpired(game, now) &&
+          now - Date.parse(listingEnd(game)) <= 14 * 86400000
+        );
+      })
+      .sort(function (a, b) {
+        return Date.parse(listingEnd(b)) - Date.parse(listingEnd(a));
+      })
+      .slice(0, Math.max(1, Number(limit) || 6));
+  }
+
+  /* How trustworthy is a feed right now? Drives the honest page-level notes
+     instead of silently rendering nothing. */
+  function feedFreshness(status, at) {
+    if (!status || !status.lastUpdated) return "unknown";
+    const updated = Date.parse(status.lastUpdated);
+    if (!Number.isFinite(updated)) return "unknown";
+    return (at ?? Date.now()) - updated > 36 * 3600000 ? "stale" : "fresh";
+  }
+
+  /* Pagination page size shared by the listing pages. */
+  const LIST_PAGE_SIZE = 24;
+
+  /* One honest sentence about how trustworthy the saved catalogue is. Used by
+     every listing page so "nothing shows" always comes with a reason. */
+  function statusLine(status, at) {
+    const updated = formatDateTime(status && status.lastUpdated);
+    const partial = Object.values((status && status.sourceStatus) || {}).some(function (source) {
+      return source && source.complete === false;
+    });
+    if (!updated)
+      return "Saved listings are unavailable right now. Live drops are listed below when a store feed can be reached.";
+    if (feedFreshness(status, at) === "stale")
+      return (
+        "Last update: " +
+        updated +
+        ". That was a while ago and the daily refresh has not run since, so some of these drops have ended — check the store before claiming."
+      );
+    if (partial)
+      return (
+        "Last update: " + updated + ". Some sources were incomplete, so a few drops may be missing."
+      );
+    return "Last update: " + updated + ". Availability can change between updates.";
+  }
+
   function byType(type) {
     return (window.GAMES_DATA || []).filter(function (game) {
       // Always-free 60-day rule: games still inside their 60-day proof window
@@ -1172,16 +1260,40 @@ window.GamesUtils = (function () {
     }
   }
 
+  /* ---- Feed loading ------------------------------------------------------
+     content/offers.json holds the full deal catalogue and is tens of
+     megabytes. The free-games, giveaways and always-free pages used to wait
+     for it (and every other feed) before drawing a single card, so on a phone
+     they sat on "Loading the latest saved listings…" forever. Each page now
+     declares what it needs with `window.SGU_FEEDS` before games.js runs, and
+     only those files are fetched. Anything else stays available on demand
+     through GamesUtils.loadFeeds(["offer"]). */
+  const FEEDS = [
+    { type: "free", file: "free-games.json" },
+    { type: "offer", file: "offers.json" },
+    { type: "giveaway", file: "giveaways.json" },
+    { type: "f2p", file: "free-to-play.json" },
+  ];
+  const FEED_TYPES = FEEDS.map(function (feed) {
+    return feed.type;
+  });
   const feedStatus = {};
-  const ready = Promise.all([
-    loadFile("free-games.json", "free"),
-    loadFile("offers.json", "offer"),
-    loadFile("giveaways.json", "giveaway"),
-    loadFile("free-to-play.json", "f2p"),
-  ]).then(function (lists) {
-    ["free", "offer", "giveaway", "f2p"].forEach((type, index) => {
-      feedStatus[type] = lists[index];
+  const feedState = Object.create(null); // type -> "idle" | "loading" | "loaded"
+  const feedJobs = Object.create(null);
+  const feedItems = Object.create(null);
+
+  function requestedFeeds() {
+    const declared = Array.isArray(window.SGU_FEEDS) ? window.SGU_FEEDS : [];
+    const picked = declared.filter(function (type) {
+      return FEED_TYPES.includes(type);
     });
+    return picked.length ? picked : FEED_TYPES.slice();
+  }
+
+  function publishGameData() {
+    const lists = FEED_TYPES.map(function (type) {
+      return feedItems[type];
+    }).filter(Boolean);
     const conversions = lists
       .map(function (list) {
         return list.currencyConversion;
@@ -1190,15 +1302,59 @@ window.GamesUtils = (function () {
       .sort(function (a, b) {
         return String(b.date).localeCompare(String(a.date));
       });
-    setCurrencyConversion(conversions[0] || null);
-    window.GAMES_DATA = lists[0].items.concat(lists[1].items, lists[2].items, lists[3].items);
-    window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: window.GAMES_DATA }));
+    if (conversions.length) setCurrencyConversion(conversions[0]);
+    window.GAMES_DATA = [];
+    FEED_TYPES.forEach(function (type) {
+      if (feedItems[type]) window.GAMES_DATA = window.GAMES_DATA.concat(feedItems[type].items);
+    });
     return window.GAMES_DATA;
-  });
+  }
+
+  function loadFeed(type) {
+    const def = FEEDS.find(function (feed) {
+      return feed.type === type;
+    });
+    if (!def) return Promise.resolve([]);
+    if (feedJobs[type]) return feedJobs[type];
+    feedState[type] = "loading";
+    feedJobs[type] = loadFile(def.file, def.type).then(function (list) {
+      feedStatus[type] = list;
+      feedItems[type] = list;
+      feedState[type] = "loaded";
+      const data = publishGameData();
+      window.dispatchEvent(
+        new CustomEvent("sgu:feed-ready", { detail: { type: type, data: data } })
+      );
+      window.dispatchEvent(new CustomEvent("sgu:games-ready", { detail: data }));
+      return list.items;
+    });
+    return feedJobs[type];
+  }
+
+  function loadFeeds(types) {
+    const wanted = (Array.isArray(types) ? types : [types]).filter(function (type) {
+      return type;
+    });
+    return Promise.all(wanted.map(loadFeed)).then(function () {
+      return window.GAMES_DATA;
+    });
+  }
+
+  function hasFeed(type) {
+    return feedState[type] === "loaded";
+  }
+
+  const ready = loadFeeds(requestedFeeds());
 
   return {
     ready,
     feedStatus,
+    loadFeeds,
+    hasFeed,
+    feedFreshness,
+    recentlyEnded,
+    statusLine,
+    feedTypes: FEED_TYPES.slice(),
     famousFirst,
     formatDateTime,
     availabilityText,
@@ -1225,6 +1381,7 @@ window.GamesUtils = (function () {
     approximateInr,
     renderCard,
     renderList,
+    renderEndedFallback,
     byType,
     isPopularGame,
     isAudioProduct,
