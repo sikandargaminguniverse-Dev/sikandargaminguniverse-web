@@ -602,4 +602,246 @@
       sound.context.resume().catch(function () {});
     }
   });
+
+  /* ----------------------------------------------------------------------
+     FLOW — content eases into place as it arrives.
+     Sections that start below the fold rise and fade in once, when they
+     enter the viewport. Anything already on screen at load is left alone, so
+     there is no flash and the page is never hidden if this never runs.
+     ---------------------------------------------------------------------- */
+  function initFlowReveals() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var candidates = document.querySelectorAll(
+      "body > section, body > main > section, body > footer, body .page, body .about-format, body .quest-card, body .channel-tips"
+    );
+    if (!candidates.length) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+    );
+    Array.prototype.forEach.call(candidates, function (node) {
+      if (node.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+      node.classList.add("sgu-flow");
+      observer.observe(node);
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     FLOW — desktop wheel scrolling eases instead of jumping.
+     Phones, reduced motion and nested scrollers keep their native behaviour,
+     and ?flow=0 turns it off.
+     ---------------------------------------------------------------------- */
+  var flowScroll = { enabled: false, target: 0, frame: 0, moving: false };
+
+  function maxScrollTop() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function insideScroller(node) {
+    var element = node && node.nodeType === 1 ? node : null;
+    while (element && element !== document.body && element !== document.documentElement) {
+      var style = window.getComputedStyle(element);
+      var overflowY = style && style.overflowY;
+      if (
+        (overflowY === "auto" || overflowY === "scroll") &&
+        element.scrollHeight > element.clientHeight + 4
+      )
+        return true;
+      element = element.parentElement;
+    }
+    return false;
+  }
+
+  function jumpTo(top) {
+    try {
+      window.scrollTo({ top: top, left: window.pageXOffset, behavior: "instant" });
+    } catch (error) {
+      window.scrollTo(window.pageXOffset, top);
+    }
+  }
+
+  function flowTick() {
+    flowScroll.frame = 0;
+    var current = window.pageYOffset;
+    var delta = flowScroll.target - current;
+    if (Math.abs(delta) < 1.2) {
+      jumpTo(flowScroll.target);
+      flowScroll.moving = false;
+      return;
+    }
+    flowScroll.moving = true;
+    jumpTo(current + delta * 0.18);
+    flowScroll.frame = window.requestAnimationFrame(flowTick);
+  }
+
+  function onFlowWheel(event) {
+    if (!flowScroll.enabled || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (insideScroller(event.target)) return;
+    var max = maxScrollTop();
+    if (!max) return;
+    event.preventDefault();
+    var base = flowScroll.moving ? flowScroll.target : window.pageYOffset;
+    flowScroll.target = Math.max(0, Math.min(max, base + event.deltaY));
+    if (!flowScroll.frame) flowScroll.frame = window.requestAnimationFrame(flowTick);
+  }
+
+  function initFlowScroll() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("flow") === "0") return;
+    if (reduceMotion || !finePointer) return;
+    flowScroll.enabled = true;
+    flowScroll.target = window.pageYOffset;
+    window.addEventListener("wheel", onFlowWheel, { passive: false });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!flowScroll.moving) flowScroll.target = window.pageYOffset;
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "resize",
+      function () {
+        flowScroll.target = Math.min(flowScroll.target, maxScrollTop());
+      },
+      { passive: true }
+    );
+  }
+
+  /* ----------------------------------------------------------------------
+     FIRST LOOK — one black screen, only on a first visit.
+     The page is black until the visitor moves the pointer or touches; the
+     site then opens in a soft circle wherever they point, stays open for a
+     couple of seconds, and the black screen leaves for good.
+     ?intro=1 replays it, ?intro=0 suppresses it.
+     ---------------------------------------------------------------------- */
+  var FIRST_LOOK_KEY = "sgu_first_look_v1";
+  var FIRST_LOOK_HOLD_MS = 2600;
+
+  function wantsFirstLook() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("intro") === "0") return false;
+    if (params.get("intro") === "1") return true;
+    if (reduceMotion) return false;
+    try {
+      return localStorage.getItem(FIRST_LOOK_KEY) !== "1";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function startFirstLook() {
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+    var fill = document.createElement("div");
+    fill.className = "sgu-first-look-fill";
+    fill.setAttribute("aria-hidden", "true");
+
+    // The hole's shadow fills the screen; this wrapper clips its paint to the
+    // viewport so huge spreads never cost memory on low-end phones.
+    var windowLayer = document.createElement("div");
+    windowLayer.className = "sgu-first-look-window";
+    windowLayer.setAttribute("aria-hidden", "true");
+    var spot = document.createElement("span");
+    spot.className = "sgu-first-look-spot";
+    windowLayer.appendChild(spot);
+
+    var panel = document.createElement("div");
+    panel.className = "sgu-first-look-copy";
+    var kicker = document.createElement("span");
+    kicker.className = "sgu-first-look-kicker";
+    kicker.textContent = "SIKANDAR GAMING UNIVERSE";
+    var line = document.createElement("p");
+    line.className = "sgu-first-look-line";
+    line.textContent = coarse ? "Drag to look around" : "Move your cursor to look around";
+    var skip = document.createElement("button");
+    skip.type = "button";
+    skip.className = "sgu-first-look-skip";
+    skip.textContent = "Skip intro ›";
+    panel.append(kicker, line, skip);
+
+    document.body.append(fill, windowLayer, panel);
+    // The pre-paint placeholder from theme-init.js is no longer needed.
+    root.removeAttribute("data-intro");
+
+    var started = false;
+    var finished = false;
+    var holdTimer = 0;
+    var safetyTimer = 0;
+
+    function paint(x, y) {
+      spot.style.setProperty("--look-x", x + "px");
+      spot.style.setProperty("--look-y", y + "px");
+    }
+
+    function openAt(x, y) {
+      paint(x, y);
+      if (started) return;
+      started = true;
+      fill.classList.add("is-open");
+      spot.classList.add("is-open");
+      panel.classList.add("is-open");
+      holdTimer = window.setTimeout(close, FIRST_LOOK_HOLD_MS);
+    }
+
+    function onPointer(event) {
+      openAt(event.clientX, event.clientY);
+    }
+
+    function onTouch(event) {
+      var touch = event.touches && event.touches[0];
+      if (touch) openAt(touch.clientX, touch.clientY);
+    }
+
+    function onKey() {
+      close();
+    }
+
+    function close() {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(safetyTimer);
+      try {
+        localStorage.setItem(FIRST_LOOK_KEY, "1");
+      } catch (error) {}
+      fill.classList.add("is-leaving");
+      spot.classList.add("is-leaving");
+      panel.classList.add("is-leaving");
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("keydown", onKey);
+      window.setTimeout(function () {
+        fill.remove();
+        windowLayer.remove();
+        panel.remove();
+      }, 900);
+    }
+
+    paint(window.innerWidth / 2, window.innerHeight * 0.42);
+    skip.addEventListener("click", function (event) {
+      event.preventDefault();
+      close();
+    });
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("keydown", onKey, { passive: true });
+    // Nobody gets stuck on a black screen.
+    safetyTimer = window.setTimeout(close, 9000);
+  }
+
+  initFlowReveals();
+  initFlowScroll();
+  if (wantsFirstLook()) startFirstLook();
+  else root.removeAttribute("data-intro");
 })();

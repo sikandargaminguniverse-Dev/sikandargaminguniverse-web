@@ -136,6 +136,146 @@ body::after {
 }
 
 /* ------------------------------------------------------------------------
+   FLOW — sections rise into place once, as they arrive.
+   experience.js only tags blocks that start below the fold, so anything on
+   screen at load never flashes and the page is never hidden without JS.
+   ------------------------------------------------------------------------ */
+.sgu-flow {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.sgu-flow.is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ------------------------------------------------------------------------
+   FIRST LOOK — the black screen that opens where you point.
+   Two cheap layers: a solid fill that fades out, and a soft circular hole
+   whose huge shadow paints the rest of the screen black. Both are moved with
+   transforms only, so this stays smooth for the couple of seconds it lasts.
+   ------------------------------------------------------------------------ */
+/* Painted by theme-init.js before the first frame, so the intro never flashes
+   the site behind it. experience.js replaces it with the peel-open layers. */
+html[data-intro="pending"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  background: #05070b;
+}
+
+.sgu-first-look-fill {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  background: #05070b;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.42s ease;
+}
+
+.sgu-first-look-fill.is-open {
+  opacity: 0;
+}
+
+.sgu-first-look-fill.is-leaving {
+  opacity: 0;
+}
+
+.sgu-first-look-window {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sgu-first-look-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 200vmax #05070b,
+    inset 0 0 40px 24px #05070b;
+  transform: translate3d(var(--look-x, 50vw), var(--look-y, 42vh), 0);
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.sgu-first-look-spot.is-open {
+  opacity: 1;
+}
+
+.sgu-first-look-spot.is-leaving {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.sgu-first-look-copy {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 9998;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 24px 46px;
+  pointer-events: none;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.sgu-first-look-copy.is-open,
+.sgu-first-look-copy.is-leaving {
+  opacity: 0;
+}
+
+.sgu-first-look-kicker {
+  color: rgba(233, 237, 242, 0.5);
+  font: 700 10px/1 var(--font-mono, monospace);
+  letter-spacing: 0.22em;
+}
+
+.sgu-first-look-line {
+  margin: 0;
+  color: #f2f6fb;
+  font: 600 15px/1.4 var(--font-body, system-ui, sans-serif);
+}
+
+.sgu-first-look-skip {
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: 1px solid rgba(141, 245, 183, 0.45);
+  border-radius: 999px;
+  background: rgba(9, 13, 19, 0.72);
+  color: #8df5b7;
+  font: 700 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.sgu-first-look-skip:hover,
+.sgu-first-look-skip:focus-visible {
+  border-color: #8df5b7;
+  color: #05070b;
+  background: #8df5b7;
+}
+
+/* ------------------------------------------------------------------------
    SCROLL SCENE
    The background world reacts to scrolling. experience.js only writes these
    custom properties (one rAF per frame); every visual below is transform,
@@ -559,6 +699,16 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sgu-flow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .sgu-first-look-fill,
+  .sgu-first-look-spot,
+  .sgu-first-look-copy {
+    display: none;
+  }
   body::before {
     transform: none !important;
     transition: none !important;

@@ -28,6 +28,18 @@ Open `http://localhost:8000/`. To inspect the storefront, visit `free-games.html
 The project is deliberately static. JSON under `content/` is the site’s content store; the browser reads these files and renders the pages. Scheduled GitHub Actions update selected JSON files, commit changed content to the default branch, and allow the hosting integration to publish it.
 
 - **Shared experience:** `experience.css`, `experience.js`, `theme-init.js`, and `daytheme.js` provide the SGU open-world background, saved theme choice, a scroll-reactive scene (dust layers at two depths, an aurora sweep and a per-section ambient hue, all driven by one `requestAnimationFrame`), and optional original Web Audio. Motion respects `prefers-reduced-motion`; there is no cursor trail.
+
+  Two opt-in touches on top:
+
+  - **First look** — on a first visit only, the site opens on a black screen that peels
+    away wherever the pointer moves or the finger touches, stays open ~2.6 s, then leaves
+    for good (flagged in `localStorage`). `?intro=1` replays it, `?intro=0` suppresses it,
+    and it never runs with reduced motion. `theme-init.js` paints the black layer before
+    the first frame, so the site cannot flash behind it.
+  - **Flow** — blocks that start below the fold fade and rise in once as they arrive
+    (never applied to anything already on screen, so a JS failure cannot hide content),
+    and desktop wheel scrolling eases instead of jumping. `?flow=0` restores native
+    scrolling; phones and reduced-motion visitors always keep native scrolling.
 - **Listings:** `games.js` owns shared listing validation, expiry, prices, store labels, prioritization, image selection, and card rendering. `listings.css` styles listing cards and controls.
 - **Storefront spotlight:** `storefront.js` selects current saved listings for the Free Games and Offers spotlight; `sgu-storefront.css` styles the storefront hero and rotating spotlight. It uses the site’s JSON feed, not a live API request from a visitor’s browser.
 - **Videos:** `videos.js` renders video data from `content/videos.json`.
