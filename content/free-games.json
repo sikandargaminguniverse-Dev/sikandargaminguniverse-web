@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-25T15:47:58.940Z",
+  "lastUpdated": "2026-12-26T08:41:18.107Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 92.77,
-    "date": "2026-12-25",
+    "rate": 92.79,
+    "date": "2026-12-26",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-12-25T15:47:58.940Z"
-    },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-25T15:47:58.940Z"
+      "checkedAt": "2026-12-26T08:41:18.107Z"
     },
-    "steam": {
+    "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-12-25T15:47:58.940Z",
-      "unresolvedPrices": 0
+      "checkedAt": "2026-12-26T08:41:18.107Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-25T15:47:58.940Z"
+      "checkedAt": "2026-12-26T08:41:18.107Z"
+    },
+    "steam": {
+      "complete": true,
+      "checkedAt": "2026-12-26T08:41:18.107Z",
+      "unresolvedPrices": 0
     },
     "cheapshark": {
       "complete": false,
@@ -56,17 +56,17 @@
     },
     "steam-search": {
       "complete": false,
-      "error": "HTTP 403 from store.steampowered.com",
-      "pagesFetched": 100,
-      "pagesCollected": 100,
-      "received": 5000,
-      "total": 68425,
-      "resumed": false,
+      "error": "Source repeated a page",
+      "pagesFetched": 831,
+      "pagesCollected": 931,
+      "received": 46550,
+      "total": 68376,
+      "resumed": true,
       "cycleStartedAt": "2026-12-25T15:47:59.506Z",
-      "nextPage": 100,
-      "nextOffset": 5000,
-      "count": 4998,
-      "checkedAt": "2026-12-25T15:47:58.940Z"
+      "nextPage": 931,
+      "nextOffset": 46550,
+      "count": 43813,
+      "checkedAt": "2026-12-26T08:41:18.107Z"
     },
     "gog": {
       "complete": true,
@@ -75,41 +75,150 @@
       "received": 4636,
       "total": 4636,
       "resumed": false,
-      "cycleStartedAt": "2026-12-25T15:47:59.269Z",
+      "cycleStartedAt": "2026-12-26T08:41:18.515Z",
       "count": 4636,
-      "checkedAt": "2026-12-25T15:47:58.940Z"
+      "checkedAt": "2026-12-26T08:41:18.107Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 4940,
-      "inspectedThisRun": 251,
-      "remaining": 4689,
-      "resumed": false,
+      "candidates": 43648,
+      "inspectedThisRun": 34890,
+      "remaining": 8507,
+      "resumed": true,
       "cycleStartedAt": "2026-12-25T15:52:30.816Z",
       "errors": [
-        "2399420: HTTP 403 from store.steampowered.com",
-        "244210: HTTP 403 from store.steampowered.com",
-        "2221490: HTTP 403 from store.steampowered.com",
-        "2495100: HTTP 403 from store.steampowered.com",
-        "418370: HTTP 403 from store.steampowered.com",
-        "239140: HTTP 403 from store.steampowered.com",
-        "812140: HTTP 403 from store.steampowered.com",
-        "3404260: HTTP 403 from store.steampowered.com",
-        "2536520: HTTP 403 from store.steampowered.com",
-        "582010: HTTP 403 from store.steampowered.com"
+        "507010: Steam app page could not be verified",
+        "720250: Steam app page could not be verified",
+        "485380: Steam app page could not be verified",
+        "10220: Steam app page could not be verified",
+        "662210: Steam app page could not be verified",
+        "552280: Steam app page could not be verified",
+        "818940: Steam app page could not be verified",
+        "321060: Steam app page could not be verified",
+        "489240: Steam app page could not be verified",
+        "209830: Steam app page could not be verified"
       ],
+      "error": "Collection time budget reached; the unfinished source will resume on the next run",
       "count": 0,
-      "checkedAt": "2026-12-25T15:47:58.940Z",
+      "checkedAt": "2026-12-26T08:41:18.107Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-25T15:47:58.940Z",
-    "finishedAt": "2026-12-25T15:57:24.628Z",
+    "startedAt": "2026-12-26T08:41:18.107Z",
+    "finishedAt": "2026-12-26T10:36:18.135Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
+    {
+      "id": "gamerpower-3555",
+      "source": "gamerpower",
+      "sourceId": "3555",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/69cafab460c8e.jpg",
+      "title": "Together After Dark (Epic Games) Giveaway",
+      "description": "Who does not like to dive deep into a dark and dangerous forest? Together After Dark is free on Epic Games Store until January 2! Together After Dark is a co-op survival game for 1-4 players. Try it out!",
+      "url": "https://www.gamerpower.com/open/together-after-dark-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-25T21:16:39.000Z",
+      "endDate": "2027-01-02T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "2.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $2.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-26T08:41:18.107Z"
+    },
+    {
+      "id": "gamerpower-3915",
+      "source": "gamerpower",
+      "sourceId": "3915",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg",
+      "title": "The Seven Enchantments (Epic Games) Giveaway",
+      "description": "Explore a cursed village today! The Seven Enchantments is free on the Epic Games Store through a special developer giveaway. The Seven Enchantments is a first-person folk horror adventure from Revolt Entertainment.",
+      "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-25T17:02:30.000Z",
+      "endDate": "2026-12-29T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "9.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $9.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-26T08:41:18.107Z"
+    },
+    {
+      "id": "epic-b147a2be906141109b85a94b5a8d54e0",
+      "source": "epic",
+      "sourceId": "b147a2be906141109b85a94b5a8d54e0",
+      "sourceType": "Free game promotion",
+      "accessKind": "free-to-keep",
+      "giveawayType": "game",
+      "image": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
+      "title": "DEATHLOOP",
+      "description": "DEATHLOOP",
+      "url": "https://store.epicgames.com/en-US/p/deathloop",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-25T16:00:00.000Z",
+      "endDate": "2026-12-26T16:00:00.000Z",
+      "originalPrice": "0.00",
+      "salePrice": "0.00",
+      "priceCurrency": "INR",
+      "discountPercent": "",
+      "discount": "Free on Epic",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-26T08:41:18.107Z"
+    },
+    {
+      "id": "gamerpower-3183",
+      "source": "gamerpower",
+      "sourceId": "3183",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6841b32328955.jpg",
+      "title": "DEATHLOOP (Epic Games) Giveaway",
+      "description": "Are you ready to brake the loop? Score DEATHLOOP for free on Epic Games Store! DEATHLOOP is a popular first person shooter from Arkane Lyon, the studio behind Dishonored.",
+      "url": "https://www.gamerpower.com/open/deathloop-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, Epic Games Store",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-25T11:01:00.000Z",
+      "endDate": "2026-12-26T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "59.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $59.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-26T08:41:18.107Z"
+    },
     {
       "id": "gamerpower-3910",
       "source": "gamerpower",
@@ -135,7 +244,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3913",
@@ -162,7 +271,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3914",
@@ -189,34 +298,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
-    },
-    {
-      "id": "gamerpower-3432",
-      "source": "gamerpower",
-      "sourceId": "3432",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/694d5a27e244c.jpg",
-      "title": "Saga of the Moon Priestess (Itch.io) Giveaway",
-      "description": "Download Saga of the Moon Priestess for free via Itch.io! Saga of the Moon Priestess is a 2d retro top-down adventure game inspired by 16-bit classics.",
-      "url": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-25T09:07:06.000Z",
-      "endDate": "2026-12-25T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "5.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $5.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3912",
@@ -243,7 +325,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-819",
@@ -270,34 +352,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
-    },
-    {
-      "id": "epic-b515df1279a240a493e3841f3e6a0dc3",
-      "source": "epic",
-      "sourceId": "b515df1279a240a493e3841f3e6a0dc3",
-      "sourceType": "Free game promotion",
-      "accessKind": "free-to-keep",
-      "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
-      "title": "Sea of Stars: Sunset Edition",
-      "description": "Sea of Stars: Sunset Edition",
-      "url": "https://store.epicgames.com/en-US/p/sea-of-stars-sunset-edition-c9cf97",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-24T16:00:00.000Z",
-      "endDate": "2026-12-25T16:00:00.000Z",
-      "originalPrice": "0.00",
-      "salePrice": "0.00",
-      "priceCurrency": "INR",
-      "discountPercent": "",
-      "discount": "Free on Epic",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3909",
@@ -324,34 +379,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
-    },
-    {
-      "id": "gamerpower-3908",
-      "source": "gamerpower",
-      "sourceId": "3908",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b2d42b0af04d.jpg",
-      "title": "Sea of Stars: Sunset Edition (Epic Games) Giveaway",
-      "description": "Sea of Stars: Sunset Edition is free on the Epic Games Store for 24 hours, so grab it and keep it in your library. Sea of Stars: Sunset Edition brings you a turn-based RPG inspired by the classics, following two Children of the Solstice as they combine sun and moon magic against the Fleshmancer's creations.",
-      "url": "https://www.gamerpower.com/open/sea-of-stars-sunset-edition-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-24T11:06:26.000Z",
-      "endDate": "2026-12-25T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "34.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $34.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3697",
@@ -378,7 +406,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3676",
@@ -405,7 +433,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3628",
@@ -432,34 +460,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
-    },
-    {
-      "id": "gamerpower-3765",
-      "source": "gamerpower",
-      "sourceId": "3765",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6a9990ba771d1.jpg",
-      "title": "Poubelle City (Itch.io) Giveaway",
-      "description": "Download Poubelle City for free via Itch.io! Poubelle City is a 2d narrative adventure game with funny characters.",
-      "url": "https://www.gamerpower.com/open/poubelle-city-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-23T11:22:34.000Z",
-      "endDate": "2026-12-25T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3911",
@@ -486,7 +487,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-1669",
@@ -513,7 +514,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3771",
@@ -540,7 +541,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3096",
@@ -567,7 +568,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3595",
@@ -594,7 +595,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3386",
@@ -621,7 +622,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3887",
@@ -648,7 +649,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3886",
@@ -675,7 +676,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-1482",
@@ -702,7 +703,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3877",
@@ -729,7 +730,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3876",
@@ -756,7 +757,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3861",
@@ -783,7 +784,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3334",
@@ -810,7 +811,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3346",
@@ -837,7 +838,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3340",
@@ -864,7 +865,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3331",
@@ -891,7 +892,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3328",
@@ -918,7 +919,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3324",
@@ -945,34 +946,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
-    },
-    {
-      "id": "gamerpower-3316",
-      "source": "gamerpower",
-      "sourceId": "3316",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/68e6513c31514.jpg",
-      "title": "Leaper (IndieGala) Giveaway",
-      "description": "Time to put your reflexes to the test! Download Leaper for free on IndieGala! Leaper is a 2d side-scrolling platformer with colorful pixel graphics and precise jumping mechanics. Check it out!",
-      "url": "https://www.gamerpower.com/open/leaper-pc-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-08-26T07:55:48.000Z",
-      "endDate": "",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3716",
@@ -999,7 +973,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3553",
@@ -1026,7 +1000,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3446",
@@ -1053,7 +1027,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-3251",
@@ -1080,7 +1054,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     },
     {
       "id": "gamerpower-2204",
@@ -1107,7 +1081,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-25T15:47:58.940Z"
+      "lastVerified": "2026-12-26T08:41:18.107Z"
     }
   ]
 }
