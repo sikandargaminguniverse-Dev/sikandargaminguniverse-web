@@ -142,17 +142,20 @@ body::after {
    ------------------------------------------------------------------------ */
 .sgu-flow {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  filter: blur(8px);
+  transform: translate3d(0, 48px, 0) scale(0.986);
+  transform-origin: 50% 100%;
   transition:
-    opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 0.85s cubic-bezier(0.16, 0.84, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 0.84, 0.3, 1),
+    filter 0.85s ease;
+  transition-delay: calc(var(--flow-index, 0) * 70ms);
 }
 
 .sgu-flow.is-in {
   opacity: 1;
+  filter: none;
   transform: none;
-  will-change: auto;
 }
 
 /* ------------------------------------------------------------------------
@@ -224,55 +227,113 @@ html[data-intro="pending"]::before {
   transition: opacity 0.8s ease;
 }
 
-.sgu-first-look-copy {
+/* ------------------------------------------------------------------------
+   CHANNEL BACKDROPS
+   Two stacked frames built from the channel's own pictures. Only one is
+   live at a time; experience.js paints the spare, flips `is-live`, and the
+   opacity transition does the crossfade. Each picture arrives with its own
+   palette and framing, so the world behind the page changes as you read and
+   is never the same set twice in a row.
+   ------------------------------------------------------------------------ */
+.sgu-channel {
   position: fixed;
-  inset: auto 0 0;
-  z-index: 9998;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 0 24px 46px;
+  inset: -10vh -8vw;
+  z-index: -3;
   pointer-events: none;
-  text-align: center;
-  opacity: 1;
-  transition: opacity 0.4s ease;
+  overflow: hidden;
+  transform: translate3d(0, calc(var(--scene-shift, 0px) * -0.22), 0);
 }
 
-.sgu-first-look-copy.is-open,
-.sgu-first-look-copy.is-leaving {
+.sgu-channel-frame {
+  position: absolute;
+  inset: 0;
   opacity: 0;
+  transform: translate3d(calc(var(--channel-step, 0) * 1.5%), 0, 0);
+  transition:
+    opacity 1.6s ease,
+    transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.sgu-first-look-kicker {
-  color: rgba(233, 237, 242, 0.5);
-  font: 700 10px/1 var(--font-mono, monospace);
-  letter-spacing: 0.22em;
+.sgu-channel-frame.is-live {
+  opacity: 1;
 }
 
-.sgu-first-look-line {
-  margin: 0;
-  color: #f2f6fb;
-  font: 600 15px/1.4 var(--font-body, system-ui, sans-serif);
+.sgu-channel-img {
+  position: absolute;
+  inset: -6%;
+  background-position: var(--channel-pos, center 40%);
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(26px) saturate(1.3) brightness(0.72);
+  opacity: 1;
+  transform: scale(var(--channel-zoom, 1.12));
+  animation: sgu-channel-drift 34s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-.sgu-first-look-skip {
-  margin-top: 4px;
-  padding: 8px 16px;
-  border: 1px solid rgba(141, 245, 183, 0.45);
-  border-radius: 999px;
-  background: rgba(9, 13, 19, 0.72);
-  color: #8df5b7;
-  font: 700 11px/1 var(--font-mono, monospace);
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  pointer-events: auto;
+@keyframes sgu-channel-drift {
+  from {
+    transform: scale(var(--channel-zoom, 1.12)) translate3d(-1.4%, 1%, 0);
+  }
+  to {
+    transform: scale(calc(var(--channel-zoom, 1.12) * 1.07)) translate3d(1.6%, -1.6%, 0);
+  }
 }
 
-.sgu-first-look-skip:hover,
-.sgu-first-look-skip:focus-visible {
-  border-color: #8df5b7;
-  color: #05070b;
-  background: #8df5b7;
+/* The bundled open-world photograph steps aside once the channel pictures
+   are live, but its contrast gradients stay so text keeps its footing. */
+:root[data-channel="on"] body::before {
+  background-image: linear-gradient(
+    180deg,
+    rgba(5, 7, 10, 0.16) 0%,
+    rgba(5, 7, 10, 0.46) 40%,
+    rgba(5, 7, 10, 0.9) 100%
+  );
+}
+
+:root[data-channel="on"] body::after {
+  background:
+    radial-gradient(
+      420px circle at var(--pointer-x, 50%) var(--pointer-y, 20%),
+      var(--spotlight),
+      transparent 66%
+    ),
+    linear-gradient(180deg, transparent 0%, rgba(5, 8, 13, 0.06) 52%, rgba(5, 8, 13, 0.34) 100%),
+    radial-gradient(
+      120% 55% at 50% 108%,
+      hsl(var(--scene-hue) 90% 58% / calc(0.05 + var(--scroll-progress, 0) * 0.16)),
+      transparent 72%
+    );
+}
+
+:root[data-theme="light"][data-channel="on"] body::before {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 250, 226, 0.6) 0%,
+    rgba(247, 250, 254, 0.8) 38%,
+    rgba(238, 244, 249, 0.94) 100%
+  );
+  filter: none;
+}
+
+:root[data-theme="light"][data-channel="on"] body::after {
+  background:
+    radial-gradient(
+      440px circle at var(--pointer-x, 50%) var(--pointer-y, 20%),
+      var(--spotlight),
+      transparent 66%
+    ),
+    linear-gradient(180deg, transparent, rgba(232, 239, 246, 0.16) 58%, rgba(238, 244, 249, 0.4)),
+    radial-gradient(
+      120% 55% at 50% 108%,
+      hsl(var(--scene-hue) 80% 56% / calc(0.04 + var(--scroll-progress, 0) * 0.1)),
+      transparent 72%
+    );
+}
+
+:root[data-theme="light"] .sgu-channel-img {
+  filter: blur(34px) saturate(0.92) brightness(1.52);
+  opacity: 0.6;
 }
 
 /* ------------------------------------------------------------------------
@@ -604,6 +665,12 @@ html[data-intro="pending"]::before {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .sgu-channel-frame {
+    display: none;
+  }
+  .sgu-channel-frame.is-live {
+    display: block;
+  }
   .video-card:hover,
   .game-card:hover,
   .loadout-card:hover,
@@ -701,12 +768,20 @@ html[data-intro="pending"]::before {
 @media (prefers-reduced-motion: reduce) {
   .sgu-flow {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
     transition: none !important;
   }
+  /* One still picture, no crossfades, no drift. */
+  .sgu-channel,
+  .sgu-channel-frame,
+  .sgu-channel-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
   .sgu-first-look-fill,
-  .sgu-first-look-spot,
-  .sgu-first-look-copy {
+  .sgu-first-look-spot {
     display: none;
   }
   body::before {
@@ -724,6 +799,12 @@ html[data-intro="pending"]::before {
   }
   .sgu-scene {
     opacity: 0.7;
+  }
+  .sgu-channel-frame {
+    display: none;
+  }
+  .sgu-channel-frame.is-live {
+    display: block;
   }
   .video-card:hover,
   .game-card:hover,
@@ -1287,5 +1368,16 @@ html[data-intro="pending"]::before {
   .sgu-experience-controls {
     right: 66px;
     bottom: 12px;
+  }
+}
+
+/* Phones: a softer, cheaper blur so the backdrop never costs interaction. */
+@media (max-width: 640px) {
+  .sgu-channel-img {
+    filter: blur(20px) saturate(1.1) brightness(0.5);
+    animation-duration: 46s;
+  }
+  :root[data-theme="light"] .sgu-channel-img {
+    filter: blur(24px) saturate(0.9) brightness(1.5);
   }
 }

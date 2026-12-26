@@ -143,6 +143,26 @@
     root.style.setProperty(name, value);
   }
 
+  /* One writer for the ambient hue. When the channel backdrops are running
+     they own the base colour (one palette per picture) and the section you
+     are reading only nudges it; without them the old per-section sweep is
+     used. Two writers would fight over the same custom property. */
+  var ambient = { themed: false, hue: 210, alt: 176, step: 0 };
+
+  function applyAmbientHue() {
+    if (!ambient.themed) {
+      setSceneVar("--scene-hue", String(SCENE_HUES[ambient.step % SCENE_HUES.length]));
+      setSceneVar("--scene-hue-alt", String(SCENE_HUES[(ambient.step + 3) % SCENE_HUES.length]));
+      return;
+    }
+    var nudge = ambient.step * 14;
+    setSceneVar("--scene-hue", String(Math.round((ambient.hue + nudge) % 360)));
+    setSceneVar("--scene-hue-alt", String(Math.round((ambient.alt + nudge) % 360)));
+    // The picture itself pans a little per section, so the background visibly
+    // changes as you read rather than only shifting in colour.
+    setSceneVar("--channel-step", String(ambient.step));
+  }
+
   var pointerFrame = 0;
   var pointerX = window.innerWidth / 2;
   var pointerY = Math.min(180, window.innerHeight / 3);
@@ -195,9 +215,8 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          var index = Number(entry.target.getAttribute("data-scene-mood") || 0);
-          setSceneVar("--scene-hue", String(SCENE_HUES[index % SCENE_HUES.length]));
-          setSceneVar("--scene-hue-alt", String(SCENE_HUES[(index + 3) % SCENE_HUES.length]));
+          ambient.step = Number(entry.target.getAttribute("data-scene-mood") || 0);
+          applyAmbientHue();
         });
       },
       { rootMargin: "-45% 0px -45% 0px" }
@@ -230,6 +249,222 @@
       );
     }
   }
+
+  /* ----------------------------------------------------------------------
+     CHANNEL BACKDROPS — the world behind the page comes from the channel.
+     Every visit builds a different set of backdrops out of the channel's own
+     thumbnails (content/videos.json → i.ytimg.com), each paired with its own
+     colour theme, and crossfades to the next one while you read. Nothing is
+     paid for and nothing is fetched from a third party beyond YouTube's own
+     image CDN, which already hosts the channel's pictures.
+     ?bg=0 turns the rotation off; ?bg=static keeps one picture per visit.
+     ---------------------------------------------------------------------- */
+  var CHANNEL_THEMES = [
+    { hue: 34, alt: 12, pos: "center 32%", zoom: 1.18 },
+    { hue: 214, alt: 192, pos: "center 46%", zoom: 1.1 },
+    { hue: 162, alt: 188, pos: "center 62%", zoom: 1.2 },
+    { hue: 274, alt: 308, pos: "center 38%", zoom: 1.14 },
+    { hue: 320, alt: 284, pos: "center 54%", zoom: 1.16 },
+    { hue: 194, alt: 174, pos: "center 24%", zoom: 1.12 },
+  ];
+  var CHANNEL_ROTATE_MS = 12000;
+  var CHANNEL_KEY = "sgu_backdrop_turn";
+
+  function initChannelBackdrops() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("bg") === "0") return;
+    var still = params.get("bg") === "static" || reduceMotion;
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "sgu-channel";
+    backdrop.setAttribute("aria-hidden", "true");
+    var frames = [];
+    for (var i = 0; i < 2; i += 1) {
+      var frame = document.createElement("div");
+      frame.className = "sgu-channel-frame";
+      var img = document.createElement("span");
+      img.className = "sgu-channel-img";
+      frame.appendChild(img);
+      backdrop.appendChild(frame);
+      frames.push(frame);
+    }
+    document.body.insertBefore(backdrop, document.body.firstChild);
+
+    var live = 0;
+    var themeIndex = 0;
+    var pictures = [];
+    var urls = [];
+    var cursor = 0;
+    var candidateAt = 0;
+    var inFlight = 0;
+    var rotateTimer = 0;
+    var started = false;
+
+    // A rotating counter keeps the set moving forward visit after visit
+    // instead of re-shuffling into the same few pictures by chance.
+    function visitTurn() {
+      try {
+        var turn = Number(localStorage.getItem(CHANNEL_KEY) || 0) + 1;
+        localStorage.setItem(CHANNEL_KEY, String(turn % 100000));
+        return turn;
+      } catch (error) {
+        return Math.floor(Math.random() * 1000);
+      }
+    }
+
+    function shuffle(list, seed) {
+      var out = list.slice();
+      var random = seed;
+      for (var i = out.length - 1; i > 0; i -= 1) {
+        random = (random * 1103515245 + 12345) % 2147483648;
+        var swap = Math.abs(random) % (i + 1);
+        var keep = out[i];
+        out[i] = out[swap];
+        out[swap] = keep;
+      }
+      return out;
+    }
+
+    function paint(index, url) {
+      var theme = CHANNEL_THEMES[themeIndex % CHANNEL_THEMES.length];
+      var img = frames[index].firstChild;
+      img.style.backgroundImage = 'url("' + url + '")';
+      img.style.setProperty("--channel-pos", theme.pos);
+      img.style.setProperty("--channel-zoom", String(theme.zoom));
+      themeIndex += 1;
+      ambient.themed = true;
+      ambient.hue = theme.hue;
+      ambient.alt = theme.alt;
+      applyAmbientHue();
+    }
+
+    function reveal(index) {
+      frames.forEach(function (frame, position) {
+        frame.classList.toggle("is-live", position === index);
+      });
+      live = index;
+    }
+
+    // Only pictures that actually loaded make it into the playlist, so the
+    // backdrop never blanks out mid-visit on a dead thumbnail.
+    function fill() {
+      if (urls.length >= 4 || candidateAt >= pictures.length || inFlight >= 2) return;
+      var entry = pictures[candidateAt];
+      candidateAt += 1;
+      inFlight += 1;
+      loadPicture(entry, function (url) {
+        inFlight -= 1;
+        if (url) urls.push(url);
+        if (!started) {
+          if (urls.length) start();
+          else fill();
+          return;
+        }
+        // A second picture just became available: (re)arm the rotation.
+        schedule();
+        if (!url) fill();
+      });
+    }
+
+    function advance() {
+      if (urls.length < 2) return;
+      cursor = (cursor + 1) % urls.length;
+      var next = live === 0 ? 1 : 0;
+      paint(next, urls[cursor]);
+      reveal(next);
+    }
+
+    function schedule() {
+      if (still || urls.length < 2) return;
+      window.clearTimeout(rotateTimer);
+      rotateTimer = window.setTimeout(function () {
+        if (!document.hidden) advance();
+        schedule();
+      }, CHANNEL_ROTATE_MS);
+    }
+
+    function start() {
+      if (started || !urls.length) return;
+      started = true;
+      paint(0, urls[0]);
+      reveal(0);
+      root.setAttribute("data-channel", "on");
+      schedule();
+      fill();
+    }
+
+    // Load the picture before showing it, and fall back to the smaller
+    // thumbnail if the channel has no 1280px frame for that video.
+    function loadPicture(entry, next) {
+      var full = entry.thumbnail
+        ? entry.thumbnail.replace(/\/(hq|sd|mq)default\.jpg$/, "/maxresdefault.jpg")
+        : "https://i.ytimg.com/vi/" + entry.sourceId + "/maxresdefault.jpg";
+      var small = entry.thumbnail || "https://i.ytimg.com/vi/" + entry.sourceId + "/hqdefault.jpg";
+      var image = new Image();
+      var settled = false;
+      image.onload = function () {
+        if (settled) return;
+        settled = true;
+        next(full);
+      };
+      image.onerror = function () {
+        if (settled) return;
+        settled = true;
+        if (full === small) {
+          next("");
+          return;
+        }
+        var fallback = new Image();
+        fallback.onload = function () {
+          next(small);
+        };
+        fallback.onerror = function () {
+          next("");
+        };
+        fallback.src = small;
+      };
+      image.src = full;
+    }
+
+    fetch(new URL("content/videos.json", window.location.href).href, { cache: "force-cache" })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (data) {
+        var items =
+          (data && (data.items || data.videos || (Array.isArray(data) ? data : []))) || [];
+        var seen = Object.create(null);
+        var candidates = items.filter(function (item) {
+          if (!item || !item.sourceId || item.hidden || seen[item.sourceId]) return false;
+          seen[item.sourceId] = true;
+          return true;
+        });
+        // Long-form videos carry the channel's real artwork; shorts only fill
+        // in when there are not enough of them.
+        var long = candidates.filter(function (item) {
+          return item.type !== "short";
+        });
+        var shorts = candidates.filter(function (item) {
+          return item.type === "short";
+        });
+        candidates = long.concat(shorts).slice(0, 48);
+        if (!candidates.length) return;
+        pictures = shuffle(candidates, visitTurn() + 7);
+        fill();
+        fill();
+      })
+      .catch(function () {
+        // No channel data on this page: the bundled open-world backdrop stays.
+      });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!started) return;
+      if (document.hidden) window.clearTimeout(rotateTimer);
+      else schedule();
+    });
+  }
+
+  initChannelBackdrops();
 
   /* ----------------------------------------------------------------------
      Original procedural lofi engine. Audio begins only after a user click.
@@ -604,10 +839,12 @@
   });
 
   /* ----------------------------------------------------------------------
-     FLOW — content eases into place as it arrives.
-     Sections that start below the fold rise and fade in once, when they
-     enter the viewport. Anything already on screen at load is left alone, so
-     there is no flash and the page is never hidden if this never runs.
+     FLOW — every block eases up into place as it arrives.
+     Blocks already on screen at load are shown immediately (in the same
+     task, so nothing flashes); everything below the fold starts lowered,
+     softened and blurred, then lifts in with a short stagger as you reach
+     it. A timer shows anything the observer somehow missed, so no content
+     can ever be left invisible.
      ---------------------------------------------------------------------- */
   function initFlowReveals() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -615,6 +852,7 @@
       "body > section, body > main > section, body > footer, body .page, body .about-format, body .quest-card, body .channel-tips"
     );
     if (!candidates.length) return;
+    var pending = [];
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -623,13 +861,30 @@
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 }
     );
-    Array.prototype.forEach.call(candidates, function (node) {
-      if (node.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+    var viewport = window.innerHeight;
+    Array.prototype.forEach.call(candidates, function (node, index) {
+      var rect = node.getBoundingClientRect();
+      if (rect.top < viewport * 0.9) {
+        // Already in view: no entrance, but still part of the stagger group.
+        node.classList.add("sgu-flow", "is-in");
+        return;
+      }
+      node.style.setProperty("--flow-index", String(index % 4));
       node.classList.add("sgu-flow");
+      pending.push(node);
       observer.observe(node);
     });
+    window.setTimeout(function () {
+      pending.forEach(function (node) {
+        if (node.classList.contains("is-in")) return;
+        if (node.getBoundingClientRect().top < window.innerHeight) {
+          node.classList.add("is-in");
+          observer.unobserve(node);
+        }
+      });
+    }, 2600);
   }
 
   /* ----------------------------------------------------------------------
@@ -715,14 +970,16 @@
   }
 
   /* ----------------------------------------------------------------------
-     FIRST LOOK — one black screen, only on a first visit.
-     The page is black until the visitor moves the pointer or touches; the
-     site then opens in a soft circle wherever they point, stays open for a
-     couple of seconds, and the black screen leaves for good.
+     FIRST LOOK — one black screen, only on a first visit, with no words on
+     it at all. The page is simply black; it opens like a curtain wherever the
+     visitor first points or touches (and by itself after a moment for anyone
+     who just waits), holds for a couple of seconds, then the black is gone
+     for good.
      ?intro=1 replays it, ?intro=0 suppresses it.
      ---------------------------------------------------------------------- */
   var FIRST_LOOK_KEY = "sgu_first_look_v1";
   var FIRST_LOOK_HOLD_MS = 2600;
+  var FIRST_LOOK_AUTO_MS = 1100;
 
   function wantsFirstLook() {
     var params = new URLSearchParams(window.location.search);
@@ -737,8 +994,6 @@
   }
 
   function startFirstLook() {
-    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-
     var fill = document.createElement("div");
     fill.className = "sgu-first-look-fill";
     fill.setAttribute("aria-hidden", "true");
@@ -752,27 +1007,14 @@
     spot.className = "sgu-first-look-spot";
     windowLayer.appendChild(spot);
 
-    var panel = document.createElement("div");
-    panel.className = "sgu-first-look-copy";
-    var kicker = document.createElement("span");
-    kicker.className = "sgu-first-look-kicker";
-    kicker.textContent = "SIKANDAR GAMING UNIVERSE";
-    var line = document.createElement("p");
-    line.className = "sgu-first-look-line";
-    line.textContent = coarse ? "Drag to look around" : "Move your cursor to look around";
-    var skip = document.createElement("button");
-    skip.type = "button";
-    skip.className = "sgu-first-look-skip";
-    skip.textContent = "Skip intro ›";
-    panel.append(kicker, line, skip);
-
-    document.body.append(fill, windowLayer, panel);
+    document.body.append(fill, windowLayer);
     // The pre-paint placeholder from theme-init.js is no longer needed.
     root.removeAttribute("data-intro");
 
     var started = false;
     var finished = false;
     var holdTimer = 0;
+    var autoTimer = 0;
     var safetyTimer = 0;
 
     function paint(x, y) {
@@ -782,11 +1024,11 @@
 
     function openAt(x, y) {
       paint(x, y);
-      if (started) return;
+      if (started || finished) return;
       started = true;
+      window.clearTimeout(autoTimer);
       fill.classList.add("is-open");
       spot.classList.add("is-open");
-      panel.classList.add("is-open");
       holdTimer = window.setTimeout(close, FIRST_LOOK_HOLD_MS);
     }
 
@@ -799,45 +1041,40 @@
       if (touch) openAt(touch.clientX, touch.clientY);
     }
 
-    function onKey() {
-      close();
-    }
-
     function close() {
       if (finished) return;
       finished = true;
       window.clearTimeout(holdTimer);
+      window.clearTimeout(autoTimer);
       window.clearTimeout(safetyTimer);
       try {
         localStorage.setItem(FIRST_LOOK_KEY, "1");
       } catch (error) {}
       fill.classList.add("is-leaving");
       spot.classList.add("is-leaving");
-      panel.classList.add("is-leaving");
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("touchmove", onTouch);
       window.removeEventListener("touchstart", onTouch);
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", close);
       window.setTimeout(function () {
         fill.remove();
         windowLayer.remove();
-        panel.remove();
       }, 900);
     }
 
     paint(window.innerWidth / 2, window.innerHeight * 0.42);
-    skip.addEventListener("click", function (event) {
-      event.preventDefault();
-      close();
-    });
     window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("pointerdown", onPointer, { passive: true });
     window.addEventListener("touchmove", onTouch, { passive: true });
     window.addEventListener("touchstart", onTouch, { passive: true });
-    window.addEventListener("keydown", onKey, { passive: true });
+    window.addEventListener("keydown", close, { passive: true });
+    // If nobody moves, it opens on its own a beat later.
+    autoTimer = window.setTimeout(function () {
+      openAt(window.innerWidth / 2, window.innerHeight * 0.42);
+    }, FIRST_LOOK_AUTO_MS);
     // Nobody gets stuck on a black screen.
-    safetyTimer = window.setTimeout(close, 9000);
+    safetyTimer = window.setTimeout(close, 8000);
   }
 
   initFlowReveals();

@@ -83,7 +83,11 @@ test("all public pages load the SGU experience layer", async () => {
 
 test("the sound system is original and does not load an external audio player", async () => {
   const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
-  assert.doesNotMatch(script, /https?:\/\//);
+  // The only remote URLs allowed in here are the channel's own thumbnails, used
+  // as backdrop pictures. No audio, player or other service may be loaded.
+  const remoteUrls = script.match(/https?:\/\/[^"'\s)]+/g) || [];
+  const unexpected = remoteUrls.filter((url) => !/^https:\/\/i(?:\d*)\.ytimg\.com\//.test(url));
+  assert.deepEqual(unexpected, []);
   assert.match(script, /AudioContext|webkitAudioContext/);
   assert.match(script, /playChord/);
   assert.match(script, /pointerover/);
@@ -124,7 +128,7 @@ test("the cursor trail is gone and the background reacts to scrolling instead", 
   assert.match(css, /max-width: 760px[\s\S]{0,300}\.sgu-scene-veil\s*\{\s*display: none/);
 });
 
-test("the first-visit black screen is a one-time intro with an escape hatch", async () => {
+test("the first-visit black screen is plain black, silent, and one-time only", async () => {
   const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
 
@@ -135,11 +139,19 @@ test("the first-visit black screen is a one-time intro with an escape hatch", as
   assert.match(script, /if \(reduceMotion\) return false;/);
   assert.match(script, /localStorage\.setItem\(FIRST_LOOK_KEY, "1"\)/);
 
-  // It must never trap anyone: auto-dismiss, skip button, keyboard escape.
+  // No words on it at all: no caption, no kicker, no skip button.
+  const intro = script.slice(script.indexOf("function startFirstLook()"));
+  const introBody = intro.slice(0, intro.indexOf("initFlowReveals();"));
+  assert.doesNotMatch(introBody, /textContent/);
+  assert.doesNotMatch(introBody, /createElement\("button"\)/);
+  assert.doesNotMatch(css, /sgu-first-look-(copy|kicker|line|skip)/);
+  assert.doesNotMatch(css, /Skip intro/);
+
+  // It still never traps anyone: it opens itself, then closes on its own.
   assert.match(script, /FIRST_LOOK_HOLD_MS = 2600/);
-  assert.match(script, /window\.setTimeout\(close, 9000\)/);
-  assert.match(css, /\.sgu-first-look-skip/);
-  assert.match(script, /window\.addEventListener\("keydown", onKey/);
+  assert.match(script, /FIRST_LOOK_AUTO_MS = 1100/);
+  assert.match(script, /window\.setTimeout\(close, 8000\)/);
+  assert.match(script, /window\.addEventListener\("keydown", close/);
 
   // The reveal follows the pointer and stays out of the way of the page.
   assert.match(script, /--look-x/);
@@ -159,12 +171,50 @@ test("flow scrolling eases on desktop only and reveals never hide content withou
   assert.match(script, /insideScroller\(event\.target\)/);
   assert.match(script, /addEventListener\("wheel", onFlowWheel, \{ passive: false \}\)/);
 
-  // Reveals are opt-in per element and only for blocks below the fold.
-  assert.match(script, /getBoundingClientRect\(\)\.top < window\.innerHeight \* 0\.85/);
+  // Every block joins the flow; the ones already on screen are shown at once
+  // and the rest lift in with a stagger, with a timer that releases anything
+  // the observer missed so content can never be left invisible.
+  assert.match(script, /classList\.add\("sgu-flow", "is-in"\)/);
   assert.match(script, /classList\.add\("sgu-flow"\)/);
-  assert.match(css, /\.sgu-flow \{[\s\S]{0,120}opacity: 0/);
-  assert.match(css, /\.sgu-flow\.is-in/);
+  assert.match(script, /--flow-index/);
+  assert.match(script, /\}, 2600\);/);
+  assert.match(css, /\.sgu-flow \{[\s\S]{0,160}opacity: 0/);
+  assert.match(css, /\.sgu-flow \{[\s\S]{0,200}blur\(8px\)/);
+  assert.match(css, /\.sgu-flow\.is-in[\s\S]{0,120}opacity: 1/);
+  assert.match(css, /transition-delay: calc\(var\(--flow-index, 0\) \* 70ms\)/);
   assert.match(css, /prefers-reduced-motion[\s\S]{0,300}\.sgu-flow/);
+});
+
+test("the backdrop rotates through the channel's own pictures with their themes", async () => {
+  const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
+  const videos = JSON.parse(
+    await readFile(new URL("../content/videos.json", import.meta.url), "utf8")
+  );
+  const withArt = videos.items.filter((item) => item.sourceId && item.thumbnail);
+  assert.ok(withArt.length > 20, "the channel must supply pictures to rotate through");
+
+  // Sources are the channel's own upload thumbnails, never a paid service.
+  assert.match(script, /content\/videos\.json/);
+  assert.match(script, /i\.ytimg\.com\/vi\//);
+  assert.match(script, /maxresdefault\.jpg/);
+  assert.match(script, /sgu_backdrop_turn/);
+  assert.match(script, /CHANNEL_THEMES/);
+  assert.match(script, /params\.get\("bg"\) === "0"/);
+
+  // Two frames crossfade, one picture and one palette at a time.
+  assert.match(script, /CHANNEL_ROTATE_MS = \d+/);
+  assert.match(script, /classList\.toggle\("is-live"/);
+  assert.match(css, /\.sgu-channel \{[\s\S]{0,160}z-index: -3/);
+  assert.match(css, /\.sgu-channel-frame\.is-live/);
+  assert.match(css, /@keyframes sgu-channel-drift/);
+  // The framing pans from section to section, so the picture visibly changes
+  // as the reader moves down the page.
+  assert.match(script, /--channel-step/);
+  assert.match(css, /var\(--channel-step, 0\)/);
+  // The bundled photo steps aside so the two never fight for the same paint.
+  assert.match(css, /:root\[data-channel="on"\] body::before/);
+  assert.match(css, /prefers-reduced-motion[\s\S]{0,600}\.sgu-channel-img/);
 });
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {

@@ -1133,7 +1133,19 @@ window.GamesUtils = (function () {
     return "Last update: " + updated + ". Availability can change between updates.";
   }
 
+  /* The seven-day "verified recently" rule protects against a half-finished
+     crawl. It must NOT empty the site when the whole catalogue has stopped
+     refreshing: a freeze on 19 December aged every row past seven days by the
+     26th and both the Offers and Free Games pages rendered nothing at all.
+     So the rule only applies while the feed itself is still fresh — when the
+     feed is stale the rows stay visible and the page-level notice explains
+     how old they are. Expiry dates still filter ended drops either way. */
+  function feedIsStale(type) {
+    return feedFreshness(feedStatus[type]) === "stale";
+  }
+
   function byType(type) {
+    const keepOldRows = feedIsStale(type);
     return (window.GAMES_DATA || []).filter(function (game) {
       // Always-free 60-day rule: games still inside their 60-day proof window
       // (provenFree === false) wait in the data but never reach the page.
@@ -1146,7 +1158,7 @@ window.GamesUtils = (function () {
         game.hidden !== true &&
         game.active !== false &&
         game.provenFree !== false &&
-        !isStale(game) &&
+        (keepOldRows || !isStale(game)) &&
         (!game.startsAt || Date.parse(game.startsAt) <= Date.now()) &&
         !isExpired(game) &&
         (type !== "offer" || (discountPercent(game) >= 50 && discountPercent(game) <= 99))

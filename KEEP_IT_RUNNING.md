@@ -22,12 +22,18 @@ for private repositories**, and this workflow is allowed to spend up to **115 mi
 refuses to start any scheduled job.
 
 Meanwhile free-game windows are short (24–72 hours), so a catalogue frozen on 19 December is
-*correctly* empty by 25 December. That is why the page looked broken even though the code was
+_correctly_ empty by 25 December. That is why the page looked broken even though the code was
 fine.
 
 **The site no longer lies about this.** It now prints “Last update: 19 Dec… the daily refresh
 has not run since, so some of these drops have ended”, and if nothing is live it shows the
 drops that closed most recently, clearly marked `ENDED`.
+
+It also no longer disappears. The old “verified in the last seven days” rule hid every row
+once the catalogue itself stopped refreshing — on 26 December that emptied the Offers page
+completely while 8,712 perfectly usable rows sat in `content/offers.json`. That rule now
+only applies while the feed is still fresh; a paused scheduler keeps the rows on the page
+under the age notice, and expiry dates still remove drops that have actually ended.
 
 ---
 
@@ -74,12 +80,12 @@ Run it once a day (or whenever you want) and the site updates. No Actions minute
 
 ## 3. What gets listed, and from where
 
-| Page | Source of the rows |
-| --- | --- |
-| **Free Games** | GamerPower giveaways (Epic, Steam, GOG, itch.io, IndieGala, Fanatical, DRM-free…) + Epic's own free-game promotions + Steam 100 %-off promotions, checked daily |
-| **Offers** | Steam India specials (50–99 % off), the paginated Steam catalogue, GOG catalogue |
-| **Giveaways** | GamerPower key drops, in-game loot, soundtracks |
-| **Always Free** | Curated free-to-play list |
+| Page            | Source of the rows                                                                                                                                              |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Free Games**  | GamerPower giveaways (Epic, Steam, GOG, itch.io, IndieGala, Fanatical, DRM-free…) + Epic's own free-game promotions + Steam 100 %-off promotions, checked daily |
+| **Offers**      | Steam India specials (50–99 % off), the paginated Steam catalogue, GOG catalogue                                                                                |
+| **Giveaways**   | GamerPower key drops, in-game loot, soundtracks                                                                                                                 |
+| **Always Free** | Curated free-to-play list                                                                                                                                       |
 
 So yes — **GOG, itch.io, IndieGala, Steam and Epic are all covered**, but the rows only change
 when that refresh runs (Option A/B/C above). Until it runs, the pages show the last saved

@@ -12,6 +12,13 @@ const files = {
     lastUpdated: "2026-12-19T07:57:02.131Z",
     items: [
       { title: "Live drop", url: "https://store.epicgames.com/p/a", endDate: "2099-01-01" },
+      {
+        title: "Verified long ago",
+        url: "https://store.steampowered.com/app/3",
+        source: "steam",
+        lastVerified: "2000-01-01T00:00:00Z",
+        endDate: "2099-01-01",
+      },
       { title: "Ended drop", url: "https://store.steampowered.com/app/2", endDate: "2026-12-20" },
     ],
   },
@@ -43,7 +50,7 @@ await window.GamesUtils.ready;
 
 test("a page only downloads the catalogue it asked for", () => {
   assert.deepEqual(requested, ["free-games.json"]);
-  assert.equal(window.GamesUtils.byType("free").length, 1);
+  assert.equal(window.GamesUtils.byType("free").length, 2);
   assert.equal(window.GamesUtils.byType("offer").length, 0);
   assert.equal(window.GamesUtils.hasFeed("offer"), false);
 });
@@ -67,6 +74,18 @@ test("a stale catalogue is reported as stale, a fresh one is not", () => {
   assert.equal(window.GamesUtils.feedFreshness({}, at), "unknown");
   assert.match(window.GamesUtils.statusLine(status, at), /has not run since/i);
   assert.match(window.GamesUtils.statusLine({}, at), /unavailable/i);
+});
+
+test("a paused scheduler does not empty the page: old rows stay while the feed is stale", () => {
+  // The whole catalogue stopped refreshing on 19 December. If the seven-day
+  // "verified recently" rule kept applying, every row would age out and the
+  // page would render nothing at all — which is exactly what happened on the
+  // live site. The rule only applies while the feed itself is still fresh.
+  assert.equal(window.GamesUtils.feedFreshness(window.GamesUtils.feedStatus.free), "stale");
+  assert.ok(
+    window.GamesUtils.byType("free").some((item) => item.title === "Verified long ago"),
+    "rows stay visible when the library itself has stopped updating"
+  );
 });
 
 test("recently ended drops are offered as a fallback, oldest hops excluded", () => {

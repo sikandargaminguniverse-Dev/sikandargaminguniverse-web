@@ -12,34 +12,47 @@ Open `http://localhost:8000/`. To inspect the storefront, visit `free-games.html
 
 ## Page map
 
-| Page | Purpose |
-| --- | --- |
-| `index.html` | SGU homepage, channel videos, community links, game previews and Cookie Golem |
-| `free-games.html` | Limited-time free-to-keep games and free trials |
-| `offers.html` | Popular game picks by default; all game deals and a separate Soundtracks & SFX view |
-| `giveaways.html` | Giveaway listings classified as Game, In-game, Song-Theme, or Other |
-| `always-free.html` | Curated always-free / free-to-play games |
-| `videos.html` | Channel video and Shorts browsing |
-| `about.html` | Creator and community information |
-| `admin/` | Sveltia CMS configuration and editor |
+| Page               | Purpose                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `index.html`       | SGU homepage, channel videos, community links, game previews and Cookie Golem       |
+| `free-games.html`  | Limited-time free-to-keep games and free trials                                     |
+| `offers.html`      | Popular game picks by default; all game deals and a separate Soundtracks & SFX view |
+| `giveaways.html`   | Giveaway listings classified as Game, In-game, Song-Theme, or Other                 |
+| `always-free.html` | Curated always-free / free-to-play games                                            |
+| `videos.html`      | Channel video and Shorts browsing                                                   |
+| `about.html`       | Creator and community information                                                   |
+| `admin/`           | Sveltia CMS configuration and editor                                                |
 
 ## Architecture
 
 The project is deliberately static. JSON under `content/` is the site’s content store; the browser reads these files and renders the pages. Scheduled GitHub Actions update selected JSON files, commit changed content to the default branch, and allow the hosting integration to publish it.
 
-- **Shared experience:** `experience.css`, `experience.js`, `theme-init.js`, and `daytheme.js` provide the SGU open-world background, saved theme choice, a scroll-reactive scene (dust layers at two depths, an aurora sweep and a per-section ambient hue, all driven by one `requestAnimationFrame`), and optional original Web Audio. Motion respects `prefers-reduced-motion`; there is no cursor trail.
+- **Shared experience:** `experience.css`, `experience.js`, `theme-init.js`, and `daytheme.js` provide the backdrops, saved theme choice, a scroll-reactive scene (two depths of drift, an aurora sweep and an ambient hue that follows the section you are reading, all driven by one `requestAnimationFrame`), and optional original Web Audio. Motion respects `prefers-reduced-motion`; there is no cursor trail.
 
-  Two opt-in touches on top:
+  Three touches on top:
 
-  - **First look** — on a first visit only, the site opens on a black screen that peels
-    away wherever the pointer moves or the finger touches, stays open ~2.6 s, then leaves
-    for good (flagged in `localStorage`). `?intro=1` replays it, `?intro=0` suppresses it,
-    and it never runs with reduced motion. `theme-init.js` paints the black layer before
-    the first frame, so the site cannot flash behind it.
-  - **Flow** — blocks that start below the fold fade and rise in once as they arrive
-    (never applied to anything already on screen, so a JS failure cannot hide content),
-    and desktop wheel scrolling eases instead of jumping. `?flow=0` restores native
-    scrolling; phones and reduced-motion visitors always keep native scrolling.
+  - **Channel backdrops** — the world behind the page is built from the channel’s own
+    pictures. `experience.js` reads `content/videos.json`, loads each upload’s thumbnail
+    from YouTube’s image CDN (`maxresdefault`, falling back to `hqdefault`), and shows it
+    heavily blurred behind the page with the palette, framing and zoom of its own theme.
+    Two stacked frames crossfade to the next picture every 12 s, and a counter in
+    `localStorage` advances the set so consecutive visits do not repeat the same pictures.
+    Only pictures that decode are used, so a dead thumbnail can never blank the backdrop;
+    without channel data the bundled `assets/backgrounds/` photograph stays in place.
+    `?bg=0` turns it off, `?bg=static` keeps one picture per visit.
+  - **First look** — on a first visit only, the site is simply black: no words, no button,
+    nothing to read. It opens on its own after ~1.1 s (or wherever the pointer or finger
+    first arrives), holds ~2.6 s, then leaves for good (flagged in `localStorage`).
+    `?intro=1` replays it, `?intro=0` suppresses it, and it never runs with reduced motion.
+    `theme-init.js` paints the black layer before the first frame, so the site cannot flash
+    behind it.
+  - **Flow** — every block joins the flow: the ones below the fold start lowered, softened
+    and blurred, then lift into place with a short stagger as you reach them, while blocks
+    already on screen are shown immediately so nothing flashes. A timer releases anything
+    the observer misses, so a JS hiccup cannot leave content invisible. Desktop wheel
+    scrolling eases instead of jumping. `?flow=0` restores native scrolling; phones and
+    reduced-motion visitors always keep native scrolling.
+
 - **Listings:** `games.js` owns shared listing validation, expiry, prices, store labels, prioritization, image selection, and card rendering. `listings.css` styles listing cards and controls.
 - **Storefront spotlight:** `storefront.js` selects current saved listings for the Free Games and Offers spotlight; `sgu-storefront.css` styles the storefront hero and rotating spotlight. It uses the site’s JSON feed, not a live API request from a visitor’s browser.
 - **Videos:** `videos.js` renders video data from `content/videos.json`.
@@ -55,13 +68,13 @@ waited for all four files — including the multi-megabyte deals catalogue — b
 single card, which is why the Free Games page could sit on “Loading the latest saved
 listings…” indefinitely on a phone.
 
-| Page | Feeds fetched on load | Loaded later |
-| --- | --- | --- |
-| `index.html` | free games | giveaways, always-free, then offers (after first paint) |
-| `free-games.html` | free games | giveaways + always-free + offers, only for `?view=all` |
-| `offers.html` | offers | free games, giveaways, always-free, only for `?view=all` |
-| `giveaways.html` | giveaways | others, only for `?view=all` |
-| `always-free.html` | free-to-play | others, only for `?view=all` |
+| Page               | Feeds fetched on load | Loaded later                                             |
+| ------------------ | --------------------- | -------------------------------------------------------- |
+| `index.html`       | free games            | giveaways, always-free, then offers (after first paint)  |
+| `free-games.html`  | free games            | giveaways + always-free + offers, only for `?view=all`   |
+| `offers.html`      | offers                | free games, giveaways, always-free, only for `?view=all` |
+| `giveaways.html`   | giveaways             | others, only for `?view=all`                             |
+| `always-free.html` | free-to-play          | others, only for `?view=all`                             |
 
 Anything else is available on demand through `GamesUtils.loadFeeds([...])`. If a feed is not
 loaded, `GamesUtils.byType()` simply returns nothing for that type — it never throws.
@@ -74,6 +87,11 @@ A page never renders a blank grid without saying why:
   daily refresh has stopped running.
 - If a feed has no live drops left, `GamesUtils.renderEndedFallback()` lists the drops that
   closed most recently, clearly marked `ENDED`.
+- The seven-day “verified recently” rule only hides rows while the feed itself is still
+  fresh. Once the whole catalogue stops refreshing, those rows stay on the page and the
+  notice above them explains how old they are — otherwise a paused scheduler would empty
+  every listing page while the data was still perfectly usable. Expiry dates still filter
+  drops that have actually ended.
 
 ## Keeping it running (and for how much)
 
@@ -121,7 +139,7 @@ be uploaded, so deals, the homepage offer tiles and the free-games page all fail
 - rows are kept in their existing priority order (editorial `order`, then newest first),
 - the low-priority tail is dropped and the count is logged in `collectionRun.trimmedItems`,
 - manual / archived / hidden records are never trimmed,
-- if a file is *still* over the limit the write is skipped and the previous file is kept, so a
+- if a file is _still_ over the limit the write is skipped and the previous file is kept, so a
   bad crawl can no longer break a deployment.
 
 The full crawl still lives in the workflow’s cached checkpoint and audit reports.
@@ -134,8 +152,8 @@ Free-game pages are driven by `content/*.json`, which the scheduled workflow rew
 separate failures can make the site look broken even though the code is fine:
 
 1. **The refresh job is not running.** Open **Actions → Update game listings**. If runs fail
-   before starting with *“The job was not started because recent account payments have failed
-   or your spending limit needs to be increased”*, the repository’s GitHub billing needs
+   before starting with _“The job was not started because recent account payments have failed
+   or your spending limit needs to be increased”_, the repository’s GitHub billing needs
    attention — no code change can fix that. Until it is resolved, run
    `node scripts/update-gamerpower.mjs` locally (needs network access to the stores) and commit
    the refreshed `content/` files.
