@@ -27,7 +27,7 @@ Open `http://localhost:8000/`. To inspect the storefront, visit `free-games.html
 
 The project is deliberately static. JSON under `content/` is the site’s content store; the browser reads these files and renders the pages. Scheduled GitHub Actions update selected JSON files, commit changed content to the default branch, and allow the hosting integration to publish it.
 
-- **Shared experience:** `experience.css`, `experience.js`, `theme-init.js`, and `daytheme.js` provide the SGU open-world background, saved theme choice, restrained parallax/pixel effects, and optional original Web Audio. Motion respects `prefers-reduced-motion`.
+- **Shared experience:** `experience.css`, `experience.js`, `theme-init.js`, and `daytheme.js` provide the SGU open-world background, saved theme choice, a scroll-reactive scene (dust layers at two depths, an aurora sweep and a per-section ambient hue, all driven by one `requestAnimationFrame`), and optional original Web Audio. Motion respects `prefers-reduced-motion`; there is no cursor trail.
 - **Listings:** `games.js` owns shared listing validation, expiry, prices, store labels, prioritization, image selection, and card rendering. `listings.css` styles listing cards and controls.
 - **Storefront spotlight:** `storefront.js` selects current saved listings for the Free Games and Offers spotlight; `sgu-storefront.css` styles the storefront hero and rotating spotlight. It uses the site’s JSON feed, not a live API request from a visitor’s browser.
 - **Videos:** `videos.js` renders video data from `content/videos.json`.

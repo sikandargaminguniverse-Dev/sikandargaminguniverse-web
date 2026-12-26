@@ -49,10 +49,42 @@ test("the sound system is original and does not load an external audio player", 
   assert.doesNotMatch(script, /https?:\/\//);
   assert.match(script, /AudioContext|webkitAudioContext/);
   assert.match(script, /playChord/);
-  assert.match(script, /pointermove/);
+  assert.match(script, /pointerover/);
   assert.match(script, /sgu_sound_enabled_v1/);
   assert.match(script, /soundStartedAt/);
   assert.match(script, /resumeWantedSound/);
+});
+
+test("the cursor trail is gone and the background reacts to scrolling instead", async () => {
+  const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
+
+  // The old pixel trail must not come back: no layer, no spawned pixels.
+  assert.doesNotMatch(script, /sgu-pixel-layer|spawnPixel/);
+  assert.doesNotMatch(css, /sgu-pixel-layer|\.sgu-pixel\b|sgu-pixel-fade/);
+
+  // One scroll listener, one rAF, and the scene variables it writes.
+  assert.match(script, /sgu-scene/);
+  assert.match(script, /requestAnimationFrame\(paintScrollScene\)/);
+  assert.match(script, /addEventListener\("scroll", requestScrollScene, \{ passive: true \}\)/);
+  for (const name of [
+    "--scene-shift",
+    "--scroll-progress",
+    "--scroll-depth",
+    "--scene-drift",
+    "--scene-hue",
+  ]) {
+    assert.match(script, new RegExp(name), `${name} is written by the scene`);
+    assert.ok(css.includes(name), `${name} is consumed by the stylesheet`);
+  }
+
+  // The section mood comes from an observer, not from a scroll handler loop.
+  assert.match(script, /IntersectionObserver/);
+  assert.match(css, /@property --scene-hue/);
+
+  // Reduced motion and phones opt out of the expensive parts.
+  assert.match(css, /prefers-reduced-motion[\s\S]{0,400}\.sgu-scene-veil/);
+  assert.match(css, /max-width: 760px[\s\S]{0,300}\.sgu-scene-veil\s*\{\s*display: none/);
 });
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {

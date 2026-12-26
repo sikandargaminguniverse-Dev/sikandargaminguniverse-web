@@ -1,6 +1,7 @@
 /* ========================================================================
    SGU EXPERIENCE
-   Theme switcher, lightweight pixel trail and original procedural lofi/SFX.
+   Theme switcher, scroll-reactive background world and original procedural
+   lofi/SFX.
    No external music files, ads, trackers or copyrighted audio are used.
    ======================================================================== */
 (function () {
@@ -116,89 +117,118 @@
   });
 
   /* ----------------------------------------------------------------------
-     Pixel pointer trail and subtle background parallax.
+     Scroll-reactive background scene.
+     The world behind the page now moves with the reader: two dust layers
+     drift at different speeds, a soft aurora glow sweeps across as the page
+     scrolls, and the ambient hue shifts to match the section on screen.
+     Everything is transform/opacity/compositor work driven by ONE
+     requestAnimationFrame per frame. With reduced motion on, nothing moves.
      ---------------------------------------------------------------------- */
-  var pixelLayer = document.createElement("div");
-  pixelLayer.className = "sgu-pixel-layer";
-  pixelLayer.setAttribute("aria-hidden", "true");
-  document.body.appendChild(pixelLayer);
+  var scene = document.createElement("div");
+  scene.className = "sgu-scene";
+  scene.setAttribute("aria-hidden", "true");
+  var sceneVeil = document.createElement("span");
+  sceneVeil.className = "sgu-scene-veil";
+  scene.appendChild(sceneVeil);
+  document.body.appendChild(scene);
 
-  var pixelColors = ["#8df5b7", "#62dfff", "#ff73bc", "#ffd36a"];
-  var lastX = -100;
-  var lastY = -100;
-  var lastPixelTime = 0;
+  // One hue per major block, in reading order: night blue → teal → violet →
+  // magenta → cyan → amber. The observer swaps them as you pass each block.
+  var SCENE_HUES = [210, 176, 266, 292, 196, 40];
+  var sceneVarCache = Object.create(null);
+
+  function setSceneVar(name, value) {
+    if (sceneVarCache[name] === value) return;
+    sceneVarCache[name] = value;
+    root.style.setProperty(name, value);
+  }
+
   var pointerFrame = 0;
   var pointerX = window.innerWidth / 2;
   var pointerY = Math.min(180, window.innerHeight / 3);
 
   function paintPointer() {
     pointerFrame = 0;
-    root.style.setProperty("--pointer-x", pointerX + "px");
-    root.style.setProperty("--pointer-y", pointerY + "px");
+    setSceneVar("--pointer-x", pointerX + "px");
+    setSceneVar("--pointer-y", pointerY + "px");
     var shiftX = (pointerX / Math.max(window.innerWidth, 1) - 0.5) * -8;
     var shiftY = (pointerY / Math.max(window.innerHeight, 1) - 0.5) * -5;
-    root.style.setProperty("--scene-x", shiftX.toFixed(2) + "px");
-    root.style.setProperty("--scene-y", shiftY.toFixed(2) + "px");
+    setSceneVar("--scene-x", shiftX.toFixed(2) + "px");
+    setSceneVar("--scene-y", shiftY.toFixed(2) + "px");
   }
 
-  function spawnPixel(x, y, burst) {
-    if (!finePointer || reduceMotion) return;
-    var pixel = document.createElement("span");
-    var size = burst ? 7 + Math.random() * 5 : 4 + Math.random() * 5;
-    pixel.className = "sgu-pixel";
-    pixel.style.left = x - size / 2 + "px";
-    pixel.style.top = y - size / 2 + "px";
-    pixel.style.width = size + "px";
-    pixel.style.height = size + "px";
-    pixel.style.setProperty(
-      "--pixel-color",
-      pixelColors[Math.floor(Math.random() * pixelColors.length)]
-    );
-    pixel.style.setProperty(
-      "--pixel-dx",
-      ((Math.random() - 0.5) * (burst ? 42 : 16)).toFixed(1) + "px"
-    );
-    pixel.style.setProperty(
-      "--pixel-dy",
-      ((Math.random() - 0.2) * (burst ? 42 : 20)).toFixed(1) + "px"
-    );
-    pixelLayer.appendChild(pixel);
-    pixel.addEventListener(
-      "animationend",
-      function () {
-        pixel.remove();
-      },
-      { once: true }
-    );
+  var scrollFrame = 0;
+  var lastScrollTop = 0;
+  var travelled = 0;
+
+  function paintScrollScene() {
+    scrollFrame = 0;
+    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var viewport = Math.max(1, window.innerHeight);
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - viewport);
+    var progress = Math.min(1, Math.max(0, top / maxScroll));
+    var depth = Math.min(1, top / viewport);
+    travelled += Math.abs(top - lastScrollTop);
+    lastScrollTop = top;
+    // Saturating parallax: quick near the top, then settles, so the image
+    // never runs out of slack however long the page is.
+    setSceneVar("--scene-shift", (60 * (top / (top + 600))).toFixed(1) + "px");
+    setSceneVar("--scroll-progress", progress.toFixed(4));
+    setSceneVar("--scroll-depth", depth.toFixed(4));
+    setSceneVar("--scene-drift", ((travelled * 0.12) % 1200).toFixed(1) + "px");
+    if (top > 24) root.setAttribute("data-scrolled", "true");
+    else root.removeAttribute("data-scrolled");
   }
 
-  if (finePointer && !reduceMotion) {
-    document.addEventListener(
-      "pointermove",
-      function (event) {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (!pointerFrame) pointerFrame = window.requestAnimationFrame(paintPointer);
+  function requestScrollScene() {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(paintScrollScene);
+  }
 
-        var distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
-        var now = performance.now();
-        if (distance > 12 && now - lastPixelTime > 24) {
-          spawnPixel(event.clientX, event.clientY, false);
-          lastX = event.clientX;
-          lastY = event.clientY;
-          lastPixelTime = now;
-        }
-      },
-      { passive: true }
+  function watchSectionMoods() {
+    if (!("IntersectionObserver" in window)) return;
+    var blocks = document.querySelectorAll(
+      "body section, body .hero, body .page-header, body footer"
     );
+    if (!blocks.length) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var index = Number(entry.target.getAttribute("data-scene-mood") || 0);
+          setSceneVar("--scene-hue", String(SCENE_HUES[index % SCENE_HUES.length]));
+          setSceneVar("--scene-hue-alt", String(SCENE_HUES[(index + 3) % SCENE_HUES.length]));
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    // Spread the palette across the page instead of cycling it, so a short
+    // page still ends on amber and a long one never flickers between hues.
+    var lastStep = Math.max(1, blocks.length - 1);
+    Array.prototype.forEach.call(blocks, function (node, index) {
+      var step = Math.round((index / lastStep) * (SCENE_HUES.length - 1));
+      node.setAttribute("data-scene-mood", String(step));
+      observer.observe(node);
+    });
+  }
 
-    document.addEventListener(
-      "pointerdown",
-      function (event) {
-        for (var i = 0; i < 7; i += 1) spawnPixel(event.clientX, event.clientY, true);
-      },
-      { passive: true }
-    );
+  paintScrollScene();
+
+  if (!reduceMotion) {
+    window.addEventListener("scroll", requestScrollScene, { passive: true });
+    window.addEventListener("resize", requestScrollScene, { passive: true });
+    watchSectionMoods();
+    if (finePointer) {
+      document.addEventListener(
+        "pointermove",
+        function (event) {
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          if (!pointerFrame) pointerFrame = window.requestAnimationFrame(paintPointer);
+        },
+        { passive: true }
+      );
+    }
   }
 
   /* ----------------------------------------------------------------------

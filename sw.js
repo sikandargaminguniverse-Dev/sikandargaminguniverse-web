@@ -4,7 +4,7 @@
    • content/*.json + HTML: network-first so fresh deals always win.
    • /admin is never touched (CMS must always be live).
    ========================================================================= */
-const VERSION = "sgu-supported-v14";
+const VERSION = "sgu-supported-v15";
 const CORE = [
   "./",
   "index.html",
@@ -18,12 +18,12 @@ const CORE = [
   "404.html",
   "theme-init.js",
   "content.js",
-  "games.js",
+  "games.js?v=22",
   "videos.js",
   "intel.js",
-  "experience.js",
-  "experience.css",
-  "listings.css",
+  "experience.js?v=2",
+  "experience.css?v=2",
+  "listings.css?v=19",
   "assets/logo.png",
 ];
 
