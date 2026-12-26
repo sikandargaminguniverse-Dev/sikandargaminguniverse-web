@@ -927,13 +927,17 @@
         gap: 18px;
       }
     </style>
-    <link rel="stylesheet" href="listings.css?v=18" />
+    <link rel="stylesheet" href="listings.css?v=19" />
     <link rel="stylesheet" href="sgu-storefront.css?v=2" />
-    <link rel="stylesheet" href="experience.css" />
-    <script src="experience.js" defer></script>
+    <link rel="stylesheet" href="experience.css?v=5" />
+    <script src="experience.js?v=5" defer></script>
     <script src="daytheme.js?v=1" defer></script>
 
-    <script src="games.js?v=21"></script>
+    <script>
+      /* Only this page's feed is fetched — offers.json is a huge catalogue. */
+      window.SGU_FEEDS = ["free"];
+    </script>
+    <script src="games.js?v=23"></script>
     <script src="storefront.js?v=2" defer></script>
     <!-- SGU BRAND START -->
 <link rel="canonical" href="https://sikandar.in/free-games.html">
@@ -1120,7 +1124,7 @@
         if (view === "all") {
           sortSelect.value = "games";
           listTitle.innerHTML =
-            '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways';
+            '<span class="tag tag-all">ALL</span> Everything — free games, offers &amp; giveaways <span class="live-count" id="liveCount"></span>';
         }
         Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (tab) {
           if (tab.getAttribute("data-tab") === view) {
@@ -1170,6 +1174,11 @@
               ? "Nothing matches right now. Try another filter or check back later."
               : "No games match this filter. Try all stores or clear your search."
           );
+          var filtered =
+            !!query || !!state.store || !!(access && access.value) || state.order !== "newest";
+          if (!items.length && !filtered && !window.GamesUtils.byType("free").length) {
+            window.GamesUtils.renderEndedFallback(list, "free", { append: false });
+          }
         }
 
         window.GamesUtils.ready.then(function () {
@@ -1216,20 +1225,31 @@
           document.getElementById("listingSearch").addEventListener("input", apply);
           var access = document.getElementById("accessSelect");
           if (access) access.addEventListener("change", apply);
-          var status = window.GamesUtils.feedStatus[view === "offer" ? "offer" : "free"] || {};
-          var updated = window.GamesUtils.formatDateTime(status.lastUpdated);
-          var stale = !updated || Date.now() - Date.parse(status.lastUpdated) > 48 * 3600000;
-          var partial = Object.values(status.sourceStatus || {}).some(function (source) {
-            return source.complete === false;
-          });
-          document.getElementById("listingStatus").textContent =
-            (updated ? "Last update: " + updated + ". " : "Update time unavailable. ") +
-            (stale
-              ? "These saved listings may be out of date. Please check the store."
-              : partial
-                ? "Some sources were incomplete. Previous listings may still appear."
-                : "Availability can change between updates.");
+          var listingStatus = document.getElementById("listingStatus");
+          listingStatus.textContent = window.GamesUtils.statusLine(
+            window.GamesUtils.feedStatus.free
+          );
           apply();
+          if (view === "all") {
+            listingStatus.textContent =
+              "Loading free games and giveaways first — popular deals join in a moment…";
+            window.GamesUtils.loadFeeds(["giveaway", "f2p"])
+              .then(apply)
+              .then(function () {
+                return window.GamesUtils.loadFeeds(["offer"]);
+              })
+              .then(function () {
+                listingStatus.textContent = window.GamesUtils.statusLine(
+                  window.GamesUtils.feedStatus.offer
+                );
+                apply();
+              })
+              .catch(function () {
+                listingStatus.textContent =
+                  "Some catalogue pages could not be loaded. Free games and giveaways are shown above.";
+                apply();
+              });
+          }
 
           window.GamesUtils.renderChannelVideos(document.getElementById("sguLatestVideos"), 2);
         });

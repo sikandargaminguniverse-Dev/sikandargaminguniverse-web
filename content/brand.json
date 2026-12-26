@@ -8,7 +8,7 @@
   "logo": "assets/logo.png",
   "photo": "",
   "creations": [],
-  "note": "Public name only. Profile photo and creator-of project details are still awaiting confirmation. Primary social links come from socials.json; related YouTube channels are explicitly linked in reviewed gaming-video descriptions (see CREATOR_CONTENT_REVIEW.md). Do not invent a TikTok profile.",
+  "note": "Public name only. Profile photo and creator-of project details are still awaiting confirmation. Primary social links come from socials.json; related YouTube channels are explicitly linked in reviewed gaming-video descriptions (see docs/CREATOR_CONTENT_REVIEW.md). Do not invent a TikTok profile.",
   "aboutIntro": "I make gaming videos, Shorts and streams, with a mix of gameplay, reactions and conversations along the way.",
   "aboutStory": [
     "One day it’s a GTA 5 mission; another, it’s Blox Fruits or figuring out a co-op puzzle in We Were Here Together. I share the gameplay as well as the moments around it—the surprises, wrong turns and conversations with other players.",

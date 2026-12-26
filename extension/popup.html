@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SGU Free Games Radar</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">SGU</span>
+        <div>
+          <h1>Free Games Radar</h1>
+          <p id="updatedAt" class="updated">Checking the stores…</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="refresh" type="button" class="icon-btn" title="Refresh now" aria-label="Refresh now">
+          ↻
+        </button>
+        <a id="optionsLink" class="icon-btn" href="options.html" target="_blank" title="Settings" aria-label="Settings">⚙</a>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <nav id="filters" class="filters" aria-label="Filter by store"></nav>
+
+    <main id="list" class="list" aria-live="polite">
+      <div class="empty">
+        <strong>Loading free games…</strong>
+        <span>The first check of each store can take a few seconds.</span>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span id="summary" class="summary"></span>
+      <span class="foot-actions">
+        <button id="openAll" class="text-btn" type="button" title="Open every claim page in background tabs">
+          Open all claims
+        </button>
+        <a href="https://sikandar.in/free-games.html" target="_blank" rel="noopener">SGU site ↗</a>
+      </span>
+    </footer>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

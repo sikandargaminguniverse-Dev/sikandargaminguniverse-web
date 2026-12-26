@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "SGU Free Games Radar",
+  "short_name": "SGU Radar",
+  "version": "1.0.0",
+  "description": "Every game that is free to keep right now on Epic, Steam, GOG, itch.io, IndieGala and more — in one popup.",
+  "minimum_chrome_version": "110",
+  "homepage_url": "https://sikandar.in/free-games.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": [
+    "https://store-site-backend-static.ak.epicgames.com/*",
+    "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
+    "https://store.steampowered.com/*",
+    "https://www.gog.com/*",
+    "https://www.gamerpower.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "SGU Free Games Radar",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src https: data:; connect-src https:; style-src 'self'"
+  }
+}

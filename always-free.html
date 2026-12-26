@@ -399,12 +399,16 @@
         gap: 18px;
       }
     </style>
-    <link rel="stylesheet" href="listings.css?v=18" />
-    <link rel="stylesheet" href="experience.css" />
-    <script src="experience.js" defer></script>
+    <link rel="stylesheet" href="listings.css?v=19" />
+    <link rel="stylesheet" href="experience.css?v=5" />
+    <script src="experience.js?v=5" defer></script>
     <script src="daytheme.js?v=1" defer></script>
 
-    <script src="games.js?v=21"></script>
+    <script>
+      /* Only this page's feed is fetched; other catalogues load on demand. */
+      window.SGU_FEEDS = ["f2p"];
+    </script>
+    <script src="games.js?v=23"></script>
     <!-- SGU BRAND START -->
 <link rel="canonical" href="https://sikandar.in/always-free.html">
 <meta property="og:site_name" content="Sikandar Gaming Universe">
@@ -533,7 +537,7 @@
 
         if (view === "all") {
           listTitle.innerHTML =
-            '<span class="tag tag-all">ALL</span> Everything — free games, offers, giveaways &amp; always-free';
+            '<span class="tag tag-all">ALL</span> Everything — free games, offers, giveaways &amp; always-free <span class="live-count" id="liveCount"></span>';
           sortSelect.value = "games";
         }
         Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (tab) {

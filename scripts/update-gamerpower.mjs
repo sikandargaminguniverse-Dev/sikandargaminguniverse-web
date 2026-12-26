@@ -1163,6 +1163,65 @@ export function buildCollectionOutput(existing, items, lastUpdated, currencyConv
   };
 }
 
+/* ---------------------------------------------------------------------------
+   PUBLISH SIZE LIMIT
+   Cloudflare serves this site as Workers static assets, which cap a single
+   file at 25 MiB. A full Steam/GOG crawl produced a 38 MB offers.json, so the
+   deployment could not upload it and every listing page broke at once.
+   Publishing is therefore capped: the best-ranked rows (the array is already
+   sorted by editorial order, then newest first) survive, the tail is dropped,
+   and manual/archived rows are never touched. The complete crawl stays in the
+   workflow's cache/audit reports.
+   ------------------------------------------------------------------------- */
+export const PUBLISH_LIMIT_BYTES = Number(process.env.SGU_PUBLISH_LIMIT_BYTES || 18 * 1024 * 1024);
+
+function isPinnedItem(item) {
+  return !!(
+    item &&
+    (item.manualOverride === true ||
+      item.source === "manual" ||
+      item.archived === true ||
+      item.hidden === true)
+  );
+}
+
+export function trimToPublishLimit(result, maxBytes = PUBLISH_LIMIT_BYTES) {
+  const serialize = (value) => JSON.stringify(value, null, 2) + "\n";
+  let bytes = Buffer.byteLength(serialize(result));
+  if (bytes <= maxBytes) return { result, bytes, trimmed: 0, limitBytes: maxBytes };
+  const items = (Array.isArray(result.items) ? result.items : []).slice();
+  const pinned = items.filter(isPinnedItem).length;
+  while (bytes > maxBytes) {
+    const removable = items.length - pinned;
+    if (removable <= 0) break;
+    const average = Math.max(1, Math.round(bytes / Math.max(1, items.length)));
+    const target = Math.max(1, Math.min(removable, Math.ceil((bytes - maxBytes) / average)));
+    let dropped = 0;
+    for (let index = items.length - 1; index >= 0 && dropped < target; index--) {
+      if (isPinnedItem(items[index])) continue;
+      items.splice(index, 1);
+      dropped++;
+    }
+    if (!dropped) break;
+    bytes = Buffer.byteLength(serialize({ ...result, items }));
+  }
+  const trimmed = (Array.isArray(result.items) ? result.items.length : 0) - items.length;
+  return {
+    result: {
+      ...result,
+      items,
+      collectionRun: {
+        ...(result.collectionRun || {}),
+        publishedItems: items.length,
+        trimmedItems: trimmed,
+      },
+    },
+    bytes,
+    trimmed,
+    limitBytes: maxBytes,
+  };
+}
+
 export async function fetchJson(url, label, fetchImpl = fetch, options = {}) {
   return request(url, fetchImpl, false, options);
 }
@@ -1454,7 +1513,24 @@ export async function main() {
       budgetMinutes: collectionBudgetMs() / 60000,
       minimumOfferDiscount: 50,
     };
-    await writeFile(file, JSON.stringify(result, null, 2) + "\n");
+    // Keep every published file inside the hosting asset limit (see above).
+    const published = trimToPublishLimit(result);
+    const payload = JSON.stringify(published.result, null, 2) + "\n";
+    if (Buffer.byteLength(payload) > published.limitBytes) {
+      console.error(
+        `${file}: still ${(Buffer.byteLength(payload) / 1048576).toFixed(1)} MB after trimming ` +
+          `(limit ${(published.limitBytes / 1048576).toFixed(1)} MB). Keeping the previous file so the ` +
+          "deployment is not broken."
+      );
+      continue;
+    }
+    if (published.trimmed)
+      console.warn(
+        `${file}: published the top ${published.result.items.length} rows ` +
+          `(${published.trimmed} lower-priority rows kept out to stay under ` +
+          `${(published.limitBytes / 1048576).toFixed(0)} MB).`
+      );
+    await writeFile(file, payload);
   }
   try {
     if (Date.now() >= deadline)

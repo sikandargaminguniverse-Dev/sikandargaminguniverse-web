@@ -35,6 +35,43 @@ test("a visitor's saved light-mode choice is restored before paint", () => {
   assert.equal(result.documentElement.style.colorScheme, "light");
 });
 
+function runIntroBootstrap({ search = "", seen = null, reducedMotion = false } = {}) {
+  const attributes = new Map();
+  const timers = [];
+  const documentElement = {
+    style: {},
+    setAttribute: (name, value) => attributes.set(name, value),
+    removeAttribute: (name) => attributes.delete(name),
+  };
+  vm.runInNewContext(themeInit, {
+    document: { documentElement },
+    localStorage: { getItem: (key) => (key === "sgu_first_look_v1" ? seen : null) },
+    window: { location: { search }, matchMedia: () => ({ matches: reducedMotion }) },
+    URLSearchParams,
+    setTimeout: (fn) => timers.push(fn),
+  });
+  return { attributes, timers };
+}
+
+test("the intro is armed before the first paint, so the site never flashes", () => {
+  const first = runIntroBootstrap();
+  assert.equal(first.attributes.get("data-intro"), "pending");
+  // The placeholder always clears itself if experience.js never takes over.
+  assert.equal(first.timers.length, 1);
+  first.timers[0]();
+  assert.equal(first.attributes.get("data-intro"), undefined);
+
+  // A repeat visitor, an explicit ?intro=0 and reduced motion all skip it.
+  assert.equal(runIntroBootstrap({ seen: "1" }).attributes.get("data-intro"), undefined);
+  assert.equal(runIntroBootstrap({ search: "?intro=0" }).attributes.get("data-intro"), undefined);
+  assert.equal(runIntroBootstrap({ reducedMotion: true }).attributes.get("data-intro"), undefined);
+  // ...while ?intro=1 replays it even for a repeat visitor.
+  assert.equal(
+    runIntroBootstrap({ search: "?intro=1", seen: "1" }).attributes.get("data-intro"),
+    "pending"
+  );
+});
+
 test("all public pages load the SGU experience layer", async () => {
   for (const file of ["index.html", "free-games.html", "offers.html", "videos.html", "404.html"]) {
     const html = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
@@ -49,10 +86,99 @@ test("the sound system is original and does not load an external audio player", 
   assert.doesNotMatch(script, /https?:\/\//);
   assert.match(script, /AudioContext|webkitAudioContext/);
   assert.match(script, /playChord/);
-  assert.match(script, /pointermove/);
+  assert.match(script, /pointerover/);
   assert.match(script, /sgu_sound_enabled_v1/);
   assert.match(script, /soundStartedAt/);
   assert.match(script, /resumeWantedSound/);
+});
+
+test("the cursor trail is gone and the background reacts to scrolling instead", async () => {
+  const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
+
+  // The old pixel trail must not come back: no layer, no spawned pixels.
+  assert.doesNotMatch(script, /sgu-pixel-layer|spawnPixel/);
+  assert.doesNotMatch(css, /sgu-pixel-layer|\.sgu-pixel\b|sgu-pixel-fade/);
+
+  // One scroll listener, one rAF, and the scene variables it writes.
+  assert.match(script, /sgu-scene/);
+  assert.match(script, /requestAnimationFrame\(paintScrollScene\)/);
+  assert.match(script, /addEventListener\("scroll", requestScrollScene, \{ passive: true \}\)/);
+  for (const name of [
+    "--scene-shift",
+    "--scroll-progress",
+    "--scroll-depth",
+    "--scene-drift",
+    "--scene-hue",
+  ]) {
+    assert.match(script, new RegExp(name), `${name} is written by the scene`);
+    assert.ok(css.includes(name), `${name} is consumed by the stylesheet`);
+  }
+
+  // The section mood comes from an observer, not from a scroll handler loop.
+  assert.match(script, /IntersectionObserver/);
+  assert.match(css, /@property --scene-hue/);
+
+  // Reduced motion and phones opt out of the expensive parts.
+  assert.match(css, /prefers-reduced-motion[\s\S]{0,900}\.sgu-scene-veil/);
+  assert.match(css, /max-width: 760px[\s\S]{0,300}\.sgu-scene-veil\s*\{\s*display: none/);
+});
+
+test("the first-visit black screen is plain black, silent, and one-time only", async () => {
+  const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
+
+  // Shown once: a stored flag, a ?intro override, and reduced motion opting out.
+  assert.match(script, /sgu_first_look_v1/);
+  assert.match(script, /params\.get\("intro"\) === "0"/);
+  assert.match(script, /params\.get\("intro"\) === "1"/);
+  assert.match(script, /if \(reduceMotion\) return false;/);
+  assert.match(script, /localStorage\.setItem\(FIRST_LOOK_KEY, "1"\)/);
+
+  // No words on it at all: no caption, no kicker, no skip button.
+  const intro = script.slice(script.indexOf("function startFirstLook()"));
+  const introBody = intro.slice(0, intro.indexOf("initFlowReveals();"));
+  assert.doesNotMatch(introBody, /textContent/);
+  assert.doesNotMatch(introBody, /createElement\("button"\)/);
+  assert.doesNotMatch(css, /sgu-first-look-(copy|kicker|line|skip)/);
+  assert.doesNotMatch(css, /Skip intro/);
+
+  // It still never traps anyone: it opens itself, then closes on its own.
+  assert.match(script, /FIRST_LOOK_HOLD_MS = 2600/);
+  assert.match(script, /FIRST_LOOK_AUTO_MS = 1100/);
+  assert.match(script, /window\.setTimeout\(close, 8000\)/);
+  assert.match(script, /window\.addEventListener\("keydown", close/);
+
+  // The reveal follows the pointer and stays out of the way of the page.
+  assert.match(script, /--look-x/);
+  assert.match(script, /--look-y/);
+  assert.match(css, /\.sgu-first-look-window[\s\S]{0,120}overflow: hidden/);
+  assert.match(css, /\.sgu-first-look-fill[\s\S]{0,160}pointer-events: none/);
+  assert.match(css, /prefers-reduced-motion[\s\S]{0,600}\.sgu-first-look-fill/);
+});
+
+test("flow scrolling eases on desktop only and reveals never hide content without JS", async () => {
+  const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
+
+  // Wheel easing: gated, cancellable, and skippable with ?flow=0.
+  assert.match(script, /params\.get\("flow"\) === "0"/);
+  assert.match(script, /if \(reduceMotion \|\| !finePointer\) return;/);
+  assert.match(script, /insideScroller\(event\.target\)/);
+  assert.match(script, /addEventListener\("wheel", onFlowWheel, \{ passive: false \}\)/);
+
+  // Every block joins the flow; the ones already on screen are shown at once
+  // and the rest lift in with a stagger, with a timer that releases anything
+  // the observer missed so content can never be left invisible.
+  assert.match(script, /classList\.add\("sgu-flow", "is-in"\)/);
+  assert.match(script, /classList\.add\("sgu-flow"\)/);
+  assert.match(script, /--flow-index/);
+  assert.match(script, /\}, 2600\);/);
+  assert.match(css, /\.sgu-flow \{[\s\S]{0,160}opacity: 0/);
+  assert.match(css, /\.sgu-flow \{[\s\S]{0,200}blur\(8px\)/);
+  assert.match(css, /\.sgu-flow\.is-in[\s\S]{0,120}opacity: 1/);
+  assert.match(css, /transition-delay: calc\(var\(--flow-index, 0\) \* 70ms\)/);
+  assert.match(css, /prefers-reduced-motion[\s\S]{0,300}\.sgu-flow/);
 });
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {

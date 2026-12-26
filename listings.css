@@ -137,6 +137,22 @@
   font: 11px/1.55 var(--font-mono);
 }
 
+/* Shown above "recently ended" cards when a feed has no live drops left. */
+.games-ended-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 177, 0, 0.35);
+  border-radius: var(--radius);
+  background: rgba(255, 177, 0, 0.07);
+  color: var(--text);
+  font: 11px/1.6 var(--font-mono);
+}
+
+.listing-status-note {
+  color: var(--amber);
+}
+
 @media (max-width: 600px) {
   .game-card-title {
     font-size: 15px;

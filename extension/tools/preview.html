@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SGU Free Games Radar — popup preview</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: start center;
+        gap: 16px;
+        padding: 28px 16px 48px;
+        background: radial-gradient(circle at 50% 0%, #141a24, #05070a 70%);
+        color: #8a93a6;
+        font:
+          13px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .note {
+        max-width: 400px;
+        text-align: center;
+      }
+      .note strong {
+        color: #e9edf2;
+        display: block;
+        margin-bottom: 4px;
+      }
+      iframe {
+        width: 400px;
+        height: 580px;
+        border: 1px solid #262d3a;
+        border-radius: 14px;
+        background: #090c10;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <p class="note">
+      <strong>Popup preview (sample data)</strong>
+      This is the extension's real popup.html running against a mock <code>chrome.*</code> API,
+      so you can look at the UI before loading the unpacked extension.
+    </p>
+    <iframe src="./preview/popup-mock.html" title="SGU Free Games Radar popup"></iframe>
+  </body>
+</html>
