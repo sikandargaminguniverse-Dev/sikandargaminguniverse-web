@@ -1133,13 +1133,12 @@ window.GamesUtils = (function () {
     return "Last update: " + updated + ". Availability can change between updates.";
   }
 
-  /* The seven-day "verified recently" rule protects against a half-finished
-     crawl. It must NOT empty the site when the whole catalogue has stopped
-     refreshing: a freeze on 19 December aged every row past seven days by the
-     26th and both the Offers and Free Games pages rendered nothing at all.
-     So the rule only applies while the feed itself is still fresh — when the
-     feed is stale the rows stay visible and the page-level notice explains
-     how old they are. Expiry dates still filter ended drops either way. */
+  // Rows verified more than seven days ago are normally hidden, but that rule
+  // must not empty the page when the whole catalogue has stopped refreshing.
+  // It froze on 19 December and emptied Offers by the 26th, with 8,712 usable
+  // rows sitting in the file. So it only applies while the feed is still
+  // fresh; while it is stale the rows stay up under the "last update" notice,
+  // and real expiry dates still remove drops that have ended.
   function feedIsStale(type) {
     return feedFreshness(feedStatus[type]) === "stale";
   }

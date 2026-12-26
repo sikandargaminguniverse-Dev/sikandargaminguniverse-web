@@ -1,8 +1,11 @@
 /* ========================================================================
    SGU EXPERIENCE
-   Theme switcher, scroll-reactive background world and original procedural
-   lofi/SFX.
-   No external music files, ads, trackers or copyrighted audio are used.
+   Dark/light theme, the moving background, the first-visit black screen,
+   the way blocks arrive as you scroll, and the little synthesised clicks
+   and chords.
+
+   Everything here is self-contained: no music files, no ads, no trackers,
+   no borrowed audio.
    ======================================================================== */
 (function () {
   "use strict";
@@ -117,12 +120,13 @@
   });
 
   /* ----------------------------------------------------------------------
-     Scroll-reactive background scene.
-     The world behind the page now moves with the reader: two dust layers
-     drift at different speeds, a soft aurora glow sweeps across as the page
-     scrolls, and the ambient hue shifts to match the section on screen.
-     Everything is transform/opacity/compositor work driven by ONE
-     requestAnimationFrame per frame. With reduced motion on, nothing moves.
+     The background follows the reader.
+
+     Two faint layers drift at different speeds, a soft glow sweeps across
+     as the page scrolls, and the colour changes to suit the section that is
+     on screen. Only transform and opacity are touched, from a single
+     requestAnimationFrame per frame, so it stays cheap. If the visitor has
+     asked for reduced motion, none of this runs.
      ---------------------------------------------------------------------- */
   var scene = document.createElement("div");
   scene.className = "sgu-scene";
@@ -132,8 +136,9 @@
   scene.appendChild(sceneVeil);
   document.body.appendChild(scene);
 
-  // One hue per major block, in reading order: night blue → teal → violet →
-  // magenta → cyan → amber. The observer swaps them as you pass each block.
+  // One colour per block, in reading order: night blue, teal, violet,
+  // magenta, cyan, amber. Whatever block is in the middle of the screen sets
+  // the colour for everything around it.
   var SCENE_HUES = [210, 176, 266, 292, 196, 40];
   var sceneVarCache = Object.create(null);
 
@@ -143,24 +148,10 @@
     root.style.setProperty(name, value);
   }
 
-  /* One writer for the ambient hue. When the channel backdrops are running
-     they own the base colour (one palette per picture) and the section you
-     are reading only nudges it; without them the old per-section sweep is
-     used. Two writers would fight over the same custom property. */
-  var ambient = { themed: false, hue: 210, alt: 176, step: 0 };
-
-  function applyAmbientHue() {
-    if (!ambient.themed) {
-      setSceneVar("--scene-hue", String(SCENE_HUES[ambient.step % SCENE_HUES.length]));
-      setSceneVar("--scene-hue-alt", String(SCENE_HUES[(ambient.step + 3) % SCENE_HUES.length]));
-      return;
-    }
-    var nudge = ambient.step * 14;
-    setSceneVar("--scene-hue", String(Math.round((ambient.hue + nudge) % 360)));
-    setSceneVar("--scene-hue-alt", String(Math.round((ambient.alt + nudge) % 360)));
-    // The picture itself pans a little per section, so the background visibly
-    // changes as you read rather than only shifting in colour.
-    setSceneVar("--channel-step", String(ambient.step));
+  // The section on screen picks the hue for the whole background.
+  function applySectionHue(index) {
+    setSceneVar("--scene-hue", String(SCENE_HUES[index % SCENE_HUES.length]));
+    setSceneVar("--scene-hue-alt", String(SCENE_HUES[(index + 3) % SCENE_HUES.length]));
   }
 
   var pointerFrame = 0;
@@ -215,8 +206,7 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          ambient.step = Number(entry.target.getAttribute("data-scene-mood") || 0);
-          applyAmbientHue();
+          applySectionHue(Number(entry.target.getAttribute("data-scene-mood") || 0));
         });
       },
       { rootMargin: "-45% 0px -45% 0px" }
@@ -249,222 +239,6 @@
       );
     }
   }
-
-  /* ----------------------------------------------------------------------
-     CHANNEL BACKDROPS — the world behind the page comes from the channel.
-     Every visit builds a different set of backdrops out of the channel's own
-     thumbnails (content/videos.json → i.ytimg.com), each paired with its own
-     colour theme, and crossfades to the next one while you read. Nothing is
-     paid for and nothing is fetched from a third party beyond YouTube's own
-     image CDN, which already hosts the channel's pictures.
-     ?bg=0 turns the rotation off; ?bg=static keeps one picture per visit.
-     ---------------------------------------------------------------------- */
-  var CHANNEL_THEMES = [
-    { hue: 34, alt: 12, pos: "center 32%", zoom: 1.18 },
-    { hue: 214, alt: 192, pos: "center 46%", zoom: 1.1 },
-    { hue: 162, alt: 188, pos: "center 62%", zoom: 1.2 },
-    { hue: 274, alt: 308, pos: "center 38%", zoom: 1.14 },
-    { hue: 320, alt: 284, pos: "center 54%", zoom: 1.16 },
-    { hue: 194, alt: 174, pos: "center 24%", zoom: 1.12 },
-  ];
-  var CHANNEL_ROTATE_MS = 12000;
-  var CHANNEL_KEY = "sgu_backdrop_turn";
-
-  function initChannelBackdrops() {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("bg") === "0") return;
-    var still = params.get("bg") === "static" || reduceMotion;
-
-    var backdrop = document.createElement("div");
-    backdrop.className = "sgu-channel";
-    backdrop.setAttribute("aria-hidden", "true");
-    var frames = [];
-    for (var i = 0; i < 2; i += 1) {
-      var frame = document.createElement("div");
-      frame.className = "sgu-channel-frame";
-      var img = document.createElement("span");
-      img.className = "sgu-channel-img";
-      frame.appendChild(img);
-      backdrop.appendChild(frame);
-      frames.push(frame);
-    }
-    document.body.insertBefore(backdrop, document.body.firstChild);
-
-    var live = 0;
-    var themeIndex = 0;
-    var pictures = [];
-    var urls = [];
-    var cursor = 0;
-    var candidateAt = 0;
-    var inFlight = 0;
-    var rotateTimer = 0;
-    var started = false;
-
-    // A rotating counter keeps the set moving forward visit after visit
-    // instead of re-shuffling into the same few pictures by chance.
-    function visitTurn() {
-      try {
-        var turn = Number(localStorage.getItem(CHANNEL_KEY) || 0) + 1;
-        localStorage.setItem(CHANNEL_KEY, String(turn % 100000));
-        return turn;
-      } catch (error) {
-        return Math.floor(Math.random() * 1000);
-      }
-    }
-
-    function shuffle(list, seed) {
-      var out = list.slice();
-      var random = seed;
-      for (var i = out.length - 1; i > 0; i -= 1) {
-        random = (random * 1103515245 + 12345) % 2147483648;
-        var swap = Math.abs(random) % (i + 1);
-        var keep = out[i];
-        out[i] = out[swap];
-        out[swap] = keep;
-      }
-      return out;
-    }
-
-    function paint(index, url) {
-      var theme = CHANNEL_THEMES[themeIndex % CHANNEL_THEMES.length];
-      var img = frames[index].firstChild;
-      img.style.backgroundImage = 'url("' + url + '")';
-      img.style.setProperty("--channel-pos", theme.pos);
-      img.style.setProperty("--channel-zoom", String(theme.zoom));
-      themeIndex += 1;
-      ambient.themed = true;
-      ambient.hue = theme.hue;
-      ambient.alt = theme.alt;
-      applyAmbientHue();
-    }
-
-    function reveal(index) {
-      frames.forEach(function (frame, position) {
-        frame.classList.toggle("is-live", position === index);
-      });
-      live = index;
-    }
-
-    // Only pictures that actually loaded make it into the playlist, so the
-    // backdrop never blanks out mid-visit on a dead thumbnail.
-    function fill() {
-      if (urls.length >= 4 || candidateAt >= pictures.length || inFlight >= 2) return;
-      var entry = pictures[candidateAt];
-      candidateAt += 1;
-      inFlight += 1;
-      loadPicture(entry, function (url) {
-        inFlight -= 1;
-        if (url) urls.push(url);
-        if (!started) {
-          if (urls.length) start();
-          else fill();
-          return;
-        }
-        // A second picture just became available: (re)arm the rotation.
-        schedule();
-        if (!url) fill();
-      });
-    }
-
-    function advance() {
-      if (urls.length < 2) return;
-      cursor = (cursor + 1) % urls.length;
-      var next = live === 0 ? 1 : 0;
-      paint(next, urls[cursor]);
-      reveal(next);
-    }
-
-    function schedule() {
-      if (still || urls.length < 2) return;
-      window.clearTimeout(rotateTimer);
-      rotateTimer = window.setTimeout(function () {
-        if (!document.hidden) advance();
-        schedule();
-      }, CHANNEL_ROTATE_MS);
-    }
-
-    function start() {
-      if (started || !urls.length) return;
-      started = true;
-      paint(0, urls[0]);
-      reveal(0);
-      root.setAttribute("data-channel", "on");
-      schedule();
-      fill();
-    }
-
-    // Load the picture before showing it, and fall back to the smaller
-    // thumbnail if the channel has no 1280px frame for that video.
-    function loadPicture(entry, next) {
-      var full = entry.thumbnail
-        ? entry.thumbnail.replace(/\/(hq|sd|mq)default\.jpg$/, "/maxresdefault.jpg")
-        : "https://i.ytimg.com/vi/" + entry.sourceId + "/maxresdefault.jpg";
-      var small = entry.thumbnail || "https://i.ytimg.com/vi/" + entry.sourceId + "/hqdefault.jpg";
-      var image = new Image();
-      var settled = false;
-      image.onload = function () {
-        if (settled) return;
-        settled = true;
-        next(full);
-      };
-      image.onerror = function () {
-        if (settled) return;
-        settled = true;
-        if (full === small) {
-          next("");
-          return;
-        }
-        var fallback = new Image();
-        fallback.onload = function () {
-          next(small);
-        };
-        fallback.onerror = function () {
-          next("");
-        };
-        fallback.src = small;
-      };
-      image.src = full;
-    }
-
-    fetch(new URL("content/videos.json", window.location.href).href, { cache: "force-cache" })
-      .then(function (response) {
-        return response.ok ? response.json() : null;
-      })
-      .then(function (data) {
-        var items =
-          (data && (data.items || data.videos || (Array.isArray(data) ? data : []))) || [];
-        var seen = Object.create(null);
-        var candidates = items.filter(function (item) {
-          if (!item || !item.sourceId || item.hidden || seen[item.sourceId]) return false;
-          seen[item.sourceId] = true;
-          return true;
-        });
-        // Long-form videos carry the channel's real artwork; shorts only fill
-        // in when there are not enough of them.
-        var long = candidates.filter(function (item) {
-          return item.type !== "short";
-        });
-        var shorts = candidates.filter(function (item) {
-          return item.type === "short";
-        });
-        candidates = long.concat(shorts).slice(0, 48);
-        if (!candidates.length) return;
-        pictures = shuffle(candidates, visitTurn() + 7);
-        fill();
-        fill();
-      })
-      .catch(function () {
-        // No channel data on this page: the bundled open-world backdrop stays.
-      });
-
-    document.addEventListener("visibilitychange", function () {
-      if (!started) return;
-      if (document.hidden) window.clearTimeout(rotateTimer);
-      else schedule();
-    });
-  }
-
-  initChannelBackdrops();
 
   /* ----------------------------------------------------------------------
      Original procedural lofi engine. Audio begins only after a user click.
@@ -839,12 +613,13 @@
   });
 
   /* ----------------------------------------------------------------------
-     FLOW — every block eases up into place as it arrives.
-     Blocks already on screen at load are shown immediately (in the same
-     task, so nothing flashes); everything below the fold starts lowered,
-     softened and blurred, then lifts in with a short stagger as you reach
-     it. A timer shows anything the observer somehow missed, so no content
-     can ever be left invisible.
+     Blocks arrive as you scroll.
+
+     Something already on screen at load is shown straight away, in the same
+     pass, so there is no flash. The rest start a little lower, softer and
+     slightly blurred, then settle into place with a short stagger when you
+     reach them. A timer releases anything the observer misses, so a missed
+     callback can never leave a section invisible.
      ---------------------------------------------------------------------- */
   function initFlowReveals() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -888,9 +663,10 @@
   }
 
   /* ----------------------------------------------------------------------
-     FLOW — desktop wheel scrolling eases instead of jumping.
-     Phones, reduced motion and nested scrollers keep their native behaviour,
-     and ?flow=0 turns it off.
+     Wheel scrolling with a little weight to it.
+
+     Desktop only: phones, reduced motion and scrollable panels inside the
+     page keep their native behaviour. ?flow=0 turns the easing off.
      ---------------------------------------------------------------------- */
   var flowScroll = { enabled: false, target: 0, frame: 0, moving: false };
 
@@ -970,12 +746,14 @@
   }
 
   /* ----------------------------------------------------------------------
-     FIRST LOOK — one black screen, only on a first visit, with no words on
-     it at all. The page is simply black; it opens like a curtain wherever the
-     visitor first points or touches (and by itself after a moment for anyone
-     who just waits), holds for a couple of seconds, then the black is gone
-     for good.
-     ?intro=1 replays it, ?intro=0 suppresses it.
+     First look.
+
+     On a first visit the page is simply black — no words at all. It opens
+     like a curtain where the visitor points or touches, or by itself after a
+     moment for anyone who just waits. A couple of seconds later the black is
+     gone for good.
+
+     ?intro=1 replays it, ?intro=0 skips it.
      ---------------------------------------------------------------------- */
   var FIRST_LOOK_KEY = "sgu_first_look_v1";
   var FIRST_LOOK_HOLD_MS = 2600;
@@ -998,8 +776,8 @@
     fill.className = "sgu-first-look-fill";
     fill.setAttribute("aria-hidden", "true");
 
-    // The hole's shadow fills the screen; this wrapper clips its paint to the
-    // viewport so huge spreads never cost memory on low-end phones.
+    // The soft hole is drawn by a huge shadow. This wrapper clips it to the
+    // screen so the spread stays cheap on a phone.
     var windowLayer = document.createElement("div");
     windowLayer.className = "sgu-first-look-window";
     windowLayer.setAttribute("aria-hidden", "true");

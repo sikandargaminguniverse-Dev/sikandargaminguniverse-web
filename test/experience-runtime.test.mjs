@@ -83,11 +83,7 @@ test("all public pages load the SGU experience layer", async () => {
 
 test("the sound system is original and does not load an external audio player", async () => {
   const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
-  // The only remote URLs allowed in here are the channel's own thumbnails, used
-  // as backdrop pictures. No audio, player or other service may be loaded.
-  const remoteUrls = script.match(/https?:\/\/[^"'\s)]+/g) || [];
-  const unexpected = remoteUrls.filter((url) => !/^https:\/\/i(?:\d*)\.ytimg\.com\//.test(url));
-  assert.deepEqual(unexpected, []);
+  assert.doesNotMatch(script, /https?:\/\//);
   assert.match(script, /AudioContext|webkitAudioContext/);
   assert.match(script, /playChord/);
   assert.match(script, /pointerover/);
@@ -183,38 +179,6 @@ test("flow scrolling eases on desktop only and reveals never hide content withou
   assert.match(css, /\.sgu-flow\.is-in[\s\S]{0,120}opacity: 1/);
   assert.match(css, /transition-delay: calc\(var\(--flow-index, 0\) \* 70ms\)/);
   assert.match(css, /prefers-reduced-motion[\s\S]{0,300}\.sgu-flow/);
-});
-
-test("the backdrop rotates through the channel's own pictures with their themes", async () => {
-  const script = await readFile(new URL("../experience.js", import.meta.url), "utf8");
-  const css = await readFile(new URL("../experience.css", import.meta.url), "utf8");
-  const videos = JSON.parse(
-    await readFile(new URL("../content/videos.json", import.meta.url), "utf8")
-  );
-  const withArt = videos.items.filter((item) => item.sourceId && item.thumbnail);
-  assert.ok(withArt.length > 20, "the channel must supply pictures to rotate through");
-
-  // Sources are the channel's own upload thumbnails, never a paid service.
-  assert.match(script, /content\/videos\.json/);
-  assert.match(script, /i\.ytimg\.com\/vi\//);
-  assert.match(script, /maxresdefault\.jpg/);
-  assert.match(script, /sgu_backdrop_turn/);
-  assert.match(script, /CHANNEL_THEMES/);
-  assert.match(script, /params\.get\("bg"\) === "0"/);
-
-  // Two frames crossfade, one picture and one palette at a time.
-  assert.match(script, /CHANNEL_ROTATE_MS = \d+/);
-  assert.match(script, /classList\.toggle\("is-live"/);
-  assert.match(css, /\.sgu-channel \{[\s\S]{0,160}z-index: -3/);
-  assert.match(css, /\.sgu-channel-frame\.is-live/);
-  assert.match(css, /@keyframes sgu-channel-drift/);
-  // The framing pans from section to section, so the picture visibly changes
-  // as the reader moves down the page.
-  assert.match(script, /--channel-step/);
-  assert.match(css, /var\(--channel-step, 0\)/);
-  // The bundled photo steps aside so the two never fight for the same paint.
-  assert.match(css, /:root\[data-channel="on"\] body::before/);
-  assert.match(css, /prefers-reduced-motion[\s\S]{0,600}\.sgu-channel-img/);
 });
 
 test("desktop and mobile backgrounds are present and lightweight", async () => {
