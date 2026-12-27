@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-27T08:40:47.609Z",
+  "lastUpdated": "2026-12-27T15:43:51.303Z",
   "items": [
+    {
+      "id": "youtube-F9aCG08Y2fc",
+      "source": "youtube",
+      "sourceId": "F9aCG08Y2fc",
+      "title": "Need Money to Finish the Game!!!",
+      "url": "https://www.youtube.com/watch?v=F9aCG08Y2fc",
+      "type": "long",
+      "date": "2026-12-27T12:25:11+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/F9aCG08Y2fc/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-qMnZzQM3fHk",
       "source": "youtube",
@@ -3769,8 +3782,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-27T08:40:47.609Z",
-    "checked": 15,
-    "unavailable": 14
+    "checkedAt": "2026-12-27T15:43:51.303Z",
+    "checked": 16,
+    "unavailable": 16
   }
 }
