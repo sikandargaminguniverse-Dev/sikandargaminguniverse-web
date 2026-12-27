@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-26T22:44:07.077Z",
+  "lastUpdated": "2026-12-27T01:59:25.251Z",
   "items": [
     {
       "id": "youtube-N1_q2wQ62DQ",
@@ -8,7 +8,7 @@
       "sourceId": "N1_q2wQ62DQ",
       "title": "Heist in an Airport?",
       "broadcastStatus": "ended",
-      "liveCheckedAt": "2026-12-26T14:29:29.820Z",
+      "liveCheckedAt": "2026-12-27T01:59:22.087Z",
       "liveStartedAt": "2026-12-24T15:29:37.000Z",
       "liveEndedAt": "2026-12-24T17:36:07.000Z",
       "url": "https://www.youtube.com/watch?v=N1_q2wQ62DQ",
@@ -25,7 +25,7 @@
       "sourceId": "qMnZzQM3fHk",
       "title": "Heist in an Airport?",
       "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-12-26T14:29:29.820Z",
+      "liveCheckedAt": "2026-12-27T01:59:22.087Z",
       "url": "https://www.youtube.com/watch?v=qMnZzQM3fHk",
       "type": "long",
       "date": "2026-12-24T18:02:39+00:00",
@@ -3769,8 +3769,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-26T22:44:07.077Z",
+    "checkedAt": "2026-12-27T01:59:25.251Z",
     "checked": 15,
-    "unavailable": 15
+    "unavailable": 13
   }
 }
