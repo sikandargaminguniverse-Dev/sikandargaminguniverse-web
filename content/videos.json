@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-30T17:37:07.303Z",
+  "lastUpdated": "2026-12-30T22:56:11.864Z",
   "items": [
+    {
+      "id": "youtube-FfRpod3rOAQ",
+      "source": "youtube",
+      "sourceId": "FfRpod3rOAQ",
+      "title": "Hulku in GTA 6!!!",
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2026-12-30T09:57:59.496Z",
+      "url": "https://www.youtube.com/watch?v=FfRpod3rOAQ",
+      "type": "long",
+      "date": "2026-12-30T20:01:25+00:00",
+      "order": 0,
+      "thumbnail": "https://i3.ytimg.com/vi/FfRpod3rOAQ/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-90-R4sQa8nU",
       "source": "youtube",
@@ -25,21 +40,6 @@
       "date": "2026-12-30T05:51:00+00:00",
       "order": 0,
       "thumbnail": "https://i1.ytimg.com/vi/xmvP2dvpNms/hqdefault.jpg",
-      "hidden": false,
-      "manualOverride": false
-    },
-    {
-      "id": "youtube-FfRpod3rOAQ",
-      "source": "youtube",
-      "sourceId": "FfRpod3rOAQ",
-      "title": "Hulku in GTA 6!!!",
-      "broadcastStatus": "upcoming",
-      "liveCheckedAt": "2026-12-30T09:57:59.496Z",
-      "url": "https://www.youtube.com/watch?v=FfRpod3rOAQ",
-      "type": "long",
-      "date": "2026-12-29T17:29:57+00:00",
-      "order": 0,
-      "thumbnail": "https://i3.ytimg.com/vi/FfRpod3rOAQ/hqdefault.jpg",
       "hidden": false,
       "manualOverride": false
     },
@@ -3838,8 +3838,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-30T17:37:07.303Z",
+    "checkedAt": "2026-12-30T22:56:11.864Z",
     "checked": 17,
-    "unavailable": 16
+    "unavailable": 17
   }
 }
