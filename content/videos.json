@@ -1,6 +1,6 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2026-12-30T09:58:03.188Z",
+  "lastUpdated": "2026-12-30T17:37:07.303Z",
   "items": [
     {
       "id": "youtube-90-R4sQa8nU",
@@ -217,7 +217,7 @@
       "sourceId": "40xKOS3sy7Y",
       "title": "This is the end...💔",
       "broadcastStatus": "none",
-      "liveCheckedAt": "2026-12-27T20:11:37.192Z",
+      "liveCheckedAt": "2026-12-30T17:37:03.478Z",
       "url": "https://www.youtube.com/shorts/40xKOS3sy7Y",
       "type": "short",
       "date": "2026-12-15T18:57:59+00:00",
@@ -3838,7 +3838,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2026-12-30T09:58:03.188Z",
+    "checkedAt": "2026-12-30T17:37:07.303Z",
     "checked": 17,
     "unavailable": 16
   }
