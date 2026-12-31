@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-30T09:22:30.876Z",
+  "lastUpdated": "2026-12-31T09:28:49.698Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 93.46,
-    "date": "2026-12-30",
+    "rate": 93.56,
+    "date": "2026-12-31",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "steam": {
-      "complete": true,
-      "checkedAt": "2026-12-30T09:22:30.876Z",
-      "unresolvedPrices": 0
-    },
-    "exchange-rate": {
-      "complete": true,
-      "checkedAt": "2026-12-30T09:22:30.876Z"
-    },
     "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-30T09:22:30.876Z"
+      "checkedAt": "2026-12-31T09:28:49.698Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2026-12-30T09:22:30.876Z"
+      "checkedAt": "2026-12-31T09:28:49.698Z"
+    },
+    "exchange-rate": {
+      "complete": true,
+      "checkedAt": "2026-12-31T09:28:49.698Z"
+    },
+    "steam": {
+      "complete": true,
+      "checkedAt": "2026-12-31T09:28:49.698Z",
+      "unresolvedPrices": 0
     },
     "cheapshark": {
       "complete": false,
@@ -57,16 +57,16 @@
     "steam-search": {
       "complete": false,
       "error": "Source repeated a page",
-      "pagesFetched": 1122,
-      "pagesCollected": 1122,
-      "received": 56100,
-      "total": 68538,
-      "resumed": false,
+      "pagesFetched": 21,
+      "pagesCollected": 1143,
+      "received": 57150,
+      "total": 68583,
+      "resumed": true,
       "cycleStartedAt": "2026-12-30T09:22:31.193Z",
-      "nextPage": 1122,
-      "nextOffset": 56100,
-      "count": 50553,
-      "checkedAt": "2026-12-30T09:22:30.876Z"
+      "nextPage": 1143,
+      "nextOffset": 57150,
+      "count": 51038,
+      "checkedAt": "2026-12-31T09:28:49.698Z"
     },
     "gog": {
       "complete": true,
@@ -75,57 +75,57 @@
       "received": 4633,
       "total": 4633,
       "resumed": false,
-      "cycleStartedAt": "2026-12-30T09:22:31.194Z",
+      "cycleStartedAt": "2026-12-31T09:28:49.921Z",
       "count": 4633,
-      "checkedAt": "2026-12-30T09:22:30.876Z"
+      "checkedAt": "2026-12-31T09:28:49.698Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 50393,
-      "inspectedThisRun": 4604,
+      "candidates": 50878,
+      "inspectedThisRun": 164,
       "remaining": 23,
       "resumed": true,
       "cycleStartedAt": "2026-12-25T15:52:30.816Z",
       "errors": [
-        "507010: Steam app page could not be verified",
         "720250: Steam app page could not be verified",
-        "485380: Steam app page could not be verified",
+        "507010: Steam app page could not be verified",
         "552280: Steam app page could not be verified",
-        "818940: Steam app page could not be verified",
+        "485380: Steam app page could not be verified",
         "662210: Steam app page could not be verified",
-        "321060: Steam app page could not be verified",
         "939000: Steam app page could not be verified",
-        "873190: Steam app page could not be verified",
+        "818940: Steam app page could not be verified",
+        "321060: Steam app page could not be verified",
+        "1031920: Steam app page could not be verified",
         "1073220: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-30T09:22:30.876Z",
+      "checkedAt": "2026-12-31T09:28:49.698Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-30T09:22:30.876Z",
-    "finishedAt": "2026-12-30T10:23:54.287Z",
+    "startedAt": "2026-12-31T09:28:49.698Z",
+    "finishedAt": "2026-12-31T09:30:22.972Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
     {
-      "id": "epic-6530149f2d574e2a923fe059027e1473",
+      "id": "epic-59e442a7230d4f5ea04d51c79d4eda1e",
       "source": "epic",
-      "sourceId": "6530149f2d574e2a923fe059027e1473",
+      "sourceId": "59e442a7230d4f5ea04d51c79d4eda1e",
       "sourceType": "Free game promotion",
       "accessKind": "free-to-keep",
       "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/461d258b51204df48ff688cd5a1dcf76/the-survivalists-fldzj.png",
-      "title": "The Survivalists",
-      "description": "The Survivalists",
-      "url": "https://store.epicgames.com/en-US/p/the-survivalists-a43bfc",
+      "image": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
+      "title": "Another Crab's Treasure",
+      "description": "Another Crab's Treasure",
+      "url": "https://store.epicgames.com/en-US/p/another-crabs-treasure-643c46",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-12-29T16:00:00.000Z",
-      "endDate": "2026-12-30T16:00:00.000Z",
+      "date": "2026-12-30T16:00:00.000Z",
+      "endDate": "2026-12-31T16:00:00.000Z",
       "originalPrice": "0.00",
       "salePrice": "0.00",
       "priceCurrency": "INR",
@@ -135,34 +135,61 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
-      "id": "gamerpower-3920",
+      "id": "gamerpower-3922",
       "source": "gamerpower",
-      "sourceId": "3920",
+      "sourceId": "3922",
       "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b33da71e62f7.jpg",
-      "title": "The Survivalists (Epic Games) Giveaway",
-      "description": "The Survivalists is a co-op survival adventure from the makers of The Escapists, and it's free on the Epic Games Store for 24 hours. Explore a procedurally generated island, build a base, craft tools and train monkeys to help you survive. Claim it before December 30 and it's yours to keep.",
-      "url": "https://www.gamerpower.com/open/the-survivalists-epic-games-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg",
+      "title": "Another Crab's Treasure (Epic Games) Giveaway",
+      "description": "Another Crab's Treasure turns a hermit crab's money trouble into a colourful soulslike adventure under the sea. It's free on the Epic Games Store for 24 hours, so grab it before December 31! As Kril, you'll dodge, parry and whack through a polluted ocean to buy back your home.",
+      "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
       "giveawayType": "game",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-12-29T11:06:57.000Z",
-      "endDate": "2026-12-30T23:59:00.000Z",
+      "date": "2026-12-30T11:04:30.000Z",
+      "endDate": "2026-12-31T23:59:00.000Z",
       "accessKind": "free-to-keep",
-      "originalPrice": "24.99",
+      "originalPrice": "29.99",
       "salePrice": "0.00",
       "priceCurrency": "USD",
       "discountPercent": "",
-      "discount": "Worth $24.99",
+      "discount": "Worth $29.99",
       "order": 0,
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
+    },
+    {
+      "id": "gamerpower-3921",
+      "source": "gamerpower",
+      "sourceId": "3921",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b3510a9390fa.jpg",
+      "title": "Anna's Quest (GOG) Giveaway",
+      "description": "Anna's Quest is a hand-drawn point-and-click adventure, and it's free on GOG right now. Anna has a long journey home through a dark fairytale world full of puzzles. Claim it before January 2, 2027 and it's yours to keep, DRM-free.",
+      "url": "https://www.gamerpower.com/open/annas-quest-gog-giveaway",
+      "giveawayType": "game",
+      "platform": "PC, GOG",
+      "store": "GOG",
+      "sourceStore": "GOG",
+      "date": "2026-12-30T09:12:17.000Z",
+      "endDate": "2027-01-02T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "19.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $19.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3919",
@@ -189,7 +216,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3555",
@@ -216,7 +243,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3913",
@@ -243,7 +270,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3914",
@@ -270,7 +297,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3912",
@@ -297,7 +324,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-819",
@@ -324,7 +351,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3909",
@@ -351,7 +378,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3697",
@@ -378,7 +405,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3676",
@@ -405,7 +432,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3628",
@@ -432,7 +459,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3911",
@@ -459,7 +486,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-1669",
@@ -486,7 +513,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3771",
@@ -513,7 +540,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3096",
@@ -540,7 +567,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3595",
@@ -567,7 +594,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3386",
@@ -594,7 +621,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3887",
@@ -621,7 +648,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3886",
@@ -648,7 +675,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-1482",
@@ -675,7 +702,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3877",
@@ -702,7 +729,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3876",
@@ -729,7 +756,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3861",
@@ -756,7 +783,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3334",
@@ -783,7 +810,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3346",
@@ -810,7 +837,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3340",
@@ -837,7 +864,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3331",
@@ -864,7 +891,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3328",
@@ -891,7 +918,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3324",
@@ -918,34 +945,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
-    },
-    {
-      "id": "gamerpower-3716",
-      "source": "gamerpower",
-      "sourceId": "3716",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6a59119a8eb8d.jpg",
-      "title": "Dwarven Realms (Steam) Key Giveaway",
-      "description": "Claim free Steam keys for Dwarven Realms! Dwarven Realms is a 3D action-packed ARPG with epic powers and endless possibilities. Please note this Steam Key giveaway requires 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP daily for free.",
-      "url": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Steam",
-      "store": "Steam",
-      "sourceStore": "Steam",
-      "date": "2026-07-16T13:15:06.000Z",
-      "endDate": "",
-      "accessKind": "free-to-keep",
-      "originalPrice": "9.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $9.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3553",
@@ -972,7 +972,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3446",
@@ -999,7 +999,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-3251",
@@ -1026,7 +1026,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     },
     {
       "id": "gamerpower-2204",
@@ -1053,7 +1053,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-30T09:22:30.876Z"
+      "lastVerified": "2026-12-31T09:28:49.698Z"
     }
   ]
 }
