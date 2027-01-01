@@ -1,7 +1,20 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2027-01-01T00:18:16.096Z",
+  "lastUpdated": "2027-01-01T15:54:25.476Z",
   "items": [
+    {
+      "id": "youtube-EYvgQ4ZF7IY",
+      "source": "youtube",
+      "sourceId": "EYvgQ4ZF7IY",
+      "title": "Let's Talk!",
+      "url": "https://www.youtube.com/watch?v=EYvgQ4ZF7IY",
+      "type": "long",
+      "date": "2027-01-01T14:31:33+00:00",
+      "order": 0,
+      "thumbnail": "https://i2.ytimg.com/vi/EYvgQ4ZF7IY/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false
+    },
     {
       "id": "youtube-Qk9A9aVnMCQ",
       "source": "youtube",
@@ -3853,7 +3866,7 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2027-01-01T00:18:16.097Z",
+    "checkedAt": "2027-01-01T15:54:25.476Z",
     "checked": 17,
     "unavailable": 17
   }
