@@ -1,30 +1,30 @@
 {
-  "lastUpdated": "2026-12-31T09:28:49.698Z",
+  "lastUpdated": "2027-01-01T09:49:02.400Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
-    "rate": 93.56,
-    "date": "2026-12-31",
+    "rate": 93.55,
+    "date": "2027-01-02",
     "source": "Frankfurter",
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
-    "gamerpower": {
+    "steam": {
       "complete": true,
-      "checkedAt": "2026-12-31T09:28:49.698Z"
-    },
-    "epic": {
-      "complete": true,
-      "checkedAt": "2026-12-31T09:28:49.698Z"
+      "checkedAt": "2027-01-01T09:49:02.400Z",
+      "unresolvedPrices": 0
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2026-12-31T09:28:49.698Z"
+      "checkedAt": "2027-01-01T09:49:02.400Z"
     },
-    "steam": {
+    "gamerpower": {
       "complete": true,
-      "checkedAt": "2026-12-31T09:28:49.698Z",
-      "unresolvedPrices": 0
+      "checkedAt": "2027-01-01T09:49:02.400Z"
+    },
+    "epic": {
+      "complete": true,
+      "checkedAt": "2027-01-01T09:49:02.400Z"
     },
     "cheapshark": {
       "complete": false,
@@ -55,77 +55,74 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": false,
-      "error": "Source repeated a page",
-      "pagesFetched": 21,
-      "pagesCollected": 1143,
-      "received": 57150,
-      "total": 68583,
+      "complete": true,
+      "pagesFetched": 230,
+      "pagesCollected": 1373,
+      "received": 68611,
+      "total": 68611,
       "resumed": true,
       "cycleStartedAt": "2026-12-30T09:22:31.193Z",
-      "nextPage": 1143,
-      "nextOffset": 57150,
-      "count": 51038,
-      "checkedAt": "2026-12-31T09:28:49.698Z"
+      "count": 59118,
+      "checkedAt": "2027-01-01T09:49:02.400Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 97,
       "pagesCollected": 97,
-      "received": 4633,
-      "total": 4633,
+      "received": 4626,
+      "total": 4626,
       "resumed": false,
-      "cycleStartedAt": "2026-12-31T09:28:49.921Z",
-      "count": 4633,
-      "checkedAt": "2026-12-31T09:28:49.698Z"
+      "cycleStartedAt": "2027-01-01T09:49:02.625Z",
+      "count": 4626,
+      "checkedAt": "2027-01-01T09:49:02.400Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 50878,
-      "inspectedThisRun": 164,
+      "candidates": 58958,
+      "inspectedThisRun": 2127,
       "remaining": 23,
       "resumed": true,
       "cycleStartedAt": "2026-12-25T15:52:30.816Z",
       "errors": [
-        "720250: Steam app page could not be verified",
         "507010: Steam app page could not be verified",
         "552280: Steam app page could not be verified",
         "485380: Steam app page could not be verified",
-        "662210: Steam app page could not be verified",
+        "720250: Steam app page could not be verified",
         "939000: Steam app page could not be verified",
         "818940: Steam app page could not be verified",
+        "662210: Steam app page could not be verified",
         "321060: Steam app page could not be verified",
-        "1031920: Steam app page could not be verified",
-        "1073220: Steam app page could not be verified"
+        "873190: Steam app page could not be verified",
+        "1031920: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2026-12-31T09:28:49.698Z",
+      "checkedAt": "2027-01-01T09:49:02.400Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2026-12-31T09:28:49.698Z",
-    "finishedAt": "2026-12-31T09:30:22.972Z",
+    "startedAt": "2027-01-01T09:49:02.400Z",
+    "finishedAt": "2027-01-01T10:03:40.493Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
   "items": [
     {
-      "id": "epic-59e442a7230d4f5ea04d51c79d4eda1e",
+      "id": "epic-bc46e442de0b4d2aaf317a947e1c0ce1",
       "source": "epic",
-      "sourceId": "59e442a7230d4f5ea04d51c79d4eda1e",
+      "sourceId": "bc46e442de0b4d2aaf317a947e1c0ce1",
       "sourceType": "Free game promotion",
       "accessKind": "free-to-keep",
       "giveawayType": "game",
-      "image": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-      "title": "Another Crab's Treasure",
-      "description": "Another Crab's Treasure",
-      "url": "https://store.epicgames.com/en-US/p/another-crabs-treasure-643c46",
+      "image": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
+      "title": "PAYDAY 3",
+      "description": "PAYDAY 3",
+      "url": "https://store.epicgames.com/en-US/p/payday-3",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-12-30T16:00:00.000Z",
-      "endDate": "2026-12-31T16:00:00.000Z",
+      "date": "2026-12-31T16:00:00.000Z",
+      "endDate": "2027-01-07T16:00:00.000Z",
       "originalPrice": "0.00",
       "salePrice": "0.00",
       "priceCurrency": "INR",
@@ -135,23 +132,50 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
-      "id": "gamerpower-3922",
+      "id": "gamerpower-3924",
       "source": "gamerpower",
-      "sourceId": "3922",
+      "sourceId": "3924",
       "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg",
-      "title": "Another Crab's Treasure (Epic Games) Giveaway",
-      "description": "Another Crab's Treasure turns a hermit crab's money trouble into a colourful soulslike adventure under the sea. It's free on the Epic Games Store for 24 hours, so grab it before December 31! As Kril, you'll dodge, parry and whack through a polluted ocean to buy back your home.",
-      "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/6b3683c6f3c55.jpg",
+      "title": "Mark of the Deep (Mobile) Giveaway",
+      "description": "Mark of the Deep is a hand-drawn isometric soulslike metroidvania, and the Mobile version is free on the Epic Games Store App right now. Claim it before January 7 and it's yours to keep on mobile.",
+      "url": "https://www.gamerpower.com/open/mark-of-the-deep-mobile-epic-games-giveaway",
+      "giveawayType": "game",
+      "platform": "Epic Games Store, iOS, Android",
+      "store": "Epic Games Store",
+      "sourceStore": "Epic Games Store",
+      "date": "2026-12-31T11:35:48.000Z",
+      "endDate": "2027-01-07T23:59:00.000Z",
+      "accessKind": "free-to-keep",
+      "originalPrice": "19.99",
+      "salePrice": "0.00",
+      "priceCurrency": "USD",
+      "discountPercent": "",
+      "discount": "Worth $19.99",
+      "order": 0,
+      "hidden": false,
+      "active": true,
+      "manualOverride": false,
+      "lastVerified": "2027-01-01T09:49:02.400Z"
+    },
+    {
+      "id": "gamerpower-3923",
+      "source": "gamerpower",
+      "sourceId": "3923",
+      "sourceType": "Game",
+      "image": "https://www.gamerpower.com/offers/1b/6b367c9252a53.jpg",
+      "title": "PAYDAY 3 (Epic Games) Giveaway",
+      "description": "The heist is back on. PAYDAY 3 is free to keep on the Epic Games Store for a week, so grab your crew and claim it before January 7. Plan the job and pull off co-op robberies with up to three friends, just try not to trip the alarm on your way out.",
+      "url": "https://www.gamerpower.com/open/payday-3-epic-games-giveaway",
       "giveawayType": "game",
       "platform": "PC, Epic Games Store",
       "store": "Epic Games Store",
       "sourceStore": "Epic Games Store",
-      "date": "2026-12-30T11:04:30.000Z",
-      "endDate": "2026-12-31T23:59:00.000Z",
+      "date": "2026-12-31T11:06:14.000Z",
+      "endDate": "2027-01-07T23:59:00.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "29.99",
       "salePrice": "0.00",
@@ -162,7 +186,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3921",
@@ -189,7 +213,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3919",
@@ -216,7 +240,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3555",
@@ -243,7 +267,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3913",
@@ -270,7 +294,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3914",
@@ -297,7 +321,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3912",
@@ -324,7 +348,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-819",
@@ -351,88 +375,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
-    },
-    {
-      "id": "gamerpower-3909",
-      "source": "gamerpower",
-      "sourceId": "3909",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg",
-      "title": "Calico (Mobile) Giveaway",
-      "description": "Calico is a cozy day-in-the-life sim about rebuilding a cat café. It's free on the Epic Games Store mobile app this week, so claim it before the offer ends. Decorate the café, fill it with cute animals and help the townsfolk with their requests.",
-      "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
-      "giveawayType": "game",
-      "platform": "Epic Games Store, Android, iOS",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-24T11:13:22.000Z",
-      "endDate": "2026-12-31T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "11.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $11.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
-    },
-    {
-      "id": "gamerpower-3697",
-      "source": "gamerpower",
-      "sourceId": "3697",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6a456f543d3c9.jpg",
-      "title": "NIGHTBELL (Itch.io) Giveaway",
-      "description": "Download NIGHTBELL for free on Itch.io until December 31 2026. NIGHTBELL is a 3d first person game with a creepy atmosphere. Check it out.",
-      "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-23T15:49:40.000Z",
-      "endDate": "2026-12-31T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
-    },
-    {
-      "id": "gamerpower-3676",
-      "source": "gamerpower",
-      "sourceId": "3676",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6a27eafa35794.jpg",
-      "title": "Dire Echo (itchio) Giveaway",
-      "description": "Explore deep space with this giveaway. Get Dire Echo for free on itch.io, a 3d sci-fi first-person exploration game featuring impressive visuals.",
-      "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-23T14:53:19.000Z",
-      "endDate": "2026-12-31T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "5.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $5.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3628",
@@ -459,7 +402,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3911",
@@ -486,7 +429,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-1669",
@@ -513,7 +456,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3771",
@@ -540,7 +483,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3096",
@@ -556,7 +499,7 @@
       "store": "",
       "sourceStore": "",
       "date": "2026-12-23T09:03:43.000Z",
-      "endDate": "2026-12-31T23:59:59.000Z",
+      "endDate": "2027-12-31T23:59:59.000Z",
       "accessKind": "free-to-keep",
       "originalPrice": "6.99",
       "salePrice": "0.00",
@@ -567,7 +510,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3595",
@@ -594,7 +537,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3386",
@@ -621,7 +564,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3887",
@@ -648,34 +591,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
-    },
-    {
-      "id": "gamerpower-3886",
-      "source": "gamerpower",
-      "sourceId": "3886",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
-      "title": "Bunnyhop (Epic Games) Giveaway",
-      "description": "Hop into something adorable! Bunnyhop is a cozy little side-scrolling adventure set in Cloverbell Valley, where you'll bounce through all four changing seasons gathering fresh veggies and rescuing your bunny buddies. And right now you can grab it free to keep on the Epic Games Store until December 31, 2026, so don't let this one hop away!",
-      "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Epic Games Store",
-      "store": "Epic Games Store",
-      "sourceStore": "Epic Games Store",
-      "date": "2026-12-14T17:50:51.000Z",
-      "endDate": "2026-12-31T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "4.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $4.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-1482",
@@ -702,7 +618,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3877",
@@ -729,7 +645,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3876",
@@ -756,34 +672,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
-    },
-    {
-      "id": "gamerpower-3861",
-      "source": "gamerpower",
-      "sourceId": "3861",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
-      "title": "Rulebound (itch.io) Giveaway",
-      "description": "Score Rulebound for free via itch.io! Rulebound is a 3d surreal incremental game where survival depends on split attention.",
-      "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-11-27T18:10:28.000Z",
-      "endDate": "2026-12-31T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "6.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $6.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3334",
@@ -810,7 +699,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3346",
@@ -837,7 +726,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3340",
@@ -864,7 +753,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3331",
@@ -891,7 +780,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3328",
@@ -918,7 +807,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3324",
@@ -945,7 +834,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3553",
@@ -972,7 +861,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3446",
@@ -999,7 +888,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-3251",
@@ -1026,7 +915,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     },
     {
       "id": "gamerpower-2204",
@@ -1053,7 +942,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2026-12-31T09:28:49.698Z"
+      "lastVerified": "2027-01-01T09:49:02.400Z"
     }
   ]
 }
