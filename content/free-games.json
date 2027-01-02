@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T09:49:02.400Z",
+  "lastUpdated": "2027-01-02T09:12:06.246Z",
   "currencyConversion": {
     "base": "USD",
     "quote": "INR",
@@ -9,22 +9,22 @@
     "sourceUrl": "https://frankfurter.dev/"
   },
   "sourceStatus": {
+    "gamerpower": {
+      "complete": true,
+      "checkedAt": "2027-01-02T09:12:06.246Z"
+    },
     "steam": {
       "complete": true,
-      "checkedAt": "2027-01-01T09:49:02.400Z",
+      "checkedAt": "2027-01-02T09:12:06.246Z",
       "unresolvedPrices": 0
     },
     "exchange-rate": {
       "complete": true,
-      "checkedAt": "2027-01-01T09:49:02.400Z"
-    },
-    "gamerpower": {
-      "complete": true,
-      "checkedAt": "2027-01-01T09:49:02.400Z"
+      "checkedAt": "2027-01-02T09:12:06.246Z"
     },
     "epic": {
       "complete": true,
-      "checkedAt": "2027-01-01T09:49:02.400Z"
+      "checkedAt": "2027-01-02T09:12:06.246Z"
     },
     "cheapshark": {
       "complete": false,
@@ -55,54 +55,57 @@
       "reason": "Direct Epic paid catalogue access is deferred. Epic free promotions remain enabled."
     },
     "steam-search": {
-      "complete": true,
-      "pagesFetched": 230,
-      "pagesCollected": 1373,
-      "received": 68611,
-      "total": 68611,
-      "resumed": true,
-      "cycleStartedAt": "2026-12-30T09:22:31.193Z",
-      "count": 59118,
-      "checkedAt": "2027-01-01T09:49:02.400Z"
+      "complete": false,
+      "error": "Source repeated a page",
+      "pagesFetched": 1103,
+      "pagesCollected": 1103,
+      "received": 55150,
+      "total": 68685,
+      "resumed": false,
+      "cycleStartedAt": "2027-01-02T09:12:06.417Z",
+      "nextPage": 1103,
+      "nextOffset": 55150,
+      "count": 50898,
+      "checkedAt": "2027-01-02T09:12:06.246Z"
     },
     "gog": {
       "complete": true,
       "pagesFetched": 97,
       "pagesCollected": 97,
-      "received": 4626,
-      "total": 4626,
+      "received": 4624,
+      "total": 4624,
       "resumed": false,
-      "cycleStartedAt": "2027-01-01T09:49:02.625Z",
-      "count": 4626,
-      "checkedAt": "2027-01-01T09:49:02.400Z"
+      "cycleStartedAt": "2027-01-02T09:12:06.418Z",
+      "count": 4624,
+      "checkedAt": "2027-01-02T09:12:06.246Z"
     },
     "steam-weekend": {
       "complete": false,
-      "candidates": 58958,
-      "inspectedThisRun": 2127,
-      "remaining": 23,
-      "resumed": true,
-      "cycleStartedAt": "2026-12-25T15:52:30.816Z",
+      "candidates": 50732,
+      "inspectedThisRun": 29860,
+      "remaining": 20872,
+      "resumed": false,
+      "cycleStartedAt": "2027-01-02T10:01:57.390Z",
       "errors": [
         "507010: Steam app page could not be verified",
-        "552280: Steam app page could not be verified",
-        "485380: Steam app page could not be verified",
         "720250: Steam app page could not be verified",
-        "939000: Steam app page could not be verified",
-        "818940: Steam app page could not be verified",
+        "485380: Steam app page could not be verified",
         "662210: Steam app page could not be verified",
+        "552280: Steam app page could not be verified",
+        "489240: Steam app page could not be verified",
+        "818940: Steam app page could not be verified",
         "321060: Steam app page could not be verified",
-        "873190: Steam app page could not be verified",
-        "1031920: Steam app page could not be verified"
+        "209830: Steam app page could not be verified",
+        "873190: Steam app page could not be verified"
       ],
       "count": 0,
-      "checkedAt": "2027-01-01T09:49:02.400Z",
+      "checkedAt": "2027-01-02T09:12:06.246Z",
       "note": "Checks discovered Steam apps; no exhaustive official trial feed is available"
     }
   },
   "collectionRun": {
-    "startedAt": "2027-01-01T09:49:02.400Z",
-    "finishedAt": "2027-01-01T10:03:40.493Z",
+    "startedAt": "2027-01-02T09:12:06.246Z",
+    "finishedAt": "2027-01-02T11:07:06.068Z",
     "budgetMinutes": 115,
     "minimumOfferDiscount": 50
   },
@@ -132,7 +135,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3924",
@@ -159,7 +162,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3923",
@@ -186,7 +189,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3921",
@@ -213,7 +216,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3919",
@@ -240,7 +243,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3555",
@@ -267,34 +270,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
-    },
-    {
-      "id": "gamerpower-3913",
-      "source": "gamerpower",
-      "sourceId": "3913",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6b2e83d619786.jpg",
-      "title": "Hotdog Killer (Itch.io) Giveaway",
-      "description": "Hotdog Killer is exactly as silly as it sounds. It's free on itch.io right now, so grab the full game while the sale lasts. A weird little indie to add to the pile.",
-      "url": "https://www.gamerpower.com/open/hotdog-killer-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-25T09:37:18.000Z",
-      "endDate": "2027-01-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.50",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.50",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3914",
@@ -321,7 +297,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3912",
@@ -348,7 +324,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-819",
@@ -375,34 +351,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
-    },
-    {
-      "id": "gamerpower-3628",
-      "source": "gamerpower",
-      "sourceId": "3628",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/69fe517a04b6a.jpg",
-      "title": "Liminal Lane (itch.io) Giveaway",
-      "description": "Ready for a short walk? Grab Liminal Lane for free on itch.io until January 1st. Liminal Lane is a very short 3d first person walking simulator.",
-      "url": "https://www.gamerpower.com/open/liminal-lane-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-23T14:20:40.000Z",
-      "endDate": "2027-01-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3911",
@@ -429,7 +378,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-1669",
@@ -456,34 +405,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
-    },
-    {
-      "id": "gamerpower-3771",
-      "source": "gamerpower",
-      "sourceId": "3771",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/6aa2ad0a69420.jpg",
-      "title": "Liminal Space Holiday (Itch.io) Giveaway",
-      "description": "Enjoy a Liminal Space Holiday! Score Liminal Space Holiday for free via Itch.io! Liminal Space Holiday is a retro nostalgic adventure game with 3d graphics.",
-      "url": "https://www.gamerpower.com/open/liminal-space-holiday-itch-io-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-23T09:13:46.000Z",
-      "endDate": "2027-01-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "3.00",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $3.00",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3096",
@@ -510,34 +432,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
-    },
-    {
-      "id": "gamerpower-3595",
-      "source": "gamerpower",
-      "sourceId": "3595",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/69e7686e9561b.jpg",
-      "title": "The Lost Painter (itchio) Giveaway",
-      "description": "Are you into liminal spaces? You can grab The Lost Painter for free on itch.io, it’s a single-player, first-person atmospheric walking sim.",
-      "url": "https://www.gamerpower.com/open/the-lost-painter-itchio-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-12-23T08:07:10.000Z",
-      "endDate": "2027-01-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "2.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $2.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3386",
@@ -564,7 +459,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3887",
@@ -591,7 +486,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-1482",
@@ -618,7 +513,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3877",
@@ -645,7 +540,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3876",
@@ -672,7 +567,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3334",
@@ -699,7 +594,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3346",
@@ -726,7 +621,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3340",
@@ -753,7 +648,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3331",
@@ -780,7 +675,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3328",
@@ -807,7 +702,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3324",
@@ -834,34 +729,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
-    },
-    {
-      "id": "gamerpower-3553",
-      "source": "gamerpower",
-      "sourceId": "3553",
-      "sourceType": "Game",
-      "image": "https://www.gamerpower.com/offers/1b/69ca788f5d0d4.jpg",
-      "title": "Sleep Demon (Itchio) Giveaway",
-      "description": "Download Sleep Demon for free on Itch.io, a indie single player walking simulator game about sleep paralysis.",
-      "url": "https://www.gamerpower.com/open/sleep-demon-itchio-giveaway",
-      "giveawayType": "game",
-      "platform": "PC, Itch.io, DRM-Free",
-      "store": "",
-      "sourceStore": "",
-      "date": "2026-07-01T20:24:19.000Z",
-      "endDate": "2027-01-01T23:59:00.000Z",
-      "accessKind": "free-to-keep",
-      "originalPrice": "1.99",
-      "salePrice": "0.00",
-      "priceCurrency": "USD",
-      "discountPercent": "",
-      "discount": "Worth $1.99",
-      "order": 0,
-      "hidden": false,
-      "active": true,
-      "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3446",
@@ -888,7 +756,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-3251",
@@ -915,7 +783,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     },
     {
       "id": "gamerpower-2204",
@@ -942,7 +810,7 @@
       "hidden": false,
       "active": true,
       "manualOverride": false,
-      "lastVerified": "2027-01-01T09:49:02.400Z"
+      "lastVerified": "2027-01-02T09:12:06.246Z"
     }
   ]
 }
