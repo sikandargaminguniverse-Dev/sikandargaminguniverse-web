@@ -1,7 +1,22 @@
 {
   "channelId": "UCr72RAbANZd0nohh1ymkdmA",
-  "lastUpdated": "2027-01-02T09:39:27.204Z",
+  "lastUpdated": "2027-01-02T16:39:26.408Z",
   "items": [
+    {
+      "id": "youtube-GwJP4h8rsa0",
+      "source": "youtube",
+      "sourceId": "GwJP4h8rsa0",
+      "title": "Admin Abuse in Steal an EGG!!",
+      "url": "https://www.youtube.com/watch?v=GwJP4h8rsa0",
+      "type": "long",
+      "date": "2027-01-02T14:59:50+00:00",
+      "order": 0,
+      "thumbnail": "https://i4.ytimg.com/vi/GwJP4h8rsa0/hqdefault.jpg",
+      "hidden": false,
+      "manualOverride": false,
+      "broadcastStatus": "upcoming",
+      "liveCheckedAt": "2027-01-02T16:39:23.019Z"
+    },
     {
       "id": "youtube-EYvgQ4ZF7IY",
       "source": "youtube",
@@ -3866,8 +3881,8 @@
     }
   ],
   "broadcastCheck": {
-    "checkedAt": "2027-01-02T09:39:27.204Z",
+    "checkedAt": "2027-01-02T16:39:26.408Z",
     "checked": 17,
-    "unavailable": 17
+    "unavailable": 16
   }
 }
